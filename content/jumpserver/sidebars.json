@@ -1160,6 +1160,20 @@
       "collapsed": true,
       "items": [
         {
+          "type": "category",
+          "label": "漏洞修复",
+          "collapsed": true,
+          "items": [
+            {
+              "type": "doc",
+              "id": "faq/vuln_fix/js-2026-11-18",
+              "label": "JS-2026.11.18",
+              "key": "doc:常见问题/漏洞修复/JS-2026.11.18"
+            }
+          ],
+          "key": "cat:常见问题/漏洞修复"
+        },
+        {
           "type": "doc",
           "id": "faq/index",
           "label": "产品 FAQ",
@@ -2229,6 +2243,12 @@
       "id": "index",
       "label": "产品介绍",
       "key": "v3-doc:产品介绍"
+    },
+    {
+      "type": "doc",
+      "id": "lifecycle",
+      "label": "生命周期",
+      "key": "v3-doc:生命周期"
     },
     {
       "type": "doc",

@@ -37,10 +37,11 @@
   
 }
 
+
 .heroBtns {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
 }
 
 
@@ -49,7 +50,7 @@
   align-items: center;
   justify-content: center;
   height: 36px;
-  padding: 0 24px;
+  padding: 0 18px;
   border-radius: 8px;
   font-size: 1em;
   font-weight: 500;
@@ -156,6 +157,62 @@
   font-size: 0.75rem;
   line-height: 1.5;
   color: var(--rp-c-text-2);
+}
+
+
+@keyframes noticeMarqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.noticeMarquee {
+  grid-column: 1 / -1;
+  display: block;
+  
+  margin-top: 36px;
+  height: 36px;
+  overflow: hidden;
+  border: 1px solid #ffccc7;
+  border-radius: 8px;
+  background-color: #fff1f0;
+  text-decoration: none;
+}
+
+.noticeMarqueeTrack {
+  display: inline-flex;
+  width: max-content;
+  will-change: transform;
+  
+  animation: noticeMarqueeScroll 34s linear infinite;
+}
+
+.noticeMarqueeItem {
+  
+  padding-right: 72px;
+  color: #cf1322;
+  font-size: 0.9375rem;
+  line-height: 34px; 
+  white-space: nowrap;
+}
+
+
+.noticeMarquee:hover .noticeMarqueeTrack {
+  animation-play-state: paused;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .noticeMarqueeTrack {
+    animation: none;
+  }
+
+  .noticeMarqueeTrack .noticeMarqueeItem[aria-hidden='true'] {
+    display: none;
+  }
 }
 
 

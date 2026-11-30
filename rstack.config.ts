@@ -3,11 +3,15 @@ import { createSiteConfig } from "./portal/config.ts";
 
 define.doc(() => createSiteConfig(process.env.DOCS_PROJECT));
 
-define.lint(({ js, ts }) => [js.configs.recommended, ts.configs.recommended]);
+define.lint(({ js, ts, globalIgnores }) => [
+  globalIgnores([".github/actions/**"]),
+  js.configs.recommended,
+  ts.configs.recommended,
+]);
 
 define.fmt({
   singleQuote: false,
-  ignorePatterns: [".agents", "content", "portal/public"],
+  ignorePatterns: [".agents", "content", "portal/public", ".github/actions"],
 });
 
 define.staged({

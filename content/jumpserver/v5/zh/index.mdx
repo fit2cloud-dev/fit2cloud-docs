@@ -43,6 +43,24 @@ import styles from './product_landing.module.css';
     </span>
     <span className={styles.videoHint}>飞致云开源社区 · 05:22</span>
   </Link>
+
+  <Link
+    className={styles.noticeMarquee}
+    href="/faq/vuln_fix/js-2026-11-18"
+    aria-label="重要通知：JumpServer 漏洞通知及修复方案（JS-2026.11.18）"
+  >
+    <span className={styles.noticeMarqueeTrack}>
+      {[0, 1, 2, 3].map((i) => (
+        <span
+          key={i}
+          className={styles.noticeMarqueeItem}
+          aria-hidden={i === 0 ? undefined : 'true'}
+        >
+          重要通知 | JumpServer 漏洞通知及修复方案（JS-2026.11.18）
+        </span>
+      ))}
+    </span>
+  </Link>
 </div>
 
 <div className={styles.section}>
@@ -103,7 +121,7 @@ import styles from './product_landing.module.css';
         <span className={styles.groupLabel}>操作指南</span>
         <div className={styles.subLinkRow}>
 
-          <Link className={styles.subLink} href="/manual/admin/console/users/">用户管理</Link>
+          <Link className={styles.subLink} href="/manual/admin/console/users">用户管理</Link>
           <Link className={styles.subLink} href="/manual/admin/console/account_management/account_list">账号管理</Link>
           <Link className={styles.subLink} href="/manual/admin/console/authorization_manage/assets_authorization">授权管理</Link>
           <Link className={styles.subLink} href="/manual/pam/introduction">PAM 管理</Link>
