@@ -27,12 +27,7 @@ import styles from './product_landing.module.css';
       <Link className={styles.heroBtn} to="/jumpserver/change_log">产品动态</Link>
       <Link className={styles.heroBtn} to="https://community.fit2cloud.com/#/products/jumpserver/downloads">下载安装</Link>
       <Link className={styles.heroBtn} to="https://demo.jumpserver.org/">快速体验</Link>
-      <Link
-        className={`${styles.heroBtn} ${styles.heroBtnNew}`}
-        to="https://edu.fit2cloud.com/p/t_pc/course_pc_detail/camp_pro/course_3Mr6eAznQD3SwnEgGAWZerujnRz"
-      >
-        教学视频
-      </Link>
+      <Link className={`${styles.heroBtn} ${styles.heroBtnNew}`} to="https://edu.fit2cloud.com/p/t_pc/course_pc_detail/camp_pro/course_3Mr6eAznQD3SwnEgGAWZerujnRz">教学视频</Link>
       <Link className={styles.heroBtn} to="https://jumpserver.org/enterprise.html">如何购买</Link>
     </div>
   </div>
