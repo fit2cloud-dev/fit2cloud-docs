@@ -79,6 +79,30 @@
   text-decoration: none;
 }
 
+/* 教学视频按钮 NEW 角标：沿用侧栏 NEW 的橙色渐变胶囊；
+   绝对定位以免撑宽按钮导致 5 个按钮折行 */
+.heroBtnNew {
+  position: relative;
+}
+
+.heroBtnNew::after {
+  content: "NEW";
+  position: absolute;
+  top: -8px;
+  right: -9px;
+  z-index: 1;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ffc266 0%, #ff871d 50%, #ff5c00 100%);
+  box-shadow: 0 1px 2px rgba(255, 92, 0, 0.25);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+}
+
 /* ===== 产品介绍视频卡片（点击跳转 B 站） =====
    尺寸约束：卡片为列布局（封面 + 副标题），宽 200px 时实测总高 148px
    （封面 198×111 + 文字区 35 + 边框 2）。必须 ≤ 左侧文案块高度（4 行段落 115.5 + 24 + 按钮 36 ≈ 175px），
