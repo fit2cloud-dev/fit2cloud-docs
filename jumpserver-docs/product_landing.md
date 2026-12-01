@@ -23,10 +23,11 @@ import styles from './product_landing.module.css';
       Web 站点以及 Remote App 等多种资产类型。
     </p>
     <div className={styles.heroBtns}>
-      {/* 顺序按设计稿：产品动态 → 下载安装 → 快速体验 → 如何购买 */}
+      {/* 顺序按设计稿：产品动态 → 下载安装 → 快速体验 → 教学视频 → 如何购买 */}
       <Link className={styles.heroBtn} to="/jumpserver/change_log">产品动态</Link>
       <Link className={styles.heroBtn} to="https://community.fit2cloud.com/#/products/jumpserver/downloads">下载安装</Link>
       <Link className={styles.heroBtn} to="https://demo.jumpserver.org/">快速体验</Link>
+      <Link className={styles.heroBtn} to="https://edu.fit2cloud.com/p/t_pc/course_pc_detail/camp_pro/course_3Mr6eAznQD3SwnEgGAWZerujnRz">教学视频</Link>
       <Link className={styles.heroBtn} to="https://jumpserver.org/enterprise.html">如何购买</Link>
     </div>
   </div>
