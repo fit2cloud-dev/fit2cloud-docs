@@ -9,6 +9,8 @@ function setDocsProduct(pathname) {
     product = 'sqlbot';
   } else if (p.includes('/ai-gateway')) {
     product = 'ai-gateway';
+  } else if (p.includes('/maxkb')) {
+    product = 'maxkb';
   } else if (p.includes('/1panel')) {
     product = '1panel';
   } else if (p.includes('/dataease')) {
