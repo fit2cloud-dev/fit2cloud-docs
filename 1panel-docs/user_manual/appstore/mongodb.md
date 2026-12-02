@@ -6,7 +6,7 @@ title: MongoDB
 
 **MongoDB** 是一款流行的NoSQL数据库管理系统，它提供了许多功能，使其成为处理大规模数据和灵活的数据模型的强大工具。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: MongoDB
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 MongoDB 并安装
+## 2 搜索 MongoDB 并安装
 
 在右上角搜索框输入 **MongoDB**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: MongoDB
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 MongoDB 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -40,7 +40,7 @@ title: MongoDB
 
 等待安装完成即可
 
-## 4. 连接 MongoDB 数据库
+## 4 连接 MongoDB 数据库
 
 安装完成后，获取 MongoDB 配置信息，点击 **已安装** 选择 **参数** 
 

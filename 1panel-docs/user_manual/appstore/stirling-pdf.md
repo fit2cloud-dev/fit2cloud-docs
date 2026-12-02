@@ -6,7 +6,7 @@ title: Stirling-PDF
 
 **Stirling-PDF** 是一个强大的本地托管基于 Web 的 PDF 操作工具，允许您对 PDF 文件执行各种操作，例如拆分合并、转换、重新组织、添加图像、旋转、压缩等。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: Stirling-PDF
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 Stirling-PDF 并安装
+## 2 搜索 Stirling-PDF 并安装
 
 在右上角搜索框输入 **Stirling-PDF**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: Stirling-PDF
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 Stirling-PDF 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -39,7 +39,7 @@ title: Stirling-PDF
 
 等待安装完成即可
 
-## 4. 配置访问 Stirling-PDF 服务
+## 4 配置访问 Stirling-PDF 服务
 
 安装完成后，确认 1Panel 配置默认访问地址，已配置过可忽略
 

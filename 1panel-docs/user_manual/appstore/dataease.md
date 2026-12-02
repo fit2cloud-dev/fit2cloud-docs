@@ -6,7 +6,7 @@ title: DataEase
 
 **DataEase** 是开源的 BI 工具，帮助用户快速分析数据并洞察业务趋势，从而实现业务的改进与优化。DataEase 支持丰富的数据源连接，能够通过拖拉拽方式快速制作图表，并可以方便的与他人分享。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: DataEase
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 DataEase 并安装
+## 2 搜索 DataEase 并安装
 
 在右上角搜索框输入 **DataEase**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: DataEase
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 DataEase 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -45,7 +45,7 @@ title: DataEase
 
 等待安装完成即可
 
-## 4. 访问 DataEase 服务
+## 4 访问 DataEase 服务
 
 安装完成后，确认 1Panel 配置默认访问地址，已配置过可忽略
 

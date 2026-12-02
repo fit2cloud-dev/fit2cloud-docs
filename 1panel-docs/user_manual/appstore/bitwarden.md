@@ -6,7 +6,7 @@ title: Bitwarden
 
 **Bitwarden** 是一款开源的密码管理器，提供强大的安全性和便捷的密码管理功能。本仓库使用的是 Bitwarden 客户端 API 的替代服务器实现，使用 Rust 编写，与官方 Bitwarden 客户端兼容，非常适合自托管部署，因为在这种情况下运行官方资源繁重的服务可能并不理想。部署服务端后，用户仍然可以使用 Bitwarden 的官方 APP 和浏览器拓展使用兼容的 API 服务。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: Bitwarden
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 Bitwarden 并安装
+## 2 搜索 Bitwarden 并安装
 
 在右上角搜索框输入 **Bitwarden**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: Bitwarden
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 Bitwarden 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -39,7 +39,7 @@ title: Bitwarden
 
 等待安装完成即可
 
-## 4. 配置 Bitwarden SSL 访问
+## 4 配置 Bitwarden SSL 访问
 
 注意 Bitwarden 需要配置 SSL证书访问，直接访问会一直转圈
 
@@ -83,7 +83,7 @@ title: Bitwarden
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10 配置 Bitwarden SSL 访问——保存 HTTPS 配置</div>
 
-## 5. 访问 Bitwarden 服务
+## 5 访问 Bitwarden 服务
 
 访问反向代理的域名和端口地址即可
 
