@@ -6,7 +6,7 @@ title: phpMyAdmin
 
 **phpMyAdmin** 是一个开源的基于Web的MySQL数据库管理工具，它允许用户通过Web浏览器管理MySQL数据库。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: phpMyAdmin
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 phpMyAdmin 并安装
+## 2 搜索 phpMyAdmin 并安装
 
 在右上角搜索框输入 **phpMyAdmin**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: phpMyAdmin
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 phpMyAdmin 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -39,7 +39,7 @@ title: phpMyAdmin
 
 等待安装完成即可
 
-## 4. 访问 phpMyAdmin 服务
+## 4 访问 phpMyAdmin 服务
 
 安装完成后，确认 1Panel 配置默认访问地址
 

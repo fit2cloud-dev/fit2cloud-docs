@@ -6,7 +6,7 @@ title: Nextcloud
 
 **Nextcloud** 是一款开源的自托管云存储和协作平台，它提供了一系列功能，旨在帮助您管理和共享文件、日历、联系人、任务等，同时保护您的数据隐私。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: Nextcloud
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 Nextcloud 并安装
+## 2 搜索 Nextcloud 并安装
 
 在右上角搜索框输入 **Nextcloud**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: Nextcloud
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 Nextcloud 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -40,7 +40,7 @@ title: Nextcloud
 
 等待安装完成即可
 
-## 4. 访问 Nextcloud 服务
+## 4 访问 Nextcloud 服务
 
 默认端口为 443，因此初次访问时，需要在浏览器地址栏使用 `https://IP:端口` 的格式
 

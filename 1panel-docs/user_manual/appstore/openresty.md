@@ -7,7 +7,7 @@ title: OpenResty
 
 **OpenResty** 是一个基于 Nginx 的高性能 Web 应用服务器，它将 Nginx 与 Lua 编程语言集成在一起，提供了强大的功能和灵活性。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -15,7 +15,7 @@ title: OpenResty
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 OpenResty 并安装
+## 2 搜索 OpenResty 并安装
 
 在右上角搜索框输入 **OpenResty**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -23,7 +23,7 @@ title: OpenResty
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 OpenResty 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
 你可以根据需要选择：
 
@@ -39,7 +39,7 @@ title: OpenResty
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3 配置安装参数——安装 OpenResty 的参数配置</div>
 
-## 4. 查看运行状态
+## 4 查看运行状态
 
 进入 **已安装** 页面，即可查看 OpenResty 的运行状态。你可以对应用执行以下操作：
 
@@ -56,7 +56,7 @@ title: OpenResty
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4 查看运行状态安装完成后的运行状态</div>
 
-## 5. 使用 OpenResty
+## 5 使用 OpenResty
 
 进入 1Panel 左侧的 **网站** 菜单，即可创建新网站并使用 OpenResty 服务。
 
