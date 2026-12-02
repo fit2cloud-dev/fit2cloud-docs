@@ -10,7 +10,7 @@ JumpServer 离线安装包支持的系统与架构如下：
 | :------------ | :----------- | :----------- | :----------------------------------------------- |
 | linux/amd64   | x86_64       | &gt;= 4.0       | jumpserver-ce-5.2.1-x86_64.tar.gz |
 
-## 1. 安装部署
+## 1 安装部署
 
 本节说明离线安装包的下载与安装步骤。
 
@@ -350,7 +350,7 @@ JUMPSERVER_ENABLE_WALLPAPER=true
 
 常用的管理命令还包括 `./jmsctl.sh status`（查看服务状态）、`./jmsctl.sh tail`（查看日志）、`./jmsctl.sh backup_db`（备份数据库）等，完整清单可执行 `./jmsctl.sh --help` 查看。
 
-## 2. JDMC 组件
+## 2 JDMC 组件
 
 从 v5 版本起，安装器会随 JumpServer 一并安装 **JDMC**（设备管理控制台），用于管理堡垒机所在服务器。JDMC 不需要单独安装，也不作为容器运行，而是以宿主机 systemd 服务的方式部署，服务名为 `jdmc.service`：可执行文件位于 `/opt/jdmc/jdmc`，配置文件位于 `/data/jdmc/jdmc.yaml`。
 
@@ -378,7 +378,7 @@ JDMC 支持的操作系统如下：
 | RedHat 系 | RHEL 8 及以上、CentOS 8 及以上、Rocky Linux 8 及以上 | x86_64 / aarch64 | 4.0 及以上 |
 | 国产操作系统 | 统信 UOS 服务器版、麒麟 Kylin 服务器版 | x86_64 / aarch64 / loong64 | 4.0 及以上 |
 
-## 3. 环境访问
+## 3 环境访问
 
 执行以下命令管理服务，启动完成后进行访问：
 
