@@ -689,6 +689,16 @@ html[data-docs-product='1panel'] .theme-doc-markdown h2 {
   line-height: 1.4;
 }
 
+html[data-docs-product='ai-gateway'] .theme-doc-markdown h1 {
+  font-size: 32px;
+  line-height: 1.35;
+}
+
+html[data-docs-product='ai-gateway'] .theme-doc-markdown h2 {
+  font-size: 24px;
+  line-height: 1.4;
+}
+
 html[data-docs-product='cordys'] .theme-doc-markdown table {
   display: table;
   width: 100%;
