@@ -6,7 +6,7 @@ title: frp
 
 **frp（Fast Reverse Proxy）** 是一款开源的高性能反向代理工具，它允许您在不同网络之间建立安全的通信通道，用于实现端口映射、内网穿透和远程访问等多种网络连接需求。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: frp
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 frp 并安装
+## 2 搜索 frp 并安装
 
 在右上角搜索框输入 **frp**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: frp
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 frp 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -42,7 +42,7 @@ title: frp
 
 等待安装完成即可
 
-## 4. 访问 frp 服务
+## 4 访问 frp 服务
 
 配置默认访问地址，已配置则忽略此步骤
 

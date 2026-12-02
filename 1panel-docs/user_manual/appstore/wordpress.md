@@ -6,7 +6,7 @@ title: WordPress
 
 **WordPress** 是一款广泛使用的开源内容管理系统（CMS），用于创建和管理网站和博客。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: WordPress
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 WordPress 并安装
+## 2 搜索 WordPress 并安装
 
 在右上角搜索框输入 **WordPress**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: WordPress
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 WordPress 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置，这里需要配置数据库服务
 
@@ -43,7 +43,7 @@ title: WordPress
 
 等待安装完成即可
 
-## 4. 访问 WordPress 服务
+## 4 访问 WordPress 服务
 
 配置默认访问地址，已配置则忽略此步骤
 
