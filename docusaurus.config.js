@@ -46,6 +46,7 @@ const config = {
     'dataease_versioned_docs/version-v2/static',
     'maxkb-docs/static',
     'maxkb_versioned_docs/version-v1/static',
+    'maxkb_versioned_docs/version-v2/static',
     'cordys-docs/static',
     'ai-gateway-docs/static',
     'halo-docs/static',
@@ -184,10 +185,11 @@ const config = {
         path: 'maxkb-docs',
         routeBasePath: 'maxkb',
         sidebarPath: 'maxkb-docs/sidebars.js',
-        // 版本化: current(maxkb-docs) = v2, 历史版本 v1（与 JumpServer v3 / 1Panel v1 同结构）
+        // 版本化: current(maxkb-docs) = v3, 历史版本 v2 / v1（与 DataEase v3 / JumpServer v5.0 同结构）
         lastVersion: 'current',
         versions: {
-          current: { label: 'v2', badge: false, banner: 'none' },
+          current: { label: 'v3', badge: false, banner: 'none' },
+          v2: { label: 'v2', badge: false, banner: 'none' },
           v1: { label: 'v1', badge: false, banner: 'none' },
         },
       },
