@@ -2,123 +2,162 @@
 title: 工具操作
 ---
 
-## 1 复制工具
+## 1 概述
 
+工具创建完成后，日常的维护操作均在工具页面的卡片上完成，无需进入编辑页面即可调整工具状态、配置授权、设置触发器、查看关联资源与执行记录。
 
-点击工具面板的【复制】，打开复制工具对话框，对原工具内容进行编辑修改后点击【创建】即可快速创建一个新工具。
+- 启用/禁用：将鼠标悬停在卡片上，通过卡片右下角的启用开关快速切换工具状态。
+- 更多菜单：将鼠标悬停在卡片上，通过卡片右下角的【更多】菜单执行复制、启动参数、资源授权、触发器、查看关联资源、查看执行记录、移动到、导出、删除等操作。
+- 批量操作：单击页面顶部的【批量选择】可对多个工具批量执行移动到或删除。
+- 文件夹归类：通过【移动到】或直接拖拽卡片，将工具归类到左侧目录树的文件夹中。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/copy_tool.png" alt="图 1  复制工具对话框" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_more_menu.png" alt="图 1  工具卡片【更多】菜单" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  复制工具对话框</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  工具卡片【更多】菜单</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/copy_tool1.png" alt="图 2  工具复制编辑" />
+【更多】菜单中的选项会随工具类型与用户权限不同而变化：
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  工具复制编辑</div>
+- **编辑**：打开该工具的编辑页面，修改名称、描述、参数与代码。
+- **复制**：以当前工具为模板快速创建一个新工具。
+- **启动参数**：仅当工具配置了启动参数时显示。
+- **MCP 服务配置**：仅 MCP 类型的工具显示，用于查看配置。
+- **资源授权**：将工具授权给指定用户组或用户。
+- **触发器**：为该工具添加定时或事件触发器。
+- **查看关联资源**：查看该工具的依赖与被依赖关系。
+- **查看执行记录**：查看工具被智能体或触发器调用的情况。
+- **移动到**：将工具移动到其他文件夹。
+- **导出**：将工具导出为 `.tool` 文件。
+- **删除**：删除该工具，删除后不可恢复。
 
-## 2 资源授权
+:::note[说明]
+工具处于【已禁用】状态时，引用了该工具的智能体或工作流再次执行会报错，调整状态前请先确认关联资源。
+:::
 
-点击工具面板的【资源授权】，可以将该工具授权给相应的用户。
+## 2 配置启动参数
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/resource_tool.png" alt="图 3  资源授权" />
+对于依赖外部服务凭证的工具（例如需要 API Key 的联网搜索工具），添加后需先配置启动参数。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  资源授权</div>
+在工具卡片的【更多】菜单中选择【启动参数】，打开启动参数抽屉，按字段提示填写参数值后单击【保存】。
 
-## 3 触发器
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_init_param.png" alt="图 2  配置启动参数" />
 
-点击工具面板的【触发器】，可以为该工具添加定时或事件触发的触发器。
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  配置启动参数</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/add_trigger_tool.png" alt="图 4  触发器" />
+如果在启动参数未配置的情况下直接打开启用开关，系统会自动弹出启动参数抽屉，此时底部的保存按钮显示为【保存并启用】，保存后工具立即启用。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  触发器</div>
+## 3 复制工具
 
+在工具卡片的【更多】菜单中选择【复制】，打开复制工具抽屉。工具的名称、描述、启动参数、输入参数与代码会一并复制，名称默认为「原工具名称 副本」。
 
-创建触发器：点击【添加】，进行创建触发器。
+修改完成后单击【创建】，即可快速创建一个与原工具相似的新工具。
 
-- 触发器名称：触发器的名称，便于识别不同触发器及其触发条件。
-- 描述：触发器详细说明以及使用注意事项。
-- 类型：
-    - 定时触发：可按照每月、每周、每日或间隔时间执行任务，支持 Cron 表达式。
-    - 事件触发：即 Webhook 触发器，创建事件触发器时，系统会自动生成 URL 和 Bearer Token，支持调用方发送 HTTP 请求（Header 带 Token）并携带请求参数，触发相应的工具。
-- 任务执行：触发器执行的任务，需输入相应参数内容。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_copy.png" alt="图 3  复制工具" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/trigger_tool.png" alt="图 5  创建定时触发器" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  复制工具</div>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  创建定时触发器</div>
+## 4 资源授权
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/webhook_trigger.png" alt="图 6  创建 Webhook 触发器" />
+在工具卡片的【更多】菜单中选择【资源授权】，可将该工具授权给指定的用户组或用户。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  创建 Webhook 触发器</div>
+- **按用户组**：勾选用户组后设置操作权限，支持不授权、查看、管理、按用户角色四种权限。
+- **按用户**：切换到【按用户】页签，可对具体用户单独授权。
 
-## 4 查看关联资源
+单击【配置权限】保存授权结果。被授权用户登录后即可在工作空间中查看和使用这些工具。
 
-点击工具面板的【查看关联资源】，可查看该模型关联资源情况，支持根据名称、创建者和类型进行搜索。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_auth.png" alt="图 4  资源授权" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/relate_resource_tool.png" alt="图 7  查看关联资源" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  资源授权</div>
+
+## 5 配置触发器
+
+在工具卡片的【更多】菜单中选择【触发器】，打开触发器弹窗，可查看该工具已关联的触发器，支持编辑与删除。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_trigger.png" alt="图 5  工具触发器" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  工具触发器</div>
+
+单击右上角【添加】，打开创建触发器抽屉。任务执行区域会自动带入当前工具，只需填写工具的输入参数。
+
+- **触发器名称**：必填，最多 64 个字符。
+- **描述**：最多 200 个字符，用于说明触发场景。
+- **类型**：定时触发或事件触发。定时触发支持每日、每周、每月、按间隔及 Cron 表达式；事件触发由调用方通过 Webhook 调用。
+- **任务执行**：本工具及执行时传入的参数。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_trigger_add.png" alt="图 6  为工具创建触发器" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  为工具创建触发器</div>
+
+触发器的周期配置、Webhook 调用方式与执行记录可参考：[触发器](../trigger/trigger)
+
+## 6 查看关联资源
+
+在工具卡片的【更多】菜单中选择【查看关联资源】，打开查看关联资源抽屉，可查看工具与其他资源的依赖关系。
+
+- **依赖**：该工具运行时依赖的其他资源。
+- **被依赖**：引用了该工具的智能体、工作流等资源。默认展示【被依赖】页签。
+
+支持按名称搜索，并可按类型筛选。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_relations.png" alt="图 7  查看关联资源" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  查看关联资源</div>
 
-## 5 查看执行记录
+删除工具前建议先通过该页面确认工具是否已被智能体引用。
 
-点击工具面板的【查看执行记录】，可以查看工具的执行记录。可通过筛选触发来源、类型和状态查看相应的执行记录和执行详情。
+## 7 查看执行记录
 
-- 依赖：查看当前资源所依赖的其他资源（智能体、模型、知识库、工具）；
-- 被依赖：查看当前资源被其他资源（智能体、模型、知识库、工具）依赖。
+在工具卡片的【更多】菜单中选择【查看执行记录】，打开执行记录抽屉，可查看工具的调用情况。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/record_tool.png" alt="图 8  查看执行记录" />
+- **触发来源**：调用该工具的智能体或触发器，支持按触发来源搜索。
+- **类型**：调用方类型，如智能体、工具。
+- **状态**：成功、失败等。
+- **耗时**：本次执行的耗时。
+- **执行时间**：调用发生的时间。
+
+单击记录右侧的详情图标，可查看该次执行的输入参数与输出结果。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_record.png" alt="图 8  查看执行记录" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  查看执行记录</div>
 
-## 6 转移到
+## 8 移动到
 
-点击工具面板的【转移到】，可以将工具移动到同一工作空间下工具的其他文件夹中。
+在工具卡片的【更多】菜单中选择【移动到】，打开移动到对话框，选择目标文件夹后单击【确定】，即可将工具移动到同一工作空间下的其他文件夹。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/move_tool.png" alt="图 9  转移资源" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_move.png" alt="图 9  移动到指定文件夹" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  转移资源</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  移动到指定文件夹</div>
 
-## 7 工具导出/导入
+也可直接拖拽工具卡片到左侧目录树中的目标文件夹完成移动。
 
+## 9 导出与导入
 
-工具支持导出和导入，导出的文件后缀为 `.tool`。
+**导出**：在工具卡片的【更多】菜单中选择【导出】，浏览器会下载一个后缀为 `.tool` 的文件，可用于备份或在其他工作空间中复用。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/import_export_dx.png" alt="图 10  函数导出" />
+**导入**：在工具页面单击【创建】-【导入创建】，选择后缀为 `.tool` 的文件并打开，导入成功后工具会自动出现在当前目录下，并提示导入成功。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  函数导出</div>
+:::warning[注意]
+导入的工具默认处于【已禁用】状态，需要配置启动参数并手动启用后才能调用。如果导入的文件格式不合法，系统会提示文件格式不支持。
+:::
 
+## 10 删除工具
 
-点击【导入创建】，选择后缀名为 `.tool` 的文件并打开。
+在工具卡片的【更多】菜单中选择【删除】，确认对话框中会提示「是否删除工具：工具名称？」，确认无误后单击【删除】。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/import_fx.png" alt="图 11  函数导入" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_delete.png" alt="图 10  删除工具" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  函数导入</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  删除工具</div>
 
+:::warning[注意]
+工具删除后不可恢复。如果智能体或工作流引用了该工具，编排页面会显示该工具不可用的提示，需重新替换工具节点。
+:::
 
-工具将自动导入，导入的工具默认状态为【已禁用】，可以点击工具，进入编辑工具查看和修改工具。
+## 11 批量选择
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/import_success_fx.png" alt="图 12  函数导入成功" />
+在工具页面顶部单击【批量选择】，工具卡片左上角会出现复选框，可勾选多个工具。底部批量操作栏显示「已选 N/总数」，并提供【全选】【移动到】【删除】【取消】操作。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  函数导入成功</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_batch.png" alt="图 11  批量选择工具" />
 
-## 8 删除工具
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  批量选择工具</div>
 
-
-点击工具面板的【删除】按钮，即可对工具进行删除。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/del_tool.png" alt="图 13  删除工具" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  删除工具</div>
-
-
-**注意： 工具删除后，不可恢复。** 如果智能体引用了该工具，在编排页面将显示【该工具不可用】的提示信息。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/use_del_tool.png" alt="图 14  智能体引用已删除工具" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  智能体引用已删除工具</div>
-
-## 9 批量选择
-
-点击批量选择，可以批量选择工具进行移动或删除操作。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/batch_operation_tool.png" alt="图 15  批量操作" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  批量操作</div>
+当使用【批量选择】时，页面会隐藏【工具商店】与【创建】按钮，单击【取消选择】即可退出批量选择模式。
