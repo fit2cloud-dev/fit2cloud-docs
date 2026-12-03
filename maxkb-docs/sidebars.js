@@ -1,5 +1,4 @@
-// @ts-check
-// MaxKB 侧边栏(中文 label, 顺序与 mkdocs.yml nav 一致)
+// MaxKB 侧边栏
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
   "maxkb": [
@@ -299,6 +298,7 @@ const sidebars = {
           "type": "category",
           "label": "知识库",
           "collapsed": true,
+          "key": "cat:功能手册/知识库",
           "items": [
             {
               "type": "doc",
@@ -307,10 +307,30 @@ const sidebars = {
               "key": "doc:功能手册/知识库/知识库"
             },
             {
-              "type": "doc",
-              "id": "user_manual/dataset/doclist",
-              "label": "文档",
-              "key": "doc:功能手册/知识库/文档"
+              "type": "category",
+              "label": "资料库",
+              "collapsed": true,
+              "key": "cat:功能手册/知识库/资料库",
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/dataset/doclist",
+                  "label": "文档",
+                  "key": "doc:功能手册/知识库/资料库/文档"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/dataset/image",
+                  "label": "图片",
+                  "key": "doc:功能手册/知识库/资料库/图片"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/dataset/tag",
+                  "label": "标签管理",
+                  "key": "doc:功能手册/知识库/资料库/标签管理"
+                }
+              ]
             },
             {
               "type": "doc",
@@ -319,25 +339,58 @@ const sidebars = {
               "key": "doc:功能手册/知识库/工作流"
             },
             {
-              "type": "doc",
-              "id": "user_manual/dataset/problem",
-              "label": "问题",
-              "key": "doc:功能手册/知识库/问题"
+              "type": "category",
+              "label": "检索优化",
+              "collapsed": true,
+              "key": "cat:功能手册/知识库/检索优化",
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/dataset/hit-testing",
+                  "label": "召回测试",
+                  "key": "doc:功能手册/知识库/检索优化/召回测试"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/dataset/problem",
+                  "label": "问题",
+                  "key": "doc:功能手册/知识库/检索优化/问题"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/dataset/word_tokenize",
+                  "label": "自定义分词",
+                  "key": "doc:功能手册/知识库/检索优化/自定义分词"
+                }
+              ]
+            },
+            {
+              "type": "category",
+              "label": "授权与集成",
+              "collapsed": true,
+              "key": "cat:功能手册/知识库/授权与集成",
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/dataset_chatuser",
+                  "label": "对话用户授权",
+                  "key": "doc:功能手册/知识库/授权与集成/对话用户授权"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/dataset/external_search",
+                  "label": "外部检索服务",
+                  "key": "doc:功能手册/知识库/授权与集成/外部检索服务"
+                }
+              ]
             },
             {
               "type": "doc",
-              "id": "user_manual/dataset/word_tokenize",
-              "label": "自定义分词",
-              "key": "doc:功能手册/知识库/自定义分词"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/dataset/hit-testing",
-              "label": "命中测试",
-              "key": "doc:功能手册/知识库/命中测试"
+              "id": "user_manual/dataset/setting",
+              "label": "设置",
+              "key": "doc:功能手册/知识库/设置"
             }
-          ],
-          "key": "cat:功能手册/知识库"
+          ]
         },
         {
           "type": "category",
@@ -381,6 +434,30 @@ const sidebars = {
               "id": "user_manual/app/log",
               "label": "对话日志",
               "key": "doc:功能手册/智能体/对话日志"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/X-Pack/app_logo_settting",
+              "label": "显示设置",
+              "key": "doc:功能手册/智能体/显示设置"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/X-Pack/app_integrate",
+              "label": "接入第三方",
+              "key": "doc:功能手册/智能体/接入第三方"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/X-Pack/app_auth",
+              "label": "身份验证",
+              "key": "doc:功能手册/智能体/身份验证"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/X-Pack/app_chatueser",
+              "label": "对话用户",
+              "key": "doc:功能手册/智能体/对话用户"
             }
           ],
           "key": "cat:功能手册/智能体"
@@ -392,159 +469,207 @@ const sidebars = {
           "key": "doc:功能手册/触发器"
         },
         {
-          "type": "doc",
-          "id": "user_manual/user_community",
-          "label": "用户管理",
-          "key": "doc:功能手册/用户管理"
+          "type": "category",
+          "label": "门户管理",
+          "collapsed": true,
+          "key": "cat:功能手册/门户管理",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/X-Pack/portal_overview",
+              "label": "门户概览",
+              "key": "doc:功能手册/门户管理/门户概览"
+            }
+          ]
         },
         {
-          "type": "doc",
-          "id": "user_manual/X-Pack/authorization_resources",
-          "label": "资源授权",
-          "key": "doc:功能手册/资源授权"
-        },
-        {
-          "type": "doc",
-          "id": "user_manual/email",
-          "label": "系统设置",
-          "key": "doc:功能手册/系统设置"
+          "type": "category",
+          "label": "系统管理",
+          "collapsed": true,
+          "key": "cat:功能手册/系统管理",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/X-Pack/sys_overview",
+              "label": "概览",
+              "key": "doc:功能手册/系统管理/概览"
+            },
+            {
+              "type": "category",
+              "label": "身份与权限",
+              "collapsed": true,
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/user",
+                  "label": "用户管理",
+                  "key": "doc:功能手册/系统管理/身份与权限/用户管理"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/role",
+                  "label": "角色管理",
+                  "key": "doc:功能手册/系统管理/身份与权限/角色管理"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/workspace",
+                  "label": "工作空间",
+                  "key": "doc:功能手册/系统管理/身份与权限/工作空间"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/user_group",
+                  "label": "用户组",
+                  "key": "doc:功能手册/系统管理/身份与权限/用户组"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/authorization_resources",
+                  "label": "资源授权",
+                  "key": "doc:功能手册/系统管理/身份与权限/资源授权"
+                }
+              ],
+              "key": "cat:功能手册/系统管理/身份与权限"
+            },
+            {
+              "type": "category",
+              "label": "资源管理",
+              "collapsed": true,
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/resource_agent",
+                  "label": "智能体",
+                  "key": "doc:功能手册/系统管理/资源管理/智能体"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/resource_dataset",
+                  "label": "知识库",
+                  "key": "doc:功能手册/系统管理/资源管理/知识库"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/resource_tool",
+                  "label": "工具",
+                  "key": "doc:功能手册/系统管理/资源管理/工具"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/resource_model",
+                  "label": "模型",
+                  "key": "doc:功能手册/系统管理/资源管理/模型"
+                }
+              ],
+              "key": "cat:功能手册/系统管理/资源管理"
+            },
+            {
+              "type": "category",
+              "label": "共享资源",
+              "collapsed": true,
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/shared_dataset",
+                  "label": "知识库",
+                  "key": "doc:功能手册/系统管理/共享资源/知识库"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/shared_tool",
+                  "label": "工具",
+                  "key": "doc:功能手册/系统管理/共享资源/工具"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/shared_model",
+                  "label": "模型",
+                  "key": "doc:功能手册/系统管理/共享资源/模型"
+                }
+              ],
+              "key": "cat:功能手册/系统管理/共享资源"
+            },
+            {
+              "type": "category",
+              "label": "对话管理",
+              "collapsed": true,
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/chat_user",
+                  "label": "对话用户",
+                  "key": "doc:功能手册/系统管理/对话管理/对话用户"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/dialog_user_group",
+                  "label": "对话用户组",
+                  "key": "doc:功能手册/系统管理/对话管理/对话用户组"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/dialog_user_auth",
+                  "label": "对话用户认证",
+                  "key": "doc:功能手册/系统管理/对话管理/对话用户认证"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/portal_access",
+                  "label": "门户访问设置",
+                  "key": "doc:功能手册/系统管理/对话管理/门户访问设置"
+                }
+              ],
+              "key": "cat:功能手册/系统管理/对话管理"
+            },
+            {
+              "type": "category",
+              "label": "系统设置",
+              "collapsed": true,
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/login_auth",
+                  "label": "系统用户认证",
+                  "key": "doc:功能手册/系统管理/系统设置/系统用户认证"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/X-Pack/theme_settings",
+                  "label": "外观设置",
+                  "key": "doc:功能手册/系统管理/系统设置/外观设置"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/email",
+                  "label": "邮件设置",
+                  "key": "doc:功能手册/系统管理/系统设置/邮件设置"
+                }
+              ],
+              "key": "cat:功能手册/系统管理/系统设置"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/X-Pack/operation_log",
+              "label": "操作日志",
+              "key": "doc:功能手册/系统管理/操作日志"
+            }
+          ]
         },
         {
           "type": "doc",
           "id": "user_manual/Customlanguage",
           "label": "自定义语言包",
           "key": "doc:功能手册/自定义语言包"
-        }
-      ],
-      "key": "cat:功能手册"
-    },
-    {
-      "type": "category",
-      "label": "企业版功能",
-      "collapsed": true,
-      "items": [
-        {
-          "type": "doc",
-          "id": "user_manual/X-Pack/user",
-          "label": "用户管理",
-          "key": "doc:企业版功能/用户管理"
-        },
-        {
-          "type": "doc",
-          "id": "user_manual/X-Pack/workspace",
-          "label": "工作空间",
-          "key": "doc:企业版功能/工作空间"
-        },
-        {
-          "type": "doc",
-          "id": "user_manual/X-Pack/role",
-          "label": "角色管理",
-          "key": "doc:企业版功能/角色管理"
-        },
-        {
-          "type": "doc",
-          "id": "user_manual/X-Pack/resource_management",
-          "label": "资源管理",
-          "key": "doc:企业版功能/资源管理"
-        },
-        {
-          "type": "doc",
-          "id": "user_manual/X-Pack/shared_resources",
-          "label": "共享资源",
-          "key": "doc:企业版功能/共享资源"
-        },
-        {
-          "type": "doc",
-          "id": "user_manual/X-Pack/chat_user",
-          "label": "对话用户",
-          "key": "doc:企业版功能/对话用户"
-        },
-        {
-          "type": "category",
-          "label": "知识库",
-          "collapsed": true,
-          "items": [
-            {
-              "type": "doc",
-              "id": "user_manual/X-Pack/feishu_doc",
-              "label": "飞书文档知识库",
-              "key": "doc:企业版功能/知识库/飞书文档知识库"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/X-Pack/dataset_chatuser",
-              "label": "对话用户",
-              "key": "doc:企业版功能/知识库/对话用户"
-            }
-          ],
-          "key": "cat:企业版功能/知识库"
-        },
-        {
-          "type": "category",
-          "label": "智能体",
-          "collapsed": true,
-          "items": [
-            {
-              "type": "doc",
-              "id": "user_manual/X-Pack/app_logo_settting",
-              "label": "显示设置",
-              "key": "doc:企业版功能/智能体/显示设置"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/X-Pack/app_integrate",
-              "label": "接入第三方",
-              "key": "doc:企业版功能/智能体/接入第三方"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/X-Pack/app_auth",
-              "label": "身份验证",
-              "key": "doc:企业版功能/智能体/身份验证"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/X-Pack/app_chatueser",
-              "label": "对话用户",
-              "key": "doc:企业版功能/智能体/对话用户"
-            }
-          ],
-          "key": "cat:企业版功能/智能体"
-        },
-        {
-          "type": "category",
-          "label": "系统设置",
-          "collapsed": true,
-          "items": [
-            {
-              "type": "doc",
-              "id": "user_manual/X-Pack/theme_settings",
-              "label": "系统外观",
-              "key": "doc:企业版功能/系统设置/系统外观"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/X-Pack/login_auth",
-              "label": "登录认证",
-              "key": "doc:企业版功能/系统设置/登录认证"
-            }
-          ],
-          "key": "cat:企业版功能/系统设置"
-        },
-        {
-          "type": "doc",
-          "id": "user_manual/X-Pack/operation_log",
-          "label": "操作日志",
-          "key": "doc:企业版功能/操作日志"
         },
         {
           "type": "doc",
           "id": "user_manual/X-Pack/system_API",
           "label": "系统API",
-          "key": "doc:企业版功能/系统API"
+          "key": "doc:功能手册/系统API"
         }
       ],
-      "key": "cat:企业版功能"
+      "key": "cat:功能手册"
     },
     {
       "type": "category",
@@ -694,4 +819,5 @@ const sidebars = {
     }
   ]
 };
+
 export default sidebars;

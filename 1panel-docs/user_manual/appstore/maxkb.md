@@ -6,7 +6,7 @@ title: MaxKB
 
 **MaxKB** = Max Knowledge Brain，是一款强大易用的企业级智能体平台，支持 RAG 检索增强生成、工作流编排、MCP 工具调用能力。MaxKB 支持对接各种主流大语言模型，广泛应用于智能客服、企业内部知识库问答、员工助手、学术研究与教育等场景。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: MaxKB
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 MaxKB 并安装
+## 2 搜索 MaxKB 并安装
 
 在右上角搜索框输入 **MaxKB**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: MaxKB
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 MaxKB 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -39,7 +39,7 @@ title: MaxKB
 
 等待安装完成即可
 
-## 4. 访问 MaxKB 服务
+## 4 访问 MaxKB 服务
 
 安装完成后，确认 1Panel 配置默认访问地址，已配置过可忽略
 

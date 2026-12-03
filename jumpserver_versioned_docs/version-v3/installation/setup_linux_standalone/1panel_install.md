@@ -2,14 +2,14 @@
 title: 1Panel安装
 ---
 
-## 1. 安装 1Panel
+## 1 安装 1Panel
 
 - 关于 1Panel 的安装部署与基础功能介绍，请参考 [1Panel 官方文档](/1panel/installation/online-installation) 。
 - 在完成了 1Panel 的安装部署后，根据提示网址打开浏览器进入 1Panel，如下界面。
 
 ![1panel页面](/img/jumpserver-v3/1panel_install_01.png)
 
-## 2. 安装数据库
+## 2 安装数据库
 
 - 在安装 JumpServer 之前，需要先在 1Panel 上安装所需的软件 MySQL 和 Redis。
 
@@ -65,7 +65,7 @@ title: 1Panel安装
 
 ![数据库状态检查](/img/jumpserver-v3/1panel_install_05.png)
 
-## 3. 安装 JumpServer 
+## 3 安装 JumpServer
 
 
 - 点击页面左侧的`应用商店`模块，其中选择 JumpServer 点击安装。
@@ -110,7 +110,7 @@ title: 1Panel安装
 
 ![检查 JumpServer](/img/jumpserver-v3/1panel_install_08.png)
 
-## 4. 访问 JumpServer 
+## 4 访问 JumpServer
 
 ```sh
 地址: http://<1Panel 服务器 IP 地址>:<JumpServer 服务运行端口>

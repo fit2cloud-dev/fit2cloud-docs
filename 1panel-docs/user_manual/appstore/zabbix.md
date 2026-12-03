@@ -11,7 +11,7 @@ title: Zabbix
 
 
 :::
-## 1. 安装 Zabbix Server
+## 1 安装 Zabbix Server
 
 ### 1.1 打开应用商店
 
@@ -86,7 +86,7 @@ title: Zabbix
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6 添加监控主机——添加监控主机</div>
 
-## 2. 安装 Zabbix Agent
+## 2 安装 Zabbix Agent
 
 ### 2.1 搜索并安装
 
