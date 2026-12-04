@@ -6,7 +6,7 @@ title: Redis
 
 **Redis** 是一种开源的内存数据库，通常用作缓存系统或键值存储数据库。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: Redis
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 Redis 并安装
+## 2 搜索 Redis 并安装
 
 在右上角搜索框输入 **Redis**，选择第一个，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: Redis
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 Redis 并安装——应用商店中的 Redis 应用卡片</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -40,7 +40,7 @@ title: Redis
 
 等待安装完成即可
 
-## 4. 连接 Redis 数据库
+## 4 连接 Redis 数据库
 
 点击左侧菜单的 **「数据库」** 选择Redis，即可输入命令
 

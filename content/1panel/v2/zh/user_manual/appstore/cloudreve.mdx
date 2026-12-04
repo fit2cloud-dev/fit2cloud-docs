@@ -6,7 +6,7 @@ title: Cloudreve
 
 **Cloudreve** 是一个开源的云存储网盘系统，它提供了丰富的功能，使用户可以在自己的服务器上建立个人或团队的云存储和文件共享平台。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: Cloudreve
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 Cloudreve 并安装
+## 2 搜索 Cloudreve 并安装
 
 在右上角搜索框输入 **Cloudreve**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: Cloudreve
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 Cloudreve 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置，这里需要配置数据库服务
 
@@ -45,7 +45,7 @@ title: Cloudreve
 
 等待安装完成即可
 
-## 4. 访问 Cloudreve 服务
+## 4 访问 Cloudreve 服务
 
 配置默认访问地址，已配置则忽略此步骤
 

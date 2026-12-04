@@ -61,7 +61,7 @@ export interface ExtensionOptions {
 
 完整定义参考当前版本的 [`ExtensionOptions`](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/ui/packages/editor/src/types/index.ts)。
 
-#### 1. 顶部工具栏扩展
+#### 1 顶部工具栏扩展
 
 编辑器顶部功能区域内容的扩展，通常用于增加用户常用操作，例如文本加粗、变更颜色等。
 
@@ -139,7 +139,7 @@ addOptions() {
 },
 ```
 
-#### 2. 工具箱扩展
+#### 2 工具箱扩展
 
 编辑器工具箱区域的扩展，可用于增加编辑器附属操作，例如插入表格，插入第三方组件等功能。
 
@@ -207,7 +207,7 @@ addOptions() {
 }
 ```
 
-#### 3. Slash Command 扩展
+#### 3 Slash Command 扩展
 
 Slash Command（斜杠命令）的扩展，可用于在当前行快捷执行功能操作，例如转换当前行为标题、在当前行添加代码块等功能。
 
@@ -271,7 +271,7 @@ addOptions() {
 }
 ```
 
-#### 4. 悬浮菜单扩展
+#### 4 悬浮菜单扩展
 
 编辑器悬浮菜单的扩展。可用于支持目标元素组件的功能扩展及操作简化。例如 `Table` 扩展中的添加下一列、添加上一列等操作。
 
@@ -334,7 +334,7 @@ addOptions() {
 }
 ```
 
-#### 5. 拖拽菜单扩展
+#### 5 拖拽菜单扩展
 
 拖拽菜单扩展主要用于拖拽的菜单功能扩展，例如转换为、复制、剪切、删除等操作。
 
@@ -419,7 +419,7 @@ getDraggableMenuItems?: ({
 
 菜单项可以通过 `key` 合并同级项，通过 `extendsKey` 扩展已有项；`title` 函数会收到当前的 `editor`、`node` 和 `pos`。完整字段参考 [`DragButtonItemProps`](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/ui/packages/editor/src/types/index.ts)。
 
-#### 6. 快捷键扩展
+#### 6 快捷键扩展
 
 从 Halo 2.26.0 开始，默认编辑器在 Tiptap 的 `addKeyboardShortcuts` 基础上提供了快捷键描述注册表。第三方扩展仍然只需实现一个 `addKeyboardShortcuts`，即可同时执行快捷键命令、在“键盘快捷键”侧边栏中展示操作说明，并在工具栏、Slash Command 或悬浮菜单中展示对应的快捷键提示。
 
@@ -564,7 +564,7 @@ const shortcut = useHaloKeyboardShortcut(props.editor, () => props.shortcutId);
 - 添加按键前应检查 Halo 默认快捷键、Tiptap 默认快捷键以及浏览器常用快捷键。确实需要覆盖浏览器默认行为时，命令必须在成功处理后返回 `true`。
 - `label` 和 `description` 应面向用户描述操作，不要使用内部命令名或扩展名。
 
-#### 7. 编辑器扩展运行期元数据
+#### 7 编辑器扩展运行期元数据
 
 从 Halo 2.26.0 开始，`@halo-dev/richtext-editor` 允许 Tiptap 的 Node、Mark 和 Extension 声明运行期组件元数据，用于描述最终 Editor 实例中的 schema、组件用法、结构关系、属性和示例。AI Agent 是目前的主要消费者，但这些元数据不会改变或约束组件的实际行为。
 

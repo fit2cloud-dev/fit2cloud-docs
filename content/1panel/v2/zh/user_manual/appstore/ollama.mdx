@@ -6,7 +6,7 @@ title: Ollama
 
 **Ollama** 是一个开源的大型语言模型服务，提供了类似 OpenAI 的 API 接口和聊天界面，可以非常方便地部署最新版本的 GPT 模型并通过接口使用。支持热加载模型文件，无需重新启动即可切换不同的模型。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: Ollama
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 Ollama 并安装
+## 2 搜索 Ollama 并安装
 
 在右上角搜索框输入 **Ollama**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: Ollama
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 Ollama 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -39,7 +39,7 @@ title: Ollama
 
 等待安装完成即可
 
-## 4. 访问 Ollama 服务
+## 4 访问 Ollama 服务
 
 配置默认访问地址，已配置则忽略此步骤
 

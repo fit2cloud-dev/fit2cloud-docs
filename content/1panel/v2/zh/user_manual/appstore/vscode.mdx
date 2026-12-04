@@ -6,7 +6,7 @@ title: VS Code
 
 **code-server** 是一款强大的开源工具，它将 Visual Studio Code (VS Code)带入了基于Web的在线环境。它使您可以通过Web浏览器远程访问和使用VS Code的功能，而无需在本地安装VS Code应用程序。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: VS Code
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 VS Code 并安装
+## 2 搜索 VS Code 并安装
 
 在右上角搜索框输入 **VS Code**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: VS Code
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 VS Code 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -41,7 +41,7 @@ title: VS Code
 
 等待安装完成即可
 
-## 4. 访问 VS Code 服务
+## 4 访问 VS Code 服务
 
 安装完成后，确认 1Panel 配置默认访问地址，已配置过可忽略
 

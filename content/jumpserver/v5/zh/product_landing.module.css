@@ -69,6 +69,29 @@
 }
 
 
+.heroBtnNew {
+  position: relative;
+}
+
+.heroBtnNew::after {
+  content: "NEW";
+  position: absolute;
+  top: -8px;
+  right: -9px;
+  z-index: 1;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ffc266 0%, #ff871d 50%, #ff5c00 100%);
+  box-shadow: 0 1px 2px rgba(255, 92, 0, 0.25);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+}
+
+
 .videoCard {
   grid-column: 2;
   align-self: start;

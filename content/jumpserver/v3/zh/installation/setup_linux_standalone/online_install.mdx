@@ -4,7 +4,7 @@ title: 在线安装
 
 
 [JumpServer 部署环境要求可点击后进行参考](../setup_linux_standalone/requirements)
-## 1. 安装部署
+## 1 安装部署
 
 ### 中国大陆
 
@@ -80,7 +80,7 @@ cd /opt/jumpserver-installer-v3.10.21
 ./jmsctl.sh -h
 ```
 
-## 2. 环境访问
+## 2 环境访问
 
 ```sh
 地址: http://<JumpServer服务器IP地址>:<服务运行端口>

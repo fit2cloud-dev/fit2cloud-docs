@@ -6,7 +6,7 @@ title: MariaDB
 
 **MariaDB** 是一个流行的开源关系型数据库管理系统（RDBMS），它是MySQL的一个分支，提供了丰富的功能和性能，适用于各种应用场景。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: MariaDB
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 MariaDB 并安装
+## 2 搜索 MariaDB 并安装
 
 在右上角搜索框输入 **MariaDB**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: MariaDB
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 MariaDB 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -39,7 +39,7 @@ title: MariaDB
 
 等待安装完成即可
 
-## 4. 创建 MariaDB 数据库
+## 4 创建 MariaDB 数据库
 
 安装完成后，点击左侧菜单的 **「数据库」**。
 
@@ -61,7 +61,7 @@ title: MariaDB
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5 创建 MariaDB 数据库</div>
 
-## 5. 连接 MariaDB 数据库
+## 5 连接 MariaDB 数据库
 
 获取数据库配置信息
 

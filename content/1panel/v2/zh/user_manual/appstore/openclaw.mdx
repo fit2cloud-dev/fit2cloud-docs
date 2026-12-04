@@ -21,7 +21,7 @@ title: OpenClaw
 - 已准备可用的大语言模型 API Key，或已在 1Panel 中接入本地模型
 - 服务器可正常访问互联网
 
-## 1. 添加模型账号
+## 1 添加模型账号
 
 进入 1Panel 面板后，打开 **AI** 菜单，进入 **智能体** 页面，切换到 **模型账号** 标签页。
 
@@ -31,7 +31,7 @@ title: OpenClaw
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 添加模型账号管理</div>
 
-## 2. 创建 OpenClaw 智能体
+## 2 创建 OpenClaw 智能体
 
 完成模型账号创建后，切换到 **智能体** 标签页，点击 **创建智能体**。
 
@@ -61,7 +61,7 @@ title: OpenClaw
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5 创建 OpenClaw 智能体——为智能体选择模型账号或模型</div>
 
-## 3. 开始安装并确认完成
+## 3 开始安装并确认完成
 
 参数确认无误后，点击 **确认** 开始安装。
 
@@ -71,7 +71,7 @@ title: OpenClaw
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6 开始安装并确认完成安装完成</div>
 
-## 4. 访问 OpenClaw WebUI
+## 4 访问 OpenClaw WebUI
 
 安装完成后，返回 **智能体** 列表页面，找到 OpenClaw，点击 **WebUI** 即可直接跳转访问。
 
@@ -79,7 +79,7 @@ title: OpenClaw
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7 访问 OpenClaw WebUI——OpenClaw WebUI 入口</div>
 
-## 5. 验证部署结果
+## 5 验证部署结果
 
 进入 OpenClaw 页面后，可直接发送一条测试消息。
 
@@ -89,6 +89,6 @@ title: OpenClaw
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8 验证部署结果对话验证</div>
 
-## 6. 后续配置说明
+## 6 后续配置说明
 
 完成基础部署后，你还可以继续在 1Panel 中为 OpenClaw 配置飞书等聊天渠道，或根据需要切换模型账号与模型参数。

@@ -6,7 +6,7 @@ title: MinIO
 
 **MinIO** 是根据 GNU Affero 通用公共许可证 v3.0 发布的高性能对象存储。它与 Amazon S3 云存储服务 API 兼容。使用 MinIO 为机器学习、分析和应用程序数据工作负载构建高性能基础架构。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: MinIO
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 MinIO 并安装
+## 2 搜索 MinIO 并安装
 
 在右上角搜索框输入 **MinIO**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: MinIO
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 MinIO 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -45,7 +45,7 @@ title: MinIO
 
 等待安装完成即可
 
-## 4. 访问 MinIO 服务
+## 4 访问 MinIO 服务
 
 安装完成后，获取 MinIO 配置信息，点击 **已安装** 选择 **参数** 
 

@@ -6,7 +6,7 @@ title: RustDesk
 
 **RustDesk** 是一款开源的远程支持和远程桌面工具，它旨在为用户提供便捷的远程协助和远程访问功能。
 
-## 1. 打开应用商店
+## 1 打开应用商店
 
 进入 1Panel 控制台后，点击左侧菜单的 **「应用商店」**。
 
@@ -14,7 +14,7 @@ title: RustDesk
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 打开应用商店</div>
 
-## 2. 搜索 RustDesk 并安装
+## 2 搜索 RustDesk 并安装
 
 在右上角搜索框输入 **RustDesk**，点击应用卡片进入详情页，选择 **安装**。
 
@@ -22,7 +22,7 @@ title: RustDesk
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 搜索 RustDesk 并安装</div>
 
-## 3. 配置安装参数
+## 3 配置安装参数
 
  你可以根据需要配置
 
@@ -44,7 +44,7 @@ title: RustDesk
 
 等待安装完成即可
 
-## 4. 配置 RustDesk 并使用
+## 4 配置 RustDesk 并使用
 
 点击参数获取配置信息
 
