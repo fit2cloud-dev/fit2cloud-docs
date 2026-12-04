@@ -1,0 +1,13 @@
+{
+  "repository": "fit2cloud-docs",
+  "commit": "8fa32a873b4c4ef0de308b5d4613d76af1eaa3be",
+  "documents": {
+    "1panel": 219,
+    "ai-gateway": 30,
+    "jumpserver": 474,
+    "maxkb": 156,
+    "dataease": 246,
+    "sqlbot": 63,
+    "cordys": 59
+  }
+}

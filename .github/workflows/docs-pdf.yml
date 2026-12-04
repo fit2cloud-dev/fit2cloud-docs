@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       docs_dir:
-        description: '选择要导出的产品文档目录'
+        description: "选择要导出的产品文档目录"
         required: true
         type: choice
         default: dataease-docs
@@ -19,43 +19,43 @@ on:
           - cordys-docs
           - sqlbot-docs
       custom_docs_dir:
-        description: '自定义文档目录（如旧版 dataease_versioned_docs/version-v2 等未列出目录），填写后覆盖上方选择'
+        description: "自定义文档目录（如旧版 dataease_versioned_docs/version-v2 等未列出目录），填写后覆盖上方选择"
         required: false
         type: string
-        default: ''
+        default: ""
       output_name:
-        description: 'PDF 文件名；留空则按目录自动生成，可省略 .pdf'
+        description: "PDF 文件名；留空则按目录自动生成，可省略 .pdf"
         required: false
         type: string
-        default: ''
+        default: ""
       title:
-        description: 'PDF 标题；留空则自动推断'
+        description: "PDF 标题；留空则自动推断"
         required: false
         type: string
-        default: ''
+        default: ""
       toc_depth:
-        description: 'PDF 目录最大层级（不是文档版本，建议选 3）'
+        description: "PDF 目录最大层级（不是文档版本，建议选 3）"
         required: true
         type: choice
-        default: '3'
+        default: "3"
         options:
-          - '2'
-          - '3'
+          - "2"
+          - "3"
       image_max_width:
-        description: '图片最大宽度（像素），0 表示不缩放'
+        description: "图片最大宽度（像素），0 表示不缩放"
         required: true
         type: string
-        default: '1600'
+        default: "1600"
       exclude:
-        description: '需排除的文档（相对 docs_dir，逗号或换行分隔，支持通配）。如新版首页页 product_landing.md'
+        description: "需排除的文档（相对 docs_dir，逗号或换行分隔，支持通配）。如新版首页页 product_landing.md"
         required: false
         type: string
-        default: ''
+        default: ""
       cover_subtitle:
-        description: '封面副标题；留空则不显示（默认不再显示“自动生成”字样）'
+        description: "封面副标题；留空则不显示（默认不再显示“自动生成”字样）"
         required: false
         type: string
-        default: ''
+        default: ""
 permissions:
   contents: read
 
