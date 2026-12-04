@@ -282,8 +282,44 @@ const sidebars = {
             {
               "type": "doc",
               "id": "user_manual/tool/tool",
+              "label": "工具概览",
+              "key": "doc:功能手册/工具/工具概览"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/tool/custom_tool",
               "label": "工具",
               "key": "doc:功能手册/工具/工具"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/tool/workflow_tool",
+              "label": "工作流",
+              "key": "doc:功能手册/工具/工作流"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/tool/skill",
+              "label": "Skills",
+              "key": "doc:功能手册/工具/Skills"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/tool/mcp",
+              "label": "MCP",
+              "key": "doc:功能手册/工具/MCP"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/tool/datasource",
+              "label": "数据源",
+              "key": "doc:功能手册/工具/数据源"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/tool/import_create",
+              "label": "导入创建",
+              "key": "doc:功能手册/工具/导入创建"
             },
             {
               "type": "doc",
