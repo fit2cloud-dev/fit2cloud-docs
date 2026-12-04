@@ -431,33 +431,21 @@ const sidebars = {
             },
             {
               "type": "doc",
-              "id": "user_manual/app/log",
-              "label": "对话日志",
-              "key": "doc:功能手册/智能体/对话日志"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/X-Pack/app_logo_settting",
-              "label": "显示设置",
-              "key": "doc:功能手册/智能体/显示设置"
-            },
-            {
-              "type": "doc",
               "id": "user_manual/X-Pack/app_integrate",
-              "label": "接入第三方",
-              "key": "doc:功能手册/智能体/接入第三方"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/X-Pack/app_auth",
-              "label": "身份验证",
-              "key": "doc:功能手册/智能体/身份验证"
+              "label": "发布渠道",
+              "key": "doc:功能手册/智能体/发布渠道"
             },
             {
               "type": "doc",
               "id": "user_manual/X-Pack/app_chatueser",
-              "label": "对话用户",
-              "key": "doc:功能手册/智能体/对话用户"
+              "label": "对话用户授权",
+              "key": "doc:功能手册/智能体/对话用户授权"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/app/log",
+              "label": "对话日志",
+              "key": "doc:功能手册/智能体/对话日志"
             }
           ],
           "key": "cat:功能手册/智能体"

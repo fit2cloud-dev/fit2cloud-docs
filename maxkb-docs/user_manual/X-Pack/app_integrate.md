@@ -1,59 +1,52 @@
 ---
-title: 接入第三方
+title: 发布渠道
 ---
 
 
-支持创建的智能体的与企业微信智能机器人、企业微信智能体、企业微信客服、公众号（服务号和订阅号）、钉钉智能体、飞书智能体接入，实现企业内部员工、外部公众进行对话。
+在智能体的【发布渠道】中，可将智能体接入企业微信智能机器人、钉钉应用、飞书应用等第三方渠道，实现企业内部员工或外部公众的对话访问。各渠道默认显示【未配置】，点击对应渠道即可进入配置。
     
 ### 1 企业微信智能机器人
 
 
-企业微信机器人支持在 **企业微信内部群聊** 中@智能机器人进行问答对话。
+企业微信智能机器人支持在**企业微信内部群聊**中 @智能机器人进行问答对话。在智能体的【发布渠道】中点击【企业微信智能机器人】，进入配置抽屉。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_asker.png" alt="图 1  企业微信群聊@智能机器人问答" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_03_simple_access.png" alt="图 1  发布渠道列表" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  企业微信群聊@智能机器人问答</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  发布渠道列表</div>
 
+配置抽屉提供两种连接方式：
 
-在智能体接入中点击【企业微信智能机器人】的配置按钮，配置信息中会自动生成回调 URL，并需要复制到企业微信智能机器人的 API 接收设置中的 URL 中。
+- **使用长连接**：无需公网域名或 IP，配置最简单。在企业微信侧选择 API 模式的「长连接」方式即可。
+- **使用 URL 回调**：需要在企业微信侧填写回调地址，并在 MaxKB 中填写 Token 与 EncodingAESKey。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_add.png" alt="图 2  企微机器人配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_41_wecom_api_mode_select.png" alt="图 2  企业微信 API 模式" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  企微机器人配置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  企业微信 API 模式</div>
 
-
-创建机器人：在[企业微信管理后台](https://work.weixin.qq.com/wework_admin/frame#apps)，点击 【安全与管理】-【管理工具】-【智能机器人】-【创建机器人】。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_create.png" alt="图 3  创建机器人入口" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  创建机器人入口</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_create1.png" alt="图 4  填写机器人基本信息" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  填写机器人基本信息</div>
+#### 1.1 使用长连接
 
 
-选择【API 模式创建】。
+长连接模式无需公网域名或 IP，也不需要在防火墙放通回调端口，适合没有固定域名或公网 IP 的场景。分别在 MaxKB 和企业微信后台选择「使用长连接」并保存即可。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_API.png" alt="图 5  API模式创建" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  API模式创建</div>
+#### 1.2 使用 URL 回调
 
 
-填写基本信息后，在 URL 中，写入 MaxKB 智能体配置中的回调地址，同时，将随机生成的 Token 和 Encoding-AESKey 填写在 MaxKB 智能体配置中，并保存智能体配置。保存后，回到企业微信管理后台创建机器人。
+在 MaxKB 配置抽屉中选择【使用 URL 回调】，页面会生成回调地址。将该地址复制到企业微信后台机器人 API 模式的 URL 中，并将企业微信随机生成的 Token 和 EncodingAESKey 填入 MaxKB 配置抽屉。
 
-**注意：** 在企业微信智能体API接收消息配置保存之前，一定要在 MaxKB 中完成企业微信智能体配置并保存，不然保存时将报错`openapi回调地址请求不通过`。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_43_maxkb_channel_config_filled.png" alt="图 3  企业微信智能机器人配置" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_recall.png" alt="图 6  回调地址" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  企业微信智能机器人配置</div>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  回调地址</div>
+在企业微信管理后台，进入【安全与管理】-【管理工具】-【智能机器人】-【创建机器人】，选择【API 模式创建】，在 API 配置中选择【使用 URL 回调】，填写回调 URL、Token 和 Encoding-AESKey。
 
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_40_wecom_api_mode.png" alt="图 4  企业微信 API 配置" />
 
-创建完成后，即可在 **企业微信内部群聊** 中@智能机器人，进行提问。
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  企业微信 API 配置</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_asker.png" alt="图 7  创建完成后群聊对话演示" />
+**注意**：
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  创建完成后群聊对话演示</div>
+- 使用 URL 回调时，回调地址必须是企业微信可访问的公网地址。如果部署环境使用 IP 地址或非标准端口，企业微信的 URL 校验通常无法通过；建议使用**域名 + 80/443 端口**（通过反向代理转发），或改用**长连接模式**。
+- 在企业微信后台保存 API 接收配置前，需先在 MaxKB 中完成配置并保存，否则保存时会提示回调地址请求不通过。
 
 ### 2 企业微信智能体
 
