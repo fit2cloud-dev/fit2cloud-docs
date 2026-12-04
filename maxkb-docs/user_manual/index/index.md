@@ -110,6 +110,6 @@ description: 了解 MaxKB 工作空间首页的快捷创建、资源统计、监
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  排行榜详情</div>
 
-:::important[规则]
+:::note[规则]
 导出需要当前账号具备首页导出权限，无权限时不显示【导出】。
 :::

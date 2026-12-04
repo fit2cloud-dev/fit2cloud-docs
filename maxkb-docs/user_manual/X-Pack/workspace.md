@@ -15,7 +15,7 @@ title: 工作空间
 ## 1 空间管理
 
 
-创建工作空间：打开创建工作空间对话框，填写工作空间名称（必填，1-64 个字符，名称唯一，不能重复）。
+创建工作空间：打开创建工作空间对话框，填写工作空间名称（必填，名称唯一，不能重复）。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/create_workspace.png" alt="图 2  创建工作空间" />
 

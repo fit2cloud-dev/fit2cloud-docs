@@ -44,7 +44,7 @@ title: 系统API
 
 ### 3.1 登录 API 地址
 
-点击用户头像，选择【API Key 管理】。
+点击用户头像，选择【API Key】。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/api_open_apikey.png" alt="图 6  打开api key管理" />
 

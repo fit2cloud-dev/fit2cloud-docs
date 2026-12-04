@@ -25,8 +25,8 @@ description: 系统管理员在共享资源中创建知识库并授权给指定�
 
 选择【通用知识库】后，在弹窗中填写以下信息：
 
-- **名称**：知识库名称，必填，最多 64 个字符。
-- **描述**：知识库用途说明，必填，最多 256 个字符。
+- **名称**：知识库名称，必填。
+- **描述**：知识库用途说明，必填。
 - **向量模型**：必填，仅可选择共享模型中的向量模型，新建时默认选中首个可用模型。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_dataset_create.png" alt="图 2  创建通用知识库" />
@@ -66,7 +66,7 @@ description: 系统管理员在共享资源中创建知识库并授权给指定�
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  授权工作空间</div>
 
-:::important[规则]
+:::note[规则]
 白名单下未选择任何工作空间时，所有工作空间都无法看到该知识库；黑名单下未选择任何工作空间时，所有工作空间都可以查看该知识库。
 :::
 
