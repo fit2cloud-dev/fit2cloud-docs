@@ -14,7 +14,8 @@ title: 自定义分词
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  术语错误拆分示例</div>
 
-<table style={{borderCollapse:"collapse",width:"90%",margin:"16px auto",fontSize:"14px"}}>
+<div style={{display:"flex",justifyContent:"center"}}>
+<table style={{borderCollapse:"collapse",width:"90%",fontSize:"14px"}}>
   <thead>
     <tr>
       <th style={{textAlign:"center",verticalAlign:"middle"}}>术语</th>
@@ -40,6 +41,7 @@ title: 自定义分词
     </tr>
   </tbody>
 </table>
+</div>
 
 通用分词器依据通用词库切分文本，像** 小米手机**、 ** 苹果手机** 、** 人工智能** 这样的完整术语会被拆成多个常见词。当用户以完整术语提问时，系统难以命中包含该术语的文档，回答的准确性和召回率都会受到影响。
 
@@ -83,7 +85,8 @@ title: 自定义分词
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 2  分词器适用检索模式说明</div>
 
-<table style={{borderCollapse:"collapse",width:"90%",margin:"16px auto",fontSize:"14px"}}>
+<div style={{display:"flex",justifyContent:"center"}}>
+<table style={{borderCollapse:"collapse",width:"90%",fontSize:"14px"}}>
   <thead>
     <tr>
       <th style={{textAlign:"center",verticalAlign:"middle"}}>检索模式</th>
@@ -109,3 +112,4 @@ title: 自定义分词
     </tr>
   </tbody>
 </table>
+</div>
