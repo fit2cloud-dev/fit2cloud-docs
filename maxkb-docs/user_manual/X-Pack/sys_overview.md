@@ -7,7 +7,7 @@ description: 介绍 MaxKB 系统管理概览页的工作空间筛选、资源统
 
 系统管理是 MaxKB 面向系统管理员的管理入口，用于跨工作空间汇总资源与运行数据，并维护身份与权限、资源、共享资源、对话端、系统设置与操作日志。
 
-概览页为系统管理首页，包含【资源】【监控】【排行榜 TOP5】三个区域，为企业版（X-Pack）功能，账号需具备系统首页查看权限。
+概览页为系统管理首页，包含【资源】【监控】【排行榜 TOP5】三个区域，为**企业版（X-Pack）功能**，账号需具备系统首页查看权限。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/system_overview.png" alt="图 1  系统管理概览页面" />
 

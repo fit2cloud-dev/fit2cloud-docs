@@ -2,6 +2,8 @@
 title: 系统API
 ---
 
+> 版本要求：系统 API Key 为专业版、企业版功能（X-Pack）。
+
 ## 1 API Key 管理
 
 

@@ -4,6 +4,8 @@ toc_min_heading_level: 2
 toc_max_heading_level: 4
 ---
 
+> 版本要求：系统用户认证为专业版、企业版功能（X-Pack）；第三方用户默认分配角色时，工作空间选择仅企业版提供。
+
 ## 1 登录设置
 
 
@@ -84,7 +86,7 @@ MaxKB 支持对默认登录方式和账号登录验证码进行设置。
 
 支持企业微信、钉钉、飞书接入，支持扫码登录、免密登录。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/scan_code%20_login.png" alt="图 9  启用扫码登录" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/scan_code _login.png" alt="图 9  启用扫码登录" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  启用扫码登录</div>
 

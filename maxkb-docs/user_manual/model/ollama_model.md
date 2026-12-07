@@ -28,27 +28,27 @@ title: 对接Ollama
 
 ollama-大语言模型配置样例图示：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/ollama_model.png" alt="图 1  ollama 大语言模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/ollama_model.png" alt="图 1  ollama 大语言模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  ollama 大语言模型 配置样例图</div>
 
 
 ollama-向量模型配置样例图示：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/ollama_embedding_model.png" alt="图 2  ollama 向量模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/ollama_embedding_model.png" alt="图 2  ollama 向量模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  ollama 向量模型 配置样例图</div>
 
 
 ollama-视觉模型配置样例图示：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/ollama_vision.png" alt="图 3  ollama 视觉模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/ollama_vision.png" alt="图 3  ollama 视觉模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  ollama 视觉模型 配置样例图</div>
 
 
 ollama-重排模型配置样例图示：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/ollama_reranker.png" alt="图 4  ollama 重排模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/ollama_reranker.png" alt="图 4  ollama 重排模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  ollama 重排模型 配置样例图</div>

@@ -19,6 +19,6 @@ title: 对接Regolo
 
 Regolo-大语言模型配置样例图示：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/Regolo_llm.png" alt="图 1  Regolo 大语言模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/Regolo_llm.png" alt="图 1  Regolo 大语言模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  Regolo 大语言模型 配置样例图</div>

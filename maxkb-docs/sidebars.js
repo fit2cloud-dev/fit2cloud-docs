@@ -628,35 +628,35 @@ const sidebars = {
             },
             {
               "type": "category",
-              "label": "对话管理",
+              "label": "对话端管理",
               "collapsed": true,
               "items": [
                 {
                   "type": "doc",
                   "id": "user_manual/X-Pack/chat_user",
                   "label": "对话用户",
-                  "key": "doc:功能手册/系统管理/对话管理/对话用户"
+                  "key": "doc:功能手册/系统管理/对话端管理/对话用户"
                 },
                 {
                   "type": "doc",
                   "id": "user_manual/X-Pack/dialog_user_group",
                   "label": "对话用户组",
-                  "key": "doc:功能手册/系统管理/对话管理/对话用户组"
+                  "key": "doc:功能手册/系统管理/对话端管理/对话用户组"
                 },
                 {
                   "type": "doc",
                   "id": "user_manual/X-Pack/dialog_user_auth",
                   "label": "对话用户认证",
-                  "key": "doc:功能手册/系统管理/对话管理/对话用户认证"
+                  "key": "doc:功能手册/系统管理/对话端管理/对话用户认证"
                 },
                 {
                   "type": "doc",
                   "id": "user_manual/X-Pack/portal_access",
                   "label": "门户访问设置",
-                  "key": "doc:功能手册/系统管理/对话管理/门户访问设置"
+                  "key": "doc:功能手册/系统管理/对话端管理/门户访问设置"
                 }
               ],
-              "key": "cat:功能手册/系统管理/对话管理"
+              "key": "cat:功能手册/系统管理/对话端管理"
             },
             {
               "type": "category",
