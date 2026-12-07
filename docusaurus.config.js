@@ -305,6 +305,11 @@ const config = {
           autoCollapseCategories: false, // 各分类互相独立: 展开一个不会自动收起别的(避免手风琴)
         },
       },
+      // 右侧页内目录(TOC)显示到 h4, 使 "1.3.1 / 2.1.1" 等三级标题也能展示
+      tableOfContents: {
+        minHeadingLevel: 2,
+        maxHeadingLevel: 4,
+      },
       navbar: {
         // 左上角 logo: 文档中心 logo(相对路径, 相对 baseUrl /img/...)。
         // 对齐 Figma 首页设计稿: 使用小号深蓝黑字 "FIT2CLOUD 飞致云" 横幅(无"文档中心"字样),
