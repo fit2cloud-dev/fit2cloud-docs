@@ -64,7 +64,7 @@ title: 召回测试
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  召回测试结果对比</div>
 
-<table style={{borderCollapse:"collapse",width:"100%",margin:"16px 0",fontSize:"14px"}}>
+<table style={{borderCollapse:"collapse",width:"90%",margin:"16px auto",fontSize:"14px"}}>
   <thead>
     <tr>
       <th style={{textAlign:"center",verticalAlign:"middle"}}>检索模式</th>

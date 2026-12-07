@@ -14,11 +14,32 @@ title: 自定义分词
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  术语错误拆分示例</div>
 
-| 术语   | 错误拆分  | 正确处理       |
-|------|-------|------------|
-| 小米手机 | 小米、手机 | 小米手机（作为整体） |
-| 苹果手机 | 苹果、手机 | 苹果手机（作为整体） |
-| 人工智能 | 人工、智能 | 人工智能（作为整体） |
+<table style={{borderCollapse:"collapse",width:"90%",margin:"16px auto",fontSize:"14px"}}>
+  <thead>
+    <tr>
+      <th style={{textAlign:"center",verticalAlign:"middle"}}>术语</th>
+      <th style={{textAlign:"center",verticalAlign:"middle"}}>错误拆分</th>
+      <th style={{textAlign:"center",verticalAlign:"middle"}}>正确处理</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>小米手机</td>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>小米、手机</td>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>小米手机（作为整体）</td>
+    </tr>
+    <tr>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>苹果手机</td>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>苹果、手机</td>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>苹果手机（作为整体）</td>
+    </tr>
+    <tr>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>人工智能</td>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>人工、智能</td>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>人工智能（作为整体）</td>
+    </tr>
+  </tbody>
+</table>
 
 通用分词器依据通用词库切分文本，像** 小米手机**、 ** 苹果手机** 、** 人工智能** 这样的完整术语会被拆成多个常见词。当用户以完整术语提问时，系统难以命中包含该术语的文档，回答的准确性和召回率都会受到影响。
 
@@ -62,8 +83,29 @@ title: 自定义分词
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 2  分词器适用检索模式说明</div>
 
-| 检索模式 | 是否生效 | 说明 |
-|---------|---------|------|
-| 全文检索 | ✓ | 基于关键词匹配，使用分词器 |
-| 混合检索 | ✓ | 全文检索部分使用分词器 |
-| 向量检索 | ✗ | 基于语义相似度，不使用分词 |
+<table style={{borderCollapse:"collapse",width:"90%",margin:"16px auto",fontSize:"14px"}}>
+  <thead>
+    <tr>
+      <th style={{textAlign:"center",verticalAlign:"middle"}}>检索模式</th>
+      <th style={{textAlign:"center",verticalAlign:"middle"}}>是否生效</th>
+      <th style={{textAlign:"center",verticalAlign:"middle"}}>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>全文检索</td>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>✓</td>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>基于关键词匹配，使用分词器</td>
+    </tr>
+    <tr>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>混合检索</td>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>✓</td>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>全文检索部分使用分词器</td>
+    </tr>
+    <tr>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>向量检索</td>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>✗</td>
+      <td style={{textAlign:"center",verticalAlign:"middle"}}>基于语义相似度，不使用分词</td>
+    </tr>
+  </tbody>
+</table>
