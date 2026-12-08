@@ -58,6 +58,7 @@ const sidebars = {
           { type: "doc", id: "admin-user-manual/user_group", label: "用户组" },
           { type: "doc", id: "admin-user-manual/smart_route", label: "智能路由" },
           { type: "doc", id: "admin-user-manual/content_compliance", label: "内容合规" },
+          { type: "doc", id: "admin-user-manual/content_masking", label: "内容脱敏" },
           { type: "doc", id: "admin-user-manual/call-logs", label: "调用日志" },
           { type: "doc", id: "admin-user-manual/tasks", label: "任务中心" },
           { type: "doc", id: "admin-user-manual/usage-statistics", label: "用量统计", key: "admin-manual-usage-statistics" },
