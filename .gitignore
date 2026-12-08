@@ -39,3 +39,7 @@ en_build_check.log
 # 本地开发服务日志 (added 2026-09-13)
 docusaurus-dev.log
 
+build_v3check/
+tmp/
+dev-3010.log
+dev_preview.log
