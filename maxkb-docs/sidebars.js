@@ -810,12 +810,6 @@ const sidebars = {
         },
         {
           "type": "doc",
-          "id": "faq/maxkb_In_halo",
-          "label": "将 MaxKB 小助手集成到 Halo 中",
-          "key": "doc:实践教程/将 MaxKB 小助手集成到 Halo 中"
-        },
-        {
-          "type": "doc",
           "id": "faq/doc_segment",
           "label": "知识库文档如何合理分段",
           "key": "doc:实践教程/知识库文档如何合理分段"

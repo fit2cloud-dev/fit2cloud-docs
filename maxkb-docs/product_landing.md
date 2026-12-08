@@ -77,7 +77,7 @@ import styles from './product_landing.module.css';
               /maxkb/user_manual/app/），必须带尾斜杠，写 /dataset/dataset 会 404 */}
           <Link className={styles.subLink} to="/maxkb/user_manual/dataset/">知识库</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/app/">智能体</Link>
-          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/workflow">工作流</Link>
+          <Link className={styles.subLink} to="/maxkb/user_manual/app/workflow_app">工作流</Link>
         </div>
       </div>
     </div>
@@ -143,7 +143,6 @@ import styles from './product_landing.module.css';
           <Link className={styles.subLink} to="/maxkb/faq/doc_segment">知识库文档如何合理分段</Link>
           <Link className={styles.subLink} to="/maxkb/faq/wps_contract_review">WPS 合同审核助手的设计与实现</Link>
           <Link className={styles.subLink} to="/maxkb/faq/maxkb_multimodal_workflow">图音视多模态知识库工作流</Link>
-          <Link className={styles.subLink} to="/maxkb/faq/maxkb_In_halo">将 MaxKB 小助手集成到 Halo</Link>
           <Link className={styles.subLink} to="/maxkb/faq/Offline_install_OllamaModel">Ollama 离线部署 LLM 模型</Link>
         </div>
       </div>
@@ -173,7 +172,7 @@ import styles from './product_landing.module.css';
           <Link className={styles.subLink} to="/maxkb/ops/system_logs">查看系统日志</Link>
           <Link className={styles.subLink} to="/maxkb/installation/cli">命令行工具</Link>
           <Link className={styles.subLink} to="/maxkb/installation/backup">备份还原</Link>
-          <Link className={styles.subLink} to="/maxkb/installation/migrate">V2 升级 V3</Link>
+          <Link className={styles.subLink} to="/maxkb/installation/migrate">V2 升级 V3<span className={styles.hotBadge}>HOT</span></Link>
           <Link className={styles.subLink} to="/maxkb/system_arch">系统架构</Link>
         </div>
       </div>

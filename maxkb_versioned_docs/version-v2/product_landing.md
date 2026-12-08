@@ -143,7 +143,7 @@ import styles from './product_landing.module.css';
           <Link className={styles.subLink} to="/maxkb/faq/doc_segment">知识库文档如何合理分段</Link>
           <Link className={styles.subLink} to="/maxkb/faq/wps_contract_review">WPS 合同审核助手的设计与实现</Link>
           <Link className={styles.subLink} to="/maxkb/faq/maxkb_multimodal_workflow">图音视多模态知识库工作流</Link>
-          <Link className={styles.subLink} to="/maxkb/faq/maxkb_In_halo">将 MaxKB 小助手集成到 Halo</Link>
+          <Link className={styles.subLink} to="/maxkb/v2/faq/maxkb_In_halo">将 MaxKB 小助手集成到 Halo</Link>
           <Link className={styles.subLink} to="/maxkb/faq/Offline_install_OllamaModel">Ollama 离线部署 LLM 模型</Link>
         </div>
       </div>

@@ -43,3 +43,7 @@ build_v3check/
 tmp/
 dev-3010.log
 dev_preview.log
+
+# MaxKB 静态预览包导出产物 (added 2026-12-08)
+/build-maxkb/
+build-maxkb.log

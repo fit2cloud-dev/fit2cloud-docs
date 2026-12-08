@@ -40,7 +40,7 @@ title: 工具操作
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  为工具创建触发器</div>
 
-定时触发支持每日、每周、每月、按间隔及 Cron 表达式，事件触发由调用方通过 Webhook 调用。周期配置与调用方式详见：[触发器](../trigger/trigger)
+定时触发支持每日、每周、每月、按间隔及 Cron 表达式，事件触发由调用方通过 Webhook 调用。周期配置与调用方式详见：[触发器](../trigger/trigger.md)
 
 ## 5 关联资源与执行记录
 

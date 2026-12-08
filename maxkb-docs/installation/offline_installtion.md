@@ -144,7 +144,7 @@ bash install.sh
 默认密码：MaxKB@123..
 ```
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/index/login.jpg" alt="图 2  登录" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/index/login_v3.jpg" alt="图 2  登录" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  登录</div>
 

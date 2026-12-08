@@ -308,6 +308,25 @@
   text-decoration: none;
 }
 
+/* 落地页条目尾部的 HOT 徽标：与文档侧栏 HOT 标签视觉保持一致
+   （同渐变 #ffc266→#ff871d→#ff5c00、白字 10px/700、胶囊圆角 999px）。
+   用于「运维与安全 → V2 升级 V3」，让升级入口在导航页也能一眼看到。
+   尺寸略收窄（padding 1px 6px），保证「V2 升级 V3+HOT」在 4 列网格 150px 单元格内不折行。 */
+.hotBadge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ffc266 0%, #ff871d 50%, #ff5c00 100%);
+  box-shadow: 0 1px 2px rgba(255, 92, 0, 0.25);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.4px;
+  vertical-align: middle;
+}
+
 /* 短链接横排：一行 4 条，等宽 4 列（分组标题下的一行链接）。
    等宽列让不同分组的列位对齐；单元格宽度必须 ≥ 最长条目。
    1536 视口实测：正文列 848px → 分区内容宽 848−168(图标列)−24(gap)−1(竖线)−28(body 左内边距) = 627px
