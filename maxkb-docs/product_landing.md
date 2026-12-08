@@ -173,7 +173,7 @@ import styles from './product_landing.module.css';
           <Link className={styles.subLink} to="/maxkb/ops/system_logs">查看系统日志</Link>
           <Link className={styles.subLink} to="/maxkb/installation/cli">命令行工具</Link>
           <Link className={styles.subLink} to="/maxkb/installation/backup">备份还原</Link>
-          <Link className={styles.subLink} to="/maxkb/installation/migrate">迁移工具</Link>
+          <Link className={styles.subLink} to="/maxkb/installation/migrate">V2 升级 V3</Link>
           <Link className={styles.subLink} to="/maxkb/system_arch">系统架构</Link>
         </div>
       </div>

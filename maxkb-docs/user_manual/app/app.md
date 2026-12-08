@@ -7,7 +7,7 @@ title: 智能体概述
 
 MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，或对复杂业务流程进行高级编排，打造专属 AI 助手。智能体列表以卡片形式展示，支持按名称搜索、批量选择，并可从模板中心快速创建。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_10_create_menu.png" alt="图 1  创建智能体下拉菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_71_import_menu.png" alt="图 1  创建智能体下拉菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  创建智能体下拉菜单</div>
 
@@ -22,7 +22,7 @@ MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，�
 
 智能体创建完成，进入到智能体页面，查看智能体概览以及进行相关设置、对接。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_02_simple_overview.png" alt="图 3  智能体概览页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_61_overview.png" alt="图 3  智能体概览页面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  智能体概览页面</div>
 
@@ -38,13 +38,13 @@ MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，�
 
 在创建下拉菜单中，简易智能体通过表单设置方式快速搭建，高级智能体使用低代码拖拉拽方式灵活编排，也支持导入创建。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/simple_view.png" alt="图 4  简单智能体" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_60_simple_settings.png" alt="图 4  简易智能体设置页" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  简单智能体</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  简易智能体设置页</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/advanced.png" alt="图 5  高级编排" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_62_advanced_canvas.png" alt="图 5  高级智能体编排画布" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  高级编排</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  高级智能体编排画布</div>
 
 ## 3 模板中心
 
@@ -68,29 +68,29 @@ MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，�
 
 智能体面板中，点击去对话按钮，即可跳转到对话页面。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/app_tochat.png" alt="图 7  去对话" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_64_go_chat.png" alt="图 7  去对话按钮" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  去对话</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  去对话按钮</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/QA_asker.png" alt="图 8  问答" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_63_chat_interface.png" alt="图 8  问答界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  问答</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  问答界面</div>
 
 ### 4.2 设置
 
 在智能体列表卡片右上角的更多操作中点击【设置】，即可进入智能体设置页面，对智能体进行配置。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_13_card_actions_menu.png" alt="图 9  智能体列表的设置菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_65_card_menu.png" alt="图 9  智能体列表的设置菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  智能体列表的设置菜单</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_07_simple_setting.png" alt="图 10  智能体设置页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_60_simple_settings.png" alt="图 10  智能体设置页面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  智能体设置页面</div>
 
 ### 4.3 资源授权
 
-在卡片操作菜单中点击【资源授权】，可以将该智能体授权给相应的用户或角色。
+在卡片操作菜单中点击【资源授权】，可以将该智能体授权给相应的用户组或用户。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_15_resource_auth.png" alt="图 11  资源授权配置窗口" />
 
@@ -113,7 +113,7 @@ MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，�
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  触发器</div>
 
 
-创建触发器：点击【添加】，进行创建触发器。
+在触发器页面点击【添加】，打开"创建触发器"抽屉。V3 支持两种触发类型：定时触发（按设定时间执行）与事件触发（Webhook，收到 HTTP 请求时执行）。
 
 - 触发器名称：触发器的名称，便于识别不同触发器及其触发条件。
 - 描述：触发器详细说明以及使用注意事项。
@@ -122,11 +122,11 @@ MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，�
     - 事件触发：即 Webhook 触发器，创建事件触发器时，系统会自动生成 URL 和 Bearer Token，支持调用方发送 HTTP 请求（Header 带 Token）并携带请求参数，触发相应的工作流。
 - 任务执行：触发器执行的任务，需输入相应参数内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/trigger_app.png" alt="图 14  智能体定时触发器配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_66_trigger_timing.png" alt="图 14  智能体定时触发器配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  智能体定时触发器配置</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/webhook_trigger_app.png" alt="图 15  智能体事件触发器配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_67_trigger_event.png" alt="图 15  智能体事件触发器配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  智能体事件触发器配置</div>
 
@@ -134,7 +134,7 @@ MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，�
 
 在卡片操作菜单中点击【移动到】，可以将智能体移动到同一工作空间下智能体的其他文件夹中。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_18_move.png" alt="图 16  转移到" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_68_move_dialog.png" alt="图 16  转移到" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  转移到</div>
 
@@ -148,7 +148,7 @@ MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，�
 
 ### 4.8 导出/导入
 
-智能体支持导出操作，导出后文件名称为：智能体名称`.mk`。
+智能体支持导出操作，导出后文件名称为：智能体名称`.mk`。此外还支持导出为 Skill，导出文件为 `.zip` 格式。
 
 对于高级编排类型的智能体，导出内容为包括工作流中所有节点的参数设置以及函数内容，流程节点中所选择的知识库和模型信息不导出。
 
@@ -159,7 +159,7 @@ MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，�
 
 在智能体页面，点击【导入智能体】，即可导入智能体文件（文件后缀为 .mk）。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/app_import.png" alt="图 19  导入" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_69_create_menu.png" alt="图 19  导入" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19  导入</div>
 
@@ -167,9 +167,9 @@ MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，�
 
 在卡片操作菜单中点击【删除】，即可对智能体进行删除。点击删除后，会有二次确定弹框，点击确定后，智能体被删除。
 
-**注意： 工具删除后，不可恢复。**
+**注意：智能体删除后不可恢复。**
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/del_app.png" alt="图 20  删除" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_55_delete_confirm.png" alt="图 20  删除" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 20  删除</div>
 
@@ -178,6 +178,6 @@ MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，�
 
 在智能体列表顶部点击【批量选择】，可以批量勾选智能体进行移动或删除操作。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/batch_operation_app.png" alt="图 21  批量操作" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_70_batch_select.png" alt="图 21  批量选择" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 21  批量操作</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 21  批量选择</div>

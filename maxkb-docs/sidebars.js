@@ -71,7 +71,8 @@ const sidebars = {
         {
           "type": "doc",
           "id": "installation/migrate",
-          "label": "迁移工具",
+          "label": "V2 升级 V3",
+          "className": "sidebar-item-badge-hot",
           "key": "doc:安装部署/迁移工具"
         },
         {

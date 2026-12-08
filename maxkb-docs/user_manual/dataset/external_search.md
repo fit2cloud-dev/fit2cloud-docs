@@ -57,7 +57,7 @@ curl -X POST http://150.158.176.9:18080/chat/api/v3/knowledge/01a23ef2-dds58-72f
 
 配置时需要填写：
 
-- **knowledge_<知识库 ID>**：这个 MCP 服务的名称，与知识库 ID 对应。
+- **knowledge_&lt;知识库 ID&gt;**：这个 MCP 服务的名称，与知识库 ID 对应。
 - **url**：MCP 服务的地址。
 - **transport**：填写 MCP 客户端与服务端的通信方式，此处填写 `streamable_http`。
 - **headers.Authorization**：填入对话用户的 APIKey，以 `Bearer` 方式传递，用于鉴权。
