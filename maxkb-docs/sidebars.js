@@ -496,6 +496,7 @@ const sidebars = {
         {
           "type": "category",
           "label": "门户管理",
+          "className": "sidebar-item-badge-new",
           "collapsed": true,
           "key": "cat:功能手册/门户管理",
           "items": [
