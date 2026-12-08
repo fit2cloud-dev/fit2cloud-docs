@@ -673,8 +673,8 @@ const sidebars = {
                 {
                   "type": "doc",
                   "id": "user_manual/email",
-                  "label": "邮件设置",
-                  "key": "doc:功能手册/系统管理/系统设置/邮件设置"
+                  "label": "邮箱设置",
+                  "key": "doc:功能手册/系统管理/系统设置/邮箱设置"
                 }
               ],
               "key": "cat:功能手册/系统管理/系统设置"

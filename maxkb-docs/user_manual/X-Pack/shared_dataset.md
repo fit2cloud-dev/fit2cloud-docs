@@ -12,7 +12,6 @@ description: 系统管理员在共享资源中创建知识库并授权给指定�
 在左侧导航栏单击【系统管理 > 共享资源 > 知识库】进入共享知识库页面。页面顶部为搜索区与操作入口，下方以卡片形式展示全部共享知识库。
 
 - 支持按名称、类型、创建者搜索，类型包括通用知识库、Web 知识库、飞书知识库和工作流知识库。
-- 卡片展示知识库名称、创建者、创建时间、描述、文档数、字符数与图片数。
 - 卡片右上角带【共享】标识，表示该知识库为共享资源。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_dataset_list.png" alt="图 1  共享知识库列表" />
@@ -25,11 +24,7 @@ description: 系统管理员在共享资源中创建知识库并授权给指定�
 
 ### 2.1 创建通用知识库
 
-选择【通用知识库】后，在弹窗中填写以下信息：
-
-- **名称**：知识库名称，必填。
-- **描述**：知识库用途说明，必填。
-- **向量模型**：必填，仅可选择共享模型中的向量模型，新建时默认选中首个可用模型。
+选择【通用知识库】后，在弹窗中填写名称与描述（均必填）并选择向量模型：向量模型只能从共享模型中选择，新建时默认选中首个可用模型。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_dataset_create.png" alt="图 2  创建通用知识库" />
 
