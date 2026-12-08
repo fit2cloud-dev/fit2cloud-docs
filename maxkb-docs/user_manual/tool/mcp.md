@@ -10,11 +10,9 @@ MaxKB 目前支持 SSE 与 Streamable HTTP 两种远程调用方式，不支持�
 
 ## 2 创建 MCP
 
-在工具页面单击【创建】-【MCP】，打开创建 MCP 抽屉。
+在工具页面单击【创建】-【MCP】，打开创建 MCP 抽屉，填写名称与描述。名称左侧为 MCP 图标，默认为 MCP 标识，可单击图标更换；描述用于说明该 MCP 提供的工具与适用场景。
 
-- **名称**：必填。名称左侧为 MCP 图标，默认为 MCP 标识，可单击图标更换。
-- **描述**：说明该 MCP 提供的工具与适用场景。
-- **MCP 服务**：在【MCP 服务配置】中填写 JSON 格式的服务配置，仅支持 SSE、Streamable HTTP 调用方式。页脚的【测试连接】可在保存前校验配置是否可用。
+在【MCP 服务】区域单击【MCP 服务配置】，填写 JSON 格式的服务配置，仅支持 SSE、Streamable HTTP 调用方式。页脚的【测试连接】可在保存前校验配置是否可用。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/mcp_create.png" alt="图 1  创建 MCP" />
 

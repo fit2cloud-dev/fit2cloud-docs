@@ -515,6 +515,12 @@ const sidebars = {
               "id": "user_manual/X-Pack/portal_overview",
               "label": "门户概览",
               "key": "doc:功能手册/门户管理/门户概览"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/X-Pack/portal_use",
+              "label": "门户使用",
+              "key": "doc:功能手册/门户管理/门户使用"
             }
           ]
         },
