@@ -282,8 +282,44 @@ const sidebars = {
             {
               "type": "doc",
               "id": "user_manual/tool/tool",
+              "label": "工具概览",
+              "key": "doc:功能手册/工具/工具概览"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/tool/custom_tool",
               "label": "工具",
               "key": "doc:功能手册/工具/工具"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/tool/workflow_tool",
+              "label": "工作流",
+              "key": "doc:功能手册/工具/工作流"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/tool/skill",
+              "label": "Skills",
+              "key": "doc:功能手册/工具/Skills"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/tool/mcp",
+              "label": "MCP",
+              "key": "doc:功能手册/工具/MCP"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/tool/datasource",
+              "label": "数据源",
+              "key": "doc:功能手册/工具/数据源"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/tool/import_create",
+              "label": "导入创建",
+              "key": "doc:功能手册/工具/导入创建"
             },
             {
               "type": "doc",
@@ -467,6 +503,12 @@ const sidebars = {
               "id": "user_manual/X-Pack/portal_overview",
               "label": "门户概览",
               "key": "doc:功能手册/门户管理/门户概览"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/X-Pack/portal_use",
+              "label": "门户使用",
+              "key": "doc:功能手册/门户管理/门户使用"
             }
           ]
         },
@@ -580,35 +622,35 @@ const sidebars = {
             },
             {
               "type": "category",
-              "label": "对话管理",
+              "label": "对话端管理",
               "collapsed": true,
               "items": [
                 {
                   "type": "doc",
                   "id": "user_manual/X-Pack/chat_user",
                   "label": "对话用户",
-                  "key": "doc:功能手册/系统管理/对话管理/对话用户"
+                  "key": "doc:功能手册/系统管理/对话端管理/对话用户"
                 },
                 {
                   "type": "doc",
                   "id": "user_manual/X-Pack/dialog_user_group",
                   "label": "对话用户组",
-                  "key": "doc:功能手册/系统管理/对话管理/对话用户组"
+                  "key": "doc:功能手册/系统管理/对话端管理/对话用户组"
                 },
                 {
                   "type": "doc",
                   "id": "user_manual/X-Pack/dialog_user_auth",
                   "label": "对话用户认证",
-                  "key": "doc:功能手册/系统管理/对话管理/对话用户认证"
+                  "key": "doc:功能手册/系统管理/对话端管理/对话用户认证"
                 },
                 {
                   "type": "doc",
                   "id": "user_manual/X-Pack/portal_access",
                   "label": "门户访问设置",
-                  "key": "doc:功能手册/系统管理/对话管理/门户访问设置"
+                  "key": "doc:功能手册/系统管理/对话端管理/门户访问设置"
                 }
               ],
-              "key": "cat:功能手册/系统管理/对话管理"
+              "key": "cat:功能手册/系统管理/对话端管理"
             },
             {
               "type": "category",

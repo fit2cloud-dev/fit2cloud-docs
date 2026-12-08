@@ -17,11 +17,11 @@ title: 对接Azure OpenAI
 * API Key：Azure OpenAI 项目 API 服务认证验证信息，见上图。
 * 部署名：Azure AI Studio 项目操场中模型的部署名称。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/Azure_APIKey.png" alt="图 1  Azure OpenAI API Key" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/Azure_APIKey.png" alt="图 1  Azure OpenAI API Key" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  Azure OpenAI API Key</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/Azure_deployInfo.png" alt="图 2  Azure OpenAI DemployInfo" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/Azure_deployInfo.png" alt="图 2  Azure OpenAI DemployInfo" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  Azure OpenAI DemployInfo</div>
 
@@ -30,6 +30,6 @@ title: 对接Azure OpenAI
 
 Azure OpenAI-大语言模型配置样例图示：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/azure_model.png" alt="图 3  Azure OpenAI 大语言模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/azure_model.png" alt="图 3  Azure OpenAI 大语言模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  Azure OpenAI 大语言模型 配置样例图</div>

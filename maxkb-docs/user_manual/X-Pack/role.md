@@ -2,97 +2,74 @@
 title: 角色管理
 ---
 
+> 版本要求：角色管理为专业版、企业版功能（X-Pack）；成员管理中的工作空间设置仅企业版提供。
 
-角色是用户在系统中的身份，用于批量进行权限管理。  
+角色是用户在系统中的身份，用于批量管理权限。角色管理页面左侧按角色类型分组列出全部角色，右侧展示所选角色的【权限配置】与【成员】。
 
-系统内置角色：
+## 1 角色列表
 
-- 系统管理员：所有系统管理中功能的权限设置以及用户信息中菜单权限。
-    - 可以查看所有角色（内置角色和自定义角色）的权限配置。
-    - 可以操作所有功能，如创建或修改自定义角色配置、添加和移除成员。
-- 工作空间管理员：拥有系统管理工作空间管理权限；智能体、知识库、工具、模型所有功能权限。
-    - 可以查看普通用户角色和自定义普通用户角色的权限配置，不能进行权限编辑。
-- 普通用户：可以维护自己创建的资源和被授权的资源，如创建的智能体、知识库、工具、模型所有功能权限。 
+- 左侧按内置角色类型分组：**系统管理员**、**工作空间管理员**、**普通用户**；自定义角色归入其继承角色所在的分组。
+- 内置角色名称后带【系】标识，权限只读（不能修改权限）；自定义角色支持重命名、编辑与删除。
+- 顶部显示当前角色名称、继承角色与成员数量，右侧切换【权限配置】【成员】。
+- 单击角色名称右上角的【+】创建角色，搜索框可按角色名称过滤。
 
-**注意**：系统内置角色不可以编辑权限，仅能添加/移除成员。
+内置角色的权限范围：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/role_manage.png" alt="图 1  角色管理" />
+- **系统管理员**：拥有系统管理全部功能权限，可管理用户、角色、工作空间、用户组与资源授权。
+- **工作空间管理员**：可管理所属工作空间的成员、用户组与空间内资源，不能创建用户、角色或工作空间。
+- **普通用户**：仅能访问所属工作空间，维护自己创建或被授权的资源。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_role_list.png" alt="图 1  角色管理" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  角色管理</div>
 
-## 1 创建角色
+## 2 创建角色
 
-创建自定义角色：
+单击角色列表右上角的【+】，在【创建角色】对话框中填写：
 
- - 角色名称：1-64 个字符。
- - 继承角色：系统管理员、工作空间管理员和普通用户。
+- **角色名称**：必填。
+- **继承角色**：可选【系统管理员】【工作空间管理员】【普通用户】，决定该自定义角色的权限范围。
 
-**注意**：系统管理员功能，工作空间管理员无此功能。
+新建的自定义角色默认不勾选任何权限，需要在【权限配置】中逐项设置。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/create_role.png" alt="图 2  新建角色表单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_role_create.png" alt="图 2  创建角色" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  新建角色表单</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  创建角色</div>
 
-## 2  权限配置
+## 3 权限配置
 
-自定义角色创建成功，默认不勾选继承角色的所有权限。自定义角色可继承内置的 3 种角色进行自定义权限，如自定义系统管理员的权限设置，可以在内置系统管理员的权限范围内编辑。
+选择角色后默认进入【权限配置】，权限矩阵按「分类 > 模块名称 > 操作对象」组织，右侧逐项勾选具体权限。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/create_role_permissions.png" alt="图 3  自定义角色权限配置" />
+- 表头复选框可勾选全部权限，行尾复选框可勾选当前模块的全部权限。
+- 内置角色的权限矩阵置灰只读，不能修改。
+- 自定义角色修改勾选后，单击右下角【保存】生效。
+- 继承普通用户的自定义角色不显示【分类】列，直接按【模块名称】分组展示。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  自定义角色权限配置</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_role_builtin.png" alt="图 3  内置角色权限" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  内置角色权限</div>
 
-内置系统管理员角色权限：
+## 4 成员管理
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/administrator_permissions.png" alt="图 4  系统管理员角色权限" />
+单击【成员】，列出当前角色下的成员，列为**姓名**、**用户名**、**工作空间**、**操作**。同一用户加入多个工作空间时会出现多条记录。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  系统管理员角色权限</div>
+- 添加成员：单击【添加成员】，选择成员与工作空间，两者均支持多选，可单击【添加成员】继续添加一行；系统管理员角色无需选择工作空间。
+- 移除成员：单击行尾的移除按钮，确认框标题为「是否移除成员：姓名？」，移除后该用户在该工作空间不再拥有此角色。
+- 内置系统管理员角色中的 admin 用户不可移除。
 
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_role_member.png" alt="图 4  角色成员列表" />
 
-内置工作空间管理员角色权限：
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  角色成员列表</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/workspace%20_admin_permissions.png" alt="图 5  工作空间管理员角色权限" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_role_member_add.png" alt="图 5  添加角色成员" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  工作空间管理员角色权限</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  添加角色成员</div>
 
+## 5 重命名与删除
 
-内置普通用户角色权限：
+- 重命名：单击自定义角色右侧的【...】，选择【重命名】，修改角色名称后保存。
+- 删除：单击【...】>【删除】，确认框标题为「是否删除角色：角色名称？」，删除后该角色下的成员都会被移除。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/user_permissions.png" alt="图 6  普通用户角色权限" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_role_delete.png" alt="图 6  删除角色确认" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  普通用户角色权限</div>
-
-## 3 成员管理
-
-
-支持按角色管理成员，点击【成员】，显示当前所选角色的成员列表。
-
-工作空间管理员可以看到作为工作空间管理员角色的工作空间下的所有成员。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/role_numberlist.png" alt="图 7  角色成员列表" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  角色成员列表</div>
-
-
-添加成员：
-
-- 为当前角色添加成员，成员下拉列表可以多选。
-- 当前所选的角色为工作空间管理员或普通用户角色时，添加成员时选择完成后，还需要选择工作空间，工作空间列表也可以多选。
-
-**注意**：工作空间管理员添加成员时，工作空间下拉列表仅列出工作空间管理员角色的工作空间。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/add_number.png" alt="图 8  添加角色成员" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  添加角色成员</div>
-
-
-移除成员：
-
-- 用户在某个工作空间中的角色，若用户拥有多工作空间的成员，需要移除多次。
-- 成员移除后，登录系统则不再拥有该角色。
-- 内置系统管理员角色中的 admin 用户不能被移除。
-
-
-
-
-
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  删除角色确认</div>

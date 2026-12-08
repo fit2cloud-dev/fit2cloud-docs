@@ -2,50 +2,49 @@
 title: 资源授权
 ---
 
+> 版本要求：【按用户角色】权限选项为专业版、企业版功能（X-Pack）；工作空间切换为企业版功能。
 
-资源授权功能用于管理用户对工作空间内资源的访问权限。
+资源授权用于管理用户与用户组对工作空间内资源的访问权限。系统管理员可对所有工作空间授权；工作空间管理员仅能选择自己管理的工作空间。
 
-- 系统管理员可以在【系统管理】中对所有资源进行授权；
-- 工作空间管理员可以在工作空间中，对工作空间内的所有资源进行授权；
-- 普通用户可以对自己创建的资源进行授权。
+## 1 授权对象
 
-## 1 系统资源授权
+进入 **系统管理 > 身份与权限 > 资源授权**，页面顶部选择工作空间，左侧切换【按用户组】【按用户】。
 
+- **按用户组**：列出当前工作空间的用户组及成员数量，单击用户组后为其配置资源权限。
+- **按用户**：列出当前工作空间的成员及角色，可搜索后选择成员单独授权。
 
-系统管理员（所有工作空间）和工作空间管理员（仅可以选择作为工作空间管理员角色的工作空间）可进行资源授权操作：
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_authorization_group.png" alt="图 1  按用户组授权" />
 
-- 成员：列出所选工作空间下的含有普通用户及继承普通用户角色的成员。
-- 资源：智能体、知识库、工具、模型按工作空间的文件夹管理目录列出所选工作空间下的资源。
-- 操作：
-    - 不授权：默认对资源不进行授权。
-    - 查看：仅能查看和使用资源，不能对该资源进行增删改操作。
-    - 管理：可以对该资源进行所有操作。
-    - 按用户角色：对所选的资源，按照角色拥有的权限赋予用户权限。
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  按用户组授权</div>
 
-**注意**：工作空间及角色管理等为 X-Pack 功能。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_authorization_user.png" alt="图 2  按用户授权" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/authorization_resources.png" alt="图 1  资源" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  按用户授权</div>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  资源</div>
+## 2 资源权限配置
 
-## 2 用户资源授权
+右侧【资源权限配置】按资源类型分为【智能体】【知识库】【工具】【模型】四个页签，表格按文件夹层级列出资源。
 
+- **名称**：资源的文件夹与名称，目录可展开收起。
+- **操作权限**：每行单选，选择后立即保存，无需额外提交。
 
-用户可以在智能体、知识库、工具和模型中，将资源授权给指定的用户，授权的用户为当前工作空间下的所有成员。资源授权支持根据姓名、用户名、权限以及角色进行筛选，筛选后可以进行批量配置权限。
+操作权限包含四个选项：
 
-**注意**：用户角色为 X-Pack 功能。
-    
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/authorization_resources_app.png" alt="图 2  资源授权" />
+- **不授权**：默认状态，不授予该资源任何权限。
+- **查看**：仅能查看和使用该资源。
+- **管理**：可对该资源进行删改操作。
+- **按用户角色**：根据用户角色中的权限授权用户对该资源的操作权限。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  资源授权</div>
+表格右上方支持按名称、权限筛选资源。
 
-## 3 资源授权规则
+## 3 批量配置权限
 
+勾选多个资源后，单击【配置权限】，在弹窗中选择权限并单击【确定】，所选资源统一应用该权限。
 
-- 默认对系统管理员的授权是按用户角色，修改工作空间管理员和系统管理员不影响二者对资源的角色权限（优先级高）；
-- 当普通用户被授予【管理】权限时，也可对智能体进行资源授权操作，但需遵守角色权限最高规则;
-- 如果成员有多个角色，取所有角色的最大权限（并集）进行授权。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_authorization_configure.png" alt="图 3  批量配置权限" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  批量配置权限</div>
 
-
-
+:::note[说明]
+对目录设置【不授权】时，该目录下的所有子资源会一并设为【不授权】；对子资源授权时，若其上级目录为【不授权】，上级目录会自动设为【查看】。
+:::
