@@ -1,5 +1,5 @@
 ---
-title: 模型操作
+title: 模型管理
 description: 介绍 MaxKB 模型的编辑、模型参数设置、资源授权、查看关联资源与删除操作。
 ---
 
@@ -20,6 +20,8 @@ description: 介绍 MaxKB 模型的编辑、模型参数设置、资源授权、
 ## 2 模型参数设置
 
 将鼠标悬停在模型卡片上，单击卡片右下角的省略号图标，选择【模型参数设置】，可查看和维护该模型对外开放的调用参数。
+
+模型的调用参数决定调用该模型时传给供应商的入参，用于控制输出效果，例如 `temperature` 影响输出的随机性、`max_tokens` 限制单次输出长度。参数配置在模型上作为默认值，智能体、工作流等场景调用该模型时默认使用这里的设置，调整模型行为只需修改模型，不必逐个修改使用方。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/model_para_setting.png" alt="图 3  模型参数设置" />
 

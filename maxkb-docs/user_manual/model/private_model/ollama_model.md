@@ -7,7 +7,7 @@ title: 对接Ollama
 
 **说明：** Ollama 允许用户在本地计算机上运行和部署大型语言模型。在添加 Ollama 模型之前需要先自行安装部署 Ollama 并运行模型。
 
-可详参考：[Ollama 离线部署LLM模型](../../faq/Offline_install_OllamaModel)。
+可详参考：[Ollama 离线部署LLM模型](../../../faq/Offline_install_OllamaModel)。
 
 
 模型供应商为`Ollama`，并在模型添加对话框中输入如下必要信息：
