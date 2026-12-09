@@ -28,35 +28,45 @@ title: 召回测试
 
 ## 2 检索模式
 
+图片查询仅支持向量检索或混合检索，全文检索不支持图片查询。
+
 ### 2.1 向量检索
 
 选择 **向量检索**，保持相似度高于 **0.600**、召回分段数 TOP **5**，输入测试内容“折扣”并单击 **测试**。结果区显示 1 条召回结果，文本向量得分为 **0.777**，表格展示产品 SKU、列表价、最低折扣三列，来源文档为 **产品折扣说明.md**。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/vector_search.png" alt="图 2  向量检索页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/vector_search.png" alt="图 2  文本-向量检索页面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  向量检索页面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  文本-向量检索页面</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/image_vector_search.png" alt="图 3  图片-向量检索页面" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  图片-向量检索页面</div>
 
 ### 2.2 全文检索
 
 选择 **全文检索**，同样设置相似度高于 **0.600**、召回分段数 TOP **5**，输入“折扣”并测试。结果区显示“未召回相关知识，请调整检索参数内容”，说明该查询的匹配程度未达到当前阈值。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/full_text_search.png" alt="图 3  全文检索页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/full_text_search.png" alt="图 4  文本-全文检索页面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  全文检索页面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  文本-全文检索页面</div>
 
 若把相似度高于调低到 **0**，同一查询可召回 1 条结果，文本向量得分为 **0.231**。这说明全文检索本身能够匹配到内容，只是在 **0.600** 的阈值下被过滤掉了。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/full_text_low_threshold.png" alt="图 4  全文检索低阈值结果" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/full_text_low_threshold.png" alt="图 5  文本-全文检索低阈值结果" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  全文检索低阈值结果</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  文本-全文检索低阈值结果</div>
 
 ### 2.3 混合检索
 
 选择 **混合检索**，设置相似度高于 **0.600**、召回分段数 TOP **5**，输入“折扣”并测试。结果区显示 1 条召回结果，文本向量得分为 **0.868**，表格字段与向量检索一致，来源文档同为 **产品折扣说明.md**。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/hybrid_search.png" alt="图 5  混合检索页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/hybrid_search.png" alt="图 6  文本-混合检索页面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  混合检索页面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  文本-混合检索页面</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/image_hybrid_search.png" alt="图 7  图片-混合检索页面" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  图片-混合检索页面</div>
 
 ## 3 结果对比
 
