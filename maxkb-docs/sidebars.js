@@ -126,142 +126,158 @@ const sidebars = {
               "collapsed": true,
               "items": [
                 {
-                  "type": "doc",
-                  "id": "user_manual/model/bailian_model",
-                  "label": "对接阿里云百炼",
-                  "key": "doc:功能手册/模型/模型对接/对接阿里云百炼"
+                  "type": "category",
+                  "label": "公有模型",
+                  "collapsed": true,
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/bailian_model",
+                      "label": "对接阿里云百炼",
+                      "key": "doc:功能手册/模型/模型对接/对接阿里云百炼"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/anthropic_model",
+                      "label": "对接Anthropic",
+                      "key": "doc:功能手册/模型/模型对接/对接Anthropic"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/amazon_bedrock_model",
+                      "label": "对接Amazon Bedrock",
+                      "key": "doc:功能手册/模型/模型对接/对接Amazon Bedrock"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/azure_openai_model",
+                      "label": "对接Azure OpenAI",
+                      "key": "doc:功能手册/模型/模型对接/对接Azure OpenAI"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/deepseek_model",
+                      "label": "对接DeepSeek",
+                      "key": "doc:功能手册/模型/模型对接/对接DeepSeek"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/gemini_model",
+                      "label": "对接Gemini",
+                      "key": "doc:功能手册/模型/模型对接/对接Gemini"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/kimi_model",
+                      "label": "对接Kimi",
+                      "key": "doc:功能手册/模型/模型对接/对接Kimi"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/openai_model",
+                      "label": "对接OpenAI",
+                      "key": "doc:功能手册/模型/模型对接/对接OpenAI"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/1panel_ai_gateway_model",
+                      "label": "对接1Panel AI 网关",
+                      "key": "doc:功能手册/模型/模型对接/对接1Panel AI 网关"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/Regolo_model",
+                      "label": "对接Regolo",
+                      "key": "doc:功能手册/模型/模型对接/对接Regolo"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/siliconflow_model",
+                      "label": "对接SILICONFLOW",
+                      "key": "doc:功能手册/模型/模型对接/对接SILICONFLOW"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/tencentcloud_model",
+                      "label": "对接腾讯云",
+                      "key": "doc:功能手册/模型/模型对接/对接腾讯云"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/hunyuan_model",
+                      "label": "对接腾讯混元",
+                      "key": "doc:功能手册/模型/模型对接/对接腾讯混元"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/doubao_model",
+                      "label": "对接火山引擎",
+                      "key": "doc:功能手册/模型/模型对接/对接火山引擎"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/qianfan_model",
+                      "label": "对接百度千帆",
+                      "key": "doc:功能手册/模型/模型对接/对接百度千帆"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/spark_model",
+                      "label": "对接讯飞星火",
+                      "key": "doc:功能手册/模型/模型对接/对接讯飞星火"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/zhipu_model",
+                      "label": "对接智谱AI",
+                      "key": "doc:功能手册/模型/模型对接/对接智谱AI"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/public_model/minimax",
+                      "label": "对接MiniMax",
+                      "key": "doc:功能手册/模型/模型对接/对接MiniMax"
+                    }
+                  ],
+                  "key": "cat:功能手册/模型/模型对接/公有模型"
                 },
                 {
-                  "type": "doc",
-                  "id": "user_manual/model/anthropic_model",
-                  "label": "对接Anthropic",
-                  "key": "doc:功能手册/模型/模型对接/对接Anthropic"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/amazon_bedrock_model",
-                  "label": "对接Amazon Bedrock",
-                  "key": "doc:功能手册/模型/模型对接/对接Amazon Bedrock"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/azure_openai_model",
-                  "label": "对接Azure OpenAI",
-                  "key": "doc:功能手册/模型/模型对接/对接Azure OpenAI"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/deepseek_model",
-                  "label": "对接DeepSeek",
-                  "key": "doc:功能手册/模型/模型对接/对接DeepSeek"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/gemini_model",
-                  "label": "对接Gemini",
-                  "key": "doc:功能手册/模型/模型对接/对接Gemini"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/kimi_model",
-                  "label": "对接Kimi",
-                  "key": "doc:功能手册/模型/模型对接/对接Kimi"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/openai_model",
-                  "label": "对接OpenAI",
-                  "key": "doc:功能手册/模型/模型对接/对接OpenAI"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/1panel_ai_gateway_model",
-                  "label": "对接1Panel AI 网关",
-                  "key": "doc:功能手册/模型/模型对接/对接1Panel AI 网关"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/Regolo_model",
-                  "label": "对接Regolo",
-                  "key": "doc:功能手册/模型/模型对接/对接Regolo"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/siliconflow_model",
-                  "label": "对接SILICONFLOW",
-                  "key": "doc:功能手册/模型/模型对接/对接SILICONFLOW"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/tencentcloud_model",
-                  "label": "对接腾讯云",
-                  "key": "doc:功能手册/模型/模型对接/对接腾讯云"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/hunyuan_model",
-                  "label": "对接腾讯混元",
-                  "key": "doc:功能手册/模型/模型对接/对接腾讯混元"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/doubao_model",
-                  "label": "对接火山引擎",
-                  "key": "doc:功能手册/模型/模型对接/对接火山引擎"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/qianfan_model",
-                  "label": "对接百度千帆",
-                  "key": "doc:功能手册/模型/模型对接/对接百度千帆"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/spark_model",
-                  "label": "对接讯飞星火",
-                  "key": "doc:功能手册/模型/模型对接/对接讯飞星火"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/zhipu_model",
-                  "label": "对接智谱AI",
-                  "key": "doc:功能手册/模型/模型对接/对接智谱AI"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/local_model",
-                  "label": "对接本地大模型",
-                  "key": "doc:功能手册/模型/模型对接/对接本地大模型"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/ollama_model",
-                  "label": "对接Ollama",
-                  "key": "doc:功能手册/模型/模型对接/对接Ollama"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/vllm_model",
-                  "label": "对接vLLM",
-                  "key": "doc:功能手册/模型/模型对接/对接vLLM"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/X-Infer_model",
-                  "label": "对接Xorbits Inference",
-                  "key": "doc:功能手册/模型/模型对接/对接Xorbits Inference"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/dockerai_model",
-                  "label": "对接Docker AI",
-                  "key": "doc:功能手册/模型/模型对接/对接Docker AI"
-                },
-                {
-                  "type": "doc",
-                  "id": "user_manual/model/minimax",
-                  "label": "对接MiniMax",
-                  "key": "doc:功能手册/模型/模型对接/对接MiniMax"
+                  "type": "category",
+                  "label": "私有模型",
+                  "collapsed": true,
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/private_model/local_model",
+                      "label": "对接本地大模型",
+                      "key": "doc:功能手册/模型/模型对接/对接本地大模型"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/private_model/ollama_model",
+                      "label": "对接Ollama",
+                      "key": "doc:功能手册/模型/模型对接/对接Ollama"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/private_model/vllm_model",
+                      "label": "对接vLLM",
+                      "key": "doc:功能手册/模型/模型对接/对接vLLM"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/private_model/X-Infer_model",
+                      "label": "对接Xorbits Inference",
+                      "key": "doc:功能手册/模型/模型对接/对接Xorbits Inference"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/model/private_model/dockerai_model",
+                      "label": "对接Docker AI",
+                      "key": "doc:功能手册/模型/模型对接/对接Docker AI"
+                    }
+                  ],
+                  "key": "cat:功能手册/模型/模型对接/私有模型"
                 }
               ],
               "key": "cat:功能手册/模型/模型对接"
@@ -269,8 +285,8 @@ const sidebars = {
             {
               "type": "doc",
               "id": "user_manual/model/model_param",
-              "label": "模型操作",
-              "key": "doc:功能手册/模型/模型操作"
+              "label": "模型管理",
+              "key": "doc:功能手册/模型/模型管理"
             }
           ],
           "key": "cat:功能手册/模型"
