@@ -41,7 +41,7 @@ title: AI 能力
 
 **注意**：MCP 工具的调用需要大语言模型支持函数调用，如果大语言模型不支持，则配置无效。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_211_ai_chat.png" alt="图 1  AI 对话" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_211_ai_chat.png" alt="图 1  AI 对话" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  AI 对话</div>
 
@@ -107,7 +107,7 @@ AI 对话节点支持基于用户输入的主题内容，自动生成高质量�
 - 思考过程 \{reasoning_content\}：模型的思考过程。
 - 思考标记 \{reasoning_key\}、拒绝内容 \{refusal\}、是否拒答 \{is_refusal\}、Token 用量 \{usage\}、工具调用 \{tool_calls\}、结束原因 \{finish_reason\} 等结构化信息。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_258_llm_node.png" alt="图 8  LLM" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_258_llm_node.png" alt="图 8  LLM" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  LLM</div>
 
@@ -128,7 +128,7 @@ AI 对话节点支持基于用户输入的主题内容，自动生成高质量�
 - 分类 \{category\}：根据意图分类的类型，返回分类名称。 
 - 理由 \{reason\}：判断意图分类的理由。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_218_intent.png" alt="图 9  意图分类" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_218_intent.png" alt="图 9  意图分类" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  意图分类</div>
 
@@ -147,7 +147,7 @@ AI 对话节点支持基于用户输入的主题内容，自动生成高质量�
 
 - 结果 \{result\}：将文本转成的音频内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_219_tts.png" alt="图 10  文本转语音" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_219_tts.png" alt="图 10  文本转语音" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  文本转语音</div>
 
@@ -166,7 +166,7 @@ AI 对话节点支持基于用户输入的主题内容，自动生成高质量�
 
 - 结果 \{result\}：语音转换后的文本内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_220_asr.png" alt="图 11  语音转文本" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_220_asr.png" alt="图 11  语音转文本" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  语音转文本</div>
 
@@ -187,7 +187,7 @@ AI 对话节点支持基于用户输入的主题内容，自动生成高质量�
 - AI 回答内容 \{answer\}：即图片生成模型根据文本输入生成的图片。
 - 图片 \{image\}：生成图片的详细信息。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_221_image_gen.png" alt="图 12  图片生成" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_221_image_gen.png" alt="图 12  图片生成" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  图片生成</div>
 
@@ -214,7 +214,7 @@ AI 对话节点支持基于用户输入的主题内容，自动生成高质量�
 
 - AI 回答内容\{answer\}：根据上传的图片以及角色、提示词等信息图片理解模型返回的内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_222_image_understand.png" alt="图 13  图片理解" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_222_image_understand.png" alt="图 13  图片理解" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  图片理解</div>
 
@@ -234,7 +234,7 @@ AI 对话节点支持基于用户输入的主题内容，自动生成高质量�
 
 - 视频 \{video\}：根据文本生成的视频内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_223_text2video.png" alt="图 14  文生视频" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_223_text2video.png" alt="图 14  文生视频" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  文生视频</div>
 
@@ -256,7 +256,7 @@ AI 对话节点支持基于用户输入的主题内容，自动生成高质量�
 
 - 视频 \{video\}：根据图片生成的视频内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_224_image2video.png" alt="图 15  图生视频" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_224_image2video.png" alt="图 15  图生视频" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  图生视频</div>
 
@@ -283,7 +283,7 @@ AI 对话节点支持基于用户输入的主题内容，自动生成高质量�
 
 - AI 回答内容\{answer\}：根据上传的视频以及角色、提示词等信息视觉模型返回的内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_225_video_understand.png" alt="图 16  视频理解" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_225_video_understand.png" alt="图 16  视频理解" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  视频理解</div>
 
@@ -304,6 +304,6 @@ AI 对话节点支持基于用户输入的主题内容，自动生成高质量�
 
 - 问题优化结果 \{answer\}：通过大模型优化后的问题。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_226_question_rewrite.png" alt="图 17  问题改写" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_226_question_rewrite.png" alt="图 17  问题改写" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  问题改写</div>

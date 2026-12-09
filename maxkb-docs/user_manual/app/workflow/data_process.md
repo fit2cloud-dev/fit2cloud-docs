@@ -60,7 +60,7 @@ title: 数据处理
 * 结果\{result\}：输出所有拆分变量的内容。
 * 显示名称\{拆分变量\}：单个拆分变量的内容，随拆分变量更新。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_242_var_split.png" alt="图 4  变量拆分" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_242_var_split.png" alt="图 4  变量拆分" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  变量拆分</div>
 
@@ -80,7 +80,7 @@ title: 数据处理
 * 结果\{result\}：输出所有提取参数的内容。
 * 提取参数\{参数名\}：单个提取参数的内容，随提取参数更新。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_243_param_extract.png" alt="图 5  参数提取" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_243_param_extract.png" alt="图 5  参数提取" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  参数提取</div>
 

@@ -68,20 +68,20 @@ title: 业务逻辑
 
 * 回复内容\{answer\}： 指定回复输出的内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_233_direct_reply.png" alt="图 4  指定回复" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_233_direct_reply.png" alt="图 4  指定回复" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  指定回复</div>
 
 
 回复类型选择【HTML】时，可在回复内容中使用 &lt;html_rander&gt; 标签包裹 HTML 片段或变量，由前端渲染为富文本内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_234_direct_reply_html.png" alt="图 5  HTML 类型回复" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_234_direct_reply_html.png" alt="图 5  HTML 类型回复" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  HTML 类型回复</div>
 
 各回复类型的差异如下，其中【工具】类型要求回复内容为 JSON 对象或数组，元素字段为 id、name、arguments、content。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_235_reply_type.png" alt="图 6  回复类型" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_235_reply_type.png" alt="图 6  回复类型" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  回复类型</div>
 
@@ -117,7 +117,7 @@ title: 业务逻辑
     
         例如：数组 array=[23,26,37,88,90]，array[0]的 index 是 0，item 为 23； array[4]的 index 是 4，item 为 90。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_236_loop_start.png" alt="图 7  循环开始" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_236_loop_start.png" alt="图 7  循环开始" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  循环开始</div>
 

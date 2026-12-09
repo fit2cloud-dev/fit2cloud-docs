@@ -25,7 +25,7 @@ title: 知识库
 - 检索结果 \{data\}：字符串类型，指根据检索问题、检索参数进行检索后命中的分段内容；       
 - 满足直接回答的分段内容 \{directly_return\}：字符串类型，指根据检索问题、检索参数进行检索后命中的分段中满足直接回答的所有分段内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_227_dataset_search.png" alt="图 1  知识库检索" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_227_dataset_search.png" alt="图 1  知识库检索" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  知识库检索</div>
 
@@ -75,6 +75,6 @@ title: 知识库
 - 重排结果 \{result\}：字符串类型，指根据检索参数后的重排结果。
 - 满足直接回答的分段列表 \{is_hit_handling_method_list\}：数组类型，指根据检索参数后的检索列表。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_229_rerank.png" alt="图 3  多路召回" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_229_rerank.png" alt="图 3  多路召回" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  多路召回</div>

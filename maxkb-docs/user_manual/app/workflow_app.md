@@ -45,7 +45,7 @@ title: 高级智能体
 
 节点说明：用于配置智能体的基础信息，有且唯一，不能删除和复制。名称、描述、开场白为该节点的基础配置项，其余配置项以开关或新增按钮的形式逐项展开。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_202_basic_info.png" alt="图 5  基本信息节点" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_202_basic_info.png" alt="图 5  基本信息节点" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  基本信息节点</div>
 
@@ -160,7 +160,7 @@ title: 高级智能体
 - 视频\{video\}：客户端上传的视频文件。
 - 其它文件\{other\}：客户端上传的其他文件。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_209_start_node.png" alt="图 12  开始节点" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_209_start_node.png" alt="图 12  开始节点" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  开始节点</div>
 
@@ -215,7 +215,7 @@ MaxKB 工作流中支持多出多进，在这个情况下，汇集节点可以�
 - 点击节点右上角的【更多】菜单，选择【启用状态】开关即可禁用或启用该节点。
 - 被禁用的节点及后置节点将不会被执行，恢复启用后则正常执行。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_249_node_enable.png" alt="图 16  节点启用状态" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_249_node_enable.png" alt="图 16  节点启用状态" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  节点启用状态</div>
 

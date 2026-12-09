@@ -355,6 +355,12 @@ const sidebars = {
           "items": [
             {
               "type": "doc",
+              "id": "user_manual/dataset/overview",
+              "label": "知识库概述",
+              "key": "doc:功能手册/知识库/知识库概述"
+            },
+            {
+              "type": "doc",
               "id": "user_manual/dataset/create_knowledge_base",
               "label": "创建知识库",
               "key": "doc:功能手册/知识库/创建知识库"
