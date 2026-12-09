@@ -1,8 +1,10 @@
 # Dependencies
 /node_modules
+node_modules.junction-bak
 
 # Production
 /build
+/build-maxkb
 
 # Generated files
 .docusaurus
