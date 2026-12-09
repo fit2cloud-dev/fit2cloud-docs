@@ -5,7 +5,7 @@ title: 智能体概述
 ## 1 功能概述
 
 
-MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，或对复杂业务流程进行高级编排，打造专属 AI 助手。智能体列表以卡片形式展示，支持按名称搜索、批量选择，并可从模板中心快速创建。
+MaxKB 预置了默认配置和组件，可快速创建基础问答智能体，或对复杂业务流程进行高级编排，打造专属 AI 助手。智能体列表以卡片形式展示，支持按名称搜索、批量选择，并可从模板中心快速创建。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_71_import_menu.png" alt="图 1  创建智能体下拉菜单" />
 
@@ -14,7 +14,8 @@ MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，�
 
 - 文件夹管理：智能体通过文件夹进行管理，根目录下可建立最多三级的子文件夹。每一级文件夹内均可创建相应的智能体。文件夹支持资源授权，普通用户仅可查看被授权的文件夹，授权文件夹时支持授权文件夹下已有的子资源。
 - 状态功能：智能体显示【未发布】、【已发布】或【已上架】状态（首次创建智能体保存为未发布状态），以及创建或上架时间。已上架的智能体可在门户中访问。
-    
+  
+
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_01_application_list.png" alt="图 2  智能体列表页面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  智能体列表页面</div>
@@ -32,15 +33,58 @@ MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，�
 ## 2 智能体类型
 
 
-简易智能体：提供了较为基础的功能和设置选项，基本功能完备满足大多数基本的问答需求，适用于需要快速上线智能体。
-
-高级智能体：支持用户创建符合业务逻辑的工作流，包括但不限于使用判断器、问题优化、函数库、内置标签等功能，满足用户问题分类、敏感词检索等各类需求，适用于需要复杂逻辑和自定义工作流的场景。
+两类智能体的差别在于「能做什么」，选择时可以先判断业务需求：只需基于知识库问答，用简易智能体；需要多步骤推理、条件分支、外部系统调用，用高级智能体。
 
 在创建下拉菜单中，简易智能体通过表单设置方式快速搭建，高级智能体使用低代码拖拉拽方式灵活编排，也支持导入创建。
+
+### 2.1 简易智能体
+
+简易智能体面向「一问一答」的知识问答场景，开箱即用。
+
+**适用场景**
+
+- **企业知识问答**：把产品手册、FAQ、规章制度导入知识库，员工直接提问即可获得基于内部资料的答案。
+- **智能客服**：作为客服一线答疑入口，承接重复性咨询，人工只处理疑难工单。
+- **培训与学习助手**：新人按主题提问，智能体从培训材料中检索并组织答案。
+- **资料速查**：替代在多个文档、多个系统之间来回翻找。
+
+**能做什么**
+
+- 关联一个或多个知识库，回答时基于检索结果生成内容，答案可追溯到原文段落。
+- 支持上传文档、图片等多模态资料，也支持直接提问时上传图片进行识别。
+- 可配置开场白、推荐问题、模型参数与提示词，控制回答风格与范围。
+- 一键生成公开访问链接、嵌入第三方系统或接入企业微信、钉钉、飞书等渠道。
+
+**不适合做什么**
+
+简易智能体不支持多步骤流程编排，也没有条件分支和外部工具调用能力。当业务需要「先查订单、再判断是否超期、超期则走退款流程」这类带判断与跳转的逻辑时，应改用高级智能体。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_60_simple_settings.png" alt="图 4  简易智能体设置页" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  简易智能体设置页</div>
+
+### 2.2 高级智能体
+
+高级智能体基于可视化工作流编排，把大模型、知识库、工具、条件判断、代码执行等节点串联成一条可执行的处理链路。
+
+**适用场景**
+
+- **多步骤业务办理**：工单受理、审批查询、报销进度跟踪等需要按顺序执行多个动作的场景。
+- **多系统联动**：需要调用内部 API、数据库或第三方服务取数后再组织回答的场景。
+- **复杂决策与分流**：按用户意图或业务条件分流到不同处理路径。
+- **需要严格输出格式的场景**：把结构化结果按固定模板返回，或生成图表、文件等非纯文本产物。
+
+**能做什么**
+
+- 以拖拽方式编排节点，支持开始、AI 对话、知识库检索、条件分支、代码执行、HTTP 请求、指定回复、表单收集等多种节点类型。
+- 每个节点可使用前置节点的输出作为输入，实现上下文在链路中传递。
+- 支持接入 MCP 服务与自定义工具，扩展模型可调用的外部能力。
+- 可通过调试面板单步执行、查看每个节点的输入输出，定位链路中的问题。
+- 编排完成后同样支持发布为公开链接、嵌入第三方或接入外部渠道。
+
+**与简易智能体的关系**
+
+高级智能体不是简易智能体的「增强开关」，而是另一条创建路径。两者可以共存：先用简易智能体快速验证知识问答效果，业务流程复杂到需要编排时再迁移为高级智能体。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_62_advanced_canvas.png" alt="图 5  高级智能体编排画布" />
 
@@ -61,123 +105,6 @@ MaxKB 提供预配置模板和组件，可快速创建基础问答智能体，�
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  模板中心</div>
 
-## 4 智能体操作
-
-在智能体列表卡片右上角的更多操作中，可以进行设置、触发器、MCP 服务配置、资源授权、查看关联资源、复制、移动到、上架到门户、导出、删除等操作。其中 **MCP 服务配置** 与 **上架到门户** 为新版新增功能。
-### 4.1 去对话
-
-智能体面板中，点击去对话按钮，即可跳转到对话页面。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_64_go_chat.png" alt="图 7  去对话按钮" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  去对话按钮</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_63_chat_interface.png" alt="图 8  问答界面" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  问答界面</div>
-
-### 4.2 设置
-
-在智能体列表卡片右上角的更多操作中点击【设置】，即可进入智能体设置页面，对智能体进行配置。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_65_card_menu.png" alt="图 9  智能体列表的设置菜单" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  智能体列表的设置菜单</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_60_simple_settings.png" alt="图 10  智能体设置页面" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  智能体设置页面</div>
-
-### 4.3 资源授权
-
-在卡片操作菜单中点击【资源授权】，可以将该智能体授权给相应的用户组或用户。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_15_resource_auth.png" alt="图 11  资源授权配置窗口" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  资源授权配置窗口</div>
-
-### 4.4 查看关联资源
-
-点击智能体面板的【查看关联资源】，可查看该智能体关联资源情况，支持根据名称、创建者和类型进行搜索。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_16_related.png" alt="图 12  智能体关联资源查看窗口" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  智能体关联资源查看窗口</div>
-
-### 4.5 触发器
-
-在卡片操作菜单中点击【触发器】，可以为该智能体添加定时或事件触发的触发器。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_14_trigger.png" alt="图 13  触发器" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  触发器</div>
-
-
-在触发器页面点击【添加】，打开"创建触发器"抽屉。V3 支持两种触发类型：定时触发（按设定时间执行）与事件触发（Webhook，收到 HTTP 请求时执行）。
-
-- 触发器名称：触发器的名称，便于识别不同触发器及其触发条件。
-- 描述：触发器详细说明以及使用注意事项。
-- 类型：
-    - 定时触发：可按照每月、每周、每日或间隔时间执行任务，也可根据 Cron 表达式触发执行任务。
-    - 事件触发：即 Webhook 触发器，创建事件触发器时，系统会自动生成 URL 和 Bearer Token，支持调用方发送 HTTP 请求（Header 带 Token）并携带请求参数，触发相应的工作流。
-- 任务执行：触发器执行的任务，需输入相应参数内容。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_66_trigger_timing.png" alt="图 14  智能体定时触发器配置" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  智能体定时触发器配置</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_67_trigger_event.png" alt="图 15  智能体事件触发器配置" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  智能体事件触发器配置</div>
-
-### 4.6 转移到
-
-在卡片操作菜单中点击【移动到】，可以将智能体移动到同一工作空间下智能体的其他文件夹中。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_68_move_dialog.png" alt="图 16  转移到" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  转移到</div>
-
-### 4.7 复制
-
-点击智能体面板的【复制】，设置复制后智能体的名称和描述后保存，即可复制智能体。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_17_copy.png" alt="图 17  复制" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  复制</div>
-
-### 4.8 导出/导入
-
-智能体支持导出操作，导出后文件名称为：智能体名称`.mk`。此外还支持导出为 Skill，导出文件为 `.zip` 格式。
-
-对于高级编排类型的智能体，导出内容为包括工作流中所有节点的参数设置以及函数内容，流程节点中所选择的知识库和模型信息不导出。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_19_export.png" alt="图 18  智能体导出" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18  智能体导出</div>
-
-
-在智能体页面，点击【导入智能体】，即可导入智能体文件（文件后缀为 .mk）。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_69_create_menu.png" alt="图 19  导入" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19  导入</div>
-
-### 4.9 删除
-
-在卡片操作菜单中点击【删除】，即可对智能体进行删除。点击删除后，会有二次确定弹框，点击确定后，智能体被删除。
-
-**注意：智能体删除后不可恢复。**
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_55_delete_confirm.png" alt="图 20  删除" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 20  删除</div>
-
-## 5 批量选择
-
-
-在智能体列表顶部点击【批量选择】，可以批量勾选智能体进行移动或删除操作。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_70_batch_select.png" alt="图 21  批量选择" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 21  批量选择</div>
+:::tip[相关文档]
+智能体的设置、资源授权、触发器、复制与导入导出等日常操作，见 [智能体操作](./app-operation.md)。
+:::

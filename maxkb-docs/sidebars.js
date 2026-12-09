@@ -355,9 +355,15 @@ const sidebars = {
           "items": [
             {
               "type": "doc",
-              "id": "user_manual/dataset/dataset",
-              "label": "知识库",
-              "key": "doc:功能手册/知识库/知识库"
+              "id": "user_manual/dataset/create_knowledge_base",
+              "label": "创建知识库",
+              "key": "doc:功能手册/知识库/创建知识库"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/dataset/knowledge_base_operation",
+              "label": "知识库操作",
+              "key": "doc:功能手册/知识库/知识库操作"
             },
             {
               "type": "category",
@@ -468,19 +474,69 @@ const sidebars = {
                   "key": "doc:功能手册/智能体/智能体创建/简易智能体"
                 },
                 {
-                  "type": "doc",
-                  "id": "user_manual/app/workflow_app",
+                  "type": "category",
                   "label": "高级智能体",
-                  "key": "doc:功能手册/智能体/智能体创建/高级智能体"
+                  "collapsed": true,
+                  "key": "cat:功能手册/智能体/智能体创建/高级智能体",
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "user_manual/app/workflow_app",
+                      "label": "高级智能体概述",
+                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/高级智能体概述"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/app/workflow/ai_ability",
+                      "label": "AI 能力",
+                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/AI 能力"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/app/workflow/knowledge",
+                      "label": "知识库",
+                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/知识库"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/app/workflow/business_logic",
+                      "label": "业务逻辑",
+                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/业务逻辑"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/app/workflow/data_process",
+                      "label": "数据处理",
+                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/数据处理"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/app/workflow/other",
+                      "label": "其他",
+                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/其他"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/app/workflow/tool",
+                      "label": "工具",
+                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/工具"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/app/workflow/agent",
+                      "label": "智能体",
+                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/智能体"
+                    }
+                  ]
                 }
               ],
               "key": "cat:功能手册/智能体/智能体创建"
             },
             {
               "type": "doc",
-              "id": "user_manual/app/app-view",
-              "label": "智能体概览",
-              "key": "doc:功能手册/智能体/智能体概览"
+              "id": "user_manual/app/app-operation",
+              "label": "智能体操作",
+              "key": "doc:功能手册/智能体/智能体操作"
             },
             {
               "type": "doc",

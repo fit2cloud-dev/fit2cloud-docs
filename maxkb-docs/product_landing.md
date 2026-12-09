@@ -72,10 +72,9 @@ import styles from './product_landing.module.css';
         {/* 4 个短链接横排铺满分区宽度 */}
         <div className={styles.subLinkRow}>
           <Link className={styles.subLink} to="/maxkb/product-intro">MaxKB 介绍</Link>
-          {/* 注意：dataset/dataset.md、app/app.md 的文件名与父目录同名，
-              Docusaurus 会把 slug 折叠为目录路径（/maxkb/user_manual/dataset/、
-              /maxkb/user_manual/app/），必须带尾斜杠，写 /dataset/dataset 会 404 */}
-          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/">知识库</Link>
+          {/* 注意：app/app.md 的文件名与父目录同名，Docusaurus 会把 slug 折叠为
+              /maxkb/user_manual/app/，必须带尾斜杠，写 /app/app 会 404 */}
+          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/create_knowledge_base">知识库</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/app/">智能体</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/app/workflow_app">工作流</Link>
         </div>
@@ -108,9 +107,8 @@ import styles from './product_landing.module.css';
           {/* 「安装部署」对齐侧栏「安装部署 → 离线安装」（带推荐角标）的入口 */}
           <Link className={styles.subLink} to="/maxkb/installation/offline_installtion">安装部署</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/model/model_summary">模型对接</Link>
-          {/* 「知识库构建」指「知识库」功能页（含通用型 / Web 站点 / 工作流三种建库方式）；
-              与操作指南的「知识库管理」共用同一页面，分别为入门建库与日常管理两个入口 */}
-          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/">知识库构建</Link>
+          {/* 「知识库构建」指「创建知识库」文档（含通用型 / Web 站点 / 工作流三种建库方式） */}
+          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/create_knowledge_base">知识库构建</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/app/simple_app">智能体创建</Link>
         </div>
       </div>
@@ -119,7 +117,7 @@ import styles from './product_landing.module.css';
         {/* 前 8 条为社区版功能操作，后 4 条为企业版的管理与权限配置，
             均属「打开界面就能操作」的日常动作，故并入同一分组 */}
         <div className={styles.subLinkRow}>
-          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/">知识库管理</Link>
+          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/knowledge_base_operation">知识库管理</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/dataset/doclist">文档分段</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/dataset/hit-testing">命中测试</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/dataset/workflow">工作流编排</Link>
