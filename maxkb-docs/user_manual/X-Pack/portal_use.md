@@ -91,15 +91,15 @@ description: 在门户中浏览智能体、发起对话、管理历史对话、�
 
 ## 8 API Key 与 MCP 服务
 
-左侧栏底部账户菜单中的【API Key】打开当前对话用户的 API Key 与 MCP 服务配置。每个对话用户仅有一个 API Key，绑定当前对话用户且与其同权；输入框以掩码展示，仅保留末 4 位，单击复制图标可获取完整 Key；单击【重新生成】图标后旧 Key 立即失效，已配置旧 Key 的 MCP 客户端需要同步更新。
+账户菜单中的【API Key】用于查看当前对话用户的 API Key 与 MCP 服务配置：每个对话用户只有一个 API Key，与其同权；【MCP 服务配置】把门户里的智能体与知识库开放给外部 MCP 客户端，【智能体对话】对应 `maxkb_agent`，【知识库检索】对应 `maxkb_knowledge`，各自只暴露该用户可访问的资源。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_api_key_mcp.png" alt="图 10  API Key 与 MCP 服务配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  API Key 与 MCP 服务配置</div>
 
-【MCP 服务配置】按服务类型提供两份配置：【智能体对话】暴露当前用户可访问的全部智能体，服务名为 `maxkb_agent`；【知识库检索】暴露其可访问的全部知识库，服务名为 `maxkb_knowledge`。两份配置均以 `streamable_http` 传输，`Authorization` 使用 `Bearer <CHAT_USER_API_KEY>` 占位；悬停代码块后单击右上角的复制图标，会自动替换为当前 API Key 并复制完整配置，可直接粘贴到支持 Streamable HTTP 的 MCP 客户端。
+将鼠标移到配置框上，单击右上角的复制图标，`Bearer <CHAT_USER_API_KEY>` 会自动替换为当前 API Key，粘贴到支持 Streamable HTTP 的 MCP 客户端即可使用。单击【重新生成】后旧 Key 立即失效，需要同步更新已配置的客户端。
 
-调用受【门户访问设置 > 访问设置】中的【智能体对话 API】【智能体 MCP 服务】【知识库 MCP 服务】三个开关控制。
+外部 MCP 客户端需要调用门户的智能体对话或知识库检索时使用，调用受【门户访问设置 > 访问设置】中的【智能体对话 API】【智能体 MCP 服务】【知识库 MCP 服务】三个开关控制。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_access_switch.png" alt="图 11  门户访问设置中的 API 与 MCP 服务开关" />
 
