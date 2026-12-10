@@ -23,19 +23,19 @@ title: 概述
 
 下图以 Web 站点知识库为例，左侧导航依次为资料库、工作流、检索优化、授权与集成、设置。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/knowledge-base-nav.png" alt="图 2  知识库导航菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/knowledge-base-nav.png" alt="图 2  知识库导航菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  知识库导航菜单</div>
 
 通用型知识库在 **资料库** 下额外提供 **图片** 菜单。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/general-knowledge-base-nav.png" alt="图 3  通用型知识库导航菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/general-knowledge-base-nav.png" alt="图 3  通用型知识库导航菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  通用型知识库导航菜单</div>
 
 展开 **设置** 可进入 **基础设置**、**文档处理策略** 与 **定时同步**。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/knowledge-base-settings-menu.png" alt="图 4  知识库设置菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/knowledge-base-settings-menu.png" alt="图 4  知识库设置菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  知识库设置菜单</div>
 
@@ -265,7 +265,7 @@ title: 概述
 
 **文档分段**：按语义或规则将长文本切分为可检索单元，支持分段入库、不分段入库与引用第三方分段工具。分段入库包含智能分段、高级分段与 **QA 问答对** 分段；删除 **文档分段** 节点即可实现不分段入库。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/workflow-document-segmentation.png" alt="图 34  文档分段" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/workflow-document-segmentation.png" alt="图 34  文档分段" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 34  文档分段</div>
 

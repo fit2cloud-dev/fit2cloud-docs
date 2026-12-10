@@ -150,7 +150,7 @@ title: 发布渠道
 
 对接后，可直接通过微信公众号实现问答对话。
 
-<img style={{display:"block",margin:"16px auto",width:"360px",maxWidth:"100%"}} src="/img/maxkb/app/public_account_dialog.png" alt="图 17  公众号问答对话效果" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/public_account_dialog.png" alt="图 17  公众号问答对话效果" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  公众号问答对话效果</div>
 
@@ -203,7 +203,7 @@ title: 发布渠道
 
 根据以上步骤完成配置后，即可在公众号中发送消息进行对话。
 
-<img style={{display:"block",margin:"16px auto",width:"360px",maxWidth:"100%"}} src="/img/maxkb/app/public_account_dialog.png" alt="图 25  公众号消息对话演示" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/public_account_dialog.png" alt="图 25  公众号消息对话演示" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 25  公众号消息对话演示</div>
 

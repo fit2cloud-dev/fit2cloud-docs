@@ -28,7 +28,7 @@ title: 对接讯飞星火
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  讯飞星辰 MaaS 平台模型服务列表</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/xunfei_maas.png" alt="图 3  MaxKB 添加讯飞模型对话框" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/xunfei_maas.png" alt="图 3  MaxKB 添加讯飞模型对话框" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  MaxKB 添加讯飞模型对话框</div>
 

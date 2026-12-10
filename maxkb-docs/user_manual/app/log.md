@@ -35,3 +35,7 @@ title: 对话日志
 
 
 在对话日志页面点击【**导出**】，可将筛选后的对话日志导出，便于离线查看详细的对话情况。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_35_log_export.png" alt="图 4  日志导出" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  日志导出</div>

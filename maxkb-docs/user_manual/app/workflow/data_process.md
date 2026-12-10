@@ -19,7 +19,7 @@ title: 数据处理组件
 - **变量**：待赋值的目标变量，支持会话变量。
 - **赋值**：给变量赋值的相关内容，可选择自定义或引用变量，并指定值类型（string、num、json、bool）。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_239_var_set.png" alt="图 1  变量赋值" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_239_var_set.png" alt="图 1  变量赋值" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  变量赋值</div>
 
@@ -40,7 +40,7 @@ title: 数据处理组件
 
 * **显示名称\{变量\}**：聚合后的参数名称，随聚合变量更新。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_240_var_aggregate.png" alt="图 2  变量聚合" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_240_var_aggregate.png" alt="图 2  变量聚合" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  变量聚合</div>
 
@@ -66,7 +66,7 @@ title: 数据处理组件
 * **结果\{result\}**：输出所有拆分变量的内容。
 * **显示名称\{拆分变量\}**：单个拆分变量的内容，随拆分变量更新。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_242_var_split.png" alt="图 4  变量拆分" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_242_var_split.png" alt="图 4  变量拆分" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  变量拆分</div>
 
@@ -86,7 +86,7 @@ title: 数据处理组件
 * **结果\{result\}**：输出所有提取参数的内容。
 * **提取参数\{参数名\}**：单个提取参数的内容，随提取参数更新。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_243_param_extract.png" alt="图 5  参数提取" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_243_param_extract.png" alt="图 5  参数提取" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  参数提取</div>
 

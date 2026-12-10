@@ -82,7 +82,7 @@ title: 简易智能体
 
 开场白支持 Markdown，可插入粗体、链接、换行；`[-]` 开头的行会渲染为可点击的快捷问题。填写后右侧预览区实时呈现最终效果。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_106_opening_effect.png" alt="图 7  开场白效果" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_106_opening_effect.png" alt="图 7  开场白效果" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  开场白效果</div>
 
@@ -90,7 +90,7 @@ title: 简易智能体
 
 使用 HTML 编写开场白后的效果可参考下图：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_109_opening_html.png" alt="图 8  HTML 开场白效果参考" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_109_opening_html.png" alt="图 8  HTML 开场白效果参考" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  HTML 开场白效果参考</div>
 

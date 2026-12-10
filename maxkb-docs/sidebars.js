@@ -366,12 +366,6 @@ const sidebars = {
               "key": "doc:功能手册/知识库/创建知识库"
             },
             {
-              "type": "doc",
-              "id": "user_manual/dataset/knowledge_base_operation",
-              "label": "知识库操作",
-              "key": "doc:功能手册/知识库/知识库操作"
-            },
-            {
               "type": "category",
               "label": "资料库",
               "collapsed": true,
@@ -454,6 +448,12 @@ const sidebars = {
               "id": "user_manual/dataset/setting",
               "label": "设置",
               "key": "doc:功能手册/知识库/设置"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/dataset/knowledge_base_operation",
+              "label": "知识库操作",
+              "key": "doc:功能手册/知识库/知识库操作"
             }
           ]
         },
@@ -528,12 +528,6 @@ const sidebars = {
             },
             {
               "type": "doc",
-              "id": "user_manual/app/app-operation",
-              "label": "智能体操作",
-              "key": "doc:功能手册/智能体/智能体操作"
-            },
-            {
-              "type": "doc",
               "id": "user_manual/X-Pack/app_integrate",
               "label": "发布渠道",
               "key": "doc:功能手册/智能体/发布渠道"
@@ -549,6 +543,12 @@ const sidebars = {
               "id": "user_manual/app/log",
               "label": "对话日志",
               "key": "doc:功能手册/智能体/对话日志"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/app/app-operation",
+              "label": "智能体操作",
+              "key": "doc:功能手册/智能体/智能体操作"
             }
           ],
           "key": "cat:功能手册/智能体"

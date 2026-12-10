@@ -18,7 +18,7 @@ title: 业务逻辑组件
 
 - **分支名称\{branch_name\}**：每个判断分支的名称。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_230_condition.png" alt="图 1  判断器" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_230_condition.png" alt="图 1  判断器" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  判断器</div>
 
@@ -39,7 +39,7 @@ title: 业务逻辑组件
 
 表单全部内容将作为固定的输出，对于各个表单项也都进行参数化输出。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_231_form.png" alt="图 2  表单收集" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_231_form.png" alt="图 2  表单收集" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  表单收集</div>
 
@@ -74,20 +74,20 @@ title: 业务逻辑组件
 
 * **回复内容\{answer\}**： 指定回复输出的内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_233_direct_reply.png" alt="图 4  指定回复" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_233_direct_reply.png" alt="图 4  指定回复" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  指定回复</div>
 
 
 回复类型选择【**HTML**】时，可在回复内容中使用 &lt;html_rander&gt; 标签包裹 HTML 片段或变量，由前端渲染为富文本内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_234_direct_reply_html.png" alt="图 5  HTML 类型回复" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_234_direct_reply_html.png" alt="图 5  HTML 类型回复" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  HTML 类型回复</div>
 
 各回复类型的差异如下，其中【**工具**】类型要求回复内容为 JSON 对象或数组，元素字段为 id、name、arguments、content。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_235_reply_type.png" alt="图 6  回复类型" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_235_reply_type.png" alt="图 6  回复类型" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  回复类型</div>
 
@@ -123,7 +123,7 @@ title: 业务逻辑组件
     
         例如：数组 array=[23,26,37,88,90]，array[0]的 index 是 0，item 为 23； array[4]的 index 是 4，item 为 90。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_236_loop_start.png" alt="图 7  循环开始" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_236_loop_start.png" alt="图 7  循环开始" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  循环开始</div>
 
@@ -134,7 +134,7 @@ title: 业务逻辑组件
 
 **注意**：Continue 不能作为结束节点。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_237_continue.png" alt="图 8  Continue" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_237_continue.png" alt="图 8  Continue" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  Continue</div>
 
@@ -143,7 +143,7 @@ title: 业务逻辑组件
 
 **添加条件**：添加终止当前循环的条件，当满足条件时，终止当前循环，跳出循环体，继续工作流。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_238_break.png" alt="图 9  Break" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_238_break.png" alt="图 9  Break" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  Break</div>
 

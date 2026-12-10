@@ -28,7 +28,7 @@ title: 高级智能体
 - 每个节点可以根据节点的用途进行重命名，双击节点名称即可重命名，但同一个工作流编排中节点名称不能重复。<br /> 
 - 连线的后置节点可以引用前置节点的输出参数，如果节点名称变更，需要重新复制变量，参数引用方式是`\{\{节点名称.变量名称\}\}`。
 
-进入编排页面后，画布默认展示【**基本信息**】与【**开始**】两个基础节点，右上角提供【**AI 生成**】【**模板中心**】【**调试**】【**发布**】等操作入口。
+进入编排页面后，画布默认展示【**基本信息**】与【**开始**】两个基础节点，顶部工具栏提供 AI 生成智能体、模板中心、默认模型设置、调试、发布等入口。其中 AI 生成智能体可根据需求描述自动搭建工作流，模板中心提供可复用的智能体模板，默认模型设置可为画布中的节点指定统一的默认模型，下面展开说明。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_257_canvas_default.png" alt="图 4  默认画布" />
 
@@ -49,7 +49,7 @@ title: 高级智能体
 
 **节点说明**：用于配置智能体的基础信息，有且唯一，不能删除和复制。名称、描述、开场白为该节点的基础配置项，其余配置项以开关或新增按钮的形式逐项展开。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_202_basic_info.png" alt="图 5  基本信息节点" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_202_basic_info.png" alt="图 5  基本信息节点" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  基本信息节点</div>
 
@@ -111,7 +111,7 @@ title: 高级智能体
     - **运算符全集**：等于/不等于/包含/不包含/为真/不为真/大于/大于等于/小于/小于等于。
     - **匹配值联动**：若源参数是单选 / 树形单选 / 多选，匹配值直接下拉展示该参数配置好的选项标签、选项值；若源参数是文本类，支持手动输入匹配内容，也支持变量引用语法 \{\{参数名\}\}。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_207_param_edit_visible.png" alt="图 10  编辑参数-显隐设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_207_param_edit_visible.png" alt="图 10  编辑参数-显隐设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  编辑参数-显隐设置</div>
 
@@ -164,7 +164,7 @@ title: 高级智能体
 - **视频\{video\}**：客户端上传的视频文件。
 - **其它文件\{other\}**：客户端上传的其他文件。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_209_start_node.png" alt="图 12  开始节点" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_209_start_node.png" alt="图 12  开始节点" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  开始节点</div>
 
@@ -187,9 +187,70 @@ title: 高级智能体
 - [数据处理组件](./workflow/data_process.md)：变量拆分与聚合、参数提取。
 - [其他组件](./workflow/other.md)：MCP 调用、文档内容提取、自定义工具、工具、智能体。
 
-## 4 其它说明
+## 4 智能生成与辅助功能
 
-#### 4.1 执行条件
+画布顶部工具栏提供 AI 生成、模板中心与默认模型设置三个辅助入口，用于在编排过程中快速搭建工作流、复用现成模板以及统一配置节点模型。
+
+#### 4.1 AI 生成智能体
+
+**功能说明**：无需逐节点手动拖拽，只需用自然语言描述业务目标，AI 即可自动规划工作流结构、选择并配置所需节点，生成一条可直接运行的工作流，适合快速验证想法或搭建常规业务场景。
+
+在编排页面顶部单击【**AI 生成**】，右侧打开 AI 生成面板，在输入框中描述需求，例如“做一个需要时可以转人工服务的客服智能体”。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_261_ai_gen_entry.png" alt="图 14  AI 生成入口" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  AI 生成入口</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_262_ai_gen_demand.png" alt="图 15  描述生成需求" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  描述生成需求</div>
+
+AI 根据需求梳理实现方案并给出核心链路，例如将客服场景拆分为转人工与业务咨询两条主线，分别说明所需的节点与判断逻辑。确认方案无误后开始搭建，AI 会逐步添加基本信息、开始、意图分类、知识库检索、条件分支等节点并自动连线，同时在面板中记录每一步的配置动作。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_263_ai_gen_plan.png" alt="图 16  生成实现方案" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  生成实现方案</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_264_ai_gen_start.png" alt="图 17  开始搭建工作流" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  开始搭建工作流</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_265_ai_gen_build.jpg" alt="图 18  自动添加节点" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18  自动添加节点</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_266_ai_gen_build2.jpg" alt="图 19  工作流搭建过程" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19  工作流搭建过程</div>
+
+搭建完成后 AI 会对工作流进行校验，通过后即可进入调试环节；若方案中有需要补充的细节，可继续在对话中说明，AI 会据此调整节点配置。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_267_ai_gen_done.jpg" alt="图 20  搭建完成并校验" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 20  搭建完成并校验</div>
+
+#### 4.2 模板中心
+
+**功能说明**：模板中心沉淀了官方与社区贡献的智能体模板，覆盖知识库问答、表单收集、合同审核、数据分析等常见场景，可直接套用模板并按实际情况调整，避免从零编排。
+
+单击工具栏中的【**模板中心**】打开模板列表，可按名称搜索，选择所需模板后即可基于该模板创建智能体，再进入编排页面配置模型、知识库等参数。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_268_template_center.png" alt="图 21  模板中心" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 21  模板中心</div>
+
+#### 4.3 默认模型设置
+
+**功能说明**：默认模型设置用于为当前工作流中的各类节点统一指定模型，避免逐个节点重复选择。
+
+单击工具栏中的默认模型设置入口，右侧打开设置抽屉，可分别设置 AI 模型、语音合成、语音识别、向量模型、图片生成、文生视频、图生视频与重排模型。设置完成后选择【应用到所有节点】，即可将配置批量下发到工作流中对应的节点，也可只修改单个节点使用的模型。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_269_default_model.png" alt="图 22  默认模型设置" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 22  默认模型设置</div>
+## 5 其它说明
+
+#### 5.1 执行条件
 
 
 MaxKB 工作流中支持多出多进，在这个情况下，汇集节点可以根据与前置节点的逻辑关系，选择执行条件。
@@ -197,7 +258,7 @@ MaxKB 工作流中支持多出多进，在这个情况下，汇集节点可以�
 - **所有**：需要等所有前置连线节点全部执行完成后，才可执行当前节点。
 - **任一**：任一前置连线节点执行完成后，即可执行当前节点。
 
-#### 4.2 禁用/启用
+#### 5.2 禁用/启用
 
 
 智能体编排画布支持节点禁用/启用功能。用户可以在不删除节点的前提下，临时禁用特定节点以调试流程或屏蔽部分逻辑，从而大幅提升工作流调试效率与编排灵活性。
@@ -205,59 +266,59 @@ MaxKB 工作流中支持多出多进，在这个情况下，汇集节点可以�
 - 点击节点右上角的【**更多**】菜单，选择【**启用状态**】开关即可禁用或启用该节点。
 - 被禁用的节点及后置节点将不会被执行，恢复启用后则正常执行。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_249_node_enable.png" alt="图 14  节点启用状态" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_249_node_enable.png" alt="图 23  节点启用状态" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  节点启用状态</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 23  节点启用状态</div>
 
-#### 4.3 调试
+#### 5.3 调试
 
 
 完成所有的编排设计后，可点击右上角【**调试**】按钮，先校验流程是否合规，校验通过后可在当前页面右侧的调试窗口进行对话测试。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_250_debug.png" alt="图 15  调试预览" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_250_debug.png" alt="图 24  调试预览" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  调试预览</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 24  调试预览</div>
 
 
 在调试对话框中进行提问，AI 回答完成后，回答下方会显示【**执行详情**】以及本次对话的 Tokens 消耗与耗时。点击【**执行详情**】后，页面右侧会展开执行详情面板，可查看每个流程节点的执行状态与耗时，点击节点可进一步查看该节点的输入输出等执行信息。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_251_exec_detail.png" alt="图 16  执行详情" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_251_exec_detail.png" alt="图 25  执行详情" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  执行详情</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 25  执行详情</div>
 
-#### 4.4 发布历史
+#### 5.4 发布历史
 
 
 智能体高级编排中，支持查看发布历史版本的工作流、时间和用户。点击右上角【**发布**】右侧的【**更多**】菜单，菜单中包含【**去对话**】【**发布历史**】【**自动保存**】三项。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_252_publish_menu.png" alt="图 17  更多菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_252_publish_menu.png" alt="图 26  更多菜单" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  更多菜单</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 26  更多菜单</div>
 
 选择【**发布历史**】后，页面右侧展开发布历史面板，按发布时间倒序列出各历史版本及其发布用户与发布时间，最新版本会带有【**最近发布**】标识。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_253_history_actions.png" alt="图 18  发布历史" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_253_history_actions.png" alt="图 27  发布历史" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18  发布历史</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 27  发布历史</div>
 
 点击某一历史版本右侧的【**更多**】菜单，可对该版本进行【**编辑**】【**恢复此版本**】【**更新说明**】。其中【**编辑**】用于修改版本名称，默认发布名称为发布的时间；【**恢复此版本**】会将当前画布恢复为该历史版本的工作流；【**更新说明**】可补充该版本的说明信息。
 
-#### 4.5 自动保存
+#### 5.5 自动保存
 
 
 高级编排流程默认手动保存，也可在【**更多**】菜单中开启自动保存，开启自动保存后将每隔 1 分钟保存到本地，并在发布成功后将配置同步到后台数据库。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_254_auto_save.png" alt="图 19  自动保存" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_254_auto_save.png" alt="图 28  自动保存" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19  自动保存</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 28  自动保存</div>
 
-#### 4.6 发布
+#### 5.6 发布
 
 
 点击右上角【**发布**】后会先校验当前工作流是否符合规则，如果合规将成功发布，否则发布失败。发布时可填写标题与更新详情。发布成功后，所有节点配置修改才在问答页面中生效。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_259_publish.png" alt="图 20  发布" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_259_publish.png" alt="图 29  发布" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 20  发布</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 29  发布</div>
 
 可以点击【**去对话**】进行 AI 问答，也可以查看发布历史并进行版本恢复。

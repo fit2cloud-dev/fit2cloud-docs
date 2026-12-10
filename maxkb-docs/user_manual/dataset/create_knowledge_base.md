@@ -252,7 +252,7 @@ QA 问答对上传成功后同样点击开始导入。
 
 **文档分段**：按语义或规则将长文本切分为可检索单元，支持分段入库、不分段入库与引用第三方分段工具。分段入库包含智能分段、高级分段与 **QA 问答对** 分段；删除 **文档分段** 节点即可实现不分段入库。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/workflow-document-segmentation.png" alt="图 30  文档分段" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/workflow-document-segmentation.png" alt="图 30  文档分段" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 30  文档分段</div>
 

@@ -25,7 +25,7 @@ title: 其他组件
 
 - **结果 \{result\}**：MCP 工具执行返回结果。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_244_mcp_call.png" alt="图 1  MCP 调用" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_244_mcp_call.png" alt="图 1  MCP 调用" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  MCP 调用</div>
 
@@ -54,7 +54,7 @@ title: 其他组件
 - **文档内容 \{content\}**：对用户上传文件进行的总结输出。
 - **文档列表 \{document_list\}**：提取后的文档列表。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_245_doc_extract.png" alt="图 2  文档内容提取" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_245_doc_extract.png" alt="图 2  文档内容提取" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  文档内容提取</div>
 
@@ -73,7 +73,7 @@ title: 其他组件
 
 - **结果 \{result\}**：工具执行返回结果。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"700px",width:"auto"}} src="/img/maxkb/app/v3_246_custom_tool.png" alt="图 3  自定义工具" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/v3_246_custom_tool.png" alt="图 3  自定义工具" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  自定义工具</div>
 

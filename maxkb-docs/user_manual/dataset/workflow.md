@@ -48,7 +48,7 @@ title: 工作流
 
 文档解析将原始数据转换为纯文本或结构化文本，支持 TXT、Markdown、DOCX、XLSX、CSV、PDF、ZIP 等主流格式，也可通过工具接入 OCR、MinerU 等专业解析工具。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"400px",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/document-extraction-node.png" alt="图 7  文档解析节点配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/document-extraction-node.png" alt="图 7  文档解析节点配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  文档解析节点配置</div>
 
@@ -56,7 +56,7 @@ title: 工作流
 
 文档分段按语义或规则将长文本切分为可检索单元，支持智能分段、高级分段与 **QA 问答对** 分段；删除 **文档分段** 节点即可实现不分段入库。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"400px",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/document-segmentation-node.png" alt="图 8  文档分段节点配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/document-segmentation-node.png" alt="图 8  文档分段节点配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  文档分段节点配置</div>
 
@@ -64,7 +64,7 @@ title: 工作流
 
 知识库写入为工作流终结节点，完成数据持久化与向量化。经过文档解析、文档分段等节点后，内容将自动写入知识库并执行向量化操作。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"400px",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/knowledge-base-write-node.png" alt="图 9  知识库写入节点配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/knowledge-base-write-node.png" alt="图 9  知识库写入节点配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  知识库写入节点配置</div>
 
