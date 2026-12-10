@@ -4,9 +4,14 @@ title: 概述
 
 MaxKB **知识库** 是企业私有的专业知识库，用于统一管理企业内部各类数据与文档，为智能问答提供可靠的知识来源。它将分散的文档、表格、网页、图片等资料汇聚成可被检索的知识集合，使智能体能够基于企业自己的资料回答问题，而不是依赖通用知识。知识库支持 **通用型**、**Web 站点**、**飞书** 与 **工作流** 四种类型，可按需选择不同的数据来源与建设方式。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/knowledge_base_page_overview.png" alt="图 1  知识库列表页面" />
+- 共享知识库：系统管理员在 **共享资源** 中创建共享后，可以授权给指定工作空间。
+- 全部知识库：用户可以创建知识库，其他用户 **资源授权** 后可以查看、使用和维护。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  知识库列表页面</div>
+知识库通过文件夹进行管理，根目录下可建立最多三级的子文件夹。每一级文件夹内均可创建相应的知识库。文件夹支持资源授权，普通用户仅可查看被授权的文件夹，授权文件夹时支持授权文件夹下已有的子资源。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/knowledge_base_list.png" alt="图 1  知识库列表" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  知识库列表</div>
 
 进入知识库后，左侧导航集中展示了各项管理功能。
 
