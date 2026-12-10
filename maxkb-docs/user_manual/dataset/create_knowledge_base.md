@@ -37,7 +37,9 @@ title: 创建知识库
 - 文本文件：TXT、Markdown 、PDF、DOCX、HTML、XLS、XLSX、CSV、ZIP；
 - 表格：XLS、XLSX、CSV、ZIP；
 - QA 问答对：XLS、XLSX、CSV、ZIP；  
-**注意** ：
+
+
+**特别提醒** ：
 - 默认每次最多上传 50 个文件，每个文件不超过 100 MB，可配置，上传文件数量最多为 1000，单个文档最大 1000 MB；
 - 支持选择文件夹，上传文件夹下符合要求的文件。
 - ZIP 文件包括两种形式：
@@ -139,7 +141,7 @@ QA 问答对上传成功后同样点击开始导入。
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  MaxKB 站点数据抽取预览</div>
 
-抓取完成后，站点页面按配置的规则生成文档并显示在 **文档** 列表中，可查看 **文件状态**、**启用状态**、**字符数**、**分段** 与 **标签**。来源站点内容变化后，可在该页面执行同步以保持知识库与站点一致（参见 1.1 同步 Web 知识库）。
+抓取完成后，站点页面按配置的规则生成文档并显示在 **文档** 列表中，可查看 **文件状态**、**启用状态**、**字符数**、**分段** 与 **标签**。来源站点内容变化后，可在该页面执行同步以保持知识库与站点一致（参见 [同步 Web 知识库](knowledge_base_operation.md#11-同步-web-知识库)）。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/web-site-knowledge-base-document-list.png" alt="图 16  Web 站点知识库文档列表" />
 
