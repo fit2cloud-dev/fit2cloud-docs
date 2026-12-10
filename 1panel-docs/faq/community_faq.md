@@ -209,7 +209,10 @@ sudo systemctl restart rsyslog
 
 **处理方式**：
 
-需使用官方渠道下载的离线安装包重新部署。离线安装包请在 1Panel 社区下载页（https://community.fit2cloud.com/#/products/1panel/downloads）下载，重新部署后再同步本地应用。
+离线或内网环境下应用商店为空，通常是面板无法连接公网应用仓库导致的，分两种情况处理。
+
+- **本地应用**：1Panel 支持从本地目录读取应用模板。将应用配置文件按规范放到 1Panel 安装目录下的 `resource/apps/local`（默认路径 `/opt/1panel/resource/apps/local`），再到应用商店中刷新本地应用，即可安装这些应用。
+- **自定义应用仓库（专业版功能）**<span class="token entity" title="​">&#8203;</span>：专业版（X-Pack）支持自定义应用仓库和自定义镜像仓库，可接入私有仓库或自建镜像源，在无法访问公网的场景下完成应用的安装与管理，适合需要统一维护大量应用的场景。自建应用商店的具体操作可参考视频 [使用 1Panel 自建应用商店](https://www.bilibili.com/video/BV1UEvAz8Ezn/)。
 
 ## 4 网站与数据库管理
 
