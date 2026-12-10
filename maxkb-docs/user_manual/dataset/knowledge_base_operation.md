@@ -136,3 +136,35 @@ MaxKB 知识库支持同步、重新向量化、生成问题、设置、分词�
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/delete-knowledge-base.png" alt="图 14  删除知识库确认" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  删除知识库确认</div>
+
+### 1.13 其他操作
+
+**模板中心**：在工作流知识库中可直接从 **模板中心** 选择所需的知识库工作流，仅需在编排界面配置模型、知识库等基础参数，即可快速完成知识库的工作流部署，实现典型业务场景的智能化落地。为丰富模板资源，MaxKB 邀请社区用户参照官方模板开发规范开发智能体或知识库工作流模板，提交至 [GitHub 官方仓库](https://github.com/1Panel-dev/MaxKB-toolstore)，审核通过后上架至模板中心供全体用户使用。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/template-center.png" alt="图 15  模版中心" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  模版中心</div>
+
+**导入/导出工作流**：工作流知识库支持导出与导入，导出的文件后缀为 `.kbwf`，导入时选择相应后缀的文件即可。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/export-workflow.png" alt="图 16  导出工作流" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  导出工作流</div>
+
+**执行记录**：每次导入文档的操作会记录在工作流的 **执行记录** 中，可按发起人或状态搜索指定记录，实现对所有导入操作的全链路追溯。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/execution-record.png" alt="图 17  执行记录" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  执行记录</div>
+
+**发布历史**：支持查看发布历史版本的工作流、时间与用户等信息。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/publish-history.png" alt="图 18  发布历史" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18  发布历史</div>
+
+**自动保存**：默认手动保存，也可开启自动保存。开启后每隔 1 分钟保存到本地，并在发布成功后将配置同步到后台数据库。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/auto-save.png" alt="图 19  自动保存" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19  自动保存</div>

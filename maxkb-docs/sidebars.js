@@ -494,44 +494,32 @@ const sidebars = {
                     {
                       "type": "doc",
                       "id": "user_manual/app/workflow/ai_ability",
-                      "label": "AI 能力",
-                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/AI 能力"
+                      "label": "AI 能力组件",
+                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/AI 能力组件"
                     },
                     {
                       "type": "doc",
                       "id": "user_manual/app/workflow/knowledge",
-                      "label": "知识库",
-                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/知识库"
+                      "label": "知识库组件",
+                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/知识库组件"
                     },
                     {
                       "type": "doc",
                       "id": "user_manual/app/workflow/business_logic",
-                      "label": "业务逻辑",
-                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/业务逻辑"
+                      "label": "业务逻辑组件",
+                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/业务逻辑组件"
                     },
                     {
                       "type": "doc",
                       "id": "user_manual/app/workflow/data_process",
-                      "label": "数据处理",
-                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/数据处理"
+                      "label": "数据处理组件",
+                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/数据处理组件"
                     },
                     {
                       "type": "doc",
                       "id": "user_manual/app/workflow/other",
-                      "label": "其他",
-                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/其他"
-                    },
-                    {
-                      "type": "doc",
-                      "id": "user_manual/app/workflow/tool",
-                      "label": "工具",
-                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/工具"
-                    },
-                    {
-                      "type": "doc",
-                      "id": "user_manual/app/workflow/agent",
-                      "label": "智能体",
-                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/智能体"
+                      "label": "其他组件",
+                      "key": "doc:功能手册/智能体/智能体创建/高级智能体/其他组件"
                     }
                   ]
                 }
