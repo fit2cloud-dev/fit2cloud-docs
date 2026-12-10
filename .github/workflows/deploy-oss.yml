@@ -40,7 +40,8 @@ permissions:
 
 concurrency:
   group: deploy-oss
-  cancel-in-progress: true
+  # 关闭并发取消：避免新 run 触发时把正在构建中的旧 run 中断
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
@@ -64,7 +65,8 @@ jobs:
       - name: Build site
         run: npm run build
         env:
-          NODE_OPTIONS: --max-old-space-size=6144
+          # 降低单进程堆上限，避免多 worker 并行 SSG 时超出 runner 内存被 OOM 杀死
+          NODE_OPTIONS: --max-old-space-size=4096
 
       - name: Download ossutil
         run: |
