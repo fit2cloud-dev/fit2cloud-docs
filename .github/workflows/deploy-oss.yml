@@ -65,8 +65,8 @@ jobs:
       - name: Build site
         run: npm run build
         env:
-          # 降低单进程堆上限，避免多 worker 并行 SSG 时超出 runner 内存被 OOM 杀死
-          NODE_OPTIONS: --max-old-space-size=4096
+          # 恢复 6144：降到 4096 后 SSG 明显变慢；6144 是历史成功构建使用的值
+          NODE_OPTIONS: --max-old-space-size=6144
 
       - name: Download ossutil
         run: |
