@@ -1,97 +1,93 @@
 ---
 title: 登录认证
+toc_min_heading_level: 2
+toc_max_heading_level: 4
 ---
 
-## 登录设置
+> 版本要求：系统用户认证为专业版、企业版功能（X-Pack）；第三方用户默认分配角色时，工作空间选择仅企业版提供。
+
+## 1 登录设置
 
 
-MaxKB 支持对默认登录方式和账号登录验证码进行设置。
+MaxKB 支持设置登录方式、默认登录方式与账号登录的安全策略：登录方式可按企业的身份认证策略选择启用；默认登录方式用于预先指定系统默认的登录途径，例如账号密码登录或第三方登录；账号登录可设置在连续失败达到阈值后显示验证码并锁定账号，用于防范暴力破解。第三方登录的用户可指定默认工作空间与角色，便于统一管理。
 
-登录方式：管理员可根据企业自身的身份认证策略和安全管理要求，自由选择并启用最适合的登录方式。
-
-默认登录方式：管理员可以根据企业统一的登录策略，预先设置系统默认的登录途径，例如账号密码登录或第三方登录。
-
-账号登录验证码设置：当用户连续登录失败次数达到预设阈值时，系统会自动触发验证码校验机制，同时登录失败锁定账号功能，有效防范暴力破解等安全风险。
-
-第三方用户默认角色分配：为第三方登录的用户默认分配的默认工作空间及角色，方便对第三方用户进行统一管理。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/login_setting.png" alt="图 1  系统登录设置页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/login_setting.png" alt="图 1  系统登录设置页面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  系统登录设置页面</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/login_setting1.png" alt="图 2  第三方用户默认角色设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/login_setting1.png" alt="图 2  第三方用户默认角色设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  第三方用户默认角色设置</div>
 
-## 登录认证
+## 2 登录认证
 
-支持 LDAP、CAS、OIDC、OAUTH2 SAML2 单点认证协议，以及企业微信、钉钉、飞书移动端扫码登录和免密，满足企业对于强身份验证和访问控制的需求。
+支持 LDAP、CAS、OIDC、OAUTH2、SAML2 单点认证协议，以及企业微信、钉钉、飞书移动端扫码登录和免密，满足企业对于强身份验证和访问控制的需求。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/login_auth_view.png" alt="图 3  登录认证方式总览" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/login_auth_view.png" alt="图 3  登录认证方式总览" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  登录认证方式总览</div>
 
-### 1 LDAP
+### 2.1 LDAP
 
 
 配置 LDAP 的过程可参考下图，注意勾选下方"启用 LDAP 认证"后开启此功能。     
-提示：配置完成可点击上方【测试连接】即时测试配置信息是否正确，网络是否连通。
+提示：配置完成可单击上方【测试连接】即时测试配置信息是否正确，网络是否连通。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/LDAP.png" alt="图 4  LDAP 单点认证配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/LDAP.png" alt="图 4  LDAP 单点认证配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  LDAP 单点认证配置</div>
 
-### 2 CAS
+### 2.2 CAS
 
 
 配置 CAS 的过程可参考下图，注意勾选下方"启用 CAS 认证"后开启此功能。    
 **说明：** CAS 回调地址即 MaxKB 访问地址加上 /api/cas ，例如：`http://40.100.86.240:8080/admin/api/cas`。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/CAS.png" alt="图 5  CAS 单点认证配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/CAS.png" alt="图 5  CAS 单点认证配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  CAS 单点认证配置</div>
 
-### 3 OIDC
+### 2.3 OIDC
 
 
 配置 OIDC 的过程可参考下图，注意勾选下方"启用 OIDC 认证"后开启此功能。   
 **说明：** OIDC 回调地址即 MaxKB 访问地址加上 /api/oidc ，例如：`http://40.100.86.240:8080/admin/api/oidc`。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/OIDC.png" alt="图 6  OIDC 单点认证配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/OIDC.png" alt="图 6  OIDC 单点认证配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  OIDC 单点认证配置</div>
 
-### 4 OAUTH2
+### 2.4 OAuth2
 
 
-配置 OAUTH2 的过程可参考下图（授权端以 github 为例），注意勾选下方"启用 OAHTU2 认证"后开启此功能。   
-**说明：** OAUTH2 回调地址即 MaxKB 访问地址加上 /api/oauth2 ，例如：`http://40.100.86.240:8080/admin/api/oauth2`。
+配置 OAuth2 的过程可参考下图（授权端以 github 为例），注意勾选下方"启用 OAuth2 认证"后开启此功能。   
+**说明：** OAuth2 回调地址即 MaxKB 访问地址加上 /api/oauth2 ，例如：`http://40.100.86.240:8080/admin/api/oauth2`。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/oauth2.png" alt="图 7  OAuth2 单点认证配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/oauth2.png" alt="图 7  OAuth2 单点认证配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  OAuth2 单点认证配置</div>
 
-### 5 SAML2
+### 2.5 SAML2
 
 
 配置 SAML2 的过程可参考下图（授权端以 github 为例），注意勾选下方"启用 SAML2 认证"后开启此功能。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/saml2.png" alt="图 8  SAML2 单点认证配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/saml2.png" alt="图 8  SAML2 单点认证配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  SAML2 单点认证配置</div>
 
-### 6 扫码登录
+### 2.6 扫码登录
 
 
 支持企业微信、钉钉、飞书接入，支持扫码登录、免密登录。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/scan_code%20_login.png" alt="图 9  启用扫码登录" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/scan_code _login.png" alt="图 9  启用扫码登录" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  启用扫码登录</div>
 
-#### 6.1 企业微信对接
+#### 2.6.1 企业微信对接
 
-##### 6.1.1 企业微信对接设置
+##### 2.6.1.1 企业微信对接设置
 
 
 MaxKB 对接企业微信，需要填写以下信息：
@@ -102,7 +98,7 @@ MaxKB 对接企业微信，需要填写以下信息：
 - 回调地址：即 MaxKB 访问的 URL。
 
 
-MaxKB 配置企业微信扫码登录时，需要企业微信管理员登录 [企业微信管理管理](https://work.weixin.qq.com/wework_admin/frame) 并创建企业自建应用，完成配置后发布应用。
+MaxKB 配置企业微信扫码登录时，需要企业微信管理员登录 [企业微信管理后台](https://work.weixin.qq.com/wework_admin/frame) 并创建企业自建应用，完成配置后发布应用。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/qiwei_create_app1.png" alt="图 10  创建企业自建应用" />
 
@@ -113,7 +109,7 @@ MaxKB 配置企业微信扫码登录时，需要企业微信管理员登录 [企
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  应用创建后的AgentID与Secret</div>
 
 
-第一步：创建应用。在【应用管理-应用-自建】中点击【创建应用】，输入应用名称等信息，应用创建完成后即可查看应用 Agent ID和 Secret。
+第一步：创建应用。在【应用管理-应用-自建】中单击【创建应用】，输入应用名称等信息，应用创建完成后即可查看应用 Agent ID和 Secret。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/qiwei_create_app.png" alt="图 12  自建应用创建入口" />
 
@@ -124,7 +120,7 @@ MaxKB 配置企业微信扫码登录时，需要企业微信管理员登录 [企
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  企微应用信息</div>
 
 
-第二步：设置可信域名。在【开发者接口】中点击【设置可信域名】，添加可信域名，并进行校验。可参考[**可信域名配置**](https://kb.fit2cloud.com/?p=915e0151-5581-406f-ac2e-22afb9b3b4bf)。
+第二步：设置可信域名。在【开发者接口】中单击【设置可信域名】，添加可信域名，并进行校验。可参考[**可信域名配置**](https://kb.fit2cloud.com/?p=915e0151-5581-406f-ac2e-22afb9b3b4bf)。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/qiwei_yuming.png" alt="图 14  设置可信域名" />
 
@@ -138,23 +134,23 @@ MaxKB 配置企业微信扫码登录时，需要企业微信管理员登录 [企
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  设置回调域</div>
 
 
-第三步：配置企业可信IP。在【企业可信IP】中配置可信ip。
+第四步：配置企业可信IP。在【企业可信IP】中配置可信 IP。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/qiwei_ip.png" alt="图 16  配置可信IP" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  配置可信IP</div>
 
 
-完成企业微信应用的配置和发布后，在 MaxKB 企业微信登录扫码配置页面配置相应信息并通过效验。
+完成企业微信应用的配置和发布后，在 MaxKB 企业微信登录扫码配置页面配置相应信息并通过校验。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/qiwei_setting.png" alt="图 17  MaxKB企业微信扫码配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/qiwei_setting.png" alt="图 17  MaxKB企业微信扫码配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  MaxKB企业微信扫码配置</div>
 
 
-后续即可在 MaxKB 登陆页面点击选择企业微信进行扫码登陆。
+后续即可在 MaxKB 登录页面单击选择企业微信进行扫码登录。
 
-##### 6.1.2 企业微信免登设置
+##### 2.6.1.2 企业微信免登设置
 
 
 应用主页地址的构造可以参考企业微信开发指南[造网页授权链接——构造企业oauth2链接](https://developer.work.weixin.qq.com/document/path/91120#%E6%9E%84%E9%80%A0%E4%BC%81%E4%B8%9Aoauth2%E9%93%BE%E6%8E%A5)。  
@@ -179,9 +175,9 @@ MaxKB 配置企业微信扫码登录时，需要企业微信管理员登录 [企
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19  企业微信工作台免登访问</div>
 
-#### 6.2 钉钉对接
+#### 2.6.2 钉钉对接
 
-##### 6.2.1 钉钉对接设置
+##### 2.6.2.1 钉钉对接设置
 
 
 MaxKB 对接钉钉，需要填写以下信息：
@@ -194,7 +190,7 @@ MaxKB 对接钉钉，需要填写以下信息：
 
 MaxKB 配置钉钉扫码登录时，需要在 [**钉钉开放平台**](https://open-dev.dingtalk.com/) 创建应用并进行配置。
 
-第一步：创建应用。在【应用开发-钉钉应用】中点击【创建应用】，应用创建完后在【凭证与基础信息】可查案 APPKey 和 APPSecret 信息。
+第一步：创建应用。在【应用开发-钉钉应用】中单击【创建应用】，应用创建完后在【凭证与基础信息】可查看 APPKey 和 APPSecret 信息。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/dingding_app_create.png" alt="图 20  钉钉开放平台创建应用" />
 
@@ -228,7 +224,7 @@ MaxKB 配置钉钉扫码登录时，需要在 [**钉钉开放平台**](https://o
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 24  钉钉安全信息</div>
 
 
-第三步：在【版本管理与发布】中，填写应用版本号、版本描述等信息，点击【保存】，发布应用。
+第三步：在【版本管理与发布】中，填写应用版本号、版本描述等信息，单击【保存】，发布应用。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/dingding_app_release.png" alt="图 25  钉钉发布应用版本" />
 
@@ -237,18 +233,18 @@ MaxKB 配置钉钉扫码登录时，需要在 [**钉钉开放平台**](https://o
 
 完成配置后发布，然后在 MaxKB 钉钉扫码登录扫码配置页面进行配置并保存。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/dingding_setting.png" alt="图 26  MaxKB钉钉扫码配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/dingding_setting.png" alt="图 26  MaxKB钉钉扫码配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 26  MaxKB钉钉扫码配置</div>
 
 
-后续即可在 MaxKB 登陆页面点击选择钉钉进行扫码登陆。
+后续即可在 MaxKB 登录页面单击选择钉钉进行扫码登录。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/dingding_deplay.jpg" alt="图 27  钉钉应用展示" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/dingding_deplay.jpg" alt="图 27  钉钉应用展示" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 27  钉钉应用展示</div>
 
-##### 6.2.2 钉钉免登设置
+##### 2.6.2.2 钉钉免登设置
 
 
 添加网页应用能力。在钉钉开放平台的【应用能力】中，添加【网页应用】。
@@ -288,9 +284,9 @@ MaxKB 配置钉钉扫码登录时，需要在 [**钉钉开放平台**](https://o
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 32  钉钉工作台免登访问效果</div>
 
-#### 6.3 飞书对接
+#### 2.6.3 飞书对接
 
-##### 6.3.1 飞书对接设置
+##### 2.6.3.1 飞书对接设置
 
 
 MaxKB 对接飞书，需要填写以下信息：
@@ -304,7 +300,7 @@ MaxKB 对接飞书，需要填写以下信息：
 MaxKB 配置飞书扫码登录时，需要在 [**飞书开放平台**](https://open.feishu.cn/) 创建企业自建应用，完成配置后发布，然后在 MaxKB 飞书扫码登录扫码配置页面进行配置并保存。
 
 
-第一步：创建企业自建应用。点击【创建企业自建应用】，输入应用名称、描述以及上传应用图标后，点击【创建】。
+第一步：创建企业自建应用。单击【创建企业自建应用】，输入应用名称、描述以及上传应用图标后，单击【创建】。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/feishu_create_app.png" alt="图 33  飞书创建应用入口" />
 
@@ -317,7 +313,7 @@ MaxKB 配置飞书扫码登录时，需要在 [**飞书开放平台**](https://o
 
 第二步：权限配置
 
-- 配置重定向 URL。在【开发配置-安全设置】中，输入 MaxKB 飞书扫码配置弹出框中的回调地址，点击【添加】。
+- 配置重定向 URL。在【开发配置-安全设置】中，输入 MaxKB 飞书扫码配置弹出框中的回调地址，单击【添加】。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/feishu_url.png" alt="图 35  飞书配置回调URL" />
 
@@ -331,24 +327,24 @@ MaxKB 配置飞书扫码登录时，需要在 [**飞书开放平台**](https://o
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 36  飞书应用授权</div>
 
 
-第三步：发布应用。在【版本管理与发布】中，输入应用版本号、更新说明等信息，点击【保存】，完成应用发布。
+第三步：发布应用。在【版本管理与发布】中，输入应用版本号、更新说明等信息，单击【保存】，完成应用发布。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/feishu_app_release.png" alt="图 37  飞书发布应用" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 37  飞书发布应用</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/feishu_setting.png" alt="图 38  飞书配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/feishu_setting.png" alt="图 38  飞书配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 38  飞书配置</div>
 
 
-发布应用后，即可在 MaxKB 登陆页面点击选择飞书进行扫码登陆。
+发布应用后，即可在 MaxKB 登录页面单击选择飞书进行扫码登录。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/feishu_deplay.jpg" alt="图 39  飞书展示" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/feishu_deplay.jpg" alt="图 39  飞书展示" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 39  飞书展示</div>
 
-##### 6.3.2 飞书免登设置
+##### 2.6.3.2 飞书免登设置
 
 
 添加【页面应用】能力。

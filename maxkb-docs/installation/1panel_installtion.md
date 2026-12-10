@@ -55,6 +55,6 @@ title: 1Panel 安装
 
 为了安全，admin 第一次登录时将要求修改默认密码，修改密码后，重新登录系统即可使用 MaxKB。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/index/login.jpg" alt="图 5  登录成功" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/index/login_v3.jpg" alt="图 5  登录成功" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  登录成功</div>

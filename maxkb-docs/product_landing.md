@@ -50,6 +50,23 @@ import styles from './product_landing.module.css';
     </span>
     <span className={styles.videoHint}>MaxKB · 02:30</span>
   </Link>
+  {/* V3 新功能快捷入口：Hero 网格第 3 行，横跨整行，位于下方分隔线之上 */}
+  <div className={styles.newFeatureBar}>
+    <span className={styles.newFeatureLabel}>MaxKB V3 新功能推荐：</span>
+    <span className={styles.newFeatureLinks}>
+      <Link className={styles.newFeatureLink} to="/maxkb/user_manual/dataset/doclist">支持多模态知识库</Link>
+      <span className={styles.newFeatureSep}>、</span>
+      <Link className={styles.newFeatureLink} to="/maxkb/user_manual/dataset/external_search">开放检索服务</Link>
+      <span className={styles.newFeatureSep}>、</span>
+      <Link className={styles.newFeatureLink} to="/maxkb/user_manual/app/workflow_app#4-智能生成与辅助功能">AI 生成工作流</Link>
+      <span className={styles.newFeatureSep}>、</span>
+      <Link className={styles.newFeatureLink} to="/maxkb/user_manual/X-Pack/portal_overview">智能体门户</Link>
+      <span className={styles.newFeatureSep}>、</span>
+      <Link className={styles.newFeatureLink} to="/maxkb/user_manual/X-Pack/user_group">精细授权与用量可控</Link>
+      <span className={styles.newFeatureSep}>、</span>
+      <Link className={styles.newFeatureLink} to="/maxkb/quick_start#2-界面介绍">交互体验升级</Link>
+    </span>
+  </div>
 </div>
 
 {/* ===== 分区 1：了解 MaxKB ===== */}
@@ -72,12 +89,11 @@ import styles from './product_landing.module.css';
         {/* 4 个短链接横排铺满分区宽度 */}
         <div className={styles.subLinkRow}>
           <Link className={styles.subLink} to="/maxkb/product-intro">MaxKB 介绍</Link>
-          {/* 注意：dataset/dataset.md、app/app.md 的文件名与父目录同名，
-              Docusaurus 会把 slug 折叠为目录路径（/maxkb/user_manual/dataset/、
-              /maxkb/user_manual/app/），必须带尾斜杠，写 /dataset/dataset 会 404 */}
-          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/">知识库</Link>
+          {/* 注意：app/app.md 的文件名与父目录同名，Docusaurus 会把 slug 折叠为
+              /maxkb/user_manual/app/，必须带尾斜杠，写 /app/app 会 404 */}
+          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/create_knowledge_base">知识库</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/app/">智能体</Link>
-          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/workflow">工作流</Link>
+          <Link className={styles.subLink} to="/maxkb/user_manual/app/workflow_app">工作流</Link>
         </div>
       </div>
     </div>
@@ -108,9 +124,8 @@ import styles from './product_landing.module.css';
           {/* 「安装部署」对齐侧栏「安装部署 → 离线安装」（带推荐角标）的入口 */}
           <Link className={styles.subLink} to="/maxkb/installation/offline_installtion">安装部署</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/model/model_summary">模型对接</Link>
-          {/* 「知识库构建」指「知识库」功能页（含通用型 / Web 站点 / 工作流三种建库方式）；
-              与操作指南的「知识库管理」共用同一页面，分别为入门建库与日常管理两个入口 */}
-          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/">知识库构建</Link>
+          {/* 「知识库构建」指「创建知识库」文档（含通用型 / Web 站点 / 工作流三种建库方式） */}
+          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/create_knowledge_base">知识库构建</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/app/simple_app">智能体创建</Link>
         </div>
       </div>
@@ -119,7 +134,7 @@ import styles from './product_landing.module.css';
         {/* 前 8 条为社区版功能操作，后 4 条为企业版的管理与权限配置，
             均属「打开界面就能操作」的日常动作，故并入同一分组 */}
         <div className={styles.subLinkRow}>
-          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/">知识库管理</Link>
+          <Link className={styles.subLink} to="/maxkb/user_manual/dataset/knowledge_base_operation">知识库管理</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/dataset/doclist">文档分段</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/dataset/hit-testing">命中测试</Link>
           <Link className={styles.subLink} to="/maxkb/user_manual/dataset/workflow">工作流编排</Link>
@@ -143,7 +158,6 @@ import styles from './product_landing.module.css';
           <Link className={styles.subLink} to="/maxkb/faq/doc_segment">知识库文档如何合理分段</Link>
           <Link className={styles.subLink} to="/maxkb/faq/wps_contract_review">WPS 合同审核助手的设计与实现</Link>
           <Link className={styles.subLink} to="/maxkb/faq/maxkb_multimodal_workflow">图音视多模态知识库工作流</Link>
-          <Link className={styles.subLink} to="/maxkb/faq/maxkb_In_halo">将 MaxKB 小助手集成到 Halo</Link>
           <Link className={styles.subLink} to="/maxkb/faq/Offline_install_OllamaModel">Ollama 离线部署 LLM 模型</Link>
         </div>
       </div>
@@ -173,7 +187,7 @@ import styles from './product_landing.module.css';
           <Link className={styles.subLink} to="/maxkb/ops/system_logs">查看系统日志</Link>
           <Link className={styles.subLink} to="/maxkb/installation/cli">命令行工具</Link>
           <Link className={styles.subLink} to="/maxkb/installation/backup">备份还原</Link>
-          <Link className={styles.subLink} to="/maxkb/installation/migrate">迁移工具</Link>
+          <Link className={styles.subLink} to="/maxkb/installation/migrate">V2 升级 V3<span className={styles.hotBadge}>HOT</span></Link>
           <Link className={styles.subLink} to="/maxkb/system_arch">系统架构</Link>
         </div>
       </div>

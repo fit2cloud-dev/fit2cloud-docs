@@ -46,6 +46,7 @@ const config = {
     'dataease_versioned_docs/version-v2/static',
     'maxkb-docs/static',
     'maxkb_versioned_docs/version-v1/static',
+    'maxkb_versioned_docs/version-v2/static',
     'cordys-docs/static',
     'ai-gateway-docs/static',
     'halo-docs/static',
@@ -184,10 +185,11 @@ const config = {
         path: 'maxkb-docs',
         routeBasePath: 'maxkb',
         sidebarPath: 'maxkb-docs/sidebars.js',
-        // 版本化: current(maxkb-docs) = v2, 历史版本 v1（与 JumpServer v3 / 1Panel v1 同结构）
+        // 版本化: current(maxkb-docs) = v3, 历史版本 v2 / v1（与 DataEase v3 / JumpServer v5.0 同结构）
         lastVersion: 'current',
         versions: {
-          current: { label: 'v2', badge: false, banner: 'none' },
+          current: { label: 'v3', badge: false, banner: 'none' },
+          v2: { label: 'v2', badge: false, banner: 'none' },
           v1: { label: 'v1', badge: false, banner: 'none' },
         },
       },
@@ -302,6 +304,11 @@ const config = {
         sidebar: {
           autoCollapseCategories: false, // 各分类互相独立: 展开一个不会自动收起别的(避免手风琴)
         },
+      },
+      // 右侧页内目录(TOC)显示到 h4, 使 "1.3.1 / 2.1.1" 等三级标题也能展示
+      tableOfContents: {
+        minHeadingLevel: 2,
+        maxHeadingLevel: 4,
       },
       navbar: {
         // 左上角 logo: 文档中心 logo(相对路径, 相对 baseUrl /img/...)。

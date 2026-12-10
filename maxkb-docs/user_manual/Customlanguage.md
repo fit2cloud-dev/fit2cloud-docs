@@ -4,7 +4,7 @@ title: 自定义语言包
 
 ## 一、语言包格式规范
 
-MaxKB v2.10.0-lts 支持自定义国际语言包，语言包统一为 ZIP 压缩包格式，拥有严格的命名与文件结构规范，所有文件名称必须保持一致，否则语言包无法生效。
+MaxKB v3 支持自定义国际语言包，语言包统一为 ZIP 压缩包格式。压缩包名称即该语言在系统中的语言代码，包内需包含 JSON 与 PO 各一个文件，具体规范如下。
 
 ### 1.1 命名规则
 
@@ -12,15 +12,17 @@ MaxKB v2.10.0-lts 支持自定义国际语言包，语言包统一为 ZIP 压缩
 
 2、压缩包内部必须包含两个文件：国际语言代码.json、国际语言代码.po
 
-3、核心要求：ZIP 压缩包名称、JSON 文件名称、PO 文件名称必须完全一致
+3、要求：ZIP 压缩包名称、JSON 文件名称、PO 文件名称必须完全一致
 
 ### 1.2 示例说明
 
-以德语为例，德语国际语言代码为 de：
+以日语为例，日语国际语言代码为 ja：
 
-    - 语言包压缩包：de.zip
+    - 语言包压缩包：ja.zip
 
-    - 包内文件：de.json、de.po
+    - 包内文件：ja.json、ja.po
+
+    - 显示名称：ja.json 顶层字段 "lang": "日本語"，语言切换菜单中即显示「日本語」
 
 ### 1.3 语言代码查询方式
 
@@ -28,11 +30,11 @@ MaxKB v2.10.0-lts 支持自定义国际语言包，语言包统一为 ZIP 压缩
 
 ## 二、自定义语言包制作步骤
 
-MaxKB 默认提供中文语言包，语言包：[自定义语言包](https://maxkb-apps-1323865188.cos.ap-shanghai.myqcloud.com/zh.zip)， 可基于中文语言包快速制作任意国际语言包，具体步骤如下：
+MaxKB 默认提供中文语言包，语言包：<a href="/files/maxkb/language/zh.zip" download="zh.zip">中文语言包</a>，可基于中文语言包快速制作任意国际语言包，具体步骤如下：
 
 步骤1：查询目标语言代码
 
-    打开上方语言代码查询网址，查找需要适配的目标语言对应的纯字母国际语言代码（如英语：en、日语：ja、韩语：ko）。
+    打开上方语言代码查询网址，查找需要适配的目标语言对应的语言代码（如英语：en、日语：ja、韩语：ko）。
 
 步骤2：解压并翻译源语言包
 
@@ -74,22 +76,22 @@ Docker 部署需通过目录映射，将宿主机语言包同步至容器内部�
 
 ## 四、生效方式
 
-语言包放置完成后，必须 重启 MaxKB 服务，重启完成后，即可在 MaxKB 系统后台的语言切换选项中，选择并使用自定义的国际语言。
+语言包放置完成后，必须重启 MaxKB 服务。重启完成后，即可在 MaxKB 系统后台的语言切换选项中，选择并使用自定义的国际语言，菜单中显示的是语言包 JSON 顶层 lang 字段配置的名称。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/language/change.png" alt="图 1  登录页语言切换选项" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/language/change.png" alt="图 1  登录页语言切换选项" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  登录页语言切换选项</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/language/qiehuan.png" alt="图 2  系统管理语言切换菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/language/qiehuan.png" alt="图 2  系统管理语言切换菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  系统管理语言切换菜单</div>
 
 ## 五、注意事项
 
 
-严格保证 压缩包、json文件、po文件三者名称完全一致，大小写需统一，否则语言包无法识别
+压缩包名称必须为合法的语言代码（2～3 位主语言码，可用短横线追加地区或文字体系），否则语言包不会被加载
 
-仅支持标准 ISO 639 国际语言代码，不可自定义非标准代码
+语言切换菜单中的显示名称取自 JSON 顶层的 lang 字段，未填写时显示语言代码
 
 翻译内容需适配系统界面、按钮、提示文本等场景，避免语义错乱
 

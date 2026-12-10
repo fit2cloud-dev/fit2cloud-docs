@@ -817,6 +817,30 @@ html[class*='docs-doc-id-manual/pam/introduction'] .theme-doc-markdown table {
   max-width: 100%;
 }
 
+/* ===== MaxKB 工具概览页(user_manual/tool/tool)的「创建类型」表: 拉满正文栏 =====
+   背景: Markdown 表格由 Infima 默认样式接管(table{display:block}), 表格没有宽度,
+   按内容收缩 —— 实测表格网格只占 677px, 而正文栏 904px, 右边界比正文短一截。
+   补上宽度相关属性后表格拉满正文栏, 各列按内容重新分配, 长文本列(适用场景)
+   自然变宽、不再局促, 表头短语不换行。
+   页面钩子用 class~= 精确匹配 doc id, 避免误伤同目录的 tool_param 等页面。 */
+html[class~='docs-doc-id-user_manual/tool/tool'] .theme-doc-markdown table {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+}
+html[class~='docs-doc-id-user_manual/tool/tool'] .theme-doc-markdown th {
+  white-space: nowrap;
+}
+
+/* ===== MaxKB 检索优化页(自定义分词 / 召回测试)的 HTML 表格居中 =====
+   Infima 默认 table{display:block} 会把表格变成块级左对齐, 使外层的 flex 容器失效。
+   这里只在「自定义分词」「召回测试」两页把 table 改回 display:table,
+   配合外层 flex 容器 justify-content:center + width:90% 实现居中。 */
+html[class*='docs-doc-id-user_manual/dataset/word_tokenize'] .theme-doc-markdown table,
+html[class*='docs-doc-id-user_manual/dataset/hit-testing'] .theme-doc-markdown table {
+  display: table;
+}
+
 /* ===== 文档侧栏: 菜单项内容靠左 =====
    菜单项文字保持 Infima 默认左对齐(带缩进); 不做居中处理。
    侧栏整体位置见下方 1:2:1 块里 sidebarViewport 的 flex 对齐。 */

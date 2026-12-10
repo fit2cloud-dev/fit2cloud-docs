@@ -1,82 +1,148 @@
 ---
 title: 共享资源
+description: 创建共享知识库、共享工具与共享模型，并按工作空间授权使用
 ---
 
-## 1 概述
+> 版本要求：共享资源为企业版功能（X-Pack）。
 
+## 1 功能概述
 
-企业版支持系统管理员创建共享资源（知识库、工具、模型），可授权给指定工作空间查看和使用。在共享资源页面支持编辑资源、授权相应工作空间、查看关联资源的功能。
+共享资源用于集中维护跨工作空间复用的知识库、工具与模型。系统管理员在【共享资源】中创建并授权，被授权的工作空间只能查看和使用，不能编辑或删除。
 
-**注意**：被授权的工作空间可以看到共享资源，但仅能查看和使用，不能编辑和删除。
+- 共享知识库：知识内容集中维护，向多个工作空间提供统一的知识来源。
+- 共享工具：自定义工具、工作流、Skills、MCP 与数据源统一托管，供各工作空间调用。
+- 共享模型：模型接入配置集中管理，避免各工作空间重复填写密钥。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/shared_resources.png" alt="图 1  共享资源" />
+共享资源入口为 **系统管理 > 共享资源**，下分【知识库】【工具】【模型】三个子页面。三个页面的结构一致：顶部为搜索与操作按钮，主体为资源卡片列表；区别在于知识库、工具页使用【创建】按钮，模型页使用【添加模型】按钮。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  共享资源</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_knowledge_list.png" alt="图 1  共享知识库列表" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  共享知识库列表</div>
 
-创建资源后授权工作空间:
+## 2 授权工作空间
 
-- 选择白名单：允许已选择的工作空间使用该共享资源。
-- 选择黑名单：除了已选择的工作空间，其他所有工作空间都可以使用该共享资源。  
+### 2.1 授权入口
 
-默认选择白名单，授权工作空间为空，则所有工作空间都不能看到这个资源。若用户修改授权类型为黑名单，授权工作空间为空，则所有工作空间都能查看这个资源。
+在资源卡片的更多菜单中选择【授权工作空间】，打开授权弹窗。弹窗左侧选择工作空间，右侧显示已选结果，支持按名称搜索、全选与清空；确认后单击【保存】立即生效。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/authorized_workspace.png" alt="图 2  共享资源授权工作空间" />
+### 2.2 白名单与黑名单
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  共享资源授权工作空间</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  授权类型说明</div>
 
-## 2 知识库
+| 授权类型 | 含义 | 授权工作空间为空时 |
+|---|---|---|
+| 白名单 | 仅被选中的工作空间可以使用该资源 | 所有工作空间都不可见 |
+| 黑名单 | 除被选中的工作空间外，其他工作空间都可以使用 | 所有工作空间都可见 |
 
+授权类型默认为白名单。切换类型只改变生效范围，已选的工作空间列表保持不变。
 
-创建共享知识库操作与工作空间中创建知识库界面功能相同。  
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_authorized_workspace.png" alt="图 2  授权工作空间" />
 
-**注意**：向量模型仅可以选择共享模型的向量模型。
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  授权工作空间</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/shared_knowledgebase0.png" alt="图 3  共享知识库创建" />
+### 2.3 查看关联资源
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  共享知识库创建</div>
+资源卡片菜单中的【查看关联资源】用于确认影响范围。抽屉分【依赖】与【被依赖】两个页签：前者列出当前资源引用的对象，后者列出引用了当前资源的对象。
 
+删除或修改资源前，建议先通过该抽屉确认关联情况。
 
-切换共享知识库列表显示所有的共享知识库名称，授权工作空间可以查看和使用共享知识库。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_related_resources.png" alt="图 3  查看关联资源" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/shared_knowledgebase.png" alt="图 4  共享知识库列表" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  查看关联资源</div>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  共享知识库列表</div>
+## 3 共享知识库
 
+### 3.1 创建共享知识库
 
-共享知识库在文档、问题、命中测试、对话以及设置的界面及功能，与在工作空间创建的知识库一致。
+单击【创建】，按知识来源选择类型：通用知识库、Web 知识库、飞书知识库、工作流知识库，或通过【导入创建】上传已有知识库压缩包。创建流程与工作空间内创建知识库一致。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/shared_knowledgebase2.png" alt="图 5  共享知识库详情页" />
+:::note[规则]
+共享知识库的向量模型只能从共享模型中选择，因此需先在【共享资源 > 模型】中准备好向量模型。
+:::
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  共享知识库详情页</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_knowledge_create_menu.png" alt="图 4  创建共享知识库" />
 
-## 3 工具
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  创建共享知识库</div>
 
-创建共享工具操作与工作空间中创建工具功能相同。
+以通用知识库为例，填写名称、描述并选择向量模型后即可创建。顶部的【模板中心】可直接套用内置知识库模板。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/shared_tool.png" alt="图 6  共享工具创建" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_knowledge_create.png" alt="图 5  创建通用共享知识库" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  共享工具创建</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  创建通用共享知识库</div>
 
+### 3.2 列表与资源操作
 
-切换共享工具列表显示全部的共享工具，也可单独选择工具和 MCP 进行创建，授权工作空间可以查看和使用共享工具。
+卡片带共享标签。顶部搜索支持按名称、类型与创建者筛选，类型可选通用知识库、Web 知识库、飞书知识库、工作流知识库。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/shared_tool2.png" alt="图 7  共享工具列表" />
+卡片菜单按资源类型提供操作：Web 知识库与飞书知识库可手动【同步】来源内容，未向量化的文档可重新【向量化】，并按文档分段【生成问题】或重建【分词索引】；【设置】进入知识库基础设置，【MCP 服务配置】生成供外部系统检索的调用配置，【授权工作空间】调整可使用的工作空间，【查看关联资源】确认引用关系，另可【导出】内容或【删除】整个共享知识库。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  共享工具列表</div>
+### 3.3 共享知识库详情
 
-## 4 模型
+单击卡片进入详情页，左侧菜单分为【资料库】（文档、图片、标签管理）、【工作流】、【检索优化】（召回测试、问题、自定义分词）、【授权与集成】（对话用户授权、外部检索服务）与【设置】，界面与工作空间内的知识库一致。
 
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_knowledge_detail.png" alt="图 6  共享知识库详情" />
 
-创建共享模型操作与工作空间中创建模型功能相同。
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  共享知识库详情</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/shared_model.png" alt="图 8  共享模型创建" />
+被授权工作空间的成员在【知识库 > 共享知识库】分类下可以看到该知识库，并用于智能体与工作流的检索；文档上传、设置修改等编辑操作仍由系统管理员在共享资源中完成。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  共享模型创建</div>
+## 4 共享工具
 
+### 4.1 创建共享工具
 
-切换共享模型列表显示所有的共享模型名称，授权工作空间可以查看和使用共享模型。
+单击【创建】，可选择工具、工作流、Skills、MCP、数据源五类，或使用【导入创建】。名称、描述、参数与代码的填写方式与工作空间内创建工具一致。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/shared_model2.png" alt="图 9  共享模型列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_tool_create.png" alt="图 7  创建共享工具" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  共享模型列表</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  创建共享工具</div>
+
+### 4.2 列表与资源操作
+
+列表顶部可按类型切换，检索条件为名称、状态与创建者；卡片上的状态开关可直接启用或禁用工具。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_tool_list.png" alt="图 8  共享工具列表" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  共享工具列表</div>
+
+卡片菜单提供【编辑】【复制】与【删除】，另可【导出】工具配置。工作流类工具显示【工作流】与【执行记录】，工具定义了启动参数时显示【启动参数】，MCP 类工具显示【MCP 服务配置】；【授权工作空间】与【查看关联资源】的用法与知识库一致。
+
+被授权的工作空间在【工具 > 共享工具】中可以直接调用，工具的代码与参数由系统管理员统一维护。
+
+## 5 共享模型
+
+### 5.1 添加共享模型
+
+在【共享资源 > 模型】单击【添加模型】，先选择供应商，再填写模型名称、模型类型与基础模型。模型类型涵盖大语言模型、向量模型、重排模型、语音识别、语音合成、视觉模型、图片生成、图生视频、文生视频。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_model_create.png" alt="图 9  添加共享模型" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  添加共享模型</div>
+
+### 5.2 列表与资源操作
+
+左侧按【全部模型】、【公有模型】、【私有模型】分组浏览，公有模型为云厂商接入，私有模型为本地部署；搜索支持按模型名称、模型类型与创建者筛选。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_model_list.png" alt="图 10  共享模型列表" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  共享模型列表</div>
+
+卡片菜单提供【编辑】、【模型参数设置】、【授权工作空间】、【查看关联资源】与【删除】。重排模型不支持参数调整，不显示【模型参数设置】。
+
+被授权的工作空间在【模型 > 共享模型】中可以直接选用共享模型，用于知识库向量化与智能体编排。
+
+:::warning[风险]
+删除共享资源会同时影响所有被授权的工作空间，正在使用该资源的智能体、知识库或工作流可能无法继续运行。删除前请先用【查看关联资源】确认引用范围。
+:::
+
+## 6 与工作空间资源的区别
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 2  共享资源能力对照</div>
+
+| 能力 | 系统管理员 | 被授权工作空间 |
+|---|---|---|
+| 创建、编辑、删除共享资源 | 支持 |  |
+| 授权工作空间、查看关联资源 | 支持 |  |
+| 查看资源内容、检索与调用 | 支持 | 支持 |
+| 上传文档、修改参数、调整设置 | 支持 |  |
+
+共享资源不属于任何工作空间，工作空间中看到的是授权后的引用，因此在工作空间内不能对共享资源执行删除、转移等操作。

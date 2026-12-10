@@ -1,386 +1,378 @@
 ---
-title: 接入第三方
+title: 发布渠道
 ---
 
 
-支持创建的智能体的与企业微信智能机器人、企业微信智能体、企业微信客服、公众号（服务号和订阅号）、钉钉智能体、飞书智能体接入，实现企业内部员工、外部公众进行对话。
+在智能体的【发布渠道】中，可将智能体接入企业微信智能机器人、企业微信应用、公众号、钉钉应用、飞书应用等第三方渠道，实现企业内部员工或外部公众的对话访问。各渠道默认显示【未配置】，点击对应渠道即可进入配置。
     
 ### 1 企业微信智能机器人
 
 
-企业微信机器人支持在 **企业微信内部群聊** 中@智能机器人进行问答对话。
+企业微信智能机器人支持在**企业微信内部群聊**中 @智能机器人进行问答对话。在智能体的【发布渠道】中点击【企业微信智能机器人】，进入配置抽屉。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_asker.png" alt="图 1  企业微信群聊@智能机器人问答" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_03_simple_access.png" alt="图 1  发布渠道列表" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  企业微信群聊@智能机器人问答</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  发布渠道列表</div>
 
+配置抽屉提供两种连接方式：
 
-在智能体接入中点击【企业微信智能机器人】的配置按钮，配置信息中会自动生成回调 URL，并需要复制到企业微信智能机器人的 API 接收设置中的 URL 中。
+- **使用长连接**：无需域名或公网 IP 即可接收消息并返回结果，推荐优先使用。
+- **使用 URL 回调**：通过配置回调地址接收消息并返回结果，需要企业微信可访问的公网地址。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_add.png" alt="图 2  企微机器人配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_conn_mode_select.png" alt="图 2  企业微信智能机器人配置" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  企微机器人配置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  企业微信智能机器人配置</div>
 
+#### 1.1 使用长连接
 
-创建机器人：在[企业微信管理后台](https://work.weixin.qq.com/wework_admin/frame#apps)，点击 【安全与管理】-【管理工具】-【智能机器人】-【创建机器人】。
+长连接模式无需域名或公网 IP，也不需要在防火墙放通回调端口，适合没有固定域名或公网 IP 的场景。该模式下只需在企业微信侧获取 Bot ID 与 Secret，无需填写回调地址。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_create.png" alt="图 3  创建机器人入口" />
+**1. 企业微信侧配置为 API 模式的长连接**
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  创建机器人入口</div>
+在企业微信管理后台进入机器人设置页面，模式选择【API 模式】，连接方式选择【使用长连接】，复制页面中的 Bot ID。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_create1.png" alt="图 4  填写机器人基本信息" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_apimode_longconn.png" alt="图 3  企业微信 API 模式长连接" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  填写机器人基本信息</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  企业微信 API 模式长连接</div>
 
+**2. 在 MaxKB 中填写 Bot ID 与 Secret**
 
-选择【API 模式创建】。
+返回 MaxKB 的【企业微信智能机器人配置】抽屉，【连接方式】选择【使用长连接】，填入上一步获取的 Bot ID 与 Secret，点击【保存】。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_API.png" alt="图 5  API模式创建" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_longconn_config.png" alt="图 4  MaxKB 长连接配置" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  API模式创建</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  MaxKB 长连接配置</div>
 
+**3. 核对生效状态与授权能力**
 
-填写基本信息后，在 URL 中，写入 MaxKB 智能体配置中的回调地址，同时，将随机生成的 Token 和 Encoding-AESKey 填写在 MaxKB 智能体配置中，并保存智能体配置。保存后，回到企业微信管理后台创建机器人。
+在企业微信侧【编辑智能机器人】页面的【API 配置】中，确认【连接方式】已选中【使用长连接】，且 Bot ID 与 Secret 与 MaxKB 中填写的一致。
 
-**注意：** 在企业微信智能体API接收消息配置保存之前，一定要在 MaxKB 中完成企业微信智能体配置并保存，不然保存时将报错`openapi回调地址请求不通过`。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_apimode_longconn_check.png" alt="图 5  核对连接方式与凭证" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_recall.png" alt="图 6  回调地址" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  核对连接方式与凭证</div>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  回调地址</div>
+同时需关注【使用模式】下方的【可使用权限】，确认【消息】能力已授权；若显示未授权，点击【去授权】完成消息收发能力授权，否则机器人无法正常回复消息。
 
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_apimode_permission.png" alt="图 6  可使用权限授权" />
 
-创建完成后，即可在 **企业微信内部群聊** 中@智能机器人，进行提问。
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  可使用权限授权</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/wechat_ai_asker.png" alt="图 7  创建完成后群聊对话演示" />
+**4. 验证对话**
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  创建完成后群聊对话演示</div>
+配置生效后，在企业微信中 @智能机器人提问，即可收到智能体的回复。
 
-### 2 企业微信智能体
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_longconn_dialog.png" alt="图 7  长连接模式对话效果" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  长连接模式对话效果</div>
 
-企业微信智能体对接后，可在【企业微信】-【工作台】的智能体中找到对应的智能体并进行对话
+#### 1.2 使用 URL 回调
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/enter_wechat_dialog.png" alt="图 8  企业微信工作台智能体对话" />
+在 MaxKB 配置抽屉中选择【使用 URL 回调】，填写企业微信侧随机生成的 Token 与 EncodingAESKey，页面下方会生成【回调地址】，点击右侧复制图标即可复制。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  企业微信工作台智能体对话</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_urlback_config.png" alt="图 8  使用 URL 回调配置" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  使用 URL 回调配置</div>
 
-在智能体接入中点击【企业微信智能体】的【配置】按钮，配置信息中会自动生成回调 URL，并需要复制到企业微信智能体的 API 接收设置中，除此之外的其它信息，将在企业微信管理后台中生成并获取。
+在企业微信管理后台的机器人 API 配置中同样选择【使用 URL 回调】，将上一步复制的【回调地址】粘贴到【URL】输入框；【Token】与【Encoding-AESKey】可点击右侧【随机获取】生成，回填到 MaxKB 配置抽屉中对应字段，两侧保持一致。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/ent_wechat_setting.png" alt="图 9  显示设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_urlback_wecom_side.png" alt="图 9  企业微信侧填写回调地址" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  显示设置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  企业微信侧填写回调地址</div>
 
+**注意**：
 
-获取企业ID: 在[企业微信管理后台](https://work.weixin.qq.com/wework_admin/frame#apps)，点击 【我的企业】菜单，在最下方可以看到企业ID 信息。
+- 使用 URL 回调时，回调地址必须是企业微信可访问的公网地址。如果部署环境使用 IP 地址或非标准端口，企业微信的 URL 校验通常无法通过；建议使用**域名 + 80/443 端口**（通过反向代理转发），或改用**长连接模式**。
+- 在企业微信后台保存 API 接收配置前，需先在 MaxKB 中完成配置并保存，否则保存时会提示回调地址请求不通过。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/obtain_wxid.png" alt="图 10  企业ID" />
+### 2 企业微信应用
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  企业ID</div>
 
+企业微信应用对接后，可在【企业微信】-【工作台】中打开对应应用与智能体对话。配置前需在企业微信管理后台创建应用并获取凭证，再到 MaxKB 的【发布渠道】中完成配置。
 
-创建企业微信智能体：在【智能体管理】中点击【创建智能体】，选择智能体logo，设置智能体名称和智能体介绍以及可见范围。
+**1. 获取企业 ID**
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/robot_info.png" alt="图 11  企业微信智能体设置" />
+在[企业微信管理后台](https://work.weixin.qq.com/wework_admin/frame#apps)点击【我的企业】，在企业信息页面底部查看【企业 ID】。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  企业微信智能体设置</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_app_corp_id.png" alt="图 10  企业 ID" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  企业 ID</div>
 
-获取 Agentid 和 Secret:进入创建的智能体，获取 AgentId 和 Secret。点击【查看】Secret 将通过企业微信进行查看。
+**2. 创建企业微信应用**
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/qiwei_appinfo.png" alt="图 12  企微智能体信息" />
+在【应用管理】中点击【创建应用】，设置应用 logo、应用名称和应用介绍，并选择可见范围后点击【创建应用】。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  企微智能体信息</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_app_create.png" alt="图 11  创建企业微信应用" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  创建企业微信应用</div>
 
-获取 Token 和 EncodingAESKey：进入企业微信智能体设置的【接收消息】-【设置 API 接收】，随机获取 Token 和 EncodingAESKey。
+**3. 获取 AgentId 与 Secret**
 
-在 MaxKB 企业微信智能体配置输入对应的参数并保存，回到企业微信智能体设置【接收消息】-【设置API接收】企业微信智能体接入配置中自动生成的回调 URL，最后点击【保存】。
+进入刚创建的应用详情页，记录页面的【AgentId】。点击【Secret】右侧的【查看】，再点击【发送】，Secret 会由「企业微信团队」下发，在企业微信中查看即可。
 
-**注意：** 在企业微信智能体API接收消息配置保存之前，一定要在 MaxKB 中完成企业微信智能体配置并保存，不然保存时将报错`openapi回调地址请求不通过`。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_app_detail.png" alt="图 12  应用详情与 AgentId" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/recmsg_api.png" alt="图 13  企业微信API接收设置入口" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  应用详情与 AgentId</div>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  企业微信API接收设置入口</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_app_secret.png" alt="图 13  查看 Secret" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  查看 Secret</div>
 
-**注意：** 在企业微信智能体API接收消息配置保存之前，一定要在 MaxKB 中完成企业微信智能体配置并保存，不然保存时将报错`openapi回调地址请求不通过`。
+**4. 在 MaxKB 中填写应用信息**
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/recmsg_api_setting.png" alt="图 14  API接收参数配置" />
+在智能体的【发布渠道】中点击【企业微信应用】的【配置】，填写【企业 ID】【Agent ID】【Secret】【Token】【EncodingAESKey】后点击【保存】。页面下方会自动生成【回调地址】，复制该地址备用。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  API接收参数配置</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_app_config.png" alt="图 14  MaxKB 企业微信应用配置" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  MaxKB 企业微信应用配置</div>
 
-配置企业可信 IP：进入企业微信智能体设置的【企业可信 IP】中，把 MaxKB 服务的 IP 地址设置为可信 IP。
+**5. 在企业微信中配置接收消息**
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/qiwei_ip.png" alt="图 15  配置可信IP" />
+回到应用详情页，在【接收消息】中点击【设置 API 接收】，将上一步复制的【回调地址】粘贴到【URL】；【Token】与【EncodingAESKey】可点击【随机获取】生成，并将生成结果回填到 MaxKB 配置抽屉中，保持两侧一致；按需勾选需要接收的消息事件类型后点击【保存】。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  配置可信IP</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_app_api_receive.png" alt="图 15  企业微信 API 接收消息设置" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  企业微信 API 接收消息设置</div>
 
-以上步骤配置完成后，并在企业微信智能体接入配置中输入企业微信智能体信息后保存，便可在企业微信智能体中找到机器人进行对话。
+**注意**：在企业微信侧保存 API 接收配置前，必须先在 MaxKB 中完成配置并保存，否则会提示回调地址验证不通过。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/enter_wechat_dialog.png" alt="图 16  企业微信智能体对话效果" />
+**6. 配置企业可信 IP**
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  企业微信智能体对话效果</div>
+在应用详情页的【企业可信 IP】中点击【设置】，将 MaxKB 服务的 IP 地址加入可信 IP 列表；多个 IP 之间使用英文分号分隔。
 
-### 3 企业微信客服
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wecom_app_trusted_ip.png" alt="图 16  配置企业可信 IP" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  配置企业可信 IP</div>
 
-企业微信客服对接后，可以在群聊中 @微信客服，通过跳转连接，实现客服一对一问答。
+以上步骤完成后，即可在企业微信【工作台】中打开该应用与智能体对话。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/dialog_cs.png" alt="图 17  群聊@微信客服对话效果" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  群聊@微信客服对话效果</div>
-
-
-MaxKB 智能体接入企业微信智能体后，在此基础上，还可以将此智能体接入到微信客服，对外部用户提供服务。   
-创建客服账号：在企业微信管理后台的【智能体管理】中，点击【微信客服】，并创建账号,客服账号的接待方式选择：机器人+人工接待
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/weichat_customservice.png" alt="图 18  微信客服账号入口" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18  微信客服账号入口</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/create_cs_account.png" alt="图 19  填写客服账号信息" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19  填写客服账号信息</div>
-
-
-客服账号与智能体关联：在微信客服中配置【可调用接口的智能体】，并配置客服账号。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/cs_app.png" alt="图 20  客服账号关联智能体" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 20  客服账号关联智能体</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/config_cs_account.png" alt="图 21  配置可调用接口的智能体" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 21  配置可调用接口的智能体</div>
-
-
-开启客服助理：在企业的外部群设置中开启【客服助理】，微信客服便会加入群中，群里的任何用户仅需要@客服助理，即可发起咨询，并微信客服进行一对一的对话。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/enable_cs.png" alt="图 22  开启客服助理" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 22  开启客服助理</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/dialog_cs.png" alt="图 23  外部群@客服助理咨询" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 23  外部群@客服助理咨询</div>
-
-### 4 微信公众号
+### 3 微信公众号
 
 
 对接后，可直接通过微信公众号实现问答对话。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_dialog.png" alt="图 24  公众号问答对话效果" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/public_account_dialog.png" alt="图 17  公众号问答对话效果" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 24  公众号问答对话效果</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  公众号问答对话效果</div>
 
 
 在智能体接入中点击【公众号】的【配置】按钮，配置信息中会自动生成回调 URL，并需要复制到【微信开发者平台-我的业务与服务-公众号-基础信息-域名与消息推送配置-消息推送】的 URL 中，除此之外的其它信息，将在微信开发者平台中生成并获取。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_setting_empty.png" alt="图 25  公众号配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wechat_official_config_empty.png" alt="图 18  公众号配置" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 25  公众号配置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18  公众号配置</div>
 
 
 获取 APP ID、APP Secret、Token 和消息加解密密钥：在微信开发者平台-我的业务与服务-公众号-【基础信息】中获取 APP ID，在【基础信息-开发密钥】中获取 APP Secret，并在【基础信息-域名与消息推送配置-消息推送】中配置 Token 和消息加解密密钥。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_basicinfo.png" alt="图 26  微信开发者平台公众号基础信息" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_basicinfo.png" alt="图 19  微信开发者平台公众号基础信息" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 26  微信开发者平台公众号基础信息</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19  微信开发者平台公众号基础信息</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_setting1.png" alt="图 27  编辑消息推送" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_setting1.png" alt="图 20  编辑消息推送" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 27  编辑消息推送</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 20  编辑消息推送</div>
 
 
-将生成的 APP ID、APP Secret、Token 和消息加解密密钥信息输入到 MaxKB 公众号配置窗口中，并保存。
+将获取的【开发者 ID（APP ID）】【开发者密码（APP Secret）】【令牌（TOKEN）】和【消息加解密密钥】填写到 MaxKB 的【公众号号配置】抽屉中，并点击【保存】。抽屉下方会自动生成【回调地址】，复制该地址备用。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_setting2.png" alt="图 28  MaxKB 公众号配置窗口" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_wechat_official_config.png" alt="图 21  MaxKB 公众号号配置" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 28  MaxKB 公众号配置窗口</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 21  MaxKB 公众号号配置</div>
 
 
 将【基础信息-域名与消息推送配置-消息推送】的 URL 设置为 MaxKB 公众号配置窗口中的回调地址 URL，并填写 Token、EncodingAESKey 和消息加密方式，点击【确定】即可启用消息推送。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_setting_url.png" alt="图 29  配置消息推送 URL" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_setting_url.png" alt="图 22  配置消息推送 URL" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 29  配置消息推送 URL</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 22  配置消息推送 URL</div>
 
 
 开启客服接口权限：在【接口管理-接口权限与额度-服务端接口】的客服消息中，确认「发送客服消息」接口已获得权限；若显示无权限，需完成账号主体认证后重新查看。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_enable_api.png" alt="图 30  客服接口权限" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_enable_api.png" alt="图 23  客服接口权限" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 30  客服接口权限</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 23  客服接口权限</div>
 
 
 设置 IP 白名单：进入【基础信息-开发密钥-API IP 白名单】的【设置名单】中，添加 MaxKB 服务器的 IP 地址。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_ip.png" alt="图 31  API IP 白名单设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_ip.png" alt="图 24  API IP 白名单设置" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 31  API IP 白名单设置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 24  API IP 白名单设置</div>
 
 
 根据以上步骤完成配置后，即可在公众号中发送消息进行对话。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/public_account_dialog.png" alt="图 32  公众号消息对话演示" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/app/public_account_dialog.png" alt="图 25  公众号消息对话演示" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 32  公众号消息对话演示</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 25  公众号消息对话演示</div>
 
-### 5 钉钉智能体
+### 4 钉钉应用
 
+接入钉钉后，可在群聊中 @机器人，进行问答对话。
 
-接入钉钉后，可在群聊中@机器人，进行问答对话。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/ding_dialog1.png" alt="图 26  钉钉机器人对话" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/ding_dialog1.png" alt="图 33  钉钉机器人对话" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 26  钉钉机器人对话</div>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 33  钉钉机器人对话</div>
+在智能体的【发布渠道】中点击【钉钉应用】，进入配置抽屉。【连接方式】支持【使用长连接】与【使用 URL 回调】两种：长连接无需域名或 IP 即可接收消息并返回结果；URL 回调则通过配置回调地址接收消息并返回结果。
 
+<strong>本版本推荐使用长连接方式</strong>，无需为钉钉单独准备公网回调地址，配置步骤如下。
 
-在智能体接入中点击【钉钉智能体】的【配置】按钮，配置信息中会自动生成回调 URL,并需要复制到钉钉-机器人设置-消息接收地址中，其它信息，将在钉钉开放平台中生成并获取。
+#### 4.1 使用长连接
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/dingding_setting.png" alt="图 34  钉钉智能体创建入口" />
+**1. 创建钉钉智能体应用**
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 34  钉钉智能体创建入口</div>
+登录 [钉钉开放平台](https://open-dev.dingtalk.com/)，在【应用开发】-【钉钉应用】中点击右上角【创建智能体应用】，填写名称、简介并上传机器人图标后，点击【创建】。
 
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_ding_create_app.png" alt="图 27  创建钉钉智能体应用" />
 
-创建机器人：在 [钉钉开放平台](https://open-dev.dingtalk.com/)的【智能体开发】-【钉钉智能体】中，点击【创建智能体】，填写智能体信息后，点击【保存】。
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 27  创建钉钉智能体应用</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/dingding_robot_create.png" alt="图 35  填写钉钉智能体信息" />
+创建完成后会自动生成应用凭证，请妥善保存【Client ID】与【Client Secret】；关闭弹窗后仍可在应用的【凭证与基础信息】中查看。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 35  填写钉钉智能体信息</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_ding_create_success.png" alt="图 28  创建成功并获取凭证" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 28  创建成功并获取凭证</div>
 
-获取 Client ID 和 Client Secret：进入创建好的钉钉智能体，打开【凭证与基础信息】页面，获取 Client ID 和 Client Secret。
+**2. 在 MaxKB 中填写 Client ID 与 Client Secret**
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/dingding_info.png" alt="图 36  获取钉钉智能体凭证" />
+返回 MaxKB 的【钉钉应用配置】抽屉，【连接方式】选择【使用长连接】，填入上一步获取的 Client ID 与 Client Secret，点击【保存】。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 36  获取钉钉智能体凭证</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_ding_longconn_config.png" alt="图 29  MaxKB 钉钉长连接配置" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 29  MaxKB 钉钉长连接配置</div>
 
-在 MaxKB 钉钉智能体配置窗口中输入步骤获取的 Client ID 和 Client Secret 智能体凭证，并保存。
+**3. 验证对话**
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/dingding_setting2.png" alt="图 37  MaxKB钉钉配置填写" />
+保存后即可在钉钉群聊中 @机器人 或与机器人一对一对话。首次使用时机器人会先返回【思考中，请稍等！】，随后输出智能体回复内容。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 37  MaxKB钉钉配置填写</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_ding_longconn_dialog.png" alt="图 30  钉钉长连接对话效果" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 30  钉钉长连接对话效果</div>
 
-点击【添加智能体能力】，选择 【机器人】能力，点击 【添加】，输入机器人基本配置信息后，将【消息接收模式】设置为 HTTP 模式，并将 MaxKB 钉钉智能体配置中的回调地址的URL填写到消息接收地址中，然后点击【发布】。
+#### 4.2 使用 URL 回调
+在 MaxKB 配置抽屉中选择【使用 URL 回调】，页面会生成回调 URL，需要在钉钉开放平台中配置为机器人【消息接收地址】；其它凭证信息在钉钉开放平台中获取。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/dingding_robot_add.png" alt="图 38  钉钉机器人添加" />
+**1. 创建钉钉智能体应用**
+登录 [钉钉开放平台](https://open-dev.dingtalk.com/)，在【应用开发】-【钉钉应用】中点击【创建智能体应用】，填写名称、简介并上传机器人图标后，点击【创建】。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 38  钉钉机器人添加</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_ding_cb_create_app.png" alt="图 31  创建钉钉智能体应用" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/dingding_msg_recvmode.png" alt="图 39  钉钉机器人息接收模式" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 31  创建钉钉智能体应用</div>
+创建完成后会自动生成应用凭证，请妥善保存【Client ID】与【Client Secret】；关闭弹窗后仍可在应用的【凭证与基础信息】中查看。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 39  钉钉机器人息接收模式</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_ding_cb_create_success.png" alt="图 32  创建成功并获取凭证" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 32  创建成功并获取凭证</div>
+**2. 在 MaxKB 中填写 Client ID 与 Client Secret**
+返回 MaxKB 的【钉钉应用配置】抽屉，【连接方式】选择【使用 URL 回调】，填入上一步获取的 Client ID 与 Client Secret，复制页面生成的回调 URL，点击【保存】。
+**3. 配置机器人的消息接收地址**
+在钉钉开放平台进入创建好的智能体应用，选择【机器人】，将【消息接收模式】设置为【HTTP 模式】，把 MaxKB 生成的回调 URL 粘贴到【消息接收地址】中。
 
-根据以上步骤完成配置后，就可以群里@机器人中进行对话，或与机器人智能体一对一对话。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_ding_cb_http_mode.png" alt="图 33  配置 HTTP 模式与消息接收地址" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/dingding_dialog.png" alt="图 40  钉钉对话" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 33  配置 HTTP 模式与消息接收地址</div>
+**4. 发布版本**
+在应用左侧【版本管理与发布】中点击【创建版本】，填写版本号与版本描述，选择应用范围后点击【保存】。应用在测试阶段仅对指定范围可见，保存后才能正式发布。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 40  钉钉对话</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_ding_cb_version_detail.png" alt="图 34  创建版本并选择应用范围" />
 
-### 6 飞书智能体
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 34  创建版本并选择应用范围</div>
 
-接入飞书后，可在智能体中找到对应智能体，进行问答对话。
+创建完成后可在版本列表中查看版本状态，状态为【已上线】即表示版本已发布。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_dialog1.png" alt="图 41  飞书智能体对话效果" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_ding_cb_version_list.png" alt="图 35  版本管理与发布" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 41  飞书智能体对话效果</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 35  版本管理与发布</div>
+**5. 验证对话**
+完成配置后，即可在钉钉群聊中 @机器人 或与机器人一对一对话，首次使用时机器人会先返回【思考中，请稍等！】，随后输出智能体回复内容。
 
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_ding_cb_dialog.png" alt="图 36  钉钉对话效果" />
 
-在智能体接入中点击【飞书智能体】的【配置】按钮，配置信息中会自动生成回调 URL，并需要复制到【飞书开放平台-事件与回调-事件配置-配置订阅方式】的请求地址中，除此之外的其它信息，将在飞书开放平台中生成并获取。
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 36  钉钉对话效果</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_setting.png" alt="图 42  飞书智能体配置" />
+### 5 飞书应用
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 42  飞书智能体配置</div>
+接入飞书后，可在飞书客户端中找到对应智能体，进行问答对话。
 
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_feishu_pc_dialog.jpg" alt="图 37  飞书智能体对话效果" />
 
-创建飞书机器人：首先在 [飞书开发平台](https://open.feishu.cn/app/)的【企业自建智能体】中，点击【创建企业自建智能体】，填写智能体信息。
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 37  飞书智能体对话效果</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_create_app.png" alt="图 43  飞书创建企业自建应用" />
+在智能体的【发布渠道】中点击【飞书应用】，进入配置抽屉。【连接方式】支持【使用长连接】与【使用 URL 回调】两种：
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 43  飞书创建企业自建应用</div>
+- **使用长连接**：使用飞书 WebSocket 长连接，无需配置订阅地址即可接收消息并返回结果。
+- **使用 URL 回调**：通过配置事件订阅回调地址接收消息并返回结果，需要飞书可访问的公网地址。
 
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_feishu_longconn_config.png" alt="图 38  MaxKB 飞书应用配置" />
 
-点击【添加智能体能力】，选择 【按能力添加-机器人】，点击【添加】
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 38  MaxKB 飞书应用配置</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_add_robot.png" alt="图 44  飞书添加机器人能力" />
+#### 5.1 使用长连接
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 44  飞书添加机器人能力</div>
+**1. 创建飞书智能体应用**
 
+登录 [飞书开放平台](https://open.feishu.cn/app/)，在开发者后台点击【创建飞书智能体应用】，设置头像与名称后，点击【立即创建】。飞书会为智能体应用预置所需的权限与事件配置，无需再进入【权限管理】逐项手动开通。
 
-添加权限：打开【权限管理】，复制下面的权限配置并粘贴到【API 权限-权限配置】输入框，全选筛选出来的权限项，点击【批量开通】，最后点击【确认】。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_feishu_create_app_v3.png" alt="图 39  创建飞书智能体应用" />
 
-```
- contact:contact.base:readonly,contact:user.base:readonly,im:message.group_at_msg:readonly, im:message.p2p_msg:readonly,im:message:send_as_bot,im:resource
-```
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 39  创建飞书智能体应用</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_app_auth.png" alt="图 45  飞书权限" />
+创建成功后会展示 App ID 与 App Secret，智能体服务接入成功后即可开始使用，请妥善保管这两个凭证，避免他人操控应用造成数据泄露。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 45  飞书权限</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_feishu_create_success.png" alt="图 40  创建成功并获取凭证" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 40  创建成功并获取凭证</div>
 
-获取 APP ID、APP Secret 和 Verification Token：进入创建好的飞书智能体，打开【凭证与基础信息】页面，获取 APP ID 和 APP Secret。
+**2. 在 MaxKB 中填写 App ID 与 App Secret**
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_app_info.png" alt="图 46  飞书智能体信息i" />
+返回 MaxKB 的【飞书应用配置】抽屉，【连接方式】选择【使用长连接】，填入上一步获取的 App ID 与 App Secret，点击【保存】。长连接模式下无需填写 Verification Token 与回调地址。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 46  飞书智能体信息i</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_feishu_longconn_config.png" alt="图 41  MaxKB 长连接配置" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 41  MaxKB 长连接配置</div>
 
-打开【事件与回调-加密策略】，获取 Verification Token。
+**3. 验证对话**
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_verify_token.png" alt="图 47  飞书token" />
+保存后在飞书客户端中搜索`MaxKB 小助手`，点击【添加】后进行一对一对话。首次提问时机器人会先返回【思考中，请稍等！】，随后输出智能体回复内容。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 47  飞书token</div>
+#### 5.2 使用 URL 回调
 
+在 MaxKB 配置抽屉中选择【使用 URL 回调】，除 App ID 与 App Secret 外，还需填写 Verification Token，页面下方会生成【回调地址】，点击右侧复制图标即可复制。
 
-在 MaxKB 飞书智能体配置窗口输入上述信息，并保存。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_feishu_urlback_config.png" alt="图 42  使用 URL 回调配置" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/maxkb_feishu_config.png" alt="图 48  MaxKB飞书配置窗口" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 42  使用 URL 回调配置</div>
+获取 Verification Token：在【事件与回调】-【加密策略】中，Encrypt Key 默认未开启，可直接使用；复制【Verification Token】下方的值，填入 MaxKB 配置抽屉。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 48  MaxKB飞书配置窗口</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_feishu_verify_token_v3.png" alt="图 43  获取 Verification Token" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 43  获取 Verification Token</div>
 
-配置回调URL：在飞书开放平台中打开【事件与回调】-【回调配置】的订阅方式中，将MaxKB中飞书智能体的回调地址的URL填写到【请求地址】中。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_event_config1.png" alt="图 49  飞书回调请求地址配置" />
+配置事件订阅：在【事件与回调】-【事件配置】中，【订阅方式】选择【将事件发送至开发者服务器】，将 MaxKB 生成的【回调地址】粘贴到【请求地址】中，点击【保存】。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 49  飞书回调请求地址配置</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_feishu_event_config_v3.png" alt="图 44  配置事件订阅请求地址" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_event_config2.png" alt="图 50  飞书事件订阅配置" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 44  配置事件订阅请求地址</div>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 50  飞书事件订阅配置</div>
+接收消息等事件已由飞书随智能体应用一并预置，无需在【已添加事件】区域手动添加。
 
 
 发布智能体：点击【创建版本】，填写版本信息后，点击【保存】。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_app_create1.png" alt="图 51  飞书创建发布版本" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_app_create1.png" alt="图 45  飞书创建发布版本" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 51  飞书创建发布版本</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 45  飞书创建发布版本</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_app_create2.png" alt="图 52  飞书填写版本信息" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_app_create2.png" alt="图 46  飞书填写版本信息" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 52  飞书填写版本信息</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 46  飞书填写版本信息</div>
 
 
 确认发布后，智能体状态将更新为`已启用`。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_app_enabled.png" alt="图 53  飞书智能体已启用" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_app_enabled.png" alt="图 47  飞书智能体已启用" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 53  飞书智能体已启用</div>
-
-
-根据以上步骤完成配置后，即可打开飞书客户端搜索`MaxKB小助手`，点击【添加】后进行一对一对话。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_app_search.png" alt="图 54  飞书客户端搜索智能体" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 54  飞书客户端搜索智能体</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_dialog.png" alt="图 55  飞书一对一对话演示" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 55  飞书一对一对话演示</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 47  飞书智能体已启用</div>

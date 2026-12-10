@@ -1,219 +1,77 @@
 ---
-title: 工具
+title: 工具概述
 ---
 
 ## 1 功能概述
 
+MaxKB 支持用户根据自身的业务需求，通过各种工具获取和查询数据、逻辑判断、信息提取或其它场景的操作，并在智能体编排时进行调用，以满足各种复杂的业务需求。
 
-MaxKB 支持用户根据自身的业务需求，通过各种工具获取和查询数据、逻辑判断、信息提取或其它场景的操作并在智能体编排时进行调用，以满足各种复杂的业务需求。 
+- 共享工具：系统管理员在【共享资源】中创建共享工具后，可以授权给指定工作空间使用。
+- 全部工具：当前工作空间中创建的工具，其他用户经[**资源授权**](../X-Pack/authorization_resources)后可以查看、使用和维护。
 
-- 共享工具：系统管理员在【共享资源】中创建共享工具后，可以授权给指定工作空间。
-- 全部工具：用户可以创建工具，其他用户[**资源授权**](../X-Pack/authorization_resources)后可以查看、使用和维护。
+工具通过文件夹进行分类管理，支持创建多级子文件夹，并可拖拽调整文件夹与工具的归属。文件夹支持资源授权，授权文件夹时支持同时授权文件夹下已有的子资源。
 
-工具通过文件夹进行管理，根目录下可建立最多三级的子文件夹。每一级文件夹内均可创建相应的工具。文件夹支持资源授权，普通用户仅可查看被授权的文件夹，授权文件夹时支持授权文件夹下已有的子资源。
+:::note[功能说明]
+共享工具为企业版 X-Pack 功能，社区版不显示【共享工具】目录。
+:::
 
- **注意**：共享资源为企业版 X-Pack 功能。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/tool_list.png" alt="图 1  工具列表" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/tool.png" alt="图 1  工具文件夹管理" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  工具列表</div>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  工具文件夹管理</div>
+## 2 工具列表
 
+在左侧导航栏单击【工具】进入工具页面。目录树固定提供【共享工具】与【全部工具】两个入口，下方为自建文件夹，可将工具拖拽归类到文件夹中。
 
-工具的创建支持创建工具、创建 Skills、创建 MCP、创建数据源、导入创建以及从工具商店中添加。
+将鼠标悬停在卡片上，会出现启用开关与【更多】菜单，可对工具执行编辑、复制、配置启动参数、资源授权、触发器、查看关联资源、查看执行记录、移动到、导出、删除等操作。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/tool1.png" alt="图 2  工具创建入口" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/tool_card_menu.png" alt="图 2  工具卡片操作菜单" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  工具创建入口</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  工具卡片操作菜单</div>
 
-## 2 创建工具
+各操作的详细说明可参考：[工具操作](./tool_param)
 
-### 2.1 依赖安装
+## 3 创建入口
 
+工具的创建入口统一在页面右上角【创建】下拉菜单中，支持创建工具、工作流、Skills、MCP、数据源，也支持导入已有的工具文件。
 
-如果工具实现需要安装第三方依赖包，可在 MaxKB 容器中使用 pip 命令进行安装。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/tool_create_menu.png" alt="图 3  创建入口" />
 
-```
-# 进入 MaxKB 容器中
-docker exec -it maxkb bash
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  创建入口</div>
 
-# pip安装第三方依赖，如 pymysql，执行下面命令
-pip install pymysql 
-```
+各创建类型的适用场景如下：
 
-### 2.2 工具创建
+| 创建类型 | 适用场景 | 参考文档 |
+| --- | --- | --- |
+| 工具 | 使用 Python 编写工具逻辑，适合接口对接、数据查询等单一处理场景 | [工具](./custom_tool) |
+| 工作流 | 通过可视化节点编排工具逻辑，适合多步骤处理、条件判断或组合调用其他组件 | [工作流](./workflow_tool) |
+| Skills | 以 ZIP 包导入已开发好的 Python 技能 | [Skills](./skill) |
+| MCP | 接入外部 MCP 服务中的工具 | [MCP](./mcp) |
+| 数据源 | 对接外部文件系统，用于工作流知识库的文档按需导入 | [数据源](./datasource) |
+| 导入创建 | 导入后缀为 `.tool` 的工具文件，实现工具复用 | [导入创建](./import_create) |
 
+## 4 工具商店
 
-点击【工具】，打开创建工具页面。
+工具商店是 MaxKB 提供的工具市场，可按分类浏览官方与社区贡献的工具、Skills、数据源与工作流模板，一键添加到当前工作空间。
 
-- 工具名称：工具的 logo 与工具名称，便于识别。工具 logo 在保存后可自定义上传。     
-- 描述：工具详细说明以及使用注意事项，会显示在高级智能体的组件列表中。
-- 启动参数：启用参数即工具运行的必要参数，例如 API Key 等。将启动参数与输入参数分离，在工作流中仅关注输入参数，同时也避免关键信息的泄露。
-- 输入参数：工具的输入参数，参数的数据类别包括：string、int、dict、float、array，boolean，可自定义赋值，也可引用参数。 
-- 工具内容：支持自定义编写 Python 工具代码，可以引用输入变量；也支持工具脚本自动生成功能，可根据工具名称、描述、参数，直接生成对应 Python 代码。  
-- 输出参数：Python 代码执行返回的结果。
+在工具页面单击【工具商店】，打开工具商店弹窗。左侧为分类导航，包括联网搜索、数据库查询、接口工具、内容处理、消息推送、翻译工具、数据源、模型记忆、Skills、工作流模板等。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/add_tool.png" alt="图 3  新建工具表单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/store_list.png" alt="图 4  工具商店" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  新建工具表单</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  工具商店</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/tool_create.png" alt="图 4  工具编辑页面" />
+将鼠标悬停在商店卡片上，可查看【详情】或单击【应用】。单击【应用】后在弹出的【添加工具】对话框中确认工具名称，单击【添加】即可将工具添加到当前工作空间。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  工具编辑页面</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/store_apply.png" alt="图 5  添加商店工具" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  添加商店工具</div>
 
-Python 代码编写完成后，点击【调试】进行代码功能的验证。调试完成后，点击【创建】，即完成工具的创建。已创建成功的工具，默认状态为【已禁用】。
+添加完成后，需在工具卡片上通过【更多】-【启动参数】填写 API Key、数据库连接等信息，再打开启用开关，之后便可在高级智能体或工作流中调用。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/tool_debug.png" alt="图 5  工具调试" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  工具调试</div>
-
-
-已启用的工具，可以在【高级智能体】中，点击【添加组件】-&gt;【工具】中，以添加组件的方式调用工具；也可通过【AI 对话】组件的【工具】进行调用。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/use_tool.png" alt="图 6  添加工具节点" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  添加工具节点</div>
-
-## 3 创建工作流
-
-
-点击【工作流】，输入工作流名称和描述。
-
-- 工作流名称：工作流名称，便于识别。    
-- 描述：工作流详细说明以及使用注意事项，会显示在高级智能体的组件列表中。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/add_workflow.png" alt="图 7  新建工作流对话框" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  新建工作流对话框</div>
-
-
-进入工作流编辑页面，可添加组件或其他工具，进行工作流的编排。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/edit_workflow.png" alt="图 8  工作流编排画布" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  工作流编排画布</div>
-
-
-基本信息：用于配置工作流工具基础数据：工具的输入、输出参数。每个工作流工具仅存在一个该节点。
-
-节点设置：
-
-- 用户输入：工作流的输入参数，参数的数据类别包括：string、int、dict、float、array，boolean，可自定义赋值，也可引用参数。 
-- 输出参数：工作流执行返回的结果
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/workflow_basicmsg.png" alt="图 9  工作流基本信息节点" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  工作流基本信息节点</div>
-
-
-开始：作为工作流执行的起点，所有后续节点均从此节点开始流转。
-
-全局变量：工作流基本信息中设置的输入参数，作为整个工作流的全局变量。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/workflow_action.png" alt="图 10  工作流开始节点" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  工作流开始节点</div>
-
-
-其他组件的使用可参照：[基本组件](../app/workflow_app#2-基本组件)
-
-## 4 创建 Skills
-
-**注意：由于环境限制和安全考虑， Skills 仅支持由 Python 触发的 Skills。**
-
-
-点击【Skills】，打开创建 Skills页面。
-
-- 名称： Skills 的名称，便于识别。    
-- 描述： Skills 详细说明以及使用注意事项，会显示在高级智能体的组件列表中。
-- 启动参数：启用参数即 Skills 运行的必要参数，例如 API Key 等。将启动参数与输入参数分离，在工作流中仅关注输入参数，同时也避免关键信息的泄露。
--  Skills 文件：拖拽或选择 Skills 的 ZIP 文件，大小不超过 100 MB。支持重新上传和下载。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/add_skills.png" alt="图 11  创建 Skills" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  创建 Skills</div>
-
-
-已创建成功的 Skills ，默认状态为【已禁用】。开启该 Skills 后，可以在【高级智能体】-&gt;【AI 对话】的 Skills 中进行引用。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/use_skills.png" alt="图 12  Skills 使用" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  Skills 使用</div>
-
-## 5 创建 MCP
-
-
-点击【MCP】，打开创建 MCP 页面。
-
-- MCP 名称：MCP 的名称与 Logo，便于识别。MCP 的 Logo 在保存后可自定义上传。   
-- 描述： MCP 详细说明以及使用注意事项。
-- MCP Server Config：使用 JSON 格式填写 MCP Server 配置参数。通过 SSE/Streamable HTTP 协议调用 MCP 服务中的工具。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/add_MCP.png" alt="图 13  创建MCP" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  创建MCP</div>
-
-
-已创建成功的 MCP，默认状态为【已禁用】。开启 MCP 后，可以在【AI 对话】的 MCP 中进行引用，也可以在【高级智能体】中，点击【添加组件】-&gt;【MCP 调用】中，以添加组件的方式调用 MCP。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/use_MCP.png" alt="图 14  MCP使用" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  MCP使用</div>
-
-## 6 创建数据源
-
-
-点击【数据源】，打开创建数据源页面。
-
-- 名称：数据源的 logo 与数据源名称，便于识别。数据源 logo 在保存后可自定义上传。     
-- 描述：数据源详细说明以及使用注意事项，会显示在工作流知识库的组件列表中。
-- 启动参数：启用参数即数据源运行的必要参数，例如 Token、Secret 等。将启动参数与输入参数分离，在工作流中仅关注输入参数，同时也避免关键信息的泄露。
-- 输入参数：数据源的输入参数，参数的数据类别包括：string、int、float、array，可自定义赋值，也可引用参数。 
-- 函数内容：自定义编写 Python 数据源代码，可以引用输入变量。  
-- 输出参数：Python 代码执行返回的结果。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/data_source.png" alt="图 15  数据源" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  数据源</div>
-
-
-已创建成功的数据源，默认状态为【已禁用】。启用数据源工具后，可以在【工作流知识库】中，点击【添加组件】-&gt;【数据源】中，添加数据源进行知识库创建。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/data_source_use.png" alt="图 16  数据源使用" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  数据源使用</div>
-
-## 7 从工具商店创建
-
-
-工具商店是 MaxKB 系统中的一个功能模块，帮助用户扩展系统的功能。
-
-工具商店中的工具主要有联网搜索、数据库查询、接口工具、内容处理、消息推送、翻译工具等分类。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/tool_sho_list.png" alt="图 17  工具商店" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  工具商店</div>
-
-
-用户可直接在商店中选择所需的工具，无需手动开发或进行复杂集成，可以显著提升工具的调用效率。
-
+:::note
 为了丰富工具商店资源，推动产品生态持续发展，MaxKB 诚挚邀请广大社区用户参与工具贡献，共享技术成果：
 
-* 贡献路径：开发者可以按照官方提供的工具开发规范开发适用于 MaxKB 的工具（例如 API 对接类、本地功能类具等）；
-* 提交方式：完成开发后，将工具代码提交至 [GitHub 官方工具仓库](https://github.com/1Panel-dev/MaxKB-toolstore)，项目团队将按流程审核，通过后即可上架至 MaxKB 工具商店，供全体社区用户使用；
-* 共建开发生态：社区贡献的工具不仅能帮助更多用户解决实际问题，也将促进 MaxKB 工具生态的多样化发展，形成“用户需求-工具开发-生态完善” 的正向循环。
-
-
-工具添加后，在配置启动参数（例如数据库连接信息、API Key 等）并启用后，便可在高级智能体中调用。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/sartup_parameters.png" alt="图 18  启动参数" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18  启动参数</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/fill_parameters.png" alt="图 19  参数配置" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19  参数配置</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/fx/use_tool_shop.png" alt="图 20  高级编排" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 20  高级编排</div>
+- 贡献路径：开发者可以按照官方提供的工具开发规范开发适用于 MaxKB 的工具（例如 API 对接类、本地功能类工具等）；
+- 提交方式：完成开发后，将工具代码提交至 [GitHub 官方工具仓库](https://github.com/1Panel-dev/MaxKB-toolstore)，项目团队将按流程审核，通过后即可上架至 MaxKB 工具商店，供全体社区用户使用；
+- 共建开发生态：社区贡献的工具不仅能帮助更多用户解决实际问题，也将促进 MaxKB 工具生态的多样化发展，形成“用户需求-工具开发-生态完善” 的正向循环。
+:::

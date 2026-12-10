@@ -183,6 +183,85 @@
   color: var(--ifm-color-emphasis-600);
 }
 
+/* ===== V3 新功能快捷入口 =====
+   Hero 网格第 3 行（grid-column 1 / -1）：把 V3 新增能力（支持多模态知识库、
+   开放检索服务、AI 生成工作流、智能体门户、精细授权与用量可控、交互体验升级）
+   放在标题/简介/按钮与下方分隔线之间，视觉权重低于上方主按钮，
+   也不改动分隔线以下的「了解 MaxKB」等分区。
+   条目较多，窄屏下自然折行，故用 flex + baseline 对齐并放开 wrap。 */
+.newFeatureBar {
+  grid-column: 1 / -1;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 4px;
+  /* 与上方按钮行拉开距离：NEW 角标向上探出 9px，16px 时贴按钮太近 */
+  margin-top: 28px;
+  font-size: 1em;
+  line-height: 1.7;
+}
+
+/* 快捷条并入 Hero 后，Hero 的下内边距只用于托住分隔线：
+   线紧跟快捷条（22px），保持「按钮 → V3 新功能 → 分隔线」的紧凑层级 */
+.hero:has(.newFeatureBar) {
+  padding-bottom: 22px;
+}
+
+.newFeatureLabel {
+  /* 比正文（1em = 14px）大一档，作为整条快捷入口的引导语 */
+  position: relative;
+  font-size: 1.125em;
+  color: var(--ifm-color-emphasis-900);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* NEW 角标：与 JumpServer 落地页「教学视频」按钮同款做法 —— 绝对定位在引导语右上角，
+   橙色渐变胶囊沿用侧栏 NEW 标签；绝对定位既不撑宽文字，也不会被折行拆开 */
+.newFeatureLabel::after {
+  content: "NEW";
+  position: absolute;
+  top: -9px;
+  right: -10px;
+  z-index: 1;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ffc266 0%, #ff871d 50%, #ff5c00 100%);
+  box-shadow: 0 1px 2px rgba(255, 92, 0, 0.25);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+}
+
+/* 链接与「、」分隔符同处一个行内流，折行时不会把分隔符甩到行首 */
+.newFeatureLinks {
+  min-width: 0;
+  color: var(--ifm-color-emphasis-700);
+}
+
+/* 链接字色与上方 Hero 主按钮保持一致（#0966ba，悬停 #08549a），
+   让快捷入口看起来是按钮行的延伸，而不是另一套蓝色 */
+.newFeatureLink {
+  color: #0966ba;
+  text-decoration: none;
+}
+
+.newFeatureLink:hover {
+  color: #08549a;
+  text-decoration: underline;
+}
+
+.newFeatureSep {
+  /* 「、」字形自带右侧留白，此处只补极小的呼吸量，避免被渲染成「服务 、 AI」 */
+  margin: 0 2px;
+  color: var(--ifm-color-emphasis-400);
+}
+
 /* ===== 分区（图标列 + 竖线 + 链接组） ===== */
 .section {
   display: flex;
@@ -306,6 +385,25 @@
 .subLink:hover {
   color: var(--ifm-color-primary);
   text-decoration: none;
+}
+
+/* 落地页条目尾部的 HOT 徽标：与文档侧栏 HOT 标签视觉保持一致
+   （同渐变 #ffc266→#ff871d→#ff5c00、白字 10px/700、胶囊圆角 999px）。
+   用于「运维与安全 → V2 升级 V3」，让升级入口在导航页也能一眼看到。
+   尺寸略收窄（padding 1px 6px），保证「V2 升级 V3+HOT」在 4 列网格 150px 单元格内不折行。 */
+.hotBadge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ffc266 0%, #ff871d 50%, #ff5c00 100%);
+  box-shadow: 0 1px 2px rgba(255, 92, 0, 0.25);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.4px;
+  vertical-align: middle;
 }
 
 /* 短链接横排：一行 4 条，等宽 4 列（分组标题下的一行链接）。

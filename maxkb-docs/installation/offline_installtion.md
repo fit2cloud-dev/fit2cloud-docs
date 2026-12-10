@@ -26,10 +26,29 @@ title: 离线安装
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  离线部署访问端口说明</div>
 
-| 端口     | 作用       | 说明                        |
-|--------|:---------|:--------------------------|
-| 22     | SSH      | 安装、升级及管理使用                |
-| 8080   | Web 服务端口 | 默认 Web 服务访问端口，可根据实际情况进行更改 |
+<div style={{display:"flex",justifyContent:"center"}}>
+<table style={{display:"table",width:"100%",maxWidth:"100%",tableLayout:"fixed",borderCollapse:"collapse",borderSpacing:0,border:"1px solid #d9dee8"}}>
+  <thead>
+    <tr>
+      <th style={{width:"20%",padding:"8px",border:"1px solid #d9dee8",textAlign:"left",verticalAlign:"middle",background:"#f5f6f8",fontWeight:600}}>端口</th>
+      <th style={{width:"30%",padding:"8px",border:"1px solid #d9dee8",textAlign:"left",verticalAlign:"middle",background:"#f5f6f8",fontWeight:600}}>作用</th>
+      <th style={{width:"50%",padding:"8px",border:"1px solid #d9dee8",textAlign:"left",verticalAlign:"middle",background:"#f5f6f8",fontWeight:600}}>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style={{padding:"8px",border:"1px solid #d9dee8",textAlign:"left",verticalAlign:"middle"}}>22</td>
+      <td style={{padding:"8px",border:"1px solid #d9dee8",textAlign:"left",verticalAlign:"middle"}}>SSH</td>
+      <td style={{padding:"8px",border:"1px solid #d9dee8",textAlign:"left",verticalAlign:"middle"}}>安装、升级及管理使用</td>
+    </tr>
+    <tr>
+      <td style={{padding:"8px",border:"1px solid #d9dee8",textAlign:"left",verticalAlign:"middle"}}>8080</td>
+      <td style={{padding:"8px",border:"1px solid #d9dee8",textAlign:"left",verticalAlign:"middle"}}>Web 服务端口</td>
+      <td style={{padding:"8px",border:"1px solid #d9dee8",textAlign:"left",verticalAlign:"middle"}}>默认 Web 服务访问端口，可根据实际情况进行更改</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 ## 2 安装包下载
 
@@ -125,7 +144,7 @@ bash install.sh
 默认密码：MaxKB@123..
 ```
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/index/login.jpg" alt="图 2  登录" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/index/login_v3.jpg" alt="图 2  登录" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  登录</div>
 

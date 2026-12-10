@@ -10,7 +10,7 @@ title: 问答页面自主选择模型或知识库
 
 在高级智能体工作流中，在基本信息中添加用户输入参数，选择组件类型为模型，设置模型类型后，配置可选择的模型和默认模型。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/add_parameter.png" alt="图 1  添加模型用户输入参数" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/system/add_parameter.png" alt="图 1  添加模型用户输入参数" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  添加模型用户输入参数</div>
 
@@ -33,7 +33,7 @@ title: 问答页面自主选择模型或知识库
 
 在高级智能体工作流中，在基本信息中添加用户输入参数，选择组件类型为知识库，设置可选知识库和默认知识库（可多选）。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/system/add_parameter_dataset.png" alt="图 4  添加知识库用户输入参数" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src="/img/maxkb/system/add_parameter_dataset.png" alt="图 4  添加知识库用户输入参数" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  添加知识库用户输入参数</div>
 
