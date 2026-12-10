@@ -299,8 +299,8 @@ const sidebars = {
             {
               "type": "doc",
               "id": "user_manual/tool/tool",
-              "label": "工具概览",
-              "key": "doc:功能手册/工具/工具概览"
+              "label": "工具概述",
+              "key": "doc:功能手册/工具/工具概述"
             },
             {
               "type": "doc",
