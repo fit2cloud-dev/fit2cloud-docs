@@ -7,7 +7,7 @@ description: 了解 MaxKB 门户的访问入口、智能体上架规则与访问
 
 门户是对话用户访问智能体的统一入口。用户在门户中浏览已上架且可访问的智能体、发起新对话，并按智能体分组查看历史对话记录。门户支持匿名访问，也支持对话用户登录后使用个人账号访问被授权的智能体。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_applications.png" alt="图 1  门户智能体页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/portal/portal_applications.png" alt="图 1  门户智能体页面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  门户智能体页面</div>
 
@@ -19,7 +19,7 @@ description: 了解 MaxKB 门户的访问入口、智能体上架规则与访问
 
 登录 MaxKB 后，可单击顶部导航栏的【门户】在新标签页打开门户；也可使用门户公开访问链接 `访问地址/chat/portal`，链接可在【门户访问设置】的 Web 访问区域复制后分享。门户页面需要开启 Web 访问开关，关闭后页面无法访问；无门户访问权限的账号不显示【门户】按钮。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_access_entry.png" alt="图 2  门户入口与访问地址" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/portal/portal_access_entry.png" alt="图 2  门户入口与访问地址" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  门户入口与访问地址</div>
 
@@ -29,7 +29,7 @@ description: 了解 MaxKB 门户的访问入口、智能体上架规则与访问
 
 上架操作在智能体列表卡片或【系统管理 > 资源管理 > 智能体】的更多操作中执行。仅已发布的智能体显示【上架到门户】，上架后智能体状态显示为【已上架】，并记录上架时间；在相同菜单中单击【从门户下架】可停止在门户中展示。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/resource_opt_app.png" alt="图 3  上架到门户菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/resource_opt_app.png" alt="图 3  上架到门户菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  上架到门户菜单</div>
 

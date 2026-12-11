@@ -14,7 +14,7 @@ MaxKB 目前支持 SSE 与 Streamable HTTP 两种远程调用方式，不支持�
 
 在【**MCP 服务**】区域单击【**MCP 服务配置**】，填写 JSON 格式的服务配置，仅支持 SSE、Streamable HTTP 调用方式。页脚的【**测试连接**】可在保存前校验配置是否可用。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/mcp_create.png" alt="图 1  创建 MCP" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/mcp_create.png" alt="图 1  创建 MCP" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  创建 MCP</div>
 
@@ -53,7 +53,7 @@ MCP 服务配置为 JSON 对象：键为服务名称，可自定义；值为该�
   - 【**自定义**】：不引用已创建的 MCP 工具，直接填写 MCP 服务配置，适合临时接入。
 - **工作流画布**：单击左上角【+】打开添加组件菜单，在【**其他**】分组中选择【**MCP 调用**】，在节点设置中选择 MCP 服务与具体工具，并填写工具参数。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/mcp_call_agent.png" alt="图 2  在智能体中引用 MCP" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/mcp_call_agent.png" alt="图 2  在智能体中引用 MCP" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  在智能体中引用 MCP</div>
 

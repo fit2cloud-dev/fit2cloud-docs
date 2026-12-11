@@ -15,7 +15,7 @@ description: 系统管理员在资源管理中集中查看和维护各工作空�
 
 搜索区可切换按名称或创建者查询；单击【类型】【状态】【工作空间】表头筛选，单击【发布时间】【创建时间】表头切换排序。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/resource_management.png" alt="图 1  资源管理-智能体列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/resource_management.png" alt="图 1  资源管理-智能体列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  资源管理-智能体列表</div>
 
@@ -34,6 +34,6 @@ description: 系统管理员在资源管理中集中查看和维护各工作空�
   - **导出**：选择【导出智能体】导出智能体，或选择【导出为 Skills】导出技能包。
   - **删除**：删除该智能体。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/resource_opt_app.png" alt="图 2  智能体资源操作菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/resource_opt_app.png" alt="图 2  智能体资源操作菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  智能体资源操作菜单</div>

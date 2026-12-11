@@ -20,7 +20,7 @@ MaxKB 支持根据业务需求配置定时或事件触发条件，使智能体�
 - 搜索：支持按名称、任务、创建者搜索触发器。
 - 筛选：单击【类型】【启用状态】列头的筛选图标，可按触发器类型、启用状态过滤。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/trigger/trigger.png" alt="图 1  触发器页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/trigger/trigger.png" alt="图 1  触发器页面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  触发器页面</div>
 
@@ -41,14 +41,14 @@ MaxKB 支持根据业务需求配置定时或事件触发条件，使智能体�
 
 如需精确控制执行时间，可单击【触发周期】右侧的切换按钮，改为填写 Cron 表达式（分钟 小时 日期 月份 星期，共 5 段）。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/trigger/timer_trigger.png" alt="图 2  选择触发周期" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/trigger/timer_trigger.png" alt="图 2  选择触发周期" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  选择触发周期</div>
 
 5. 在【任务执行】区域，单击【智能体】或【工具】分组右侧的添加图标，选择需要执行的智能体或工具，可添加多个。
 6. 填写所选智能体或工具的输入参数，如智能体的【问题】，参数为必填项，未填写时无法创建。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/trigger/timer_trigger1.png" alt="图 3  配置定时触发任务" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/trigger/timer_trigger1.png" alt="图 3  配置定时触发任务" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  配置定时触发任务</div>
 
@@ -63,11 +63,11 @@ MaxKB 支持根据业务需求配置定时或事件触发条件，使智能体�
    - 单击 Bearer Token 右侧的刷新图标可重新生成 Token，重新生成后旧 Token 立即失效。
 4. 在【请求参数】区域单击添加图标，配置调用方需要传入的参数，包括参数名、数据类型、描述与是否必填。参数名在同一个触发器内不可重复，是否必填开启后，调用方未传入该参数时触发将失败。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/trigger/webhook_trigger.png" alt="图 4  事件触发地址与请求参数" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/trigger/webhook_trigger.png" alt="图 4  事件触发地址与请求参数" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  事件触发地址与请求参数</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/trigger/webhook_trigger1.png" alt="图 5  添加请求参数" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/trigger/webhook_trigger1.png" alt="图 5  添加请求参数" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  添加请求参数</div>
 
@@ -82,7 +82,7 @@ MaxKB 支持根据业务需求配置定时或事件触发条件，使智能体�
 
 5. 在【任务执行】区域添加需要执行的智能体或工具，并配置入参。事件触发器的任务入参支持两种方式：选择 **自定义** 时手动输入固定内容；选择 **引用** 时从下拉列表中选择请求参数，任务执行时使用调用方传入的值。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/trigger/webhook_trigger2.png" alt="图 6  引用请求参数作为任务入参" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/trigger/webhook_trigger2.png" alt="图 6  引用请求参数作为任务入参" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  引用请求参数作为任务入参</div>
 
@@ -117,7 +117,7 @@ Bearer Token 等同于该事件触发器的调用凭证，请勿写入前端代�
 
 如需批量操作，勾选多个触发器后，页面底部会出现批量操作栏，显示已选数量，单击【启用】或【禁用】即可批量修改状态。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/trigger/active_trigger.png" alt="图 7  批量启用/禁用触发器" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/trigger/active_trigger.png" alt="图 7  批量启用/禁用触发器" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  批量启用/禁用触发器</div>
 
@@ -131,7 +131,7 @@ Bearer Token 等同于该事件触发器的调用凭证，请勿写入前端代�
 
 修改完成后单击【保存】生效。已启用的触发器保存后按新配置继续执行，无需重新启用。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/trigger/edit_trigger1.png" alt="图 8  编辑触发器" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/trigger/edit_trigger1.png" alt="图 8  编辑触发器" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  编辑触发器</div>
 
@@ -139,13 +139,13 @@ Bearer Token 等同于该事件触发器的调用凭证，请勿写入前端代�
 
 在触发器列表的操作列单击执行记录图标，打开执行记录抽屉，可查看该触发器关联任务的执行情况，并支持按名称、状态、资源类型搜索。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/trigger/trigger_run_record.png" alt="图 9  执行记录" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/trigger/trigger_run_record.png" alt="图 9  执行记录" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  执行记录</div>
 
 单击某条记录的操作图标可查看执行详情，包括任务基本信息与各节点的执行耗时、执行状态。智能体任务的执行详情按工作流节点展示，工具任务则展示工具调用过程。单击底部【上一个】【下一个】可切换查看相邻的执行记录。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/trigger/trigger_run_record1.png" alt="图 10  执行详情" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/trigger/trigger_run_record1.png" alt="图 10  执行详情" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  执行详情</div>
 
@@ -157,6 +157,6 @@ Bearer Token 等同于该事件触发器的调用凭证，请勿写入前端代�
 
 删除前确认对话框中会提示“删除后将停止触发任务，并删除相关执行记录”，确认无误后单击【删除】。删除操作不可恢复。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/trigger/delete_trigger.png" alt="图 11  删除触发器" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/trigger/delete_trigger.png" alt="图 11  删除触发器" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  删除触发器</div>

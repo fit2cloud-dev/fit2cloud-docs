@@ -85,7 +85,7 @@ docs:document:export,docx:document:readonly,drive:drive,space:document:retrieve
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  飞书文件夹</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_kb_create.png" alt="图 9  飞书知识库创建" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_kb_create_nf.png" alt="图 9  飞书知识库创建" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  飞书知识库创建</div>
 
@@ -96,6 +96,6 @@ docs:document:export,docx:document:readonly,drive:drive,space:document:retrieve
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  飞书文档可选列表</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_doc_select2.png" alt="图 11  飞书文档选中导入" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/feishu_doc_select2_nf.png" alt="图 11  飞书文档选中导入" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  飞书文档选中导入</div>

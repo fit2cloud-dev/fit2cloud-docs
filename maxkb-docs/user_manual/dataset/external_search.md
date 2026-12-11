@@ -13,7 +13,7 @@ title: 外部检索服务
 
 开启后，每次调用都需要在请求头中携带对话用户的 APIKey（以 `Bearer` 方式传递），系统校验通过后才会返回检索结果。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/external_search_v3.png" alt="图 1  外部检索服务" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/dataset/external_search_v3.png" alt="图 1  外部检索服务" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  外部检索服务</div>
 

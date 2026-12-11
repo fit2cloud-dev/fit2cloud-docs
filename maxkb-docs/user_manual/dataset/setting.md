@@ -18,7 +18,7 @@ title: 设置
 
 完成修改后单击 **保存**。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/basic_settings.png" alt="图 1  基础设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/dataset/basic_settings.png" alt="图 1  基础设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  基础设置</div>
 
@@ -26,7 +26,7 @@ title: 设置
 
 文档处理策略为 Web 知识库特有功能。在知识库左侧菜单选择 **设置 > 文档处理策略**，可配置分段规则、图片处理与索引增强，这些配置决定 Web 知识库抓取的文档如何被切分、补充描述并建立检索关联。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/document_processing_strategy.png" alt="图 2  文档处理策略" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/dataset/document_processing_strategy.png" alt="图 2  文档处理策略" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  文档处理策略</div>
 
@@ -43,6 +43,6 @@ title: 设置
 
 配置完成后单击 **保存**。切换至 **同步日志** 页签可查看同步执行记录。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/sync_settings.png" alt="图 3  定时同步" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/dataset/sync_settings.png" alt="图 3  定时同步" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  定时同步</div>

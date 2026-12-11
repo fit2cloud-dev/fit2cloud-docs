@@ -14,7 +14,7 @@ description: 系统管理员在共享资源中创建知识库并授权给指定�
 - 支持按名称、类型、创建者搜索，类型包括通用知识库、Web 知识库、飞书知识库和工作流知识库。
 - 卡片右上角带【共享】标识，表示该知识库为共享资源。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_dataset_list.png" alt="图 1  共享知识库列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_dataset_list.png" alt="图 1  共享知识库列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  共享知识库列表</div>
 
@@ -26,7 +26,7 @@ description: 系统管理员在共享资源中创建知识库并授权给指定�
 
 选择【通用知识库】后，在弹窗中填写名称与描述（均必填）并选择向量模型：向量模型只能从共享模型中选择，新建时默认选中首个可用模型。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_dataset_create.png" alt="图 2  创建通用知识库" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_dataset_create.png" alt="图 2  创建通用知识库" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  创建通用知识库</div>
 
@@ -40,7 +40,7 @@ description: 系统管理员在共享资源中创建知识库并授权给指定�
 
 单击卡片右下角的更多操作按钮，可执行向量化、生成问题、设置、授权工作空间和导出等操作。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_dataset_menu.png" alt="图 3  共享知识库操作菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_dataset_menu.png" alt="图 3  共享知识库操作菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  共享知识库操作菜单</div>
 
@@ -59,7 +59,7 @@ description: 系统管理员在共享资源中创建知识库并授权给指定�
 
 左侧按名称搜索并勾选工作空间，支持【全选】；右侧显示已选数量与已选列表，可单独移除，也可单击【清空】一次性取消。单击【保存】后授权立即生效。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_dataset_auth.png" alt="图 4  授权工作空间" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_dataset_auth.png" alt="图 4  授权工作空间" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  授权工作空间</div>
 
@@ -71,7 +71,7 @@ description: 系统管理员在共享资源中创建知识库并授权给指定�
 
 被授权工作空间的用户进入【知识库】页面，在左侧选择【共享知识库】，即可查看已授权给当前工作空间的知识库，单击卡片打开文档列表并执行检索、对话等操作。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_dataset_workspace.png" alt="图 5  工作空间中的共享知识库" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_dataset_workspace.png" alt="图 5  工作空间中的共享知识库" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  工作空间中的共享知识库</div>
 

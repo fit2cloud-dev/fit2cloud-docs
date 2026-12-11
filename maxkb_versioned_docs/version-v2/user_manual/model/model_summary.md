@@ -14,7 +14,7 @@ MaxKB 支持与多种供应商模型的集成，支持对接当前主流的大�
    
  **注意**：共享资源为企业版 X-Pack 功能。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/model_view.png" alt="图 1  模型列表页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/model_view_v2.png" alt="图 1  模型列表页面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  模型列表页面</div>
 
@@ -23,28 +23,28 @@ MaxKB 支持与多种供应商模型的集成，支持对接当前主流的大�
 
 左侧选择全部模型后，选择对应供应商，【添加模型】进行模型添加。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/create_model.png" alt="图 2  添加模型对话框" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/create_model_v2.png" alt="图 2  添加模型对话框" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  添加模型对话框</div>
 
 
 支持编辑、模型参数设置、资源授权、查看关联资源和删除。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/edit_model.png" alt="图 3  模型更多操作菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/edit_model_v2.png" alt="图 3  模型更多操作菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  模型更多操作菜单</div>
 
 
 支持按创建者、模型类型、模型名称查询。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/search_model.png" alt="图 4  模型搜索查询" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/search_model_v2.png" alt="图 4  模型搜索查询" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  模型搜索查询</div>
 
 
 模型删除需要二次确认，确认后将直接删除模型。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/delete_model.png" alt="图 5  删除模型确认提示框" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/model/delete_model_v2.png" alt="图 5  删除模型确认提示框" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  删除模型确认提示框</div>
 

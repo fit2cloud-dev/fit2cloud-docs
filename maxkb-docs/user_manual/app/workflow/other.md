@@ -83,7 +83,7 @@ title: 其他组件
 
 在工具页面单击【**创建**】-【**工具**】，打开创建工具抽屉，输入工具名称与描述，配置启动参数（工具运行所需的基础参数，如 API Key、数据库连接信息）与输入参数（工具对外暴露的入参），并编写工具内容（Python）。启动参数与输入参数分离，在工作流中只需关注输入参数，同时避免关键信息泄露。输入参数的数据类型支持 string、int、float、dict、array。工具的输出参数固定为 `结果 \{result\}`，在调用该工具时显示。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/tool_edit.png" alt="图 4  工具编辑页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/tool_edit.png" alt="图 4  工具编辑页面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  工具编辑页面</div>
 

@@ -104,6 +104,7 @@ const sidebars = {
               "type": "doc",
               "id": "user_manual/index/index",
               "label": "概览",
+              "className": "sidebar-item-badge-new",
               "key": "doc:功能手册/首页/概览"
             }
           ],
@@ -357,6 +358,7 @@ const sidebars = {
               "type": "doc",
               "id": "user_manual/dataset/overview",
               "label": "知识库概述",
+              "className": "sidebar-item-badge-new",
               "key": "doc:功能手册/知识库/知识库概述"
             },
             {
@@ -439,6 +441,7 @@ const sidebars = {
                   "type": "doc",
                   "id": "user_manual/dataset/external_search",
                   "label": "外部检索服务",
+                  "className": "sidebar-item-badge-new",
                   "key": "doc:功能手册/知识库/授权与集成/外部检索服务"
                 }
               ]
@@ -470,6 +473,7 @@ const sidebars = {
             },
             {
               "type": "category",
+              "className": "sidebar-item-badge-new",
               "label": "智能体创建",
               "collapsed": true,
               "items": [
@@ -590,10 +594,12 @@ const sidebars = {
               "type": "doc",
               "id": "user_manual/X-Pack/sys_overview",
               "label": "概览",
+              "className": "sidebar-item-badge-new",
               "key": "doc:功能手册/系统管理/概览"
             },
             {
               "type": "category",
+              "className": "sidebar-item-badge-new",
               "label": "身份与权限",
               "collapsed": true,
               "items": [

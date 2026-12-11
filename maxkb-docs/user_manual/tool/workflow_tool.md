@@ -12,7 +12,7 @@ title: 工作流
 
 在工具页面单击【**创建**】-【**工作流**】，打开创建工作流对话框，填写工作流名称与描述。名称左侧为工具图标，可单击图标更换；描述用于说明该工作流的用途与使用注意事项，会显示在智能体的组件列表中。填写完成后单击【**创建**】，系统自动进入该工具的工作流编排画布。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/workflow_create.png" alt="图 1  创建工作流" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/workflow_create.png" alt="图 1  创建工作流" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  创建工作流</div>
 
@@ -29,13 +29,13 @@ title: 工作流
 
 单击画布左上角的【+】图标（悬停提示【**添加组件**】）添加其他节点。工具工作流提供的组件分为【**AI 能力**】【**知识库**】【**业务逻辑**】【**数据处理**】【**其他**】五组，【**其他**】组中包含【**MCP 调用**】与【**自定义工具**】。节点之间通过拖拽连线确定执行顺序：鼠标悬停节点后，卡片左右两侧会出现圆形锚点，从上一节点的右侧锚点按住拖到下一节点的左侧锚点即可连线。选中节点后可在设置面板中配置该节点的参数。各组件的详细说明可参考：[基本组件](../app/workflow_app#3-基本组件)
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/workflow_canvas.png" alt="图 2  工作流编排画布" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/workflow_canvas.png" alt="图 2  工作流编排画布" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  工作流编排画布</div>
 
 除【**基础组件**】外，组件面板还有【**工具**】标签页：工具使用则可直接选择已有的工具进行调用，选中后即作为工具节点加入画布，入参对应工具定义的用户输入，无需在画布内再编写函数。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/workflow_palette_tool.png" alt="图 3  工具标签页" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/workflow_palette_tool.png" alt="图 3  工具标签页" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  工具标签页</div>
 
@@ -50,7 +50,7 @@ title: 工作流
 
 下图是一条完整的链路示例：开始 → LLM → 变量赋值。LLM 在系统提示词与用户提示词中引用 dept、position，执行时即可拿到用户填写的实际值；随后由变量赋值节点把 LLM 的【回答内容】写入基本信息中定义的输出参数 `guide`，工具调用时按该输出参数返回结果。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/workflow_global_var_usage.png" alt="图 4  引用全局变量的完整工作流" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/workflow_global_var_usage.png" alt="图 4  引用全局变量的完整工作流" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  完整工作流</div>
 
@@ -71,7 +71,7 @@ title: 工作流
 - **智能体**：选中【**AI 对话**】节点，在【**技能**】区域单击【**工具**】右侧的【+】，勾选该工作流工具后单击【**确定**】。
 - **工作流画布**：单击左上角【+】打开添加组件菜单，切换到【**工具**】标签页，选择该工作流工具作为节点。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/workflow_call_agent.png" alt="图 5  在智能体中添加工作流工具" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/workflow_call_agent.png" alt="图 5  在智能体中添加工作流工具" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  在智能体中添加工作流工具</div>
 

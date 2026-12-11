@@ -32,6 +32,6 @@ description: 系统管理员在资源管理中集中查看和维护各工作空�
   - **导出**：非工具商店来源的工具显示，导出该工具。
   - **删除**：删除该工具。工具被其他资源引用时，删除后相关资源将无法正常运行。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/resource_management_tool.png" alt="图 1  工具列表与操作菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/resource_management_tool.png" alt="图 1  工具列表与操作菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  工具列表与操作菜单</div>

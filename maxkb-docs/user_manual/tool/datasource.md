@@ -16,7 +16,7 @@ title: 数据源
 
 工具内容（Python）为数据源的实现代码，默认提供 `get_form_list`、`get_file_list` 与 `download` 三个函数模板，使用工具时不显示。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/datasource_create.png" alt="图 1  创建数据源" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/datasource_create.png" alt="图 1  创建数据源" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  创建数据源</div>
 
@@ -98,7 +98,7 @@ def download(**kwargs):
 1. 在工具卡片上打开启用开关。只有已启用的数据源才会出现在知识库工作流的数据源列表中。
 2. 进入工作流知识库的编排画布，单击左上角【+】打开添加组件菜单，切换到【数据源】标签页，选择该数据源并添加节点。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/datasource_call.png" alt="图 2  在工作流知识库中添加数据源节点" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/datasource_call.png" alt="图 2  在工作流知识库中添加数据源节点" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  在工作流知识库中添加数据源节点</div>
 

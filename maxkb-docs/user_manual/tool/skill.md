@@ -14,7 +14,7 @@ Skills 以 ZIP 压缩包的形式封装可复用的技能：压缩包中包含�
 
 Skill 文件仅支持 `.zip` 格式，大小须小于 100 MB。上传后显示文件名与大小，可单击【更换文件】重新上传，也可单击删除图标移除；编辑已有 Skill 时，可单击文件右侧的下载图标获取当前压缩包。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/skill_create.png" alt="图 1  创建 Skill" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/skill_create.png" alt="图 1  创建 Skill" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  创建 Skill</div>
 
@@ -73,7 +73,7 @@ def load_env(path):
 
 在编排画布中选中【AI 对话】节点，在【技能】区域单击【Skills】右侧的【+】，勾选需要的 Skill 后单击【确定】即可。执行时，模型根据 `SKILL.md` 的描述判断是否加载该技能，并在沙箱中运行技能目录内的脚本。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/skill_call_agent.png" alt="图 2  在智能体中添加 Skill" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/skill_call_agent.png" alt="图 2  在智能体中添加 Skill" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  在智能体中添加 Skill</div>
 

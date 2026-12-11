@@ -4,7 +4,7 @@ title: 问题
 
 
 MaxKB 知识库管理权限用户可以收集用户可能提出的相关问题，创建问题并关联知识库文档中的内容，维护知识库常见问题列表，以提高问答的准确度。
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/problem_list.png" alt="图 1  问题列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/dataset/problem_list.png" alt="图 1  问题列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  问题列表</div>
 
@@ -30,7 +30,7 @@ MaxKB 知识库管理权限用户可以收集用户可能提出的相关问题�
 
 在问题列表中单击相关问题，打开问题详情面板，查看该问题关联的原始分段内容。面板中展示问题文本与对应的分段内容，可对分段内容进行修改，也可单击 **取消关联** 解除当前问题与分段的关联关系；关联多个分段时，可通过 **上一个**、 **下一个** 切换查看。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/problem_detail.png" alt="图 4  问题详情" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/dataset/problem_detail.png" alt="图 4  问题详情" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  问题详情</div>
 
@@ -39,6 +39,6 @@ MaxKB 知识库管理权限用户可以收集用户可能提出的相关问题�
 
 问题支持单个或批量删除。单击问题行操作列的删除图标可删除单条问题；勾选多条问题后，页面底部会显示已选数量，单击 **删除** 即可批量移除。删除后，该问题将不再出现在关联分段中。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/problem_del.png" alt="图 5  问题删除" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/dataset/problem_del.png" alt="图 5  问题删除" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  问题删除</div>

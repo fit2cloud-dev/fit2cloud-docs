@@ -32,6 +32,6 @@ description: 系统管理员在资源管理中集中查看和维护各工作空�
   - **导出**：选择【导出文档 Excel】【导出文档 ZIP】或【导出知识库】。
   - **删除**：删除该知识库。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/resource_management_knowledge.png" alt="图 1  知识库列表与操作菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/resource_management_knowledge.png" alt="图 1  知识库列表与操作菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  知识库列表与操作菜单</div>

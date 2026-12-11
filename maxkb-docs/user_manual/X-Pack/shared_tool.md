@@ -14,7 +14,7 @@ description: 系统管理员在共享资源中创建工具并授权给指定工�
 - 支持按名称、状态、创建者搜索，并可选择工具类型：工具、Skills、工作流、MCP、数据源。
 - 卡片右上角带【共享】标识，表示该工具为共享资源；卡片上的状态开关可直接启用或禁用工具。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_tool_list.png" alt="图 1  共享工具列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_tool_list.png" alt="图 1  共享工具列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  共享工具列表</div>
 
@@ -26,7 +26,7 @@ description: 系统管理员在共享资源中创建工具并授权给指定工�
 
 选择【工具】后，在抽屉中填写名称（必填）、描述与参数：启动参数在使用工具前配置，输入参数在使用工具时填写，工具内容为不对外展示的执行代码，输出参数定义返回结果的字段。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_tool_create.png" alt="图 2  创建工具" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_tool_create.png" alt="图 2  创建工具" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  创建工具</div>
 
@@ -43,7 +43,7 @@ description: 系统管理员在共享资源中创建工具并授权给指定工�
 
 单击卡片右下角的更多操作按钮，可执行编辑、复制、授权工作空间和查看执行记录等操作。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_tool_menu.png" alt="图 3  共享工具操作菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_tool_menu.png" alt="图 3  共享工具操作菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  共享工具操作菜单</div>
 
@@ -56,7 +56,7 @@ description: 系统管理员在共享资源中创建工具并授权给指定工�
 - 左侧按名称搜索并勾选工作空间，支持【全选】；右侧显示已选数量与已选列表，可单独移除或单击【清空】。
 - 单击【保存】后授权立即生效。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_tool_auth.png" alt="图 4  授权工作空间" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_tool_auth.png" alt="图 4  授权工作空间" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  授权工作空间</div>
 

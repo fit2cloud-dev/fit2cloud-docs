@@ -22,7 +22,7 @@ pip install pymysql
 
 代码编写完成后，单击抽屉底部的【**调试**】，打开调试抽屉。按提示填写启动参数与输入参数，然后单击【**运行**】，即可在【**运行结果**】区域查看执行状态与输出内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/tool_debug.png" alt="图 1  工具调试" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/tool_debug.png" alt="图 1  工具调试" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  工具调试</div>
 
@@ -36,13 +36,13 @@ pip install pymysql
 
 已启用的工具可在高级智能体的【**AI 对话**】节点中调用：打开智能体编排页面，选中【**AI 对话**】节点，在【**技能**】区域单击【**工具**】右侧的【+】，勾选需要的工具后单击【**确定**】即可。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/tool_call.png" alt="图 2  在智能体中添加工具" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/tool_call.png" alt="图 2  在智能体中添加工具" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  在智能体中添加工具</div>
 
 也可在编排画布中添加独立的工具节点：单击画布左上角的【+】图标（鼠标悬停显示【**添加组件**】），在菜单中的【**其他**】分组选择【**自定义工具**】，或直接在搜索框输入「自定义工具」快速定位。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/tool_add_node.png" alt="图 3  添加自定义工具节点" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/tool_add_node.png" alt="图 3  添加自定义工具节点" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  添加自定义工具节点</div>
 

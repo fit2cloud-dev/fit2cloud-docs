@@ -11,7 +11,7 @@ description: 配置门户名称与 Logo、访问开关、登录方式和跨域�
 
 页面左上角卡片展示门户 Logo 与名称，右侧的编辑图标可打开【编辑】对话框，用于修改门户名称和 Logo。名称必填；单击名称左侧的 Logo 可上传或更换图片。单击【保存】提交修改，右侧预览同步更新；单击【取消】放弃修改。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/portal_edit.png" alt="图 1  编辑门户信息" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/portal_edit.png" alt="图 1  编辑门户信息" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  编辑门户信息</div>
 
@@ -21,7 +21,7 @@ description: 配置门户名称与 Logo、访问开关、登录方式和跨域�
 
 智能体对话 API、智能体 MCP 服务和知识库 MCP 服务三个开关，分别控制是否允许通过对话用户的 API Key 调用智能体对话、智能体 MCP 服务和知识库检索 MCP 服务。登录设置和跨域设置通过齿轮图标进入配置，跨域设置右侧的开关控制其是否生效。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/portal_setting.png" alt="图 2  门户访问设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/portal_setting.png" alt="图 2  门户访问设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  门户访问设置</div>
 
@@ -35,7 +35,7 @@ description: 配置门户名称与 Logo、访问开关、登录方式和跨域�
 
 单击【保存】提交配置，单击【取消】放弃修改。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/portal_login_setting.png" alt="图 3  登录设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/portal_login_setting.png" alt="图 3  登录设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  登录设置</div>
 
@@ -43,7 +43,7 @@ description: 配置门户名称与 Logo、访问开关、登录方式和跨域�
 
 在【访问设置】区域单击【跨域设置】右侧的齿轮图标，打开【跨域设置】对话框，在文本框中输入允许的跨域地址，一行一个，单击【保存】提交。右侧开关用于控制跨域设置是否生效。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/portal_cors.png" alt="图 4  跨域设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/portal_cors.png" alt="图 4  跨域设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  跨域设置</div>
 
