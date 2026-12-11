@@ -54,7 +54,7 @@ import styles from './product_landing.module.css';
   <div className={styles.newFeatureBar}>
     <span className={styles.newFeatureLabel}>MaxKB V3 新功能推荐：</span>
     <span className={styles.newFeatureLinks}>
-      <Link className={styles.newFeatureLink} to="/maxkb/user_manual/dataset/doclist">支持多模态知识库</Link>
+      <Link className={styles.newFeatureLink} to="/maxkb/user_manual/dataset/overview">支持多模态知识库</Link>
       <span className={styles.newFeatureSep}>、</span>
       <Link className={styles.newFeatureLink} to="/maxkb/user_manual/dataset/external_search">开放检索服务</Link>
       <span className={styles.newFeatureSep}>、</span>
@@ -64,7 +64,7 @@ import styles from './product_landing.module.css';
       <span className={styles.newFeatureSep}>、</span>
       <Link className={styles.newFeatureLink} to="/maxkb/user_manual/X-Pack/user_group">精细授权与用量可控</Link>
       <span className={styles.newFeatureSep}>、</span>
-      <Link className={styles.newFeatureLink} to="/maxkb/quick_start#2-界面介绍">交互体验升级</Link>
+      <Link className={styles.newFeatureLink} to="/maxkb/user_manual/index/">交互体验升级</Link>
     </span>
   </div>
 </div>

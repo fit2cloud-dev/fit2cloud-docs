@@ -11,7 +11,7 @@ description: 在门户中浏览智能体、发起对话、管理历史对话、�
 
 智能体配置开场白后，消息区会先展示开场白，单击引导问题即可发送。对话生成过程中可单击停止按钮中断。单击左侧栏【新建对话】会在当前智能体下新建对话，尚未进入任何智能体时会先打开【选择智能体】抽屉。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_chat.png" alt="图 1  门户对话页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/portal/portal_chat.png" alt="图 1  门户对话页面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  门户对话页面</div>
 
@@ -21,13 +21,13 @@ description: 在门户中浏览智能体、发起对话、管理历史对话、�
 
 开启 URL 上传后，附件按钮打开上传浮层，可按行填写文件地址、选择文件类型后提交，也可通过【本地上传】选择本地文件。开启语音输入后，输入区显示麦克风图标，录音后转为文字。智能体配置了用户输入参数时，填写后随问题一并提交。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_input_attachment.png" alt="图 2  URL 上传与语音输入入口" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/portal/portal_input_attachment.png" alt="图 2  URL 上传与语音输入入口" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  URL 上传与语音输入入口</div>
 
 入口是否出现由智能体配置决定。在智能体工作流的【基本信息】节点中，开启【文件上传】并选择【本地上传】与【URL 上传】；需要语音输入时，开启【语音输入】，选择【默认模型】或【自定义】后指定语音识别模型。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_input_agent_setting.png" alt="图 3  智能体侧开启文件上传与语音输入" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/portal/portal_input_agent_setting.png" alt="图 3  智能体侧开启文件上传与语音输入" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  智能体侧开启文件上传与语音输入</div>
 
@@ -37,11 +37,11 @@ description: 在门户中浏览智能体、发起对话、管理历史对话、�
 
 全部智能体的历史对话超过 20 条时，每个分组最多展示最近 5 条，其余记录通过【查看更多】打开的【历史对话】抽屉查看。抽屉支持切换智能体、按对话摘要搜索并分页加载，条目同样支持分享、重命名与删除。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_history_group_menu.png" alt="图 4  历史对话分组操作" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/portal/portal_history_group_menu.png" alt="图 4  历史对话分组操作" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  历史对话分组操作</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_history_item_menu.png" alt="图 5  历史对话条目操作" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/portal/portal_history_item_menu.png" alt="图 5  历史对话条目操作" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  历史对话条目操作</div>
 
@@ -53,7 +53,7 @@ description: 在门户中浏览智能体、发起对话、管理历史对话、�
 
 回答下方提供反馈入口，赞同或反对会展开反馈面板，选择原因后提交，再次单击同一按钮可取消评价。【知识来源】与【执行详情】是否显示，取决于智能体【概览 > 显示设置】中的对应开关，以及本次回答是否有引用分段或工具调用；朗读入口取决于是否启用语音播放。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_answer_setting.png" alt="图 6  回答相关显示设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/portal/portal_answer_setting.png" alt="图 6  回答相关显示设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  回答相关显示设置</div>
 
@@ -61,13 +61,13 @@ description: 在门户中浏览智能体、发起对话、管理历史对话、�
 
 智能体开启允许分享对话记录时，回答下方与顶部右侧均提供【分享】入口。单击后进入分享选择模式，按问答轮次勾选要分享的内容，底部显示【已选 N/M】，单击【复制链接】创建并复制分享链接，提示“分享链接已复制”；单击【取消】退出分享模式。打开分享链接即可查看所选问答，无需登录门户。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_share.png" alt="图 7  分享对话" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/portal/portal_share.png" alt="图 7  分享对话" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  分享对话</div>
 
 单击页面右上角的导出图标，可将当前对话导出为 Markdown、HTML 或 PDF。选择【导出 PDF】时先打开【导出预览】，预览以图片方式展示导出内容，可滚动查看，底部提供【导出 PDF】与【导出图片】两个按钮；导出文件名默认为当前对话标题。回答生成中或对话未加载完成时，导出入口不可用。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_export_menu.png" alt="图 8  对话导出菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/portal/portal_export_menu.png" alt="图 8  对话导出菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  对话导出菜单</div>
 
@@ -81,7 +81,7 @@ description: 在门户中浏览智能体、发起对话、管理历史对话、�
 
 未登录用户通过左侧栏底部的【立即登录】进入门户登录页；专业版、企业版按【门户访问设置 > 登录设置】中选择的登录方式展示账号登录或扫码登录，默认登录方式决定初始展示的登录方式，社区版仅提供账号登录。登录成功后返回进入登录页之前的门户页面。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_login.png" alt="图 9  门户登录页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/portal/portal_login.png" alt="图 9  门户登录页面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  门户登录页面</div>
 
@@ -93,7 +93,7 @@ description: 在门户中浏览智能体、发起对话、管理历史对话、�
 
 账户菜单中的【API Key】用于查看当前对话用户的 API Key 与 MCP 服务配置：每个对话用户只有一个 API Key，与其同权；【MCP 服务配置】把门户里的智能体与知识库开放给外部 MCP 客户端，【智能体对话】对应 `maxkb_agent`，【知识库检索】对应 `maxkb_knowledge`，各自只暴露该用户可访问的资源。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_api_key_mcp.png" alt="图 10  API Key 与 MCP 服务配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/portal/portal_api_key_mcp.png" alt="图 10  API Key 与 MCP 服务配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  API Key 与 MCP 服务配置</div>
 
@@ -101,7 +101,7 @@ description: 在门户中浏览智能体、发起对话、管理历史对话、�
 
 外部 MCP 客户端需要调用门户的智能体对话或知识库检索时使用，调用受【门户访问设置 > 访问设置】中的【智能体对话 API】【智能体 MCP 服务】【知识库 MCP 服务】三个开关控制。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/portal/portal_access_switch.png" alt="图 11  门户访问设置中的 API 与 MCP 服务开关" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/portal/portal_access_switch.png" alt="图 11  门户访问设置中的 API 与 MCP 服务开关" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  门户访问设置中的 API 与 MCP 服务开关</div>
 

@@ -26,6 +26,6 @@ description: 系统管理员在资源管理中集中查看和维护各工作空�
   - **查看关联资源**：查看该模型依赖和被依赖的资源。
   - **删除**：删除该模型。模型被其他资源关联时，删除后相关资源将无法使用。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/resource_management_model.png" alt="图 1  模型列表与操作菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/resource_management_model.png" alt="图 1  模型列表与操作菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  模型列表与操作菜单</div>

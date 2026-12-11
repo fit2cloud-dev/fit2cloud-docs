@@ -11,7 +11,7 @@ description: 在系统管理中创建和维护对话用户，配置用户组、�
 
 页面顶部为搜索区，默认按姓名搜索，可切换为用户名或邮箱；列表支持按状态、用户来源筛选，创建时间可排序。列表中展示用户的基本信息与所属用户组，并显示用户来源、当前周期的配额使用量和到期时间。操作列提供状态开关、编辑和修改密码入口，更多菜单中可执行配额设置和删除。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/chat_user_list.png" alt="图 1  对话用户列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/chat_user_list.png" alt="图 1  对话用户列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  对话用户列表</div>
 
@@ -23,7 +23,7 @@ description: 在系统管理中创建和维护对话用户，配置用户组、�
 
 单击【创建】提交，单击【取消】放弃创建。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/chat_user_create.png" alt="图 2  创建对话用户" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/chat_user_create.png" alt="图 2  创建对话用户" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  创建对话用户</div>
 
@@ -35,7 +35,7 @@ description: 在系统管理中创建和维护对话用户，配置用户组、�
 
 在用户所在行的操作列单击编辑图标，打开【编辑用户】抽屉。用户名以只读形式展示，可修改姓名、邮箱、手机号和所属用户组，单击【保存】提交。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/chat_user_edit.png" alt="图 3  编辑对话用户" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/chat_user_edit.png" alt="图 3  编辑对话用户" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  编辑对话用户</div>
 
@@ -43,7 +43,7 @@ description: 在系统管理中创建和维护对话用户，配置用户组、�
 
 本地创建的用户可在操作列单击锁形图标，打开【修改用户密码】对话框。输入【新密码】和【确认密码】后单击【保存】。第三方来源的用户不显示该入口，需在对应的认证源中修改密码。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/chat_user_password.png" alt="图 4  修改用户密码" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/chat_user_password.png" alt="图 4  修改用户密码" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  修改用户密码</div>
 
@@ -55,15 +55,15 @@ description: 在系统管理中创建和维护对话用户，配置用户组、�
 
 在操作列单击更多图标，菜单中提供【配额设置】和【删除】。选择【配额设置】，或勾选多个用户后单击底部的【配额设置】，即可为对话用户限制 Tokens 使用量。配额按对话产生的输入与输出 Tokens 累计，支持不限额和按周期限制两种方式。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/chat_user_more_menu.png" alt="图 5  对话用户更多菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/chat_user_more_menu.png" alt="图 5  对话用户更多菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  对话用户更多菜单</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/chat_user_quota_unlimited.png" alt="图 6  配额设置-不限额" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/chat_user_quota_unlimited.png" alt="图 6  配额设置-不限额" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  配额设置-不限额</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/chat_user_quota.png" alt="图 7  配额设置-按周期限制" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/chat_user_quota.png" alt="图 7  配额设置-按周期限制" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  配额设置-按周期限制</div>
 
@@ -81,7 +81,7 @@ description: 在系统管理中创建和维护对话用户，配置用户组、�
 
 单击【设置用户组】，在【设置用户组】对话框中选择设置方式并指定用户组。追加方式保留用户原有的用户组并加入所选用户组；替换方式清除用户原有的用户组，改为所选用户组。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/chat_user_set_group.png" alt="图 8  批量设置用户组" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/chat_user_set_group.png" alt="图 8  批量设置用户组" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  批量设置用户组</div>
 
@@ -97,7 +97,7 @@ description: 在系统管理中创建和维护对话用户，配置用户组、�
 
 仅系统管理员可导入对话用户。在对话用户页面单击【导入用户】，选择用户来源并完成导入。用户来源可选择【系统用户】从对应来源同步，或选择【本地文件】上传 xlsx 文件，也可先单击【下载模板】获取模板。导入的用户统一加入所选用户组，已存在的用户名或姓名不会重复导入。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/chat_user_import.png" alt="图 9  导入用户" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/chat_user_import.png" alt="图 9  导入用户" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  导入用户</div>
 

@@ -19,7 +19,7 @@ title: 角色管理
 - **工作空间管理员**：可管理所属工作空间的成员、用户组与空间内资源，不能创建用户、角色或工作空间。
 - **普通用户**：仅能访问所属工作空间，维护自己创建或被授权的资源。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_role_list.png" alt="图 1  角色管理" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/identity_role_list.png" alt="图 1  角色管理" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  角色管理</div>
 
@@ -29,7 +29,7 @@ title: 角色管理
 
 新建的自定义角色默认不勾选任何权限，需要在【权限配置】中逐项设置。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_role_create.png" alt="图 2  创建角色" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/identity_role_create.png" alt="图 2  创建角色" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  创建角色</div>
 
@@ -42,7 +42,7 @@ title: 角色管理
 - 自定义角色修改勾选后，单击右下角【保存】生效。
 - 继承普通用户的自定义角色不显示【分类】列，直接按【模块名称】分组展示。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_role_builtin.png" alt="图 3  内置角色权限" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/identity_role_builtin.png" alt="图 3  内置角色权限" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  内置角色权限</div>
 
@@ -54,11 +54,11 @@ title: 角色管理
 - 移除成员：单击行尾的移除按钮，确认框标题为「是否移除成员：姓名？」，移除后该用户在该工作空间不再拥有此角色。
 - 内置系统管理员角色中的 admin 用户不可移除。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_role_member.png" alt="图 4  角色成员列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/identity_role_member.png" alt="图 4  角色成员列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  角色成员列表</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_role_member_add.png" alt="图 5  添加角色成员" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/identity_role_member_add.png" alt="图 5  添加角色成员" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  添加角色成员</div>
 
@@ -67,6 +67,6 @@ title: 角色管理
 - 重命名：单击自定义角色右侧的【...】，选择【重命名】，修改角色名称后保存。
 - 删除：单击【...】>【删除】，确认框标题为「是否删除角色：角色名称？」，删除后该角色下的成员都会被移除。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/identity_role_delete.png" alt="图 6  删除角色确认" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/identity_role_delete.png" alt="图 6  删除角色确认" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  删除角色确认</div>

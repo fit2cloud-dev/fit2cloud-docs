@@ -15,7 +15,7 @@ MaxKB 记录用户对知识库、模型、智能体、工具等资源的操作�
 操作日志为**专业版、企业版功能**；账号还需具备操作日志的查看权限。
 :::
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/operation_log_list.png" alt="图 1  操作日志列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/operation_log_list.png" alt="图 1  操作日志列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  操作日志列表</div>
 
@@ -33,7 +33,7 @@ MaxKB 记录用户对知识库、模型、智能体、工具等资源的操作�
 
 单击表头的漏斗图标展开筛选面板，勾选后单击【确定】生效。【操作菜单】与【工作空间】支持多选，前者可勾选【全部】，选项由系统已有的操作记录动态生成，后者支持输入关键字过滤；【状态】在全部、成功、失败之间单选。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/operation_log_filter.png" alt="图 2  按操作菜单筛选操作日志" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/operation_log_filter.png" alt="图 2  按操作菜单筛选操作日志" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  按操作菜单筛选操作日志</div>
 
@@ -45,7 +45,7 @@ MaxKB 记录用户对知识库、模型、智能体、工具等资源的操作�
 
 单击某行【操作】列的图标，弹出【API 详情】窗口，展示该次操作对应的请求路径、查询参数与请求体，可据此定位调用的接口和传入参数。请求参数中的敏感字段以脱敏形式展示。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/operation_log_api_detail.png" alt="图 3  操作日志的 API 详情" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/operation_log_api_detail.png" alt="图 3  操作日志的 API 详情" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  操作日志的 API 详情</div>
 
@@ -61,7 +61,7 @@ MaxKB 记录用户对知识库、模型、智能体、工具等资源的操作�
 
 单击右上角【清除策略】，设置日志的保留天数：默认保留 180 天，可输入 1 至 100000 之间的整数，单击【确定】保存。保存后，超过保留天数的操作日志将被自动清除。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/operation_log_clean_strategy.png" alt="图 4  操作日志清除策略" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/operation_log_clean_strategy.png" alt="图 4  操作日志清除策略" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  操作日志清除策略</div>
 

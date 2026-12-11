@@ -15,7 +15,7 @@ MaxKB 支持用户根据自身的业务需求，通过各种工具获取和查�
 共享工具为企业版 X-Pack 功能，社区版不显示【共享工具】目录。
 :::
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/tool_list.png" alt="图 1  工具列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/tool_list.png" alt="图 1  工具列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  工具列表</div>
 
@@ -25,7 +25,7 @@ MaxKB 支持用户根据自身的业务需求，通过各种工具获取和查�
 
 将鼠标悬停在卡片上，会出现启用开关与【更多】菜单，可对工具执行编辑、复制、配置启动参数、资源授权、触发器、查看关联资源、查看执行记录、移动到、导出、删除等操作。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/tool_card_menu.png" alt="图 2  工具卡片操作菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/tool_card_menu.png" alt="图 2  工具卡片操作菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  工具卡片操作菜单</div>
 
@@ -35,7 +35,7 @@ MaxKB 支持用户根据自身的业务需求，通过各种工具获取和查�
 
 工具的创建入口统一在页面右上角【创建】下拉菜单中，支持创建工具、工作流、Skills、MCP、数据源，也支持导入已有的工具文件。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/tool_create_menu.png" alt="图 3  创建入口" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/tool_create_menu.png" alt="图 3  创建入口" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  创建入口</div>
 
@@ -56,13 +56,13 @@ MaxKB 支持用户根据自身的业务需求，通过各种工具获取和查�
 
 在工具页面单击【工具商店】，打开工具商店弹窗。左侧为分类导航，包括联网搜索、数据库查询、接口工具、内容处理、消息推送、翻译工具、数据源、模型记忆、Skills、工作流模板等。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/store_list.png" alt="图 4  工具商店" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/store_list.png" alt="图 4  工具商店" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  工具商店</div>
 
 将鼠标悬停在商店卡片上，可查看【详情】或单击【应用】。单击【应用】后在弹出的【添加工具】对话框中确认工具名称，单击【添加】即可将工具添加到当前工作空间。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/store_apply.png" alt="图 5  添加商店工具" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/store_apply.png" alt="图 5  添加商店工具" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  添加商店工具</div>
 

@@ -16,7 +16,7 @@ MaxKB 支持与多种供应商的模型对接，既包括阿里云百炼、火�
 共享模型为企业版 X-Pack 与专业版功能，社区版的模型页面仅显示【全部模型】。
 :::
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/model_view.png" alt="图 1  模型列表页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/model_view.png" alt="图 1  模型列表页面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  模型列表页面</div>
 
@@ -31,7 +31,7 @@ MaxKB 支持与多种供应商的模型对接，既包括阿里云百炼、火�
 
 页面右上角的搜索框支持按模型名称、模型类型、创建者查询，其中模型类型为下拉选择，创建者支持输入用户昵称模糊匹配。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/search_model.png" alt="图 2  按模型类型搜索模型" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/search_model.png" alt="图 2  按模型类型搜索模型" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  按模型类型搜索模型</div>
 
@@ -43,7 +43,7 @@ MaxKB 支持与多种供应商的模型对接，既包括阿里云百炼、火�
 
 在模型页面单击【添加模型】，进入选择供应商步骤。可先在下拉框中选择模型类型，仅展示支持该类型的供应商；单击目标供应商卡片进入下一步。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/create_model_provider.png" alt="图 3  选择供应商" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/create_model_provider.png" alt="图 3  选择供应商" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  选择供应商</div>
 
@@ -57,7 +57,7 @@ MaxKB 支持与多种供应商的模型对接，既包括阿里云百炼、火�
 4. 选择基础模型，可从下拉列表中选择，也可直接输入模型名称后按回车自定义添加，名称需与供应商支持的模型名称保持一致，否则调用失败。
 5. 单击【获取模型】，按已填写的凭证拉取供应商的模型列表；未获取到官方列表时展示内置的常用模型列表，凭证不完整时不会发起拉取。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/create_model.png" alt="图 4  填写模型信息" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/create_model.png" alt="图 4  填写模型信息" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  填写模型信息</div>
 
@@ -67,7 +67,7 @@ MaxKB 支持与多种供应商的模型对接，既包括阿里云百炼、火�
 
 将鼠标悬停在模型卡片上，单击卡片右下角的省略号图标，可对模型执行编辑、模型参数设置、资源授权、查看关联资源与删除操作。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/edit_model.png" alt="图 5  模型更多操作菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/edit_model.png" alt="图 5  模型更多操作菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  模型更多操作菜单</div>
 

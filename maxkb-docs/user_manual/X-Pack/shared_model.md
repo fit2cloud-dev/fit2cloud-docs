@@ -14,7 +14,7 @@ description: 系统管理员在共享资源中添加模型并授权给指定工�
 - 支持按模型名称、模型类型、创建者搜索。
 - 卡片右上角带【共享】标识，表示该模型为共享资源。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_model_list.png" alt="图 1  共享模型列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_model_list.png" alt="图 1  共享模型列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  共享模型列表</div>
 
@@ -26,7 +26,7 @@ description: 系统管理员在共享资源中添加模型并授权给指定工�
 
 抽屉中可按模型类型筛选供应商，供应商分两列展示，单击供应商卡片进入下一步。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_model_provider.png" alt="图 2  选择供应商" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_model_provider.png" alt="图 2  选择供应商" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  选择供应商</div>
 
@@ -40,7 +40,7 @@ description: 系统管理员在共享资源中添加模型并授权给指定工�
 
 单击卡片右下角的更多操作按钮，可执行编辑、模型参数设置、授权工作空间与删除等操作，其中重排模型不支持参数调整。单击卡片可直接打开编辑抽屉。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_model_menu.png" alt="图 3  共享模型操作菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_model_menu.png" alt="图 3  共享模型操作菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  共享模型操作菜单</div>
 
@@ -53,7 +53,7 @@ description: 系统管理员在共享资源中添加模型并授权给指定工�
 - 左侧按名称搜索并勾选工作空间，支持【全选】；右侧显示已选数量与已选列表，可单独移除或单击【清空】。
 - 单击【保存】后授权立即生效。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_model_auth.png" alt="图 4  授权工作空间" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_model_auth.png" alt="图 4  授权工作空间" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  授权工作空间</div>
 

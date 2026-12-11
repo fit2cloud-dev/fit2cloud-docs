@@ -65,7 +65,7 @@ title: 自定义分词
 
 添加术语后，点击 **分词索引** 按钮，系统将重新生成文档的分词索引。执行前先勾选需要应用新词典的文档，再单击列表下方的 **分词索引** ；索引重建完成后，相关术语会作为完整词条参与检索。若后续继续新增或删除词语，需再次执行分词索引，使变更同步到检索结果中。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/word_index.png" alt="图 2  执行分词索引" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/dataset/word_index.png" alt="图 2  执行分词索引" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  执行分词索引</div>
 

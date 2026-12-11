@@ -18,34 +18,34 @@ title: 对接vLLM
 
 vLLM-大语言模型配置样例图示如下：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/vLLM_llm.png" alt="图 1  vLLM 大语言模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/vLLM_llm.png" alt="图 1  vLLM 大语言模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  vLLM 大语言模型 配置样例图</div>
 
 
 vLLM-向量模型配置样例图示如下：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/vllm_embedding.png" alt="图 2  vLLM 向量模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/vllm_embedding.png" alt="图 2  vLLM 向量模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  vLLM 向量模型 配置样例图</div>
 
 
 vLLM-语音识别模型配置样例图示如下：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/vllm_asr.png" alt="图 3  vLLM 语音识别模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/vllm_asr.png" alt="图 3  vLLM 语音识别模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  vLLM 语音识别模型 配置样例图</div>
 
 
 vLLM-视觉模型配置样例图示如下：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/vllm_version_gen.png" alt="图 4  vLLM 视觉模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/vllm_version_gen.png" alt="图 4  vLLM 视觉模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  vLLM 视觉模型 配置样例图</div>
 
 
 vLLM-重排模型配置样例图示如下：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/vllm_reranker.png" alt="图 5  vLLM 重排模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/vllm_reranker.png" alt="图 5  vLLM 重排模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  vLLM 重排模型 配置样例图</div>

@@ -13,7 +13,7 @@ title: 对接MiniMax
 * API 域名：模型服务地址， 如：https://api.minimaxi.com/v1 。 
 * API Key：模型服务 API 服务访问密钥。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/minimax_platform.png" alt="图 1  MiniMax" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/minimax_platform_nf.png" alt="图 1  MiniMax" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  MiniMax</div>
 
@@ -22,34 +22,34 @@ title: 对接MiniMax
 
 MiniMax-大语言模型配置样例图示如下：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/minimax_llm.png" alt="图 2  MiniMax 大语言模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/minimax_llm.png" alt="图 2  MiniMax 大语言模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  MiniMax 大语言模型 配置样例图</div>
 
 
 MiniMax-语音合成模型配置样例图示如下：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/minimax_tts.png" alt="图 3  MiniMax 语音合成模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/minimax_tts.png" alt="图 3  MiniMax 语音合成模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  MiniMax 语音合成模型 配置样例图</div>
 
 
 MiniMax-图片生成模型配置样例图示如下：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/minimax_create_image.png" alt="图 4  MiniMax 图片生成模型配置样例" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/minimax_create_image.png" alt="图 4  MiniMax 图片生成模型配置样例" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  MiniMax 图片生成模型配置样例</div>
 
 
 MiniMax-文生视频模型配置样例图示如下：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/minimax_create_video.png" alt="图 5  MiniMax 文生视频模型 配置样例图" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/minimax_create_video.png" alt="图 5  MiniMax 文生视频模型 配置样例图" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  MiniMax 文生视频模型 配置样例图</div>
 
 
 MiniMax-图片生成模型配置样例图示如下：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/model/minimax_img_video.png" alt="图 6  MiniMax 图生视频模型配置样例" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/model/minimax_img_video.png" alt="图 6  MiniMax 图生视频模型配置样例" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  MiniMax 图生视频模型配置样例</div>

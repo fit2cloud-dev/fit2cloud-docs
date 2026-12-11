@@ -25,7 +25,7 @@ bash install.sh
 ## 2 界面介绍
 
 
-进入 MaxKB 主界面后可以看到界面上方导航栏，包含首页、智能体、知识库、工具、模型五大模块。
+进入 MaxKB 主界面后可以看到界面上方导航栏，包含首页、智能体、知识库、工具、模型、触发器六大模块。
 
 - 首页：管理员可以总览工作空间内所有资源概览、运营监控趋势以及资源使用排行榜，为资源管控与运营决策提供数据支撑。
 
@@ -33,11 +33,13 @@ bash install.sh
 
 - 工具：提供内置及自定义函数，用于数据获取、逻辑判断、信息提取等操作，创建后的工具可在智能体编排中调用。
 
+- 触发器：支持配置定时触发与事件触发（Webhook）条件，使智能体、工具在指定时间或收到外部请求时自动执行，满足报表推送、工单处理等自动化场景。
+
 - 知识库：创建和管理知识库，包括上传离线文档、Web 站点、飞书文档等，为问答对话提供知识来源，对知识进行统一管理，并助力智能问答。
 
 - 智能体：提供预配置模板和组件，可快速创建基础问答智能体，或对复杂业务流程进行高级智能体编排，打造专属 AI 助手。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/index/page_introduction.png" alt="图 1  导航栏" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/index/page_introduction.png" alt="图 1  导航栏" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  导航栏</div>
 
@@ -46,7 +48,7 @@ bash install.sh
 
 MaxKB 通过接入大模型、构建知识库、创建智能体，三步拥有专属的 AI 助手。同时支持快速嵌入各类系统，零编码快速集成，让现有系统瞬间拥有 AI 能力。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/index/flow.png" alt="图 2  操作流程" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/index/flow.png" alt="图 2  操作流程" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  操作流程</div>
 
@@ -64,7 +66,7 @@ MaxKB 通过接入大模型、构建知识库、创建智能体，三步拥有�
 * API Key：填写在模型服务商处创建和查看的 API Key。
 * 基础模型：先点击【获取模型】，再选择模型版本，例如 deepseek-flash、deepseek-v4-pro；列表未列出的模型可直接输入模型名称后回车添加。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/index/add_model.png" alt="图 3  添加模型 APIkey" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/index/add_model.png" alt="图 3  添加模型 APIkey" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  添加模型 APIkey</div>
 
@@ -90,7 +92,7 @@ MaxKB 通过接入大模型、构建知识库、创建智能体，三步拥有�
 * 规范分段标识：离线文档的分段标识要有一定规范，否则拆分出来的段落不规整。   
 * 段落要完整：一个分段中最好能描述一个完整的内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/index/dataset.png" alt="图 4  创建通用知识库" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/index/dataset.png" alt="图 4  创建通用知识库" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  创建通用知识库</div>
 
@@ -103,18 +105,18 @@ MaxKB 支持智能分段和高级分段两种分段方式。
 
 导入时添加分段标题为关联问题，勾选后会把所有分段的标题设置为分段的关联问题。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/index/paragraphing.png" alt="图 5  编辑分段" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/index/paragraphing.png" alt="图 5  编辑分段" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  编辑分段</div>
 
 
 点击【创建并导入】后，系统后台会对文档进行自动分段 、存储、向量化处理操作，执行完成后在知识库文档列表中各个文件状态显示为【成功】。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/index/doc_list.png" alt="图 6  文档列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/index/doc_list.png" alt="图 6  文档列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  文档列表</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/index/document_list.png" alt="图 7  分段列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/index/document_list.png" alt="图 7  分段列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  分段列表</div>
 
@@ -126,7 +128,7 @@ MaxKB 支持智能分段和高级分段两种分段方式。
 - **简易智能体**：提供基础的功能和设置选项，可满足大多数基本的问答需求，适用于需要快速上线智能体应用。
 - **高级智能体**：通过基础组件、工具以及智能体嵌套进行功能和逻辑的编排，设计工作流程，满足各类复杂业务场景的需求。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/index/creat_app.png" alt="图 8  创建应用" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/index/creat_app.png" alt="图 8  创建应用" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  创建应用</div>
 
@@ -149,7 +151,7 @@ MaxKB 支持智能分段和高级分段两种分段方式。
 
 智能体信息设置完成后，可以在右侧调试预览中进行测试验证，调试预览中的提问内容不计入对话日志。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/index/app_setting.png" alt="图 9  应用设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/index/app_setting.png" alt="图 9  应用设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  应用设置</div>
 
@@ -175,14 +177,14 @@ MaxKB 支持智能分段和高级分段两种分段方式。
 
 - **问题优化：** 开启后对用户提出的问题先进行一次 LLM 优化处理，然后根据问题优化后的结果在知识库中进行检索。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/index/parameter_setting.png" alt="图 10  应用知识库参数设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px"}} src="/img/maxkb/index/parameter_setting.png" alt="图 10  应用知识库参数设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  应用知识库参数设置</div>
 
 
 保存设置并发布后，在智能体列表页面的概览页面点击【去对话】或在浏览器中复制公开访问链接进入问答页面进行提问。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/index/app_view.png" alt="图 11  演示预览" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/index/app_view.png" alt="图 11  演示预览" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  演示预览</div>
 
@@ -193,7 +195,7 @@ MaxKB 智能体支持零编码快速嵌入第三方 Web 系统。
 
 在智能体概览页面，点击【嵌入第三方】，复制对应的嵌入代码，以全屏模式或浮窗模式嵌入到第三方系统中，嵌入完成后便可在第三方系统中进行问答。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/index/embed.png" alt="图 12  嵌入第三方" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/index/embed.png" alt="图 12  嵌入第三方" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  嵌入第三方</div>
 

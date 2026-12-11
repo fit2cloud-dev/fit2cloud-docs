@@ -12,7 +12,7 @@ title: 对话用户授权
 
 左侧 **按用户组** 区域展示默认用户组、客服支持组、售前咨询组、内部测试组和外部合作伙伴。组名后的数字表示该组当前已授权的用户数量，尚未授权时显示为"已授权 0"。可通过上方搜索框按组名查找。选中某个用户组后，右侧列表显示该组内的用户，列表标题处同时显示该组的用户总数，例如"售前咨询组 3"表示该组共有 3 个用户。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/app/conversation_user_authorization.png" alt="图 1  页面概览" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/app/conversation_user_authorization.png" alt="图 1  页面概览" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  页面概览</div>
 
@@ -31,7 +31,7 @@ title: 对话用户授权
 - **自动授权**：开启后自动对该用户组内的用户进行授权，无需逐个勾选。
 - **按姓名搜索**：按姓名筛选用户，便于在用户较多时快速定位。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/app/user_authorization.png" alt="图 2  用户授权" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/app/user_authorization.png" alt="图 2  用户授权" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  用户授权</div>
 

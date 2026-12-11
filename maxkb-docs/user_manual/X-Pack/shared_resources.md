@@ -15,7 +15,7 @@ description: 创建共享知识库、共享工具与共享模型，并按工作�
 
 共享资源入口为 **系统管理 > 共享资源**，下分【知识库】【工具】【模型】三个子页面。三个页面的结构一致：顶部为搜索与操作按钮，主体为资源卡片列表；区别在于知识库、工具页使用【创建】按钮，模型页使用【添加模型】按钮。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_knowledge_list.png" alt="图 1  共享知识库列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_knowledge_list.png" alt="图 1  共享知识库列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  共享知识库列表</div>
 
@@ -36,7 +36,7 @@ description: 创建共享知识库、共享工具与共享模型，并按工作�
 
 授权类型默认为白名单。切换类型只改变生效范围，已选的工作空间列表保持不变。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_authorized_workspace.png" alt="图 2  授权工作空间" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_authorized_workspace.png" alt="图 2  授权工作空间" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  授权工作空间</div>
 
@@ -46,7 +46,7 @@ description: 创建共享知识库、共享工具与共享模型，并按工作�
 
 删除或修改资源前，建议先通过该抽屉确认关联情况。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_related_resources.png" alt="图 3  查看关联资源" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_related_resources.png" alt="图 3  查看关联资源" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  查看关联资源</div>
 
@@ -60,13 +60,13 @@ description: 创建共享知识库、共享工具与共享模型，并按工作�
 共享知识库的向量模型只能从共享模型中选择，因此需先在【共享资源 > 模型】中准备好向量模型。
 :::
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_knowledge_create_menu.png" alt="图 4  创建共享知识库" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_knowledge_create_menu.png" alt="图 4  创建共享知识库" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  创建共享知识库</div>
 
 以通用知识库为例，填写名称、描述并选择向量模型后即可创建。顶部的【模板中心】可直接套用内置知识库模板。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_knowledge_create.png" alt="图 5  创建通用共享知识库" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_knowledge_create.png" alt="图 5  创建通用共享知识库" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  创建通用共享知识库</div>
 
@@ -80,7 +80,7 @@ description: 创建共享知识库、共享工具与共享模型，并按工作�
 
 单击卡片进入详情页，左侧菜单分为【资料库】（文档、图片、标签管理）、【工作流】、【检索优化】（召回测试、问题、自定义分词）、【授权与集成】（对话用户授权、外部检索服务）与【设置】，界面与工作空间内的知识库一致。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_knowledge_detail.png" alt="图 6  共享知识库详情" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_knowledge_detail.png" alt="图 6  共享知识库详情" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  共享知识库详情</div>
 
@@ -92,7 +92,7 @@ description: 创建共享知识库、共享工具与共享模型，并按工作�
 
 单击【创建】，可选择工具、工作流、Skills、MCP、数据源五类，或使用【导入创建】。名称、描述、参数与代码的填写方式与工作空间内创建工具一致。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_tool_create.png" alt="图 7  创建共享工具" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_tool_create.png" alt="图 7  创建共享工具" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  创建共享工具</div>
 
@@ -100,7 +100,7 @@ description: 创建共享知识库、共享工具与共享模型，并按工作�
 
 列表顶部可按类型切换，检索条件为名称、状态与创建者；卡片上的状态开关可直接启用或禁用工具。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_tool_list.png" alt="图 8  共享工具列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_tool_list.png" alt="图 8  共享工具列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  共享工具列表</div>
 
@@ -114,7 +114,7 @@ description: 创建共享知识库、共享工具与共享模型，并按工作�
 
 在【共享资源 > 模型】单击【添加模型】，先选择供应商，再填写模型名称、模型类型与基础模型。模型类型涵盖大语言模型、向量模型、重排模型、语音识别、语音合成、视觉模型、图片生成、图生视频、文生视频。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_model_create.png" alt="图 9  添加共享模型" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_model_create.png" alt="图 9  添加共享模型" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  添加共享模型</div>
 
@@ -122,7 +122,7 @@ description: 创建共享知识库、共享工具与共享模型，并按工作�
 
 左侧按【全部模型】、【公有模型】、【私有模型】分组浏览，公有模型为云厂商接入，私有模型为本地部署；搜索支持按模型名称、模型类型与创建者筛选。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/system/shared_model_list.png" alt="图 10  共享模型列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/shared_model_list.png" alt="图 10  共享模型列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  共享模型列表</div>
 

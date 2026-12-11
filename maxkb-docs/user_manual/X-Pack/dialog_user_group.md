@@ -9,7 +9,7 @@ description: 创建对话用户组并维护成员，用于智能体与知识库�
 
 页面左侧为用户组列表，支持按名称搜索，单击名称即可切换；列表右上角的加号用于创建用户组，名称右侧的更多菜单提供【重命名】和【删除】。右侧展示当前选中用户组的成员，标题中显示成员数，成员表支持按姓名或用户名搜索，并可按用户来源筛选。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/chat_user_group.png" alt="图 1  对话用户组页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/chat_user_group.png" alt="图 1  对话用户组页面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  对话用户组页面</div>
 
@@ -19,7 +19,7 @@ description: 创建对话用户组并维护成员，用于智能体与知识库�
 
 在用户组名称的更多菜单中选择【重命名】，打开【重命名用户组】对话框，修改名称后单击【保存】。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/chat_user_group_create.png" alt="图 2  创建用户组" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/chat_user_group_create.png" alt="图 2  创建用户组" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  创建用户组</div>
 
@@ -35,7 +35,7 @@ description: 创建对话用户组并维护成员，用于智能体与知识库�
 
 下拉框支持输入姓名搜索。用户加入用户组后，按该用户组在智能体与知识库中的授权状态获得访问权限；对应资源启用自动授权时，新加入的成员自动获得授权。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/chat_user_group_add_member.png" alt="图 3  添加成员" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/chat_user_group_add_member.png" alt="图 3  添加成员" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  添加成员</div>
 
@@ -51,7 +51,7 @@ description: 创建对话用户组并维护成员，用于智能体与知识库�
 
 在用户组名称的更多菜单中选择【删除】，在确认对话框中单击【删除】。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/chat-management/chat_user_group_delete.png" alt="图 4  删除用户组" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/chat-management/chat_user_group_delete.png" alt="图 4  删除用户组" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  删除用户组</div>
 

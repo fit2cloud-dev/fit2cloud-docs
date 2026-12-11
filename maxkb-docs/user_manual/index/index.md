@@ -7,7 +7,7 @@ description: 了解 MaxKB 工作空间首页的快捷创建、资源统计、监
 
 工作空间首页是登录 MaxKB 后进入的默认页面，集中展示当前工作空间的资源数量、运营指标与使用排行，并提供常用资源的创建入口。首页由 **快捷创建**、**资源**、**监控** 和 **排行榜 TOP5** 四个区域组成，自上而下排列。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/first/home_overview.png" alt="图 1  工作空间首页" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/first/home_overview.png" alt="图 1  工作空间首页" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  工作空间首页</div>
 
@@ -60,7 +60,7 @@ description: 了解 MaxKB 工作空间首页的快捷创建、资源统计、监
 - **时间范围**：支持过去 7 天、过去 30 天、过去 90 天、过去半年和自定义，默认过去 7 天。
 - **智能体**：默认全部智能体，支持搜索选择，清除后恢复全部智能体。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/first/home_monitoring.png" alt="图 2  监控区域" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/first/home_monitoring.png" alt="图 2  监控区域" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  监控区域</div>
 
@@ -78,7 +78,7 @@ description: 了解 MaxKB 工作空间首页的快捷创建、资源统计、监
 
 每张卡片展示排名、名称、使用数据和占比进度条。排行榜默认统计过去 7 天，支持单独切换时间范围。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/first/home_ranking.png" alt="图 3  排行榜 TOP5" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/first/home_ranking.png" alt="图 3  排行榜 TOP5" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  排行榜 TOP5</div>
 
@@ -102,7 +102,7 @@ description: 了解 MaxKB 工作空间首页的快捷创建、资源统计、监
 - **搜索**：智能体排行按智能体名称搜索，用户排行按用户名搜索。
 - **导出**：将当前筛选条件下的完整排行导出为 Excel 文件，包含全部数据，不受每页 20 条限制。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/first/home_ranking_detail.png" alt="图 4  排行榜详情" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/first/home_ranking_detail.png" alt="图 4  排行榜详情" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  排行榜详情</div>
 

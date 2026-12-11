@@ -78,11 +78,11 @@ Docker 部署需通过目录映射，将宿主机语言包同步至容器内部�
 
 语言包放置完成后，必须重启 MaxKB 服务。重启完成后，即可在 MaxKB 系统后台的语言切换选项中，选择并使用自定义的国际语言，菜单中显示的是语言包 JSON 顶层 lang 字段配置的名称。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/language/change.png" alt="图 1  登录页语言切换选项" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/language/change.png" alt="图 1  登录页语言切换选项" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  登录页语言切换选项</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/language/qiehuan.png" alt="图 2  系统管理语言切换菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/language/qiehuan.png" alt="图 2  系统管理语言切换菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  系统管理语言切换菜单</div>
 

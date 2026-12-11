@@ -276,12 +276,13 @@ const config = {
 };
 
 if (isLiteDev) {
+  // 本地预览保留 current(v3) + v2(用于核对 V2 旧图恢复效果)，仅排除 v1 省内存
   config.staticDirectories = config.staticDirectories.filter(
-    (directory) => !directory.includes('_versioned_docs/'),
+    (directory) => !directory.includes('_versioned_docs/version-v1/'),
   );
   config.plugins = config.plugins.map((plugin) =>
     Array.isArray(plugin) && plugin[0] === '@docusaurus/plugin-content-docs'
-      ? [plugin[0], {...plugin[1], onlyIncludeVersions: ['current']}]
+      ? [plugin[0], {...plugin[1], onlyIncludeVersions: ['current', 'v2']}]
       : plugin,
   );
   config.plugins.push(function lightweightDevTools() {

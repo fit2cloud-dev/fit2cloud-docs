@@ -9,17 +9,21 @@ MaxKB **知识库** 是企业私有的专业知识库，用于统一管理企业
 
 知识库通过文件夹进行管理，根目录下可建立最多三级的子文件夹。每一级文件夹内均可创建相应的知识库。文件夹支持资源授权，普通用户仅可查看被授权的文件夹，授权文件夹时支持授权文件夹下已有的子资源。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/knowledge_base_list.png" alt="图 1  知识库列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/dataset/knowledge_base_list.png" alt="图 1  知识库列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  知识库列表</div>
 
 进入知识库后，左侧导航集中展示了各项管理功能。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/dataset/knowledge_base_module_navigation.png" alt="图 2  知识库功能导航" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/dataset/knowledge_base_module_navigation.png" alt="图 2  知识库功能导航" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  知识库功能导航</div>
 
 在数据接入方面，知识库支持上传 Markdown、TXT、PDF、DOCX、HTML、Excel、CSV 等 **离线文档**，也可对接 **Web 站点** 与 **飞书云文档**，覆盖本地文件、在线网页与协同文档等不同来源。文档导入后自动 **分段**，可对分段进行编辑、增删、移动与 **关联问题**，并借助 **标签** 按业务维度归类和筛选；配合 **视觉增强**，还能识别图片内容并补充描述，让图片中的信息同样参与检索与问答。
+
+从 MaxKB V3 开始，知识库在资料类型与向量化方式上支持**多模态**能力。V2 的知识库仅支持文档类资料，且分段向量化时只对文本部分进行向量化，因此不属于多模态知识库。V3 的知识库同时支持**文档**与**图片**两种资料：除单独上传的图片外，文档中也可能包含插图，形成图文混合的内容。当所选向量模型为多模态模型时，系统在分段向量化阶段除了对文本进行向量化，还会对图片一并向量化，这样的知识库即为多模态知识库。
+
+在知识召回阶段，多模态知识库除了支持文本检索，还支持以图片进行检索召回，让图片中蕴含的信息同样能够被检索和问答利用。
 
 在检索与使用方面，知识库提供 **召回测试**、**问题库** 与 **自定义分词**。可以配置 **向量检索**、**全文检索** 与 **混合检索** 并查看召回结果，将用户可能提出的问题关联到分段、优先匹配问题再映射到内容，并维护专业术语词典避免术语被错误拆分，从而提升检索的精准度与召回率。知识库还支持以拖拽节点的方式编排 **工作流**，把数据源、文档解析、文档分段到知识库写入串联为完整流程，适配企业个性化的数据处理需求。
 

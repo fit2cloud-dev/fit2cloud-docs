@@ -6,7 +6,7 @@ title: 工具操作
 
 工具创建完成后，日常维护均在工具页面的卡片上完成：将鼠标悬停在卡片上即可切换启用状态，通过【更多】菜单可执行编辑、复制、配置启动参数、资源授权、触发器、查看关联资源、查看执行记录、移动到、导出与删除等操作，也可进入批量选择模式或直接拖拽卡片调整归属。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_more_menu.png" alt="图 1  工具卡片【更多】菜单" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/op_more_menu.png" alt="图 1  工具卡片【更多】菜单" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  工具卡片【更多】菜单</div>
 
@@ -18,7 +18,7 @@ title: 工具操作
 
 依赖外部服务凭证的工具（例如需要 API Key 的联网搜索工具）需先配置启动参数：在【更多】菜单中选择【启动参数】，按字段提示填写后保存。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_init_param.png" alt="图 2  配置启动参数" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/op_init_param.png" alt="图 2  配置启动参数" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  配置启动参数</div>
 
@@ -28,7 +28,7 @@ title: 工具操作
 
 在【更多】菜单中选择【资源授权】，可按用户组或按用户分配权限，支持不授权、查看、管理、按用户角色四种，单击【配置权限】保存后，被授权用户即可在工作空间中查看和使用该工具。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_auth.png" alt="图 3  资源授权" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/op_auth.png" alt="图 3  资源授权" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  资源授权</div>
 
@@ -36,7 +36,7 @@ title: 工具操作
 
 在【更多】菜单中选择【触发器】，可查看并管理该工具已关联的触发器。单击【添加】新建触发器，任务执行区域会自动带入当前工具，只需填写触发器名称、描述、类型（定时或事件）与工具输入参数。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_trigger_add.png" alt="图 4  为工具创建触发器" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/op_trigger_add.png" alt="图 4  为工具创建触发器" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  为工具创建触发器</div>
 
@@ -48,7 +48,7 @@ title: 工具操作
 
 【查看执行记录】可按触发来源查看工具的调用状态、耗时与执行时间，单击记录右侧的详情图标可查看当次执行的输入参数与输出结果。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_relations.png" alt="图 5  查看关联资源" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/op_relations.png" alt="图 5  查看关联资源" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  查看关联资源</div>
 
@@ -64,6 +64,6 @@ title: 工具操作
 
 单击页面顶部【批量选择】勾选多个工具，底部操作栏会显示已选数量，可批量执行移动或删除；单击【取消选择】退出该模式。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src="/img/maxkb/tool/op_batch.png" alt="图 6  批量选择工具" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/tool/op_batch.png" alt="图 6  批量选择工具" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  批量选择工具</div>
