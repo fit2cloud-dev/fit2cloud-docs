@@ -1,5 +1,5 @@
 ---
-title: 概览
+title: 首页概述
 description: 了解 MaxKB 工作空间首页的快捷创建、资源统计、监控指标与使用排行。
 ---
 

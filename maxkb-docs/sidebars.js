@@ -103,9 +103,9 @@ const sidebars = {
             {
               "type": "doc",
               "id": "user_manual/index/index",
-              "label": "概览",
+              "label": "首页概述",
               "className": "sidebar-item-badge-new",
-              "key": "doc:功能手册/首页/概览"
+              "key": "doc:功能手册/首页/首页概述"
             }
           ],
           "key": "cat:功能手册/首页"
@@ -593,9 +593,9 @@ const sidebars = {
             {
               "type": "doc",
               "id": "user_manual/X-Pack/sys_overview",
-              "label": "概览",
+              "label": "系统概述",
               "className": "sidebar-item-badge-new",
-              "key": "doc:功能手册/系统管理/概览"
+              "key": "doc:功能手册/系统管理/系统概述"
             },
             {
               "type": "category",
