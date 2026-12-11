@@ -65,9 +65,15 @@ jobs:
       - name: Build site
         run: npm run build
         env:
-          # 提到 10240：公共仓库 ubuntu-latest 实际有 16GB 内存，6144 只给 Node 6GB，SSG 峰值触顶导致 OOM Killed
-          # 10240 = 10GB，留约 6GB 给系统与其他进程；替代历史上擦边通过的 6144
-          NODE_OPTIONS: --max-old-space-size=10240
+          # OOM 根因：Docusaurus 3.10 SSG 默认按 CPU 核数起 4 个 worker thread，
+          # 每个 worker 是独立 V8 isolate，都继承 NODE_OPTIONS 的堆上限。
+          # 10240 × 4 远超 16GB，加大堆反而让 OOM 更快（这就是 10240 比 6144 挂得更快的原因）。
+          # 正解：把 SSG worker 从默认 4 降到 2，内存峰值约 12GB（16GB runner 内安全），
+          # 又不像单 worker 那么慢；配合降低异步并发，避免多 isolate 内存叠加触顶。
+          # 10240 那种加大堆的做法是反效果：GC 更晚触发、涨更高才被杀。
+          NODE_OPTIONS: --max-old-space-size=6144
+          DOCUSAURUS_SSG_WORKER_THREAD_COUNT: '2'
+          DOCUSAURUS_SSR_CONCURRENCY: '8'
 
       - name: Download ossutil
         run: |
