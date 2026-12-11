@@ -3,10 +3,9 @@ title: 智能体操作
 ---
 ## 1 概述
 
-智能体操作是指智能体创建完成后，围绕该智能体进行的日常管理行为，包括进入**概览页**与**设置（编排）页**、发起对话、资源授权、查看关联资源、配置触发器、转移、复制、导入导出与删除，以及列表页的**批量选择**。
+智能体操作是指智能体创建完成后，围绕该智能体进行的日常管理行为。在智能体列表卡片右上角的更多操作中，可以进入**设置**、配置**触发器**、查看或修改 **MCP 服务配置**、进行**资源授权**、查看关联资源、复制、移动到文件夹、上架到门户、导出与删除智能体。
 
-大部分操作入口位于智能体列表卡片右上角的更多操作中。进入智能体页面后默认显示【概览】页，点击左侧菜单的【设置】可切换到编排页，对智能体进行配置。
-
+各操作按卡片操作菜单中的排列顺序展开说明。其中触发器涉及定时或事件触发，详见 [触发器](../trigger/trigger.md)；导入操作在智能体页面完成，与导出合并介绍。
 
 
 ## 2 去对话
@@ -23,7 +22,7 @@ title: 智能体操作
 
 ## 3 概览与设置
 
-在智能体列表卡片右上角的更多操作中点击【设置】，进入智能体页面，默认显示【概览】页，可查看**基础信息**、**访问统计**并进行嵌入、访问限制、显示设置与 API 访问凭据等配置。点击左侧菜单的【设置】切换到设置页，即可对智能体进行编排与配置：**简易智能体**以表单方式设置模型、提示词与知识库等参数，**高级智能体**以拖拽方式编排工作流。
+在卡片操作菜单中点击【**设置**】，进入智能体页面，默认显示【概览】页，可查看**基础信息**、**访问统计**并进行嵌入、访问限制、显示设置与 API 访问凭据等配置。点击左侧菜单的【设置】切换到设置页，即可对智能体进行编排与配置：**简易智能体**以表单方式设置模型、提示词与知识库等参数，**高级智能体**以拖拽方式编排工作流。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_65_card_menu.png" alt="图 3  智能体列表的设置菜单" />
 
@@ -75,34 +74,39 @@ MaxKB 支持对智能体设置每个客户端提问次数限制、**身份认证
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  API 访问凭据</div>
 
-## 4 资源授权
-
-在卡片操作菜单中点击【**资源授权**】，可以将该智能体授权给相应的**用户组**或**用户**。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_15_resource_auth.png" alt="图 9  资源授权配置窗口" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  资源授权配置窗口</div>
-
-## 5 查看关联资源
-
-点击智能体面板的【**查看关联资源**】，可查看该智能体关联资源情况，支持根据**名称**、**创建者**和**类型**进行搜索。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_16_related.png" alt="图 10  智能体关联资源查看窗口" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  智能体关联资源查看窗口</div>
-
-## 6 触发器
+## 4 触发器
 
 在卡片操作菜单中点击【**触发器**】，可以为该智能体添加定时或事件触发的触发器。触发器的创建、配置与管理方法参见 [触发器](../trigger/trigger.md)。
 
+## 5 MCP 服务配置
 
-## 7 转移到
+在卡片操作菜单中点击【**MCP 服务配置**】，弹窗会展示一段 JSON 配置，可将该智能体以 MCP 服务的方式提供给外部 MCP 客户端调用。
 
-在卡片操作菜单中点击【**移动到**】，可以将智能体移动到同一工作空间下智能体的其他文件夹中。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_mcp_config.png" alt="图 9  MCP 服务配置" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_68_move_dialog.png" alt="图 11  转移到" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  MCP 服务配置</div>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  转移到</div>
+配置中各字段的含义如下：**agent 名称**为系统自动生成的智能体标识；**url** 为该智能体 MCP 服务的访问地址；**transport** 为传输方式，固定为 `streamable_http`；**headers** 中的 `Authorization` 为鉴权信息，需将 `<CHAT_USER_API_KEY>` 替换为对话用户的 API Key。将上述 JSON 复制到 MCP 客户端的 services 配置中，即可通过 MCP 协议调用该智能体。
+
+:::warning[注意]
+MCP 服务配置中的 URL 与 API Key 属于敏感信息，分享配置时请注意脱敏，避免泄露。
+:::
+
+## 6 资源授权
+
+在卡片操作菜单中点击【**资源授权**】，可以将该智能体授权给相应的**用户组**或**用户**。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_15_resource_auth.png" alt="图 10  资源授权配置窗口" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  资源授权配置窗口</div>
+
+## 7 查看关联资源
+
+点击智能体面板的【**查看关联资源**】，可查看该智能体关联资源情况，支持根据**名称**、**创建者**和**类型**进行搜索。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_16_related.png" alt="图 11  智能体关联资源查看窗口" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  智能体关联资源查看窗口</div>
 
 ## 8 复制
 
@@ -112,42 +116,58 @@ MaxKB 支持对智能体设置每个客户端提问次数限制、**身份认证
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  复制</div>
 
-## 9 导出/导入
+## 9 移动到
 
-智能体支持导出操作，导出后文件名称为：智能体名称`.mk`。此外还支持导出为 **Skill**，导出文件为 `.zip` 格式。
+在卡片操作菜单中点击【**移动到**】，可以将智能体移动到同一工作空间下智能体的其他文件夹中。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_68_move_dialog.png" alt="图 13  移动到" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  移动到</div>
+
+## 10 上架到门户
+
+在卡片操作菜单中点击【**上架到门户**】，可将**已发布**的智能体上架到门户，上架后在门户中可见并使用。只有状态为【已发布】的智能体才会显示该菜单项，未发布的智能体需先发布。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_portal_menu.png" alt="图 14  上架到门户菜单" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  上架到门户菜单</div>
+
+智能体上架后，菜单项会变为【**从门户下架**】，点击即可将智能体从门户移除。
+
+## 11 导出/导入
+
+在卡片操作菜单中点击【**导出**】，可将智能体导出，导出后文件名称为：智能体名称`.mk`。此外还支持导出为 **Skill**，导出文件为 `.zip` 格式。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_19_export.png" alt="图 15  智能体导出" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  智能体导出</div>
 
 对于**高级编排**类型的智能体，导出内容为包括工作流中所有节点的参数设置以及函数内容，流程节点中所选择的**知识库**和**模型**信息不导出。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_19_export.png" alt="图 13  智能体导出" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  智能体导出</div>
-
-
 在智能体页面，点击【**导入智能体**】，即可导入智能体文件（文件后缀为 .mk）。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_69_create_menu.png" alt="图 14  导入" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_69_create_menu.png" alt="图 16  导入" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  导入</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  导入</div>
 
 :::warning[注意]
 导入时需要目标环境中存在智能体所依赖的**知识库**、**模型**与**工具**，否则导入后相关节点会显示为异常状态，需要重新绑定。
 :::
 
-## 10 删除
+## 12 删除
 
 在卡片操作菜单中点击【删除】，即可对智能体进行删除。点击删除后，会有二次确定弹框，点击确定后，智能体被删除。
 
 **注意：智能体删除后不可恢复。**
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_55_delete_confirm.png" alt="图 15  删除" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_55_delete_confirm.png" alt="图 17  删除" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  删除</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  删除</div>
 
-## 11 批量选择
-
+## 13 批量选择
 
 在智能体列表顶部点击【批量选择】，可以批量勾选智能体进行移动或删除操作。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_70_batch_select.png" alt="图 16  批量选择" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/app/v3_70_batch_select.png" alt="图 18  批量选择" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  批量选择</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18  批量选择</div>
