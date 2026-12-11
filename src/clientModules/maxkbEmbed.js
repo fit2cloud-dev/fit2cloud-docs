@@ -74,7 +74,7 @@ const PRODUCT_HISTORY_VERSIONS = {
   '1panel': ['v1'],
   jumpserver: ['v4', 'v3'],
   dataease: ['v2'],
-  maxkb: ['v1'],
+  maxkb: ['v2', 'v1'],
 };
 
 // embed.js 是内部服务(偶发抖动/5xx), 下载失败时重试自愈。
