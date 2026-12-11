@@ -65,8 +65,9 @@ jobs:
       - name: Build site
         run: npm run build
         env:
-          # 恢复 6144：降到 4096 后 SSG 明显变慢；6144 是历史成功构建使用的值
-          NODE_OPTIONS: --max-old-space-size=6144
+          # 提到 10240：公共仓库 ubuntu-latest 实际有 16GB 内存，6144 只给 Node 6GB，SSG 峰值触顶导致 OOM Killed
+          # 10240 = 10GB，留约 6GB 给系统与其他进程；替代历史上擦边通过的 6144
+          NODE_OPTIONS: --max-old-space-size=10240
 
       - name: Download ossutil
         run: |
