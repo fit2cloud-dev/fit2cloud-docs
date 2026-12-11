@@ -53,7 +53,7 @@ title: 离线安装
 ## 2 安装包下载
 
 
-打开 [飞致云开源社区 MaxKB 社区版下载](https://community.fit2cloud.com/#/products/maxkb/downloads) 页面下载最新版本安装包，并上传至部署服务器（以 v2.0.0 为例说明安装部署过程）。
+打开 [飞致云开源社区 MaxKB 社区版下载](https://community.fit2cloud.com/#/products/maxkb/downloads) 页面下载最新版本安装包，并上传至部署服务器（以 v3.0.0 为例说明安装部署过程）。
 
 ## 3 安装部署
 
@@ -62,7 +62,7 @@ title: 离线安装
 
 以 root 用户通过 ssh 协议登录到部署服务器, 对安装包进行解压：
 ```
-tar -zxvf maxkb-v2.0.0-x86_64-offline-installer.tar.gz
+tar -zxvf maxkb-v3.0.0-x86_64-offline-installer.tar.gz
 ```
 
 ### 3.2 安装配置（可选）
@@ -111,7 +111,7 @@ MAXKB_IMAGE_REPOSITORY=registry.fit2cloud.com/maxkb
 ## 镜像名称
 MAXKB_IMAGE=maxkb
 ## 版本号
-MAXKB_VERSION=v2.0.0
+MAXKB_VERSION=v3.0.0
 ```
 
 **注意**：
@@ -124,7 +124,7 @@ MAXKB_VERSION=v2.0.0
 
 ```
 # 进入安装包解压缩后目录  
-cd maxkb-v2.0.0-x86_64-offline-installer
+cd maxkb-v3.0.0-x86_64-offline-installer
 
 # 执行安装命令
 bash install.sh
@@ -157,7 +157,7 @@ bash install.sh
 
 ```
 # 进入新版本目录
-cd maxkb-v2.x.y-offline
+cd maxkb-v3.x.y-x86_64-offline-installer
 
 # 运行安装脚本
 bash install.sh

@@ -87,7 +87,7 @@ MAXKB_USERNAME=<用户名>
 MAXKB_PASSWORD=<密码>
 ```
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/Skills/get_apikey.png" alt="图 2  MaxKB 平台 API Key 管理页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src="/img/maxkb/Skills/v3_get_apikey.png" alt="图 2  MaxKB 平台 API Key 管理页面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  MaxKB 平台 API Key 管理页面</div>
 
