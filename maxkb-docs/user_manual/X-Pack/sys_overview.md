@@ -1,6 +1,6 @@
 ---
-title: 系统管理概览
-description: 介绍 MaxKB 系统管理概览页的工作空间筛选、资源统计、运行监控与排行榜 TOP5，并汇总各管理页面的入口。
+title: 系统概述
+description: 介绍 MaxKB 系统概述页的工作空间筛选、资源统计、运行监控与排行榜 TOP5，并汇总各管理页面的入口。
 ---
 
 ## 1 功能概述
@@ -9,9 +9,9 @@ description: 介绍 MaxKB 系统管理概览页的工作空间筛选、资源统
 
 概览页为系统管理首页，包含【资源】【监控】【排行榜 TOP5】三个区域，为**企业版（X-Pack）功能**，账号需具备系统首页查看权限。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/system_overview.png" alt="图 1  系统管理概览页面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src="/img/maxkb/system/system_overview.png" alt="图 1  系统概述页面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  系统管理概览页面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  系统概述页面</div>
 
 ## 2 页面说明
 
