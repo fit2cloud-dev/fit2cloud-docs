@@ -238,7 +238,7 @@ MaxKB 应用支持零编码快速嵌入第三方 Web系统。
 
 :::note
 
-在专业版中，还可以将 MaxKB 应用接入企业微信、公众号、钉钉和飞书等移动端应用，详细说明见：[X-Pack功能-应用接入 ](./user_manual/X-Pack/app_integrate)。
+在专业版中，还可以将 MaxKB 应用接入企业微信、公众号、钉钉和飞书等移动端应用，详细说明见：[X-Pack功能-应用接入 ](/maxkb/v1/user_manual/X-Pack/app_integrate/)。
 :::
 
     
