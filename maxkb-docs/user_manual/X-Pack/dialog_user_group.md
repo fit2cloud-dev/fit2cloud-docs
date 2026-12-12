@@ -59,4 +59,4 @@ description: 创建对话用户组并维护成员，用于智能体与知识库�
 
 ## 5 用户组授权
 
-用户组创建后，可在智能体或知识库的【对话用户授权】页面按用户组授权，并选择是否对新增成员自动授权。具体操作参见[智能体对话用户授权](./app_chatueser)和[知识库对话用户授权](./dataset_chatuser)。
+用户组创建后，可在智能体或知识库的【对话用户授权】页面按用户组授权，并选择是否对新增成员自动授权。具体操作参见[智能体对话用户授权](/maxkb/user_manual/X-Pack/app_chatueser/)和[知识库对话用户授权](/maxkb/user_manual/X-Pack/dataset_chatuser/)。

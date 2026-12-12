@@ -29,4 +29,4 @@ description: 介绍 MaxKB 系统概述页的工作空间筛选、资源统计、
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  排行榜详情</div>
 
-概览页只做汇总，具体配置在左侧导航中完成：[身份与权限](./user)、[资源管理](./resource_agent)、[共享资源](./shared_resources)、[对话端管理](./chat_user)、[系统设置](./login_auth)、[操作日志](./operation_log)。
+概览页只做汇总，具体配置在左侧导航中完成：[身份与权限](/maxkb/user_manual/X-Pack/user/)、[资源管理](/maxkb/user_manual/X-Pack/resource_agent/)、[共享资源](/maxkb/user_manual/X-Pack/shared_resources/)、[对话端管理](/maxkb/user_manual/X-Pack/chat_user/)、[系统设置](/maxkb/user_manual/X-Pack/login_auth/)、[操作日志](/maxkb/user_manual/X-Pack/operation_log/)。

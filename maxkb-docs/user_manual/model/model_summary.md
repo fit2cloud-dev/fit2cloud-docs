@@ -61,7 +61,7 @@ MaxKB 支持与多种供应商的模型对接，既包括阿里云百炼、火�
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  填写模型信息</div>
 
-选择基础模型后，页面下方展开【高级设置】，用于维护该模型对外开放的调用参数，例如 `temperature`、`max_tokens`。参数的新增、修改与删除请参见[模型管理](./model_param)。
+选择基础模型后，页面下方展开【高级设置】，用于维护该模型对外开放的调用参数，例如 `temperature`、`max_tokens`。参数的新增、修改与删除请参见[模型管理](/maxkb/user_manual/model/model_param/)。
 
 ## 4 模型管理
 
@@ -71,7 +71,7 @@ MaxKB 支持与多种供应商的模型对接，既包括阿里云百炼、火�
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  模型更多操作菜单</div>
 
-各操作的具体步骤请参见[模型管理](./model_param)。
+各操作的具体步骤请参见[模型管理](/maxkb/user_manual/model/model_param/)。
 
 ## 5 支持的供应商及模型
 

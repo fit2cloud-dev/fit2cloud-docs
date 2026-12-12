@@ -78,7 +78,7 @@ def load_env(path):
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  在智能体中添加 Skill</div>
 
 :::note[说明]
-Skills 通过【AI 对话】节点的技能区域调用，不能作为独立节点添加到工作流画布。如需在画布中执行 Python 逻辑，请使用[工具](./custom_tool)或[工作流](./workflow_tool)。
+Skills 通过【AI 对话】节点的技能区域调用，不能作为独立节点添加到工作流画布。如需在画布中执行 Python 逻辑，请使用[工具](/maxkb/user_manual/tool/custom_tool/)或[工作流](/maxkb/user_manual/tool/workflow_tool/)。
 :::
 
 ## 6 注意事项

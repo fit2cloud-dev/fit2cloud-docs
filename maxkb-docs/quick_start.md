@@ -200,7 +200,7 @@ MaxKB 智能体支持零编码快速嵌入第三方 Web 系统。
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  嵌入第三方</div>
 
 
-MaxKB 智能体也支持接入企业微信、公众号、钉钉和飞书等移动端智能体，详细说明见：[X-Pack功能-智能体接入 ](./user_manual/X-Pack/app_integrate)。
+MaxKB 智能体也支持接入企业微信、公众号、钉钉和飞书等移动端智能体，详细说明见：[X-Pack功能-智能体接入 ](/maxkb/user_manual/X-Pack/app_integrate/)。
 
     
 
