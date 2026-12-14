@@ -182,7 +182,7 @@ export async function createSiteConfig(id = "portal"): Promise<UserConfig> {
       },
     },
     plugins: [
-      mermaid(),
+      mermaid({ mermaidConfig: { layout: "dagre", look: "classic" } }),
       fileTree(),
       ga({ id: "G-PRP2HJ49K6" }),
       // Strip JSX tags and markup leftovers from the built-in search index.
