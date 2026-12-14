@@ -38,7 +38,7 @@ docker run --pull always -d \
 docker logs 1panel-ai-gateway
 ```
 
-:::warning[首次密码]
+:::warning 首次密码
 首次登录 1Panel AI 网关后需要立即修改临时密码。`8080` 端口访问建议限定在内网可信环境中使用，正式生产环境建议配置 HTTPS 反向代理，全面保障服务访问安全。
 
 :::
@@ -114,7 +114,7 @@ docker logs 1panel-ai-gateway
 </tbody>
 </table>
 
-:::warning[保存校验]
+:::warning 保存校验
 文本和向量账号在创建或关键连接信息变更时，会执行一次最小调用验证；文生图账号保存时不会实际生成图片。凭据编辑时留空表示沿用已保存的 API Key。
 
 :::
@@ -214,7 +214,7 @@ docker logs 1panel-ai-gateway
 <div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 13  用户列表</div>
 
 
-:::important[用户治理]
+:::important 用户治理
 禁用普通用户会删除其现有浏览器会话，并阻止其 API Key 继续调用。重置密码会清除锁定并注销现有会话，用户下次登录必须修改密码。唯一管理员不能被禁用或降级为普通用户。
 
 :::
@@ -244,7 +244,7 @@ curl https://gateway.example.com/v1/chat/completions \
 
 将 `"model"` 填写为用户组授权的请求模型名称；当智能路由启用且用户组有权访问虚拟模型时，也可填写「配置智能路由」一节配置的虚拟模型名称（本示例为 `1Panel-Auto`），由网关自动选择简单或复杂模型组。
 
-:::warning[虚拟模型与用户组授权]
+:::warning 虚拟模型与用户组授权
 智能路由的虚拟模型同样受用户组授权约束：若用户组的「授权模型组」中未包含虚拟模型（或所选模型组不含该虚拟模型），调用时会返回 `model_not_allowed`；若填写的模型名称与启用的虚拟模型名不一致，则返回 `model_not_found`。默认用户组未选择任何模型组时可访问全部模型，包括虚拟模型。
 
 :::
