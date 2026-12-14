@@ -128,6 +128,15 @@ def _clean_work_dir(work_dir: Path, repo_root: Path) -> None:
     resolved.mkdir(parents=True, exist_ok=True)
 
 
+def _content_docs_parts(docs_root: Path) -> tuple[str, str, str] | None:
+    """Return (product, version, language) for content/<product>/<version>/<language>."""
+    parts = docs_root.resolve().parts
+    for index, part in enumerate(parts):
+        if part == 'content' and index + 3 < len(parts):
+            return parts[index + 1], parts[index + 2], parts[index + 3]
+    return None
+
+
 def _apply_outside_fences(text: str, transform: Callable[[str], str]) -> str:
     """Apply a text transform while leaving fenced code blocks untouched."""
     lines = text.splitlines(keepends=True)
@@ -199,6 +208,10 @@ def _is_excluded(relative: PurePosixPath, patterns: list[str]) -> str | None:
     posix = relative.as_posix()
     name = relative.name
     for pattern in patterns:
+        if pattern.startswith('/'):
+            if fnmatch.fnmatch(posix, pattern[1:]):
+                return pattern
+            continue
         if fnmatch.fnmatch(posix, pattern):
             return pattern
         if '/' not in pattern and fnmatch.fnmatch(name, pattern):
@@ -225,7 +238,7 @@ def _outside_fence_lines(text: str) -> list[str]:
 
 
 def _jsx_style_to_css(body: str) -> str:
-    """Turn a Docusaurus style={{...}} object literal into valid CSS."""
+    """Turn a JSX style={{...}} object literal into valid CSS."""
     props: list[str] = []
     for part in body.split(','):
         if ':' not in part:
@@ -270,7 +283,7 @@ def scan_unsupported_mdx(text: str) -> list[str]:
 
 
 def convert_admonitions(text: str) -> str:
-    """Convert Docusaurus ::: admonitions to Python-Markdown admonitions."""
+    """Convert ::: admonitions to Python-Markdown admonitions."""
     lines = text.splitlines()
     output: list[str] = []
     depth = 0
@@ -310,7 +323,7 @@ def convert_admonitions(text: str) -> str:
         output.append(('    ' * depth) + line if depth and line.strip() else line)
 
     if depth:
-        print(f'::warning::发现 {depth} 个未闭合的 Docusaurus admonition，已按文件末尾自动闭合')
+        print(f'::warning::发现 {depth} 个未闭合的 ::: admonition，已按文件末尾自动闭合')
     return '\n'.join(output) + ('\n' if text.endswith('\n') else '')
 
 
@@ -333,6 +346,7 @@ class AssetCollector:
     def __init__(self, repo_root: Path, docs_root: Path, docs_output: Path, max_width: int):
         self.repo_root = repo_root
         self.docs_root = docs_root
+        self.content_parts = _content_docs_parts(docs_root)
         self.docs_output = docs_output
         self.assets_output = docs_output / '_assets'
         self.assets_output.mkdir(parents=True, exist_ok=True)
@@ -355,9 +369,11 @@ class AssetCollector:
         relative = path_text.lstrip('/\\')
         candidates: list[Path] = []
         if path_text.startswith(('/')):
+            if self.content_parts:
+                candidates.append(
+                    self.repo_root / 'content' / self.content_parts[0] / 'public' / relative
+                )
             candidates.extend([
-                self.docs_root / 'static' / relative,
-                self.repo_root / 'static' / relative,
                 self.docs_root / relative,
             ])
         else:
@@ -506,6 +522,7 @@ class LinkRewriter:
         self.repo_root = repo_root
         self.docs_root = docs_root
         self.copied = copied
+        self.content_parts = _content_docs_parts(docs_root)
         self.product_route = _product_route(docs_root)
 
     def resolve_doc(self, token: str, markdown_file: Path) -> Path | None:
@@ -519,9 +536,20 @@ class LinkRewriter:
 
         if path_text.startswith('/'):
             stripped = path_text.lstrip('/')
-            route_prefix = f'{self.product_route}/'
-            if stripped.startswith(route_prefix):
-                stripped = stripped[len(route_prefix):]
+            if self.content_parts:
+                product, version, language = self.content_parts
+                for prefix in (
+                    f'{product}/{version}/{language}/',
+                    f'{product}/{version}/',
+                    f'{product}/',
+                ):
+                    if stripped.startswith(prefix):
+                        stripped = stripped[len(prefix):]
+                        break
+            else:
+                route_prefix = f'{self.product_route}/'
+                if stripped.startswith(route_prefix):
+                    stripped = stripped[len(route_prefix):]
             return _find_doc_candidate(self.docs_root, stripped)
         return _find_doc_candidate(markdown_file.parent, path_text)
 
@@ -568,28 +596,28 @@ def _front_matter_title(path: Path) -> str | None:
 
 
 def _product_route(docs_root: Path) -> str:
-    name = docs_root.name
-    if docs_root.parent.name.endswith('_versioned_docs'):
-        return docs_root.parent.name[:-len('_versioned_docs')]
-    if name.endswith('-docs'):
-        return name[:-len('-docs')]
-    if name.endswith('_docs'):
-        return name[:-len('_docs')]
-    return name
+    content_parts = _content_docs_parts(docs_root)
+    if content_parts:
+        return content_parts[0]
+    return docs_root.name
 
 
 def infer_title(docs_root: Path) -> str:
+    content_parts = _content_docs_parts(docs_root)
+    if content_parts:
+        product, version, _ = content_parts
+        title = PRODUCT_TITLES.get(product, f'{product} 文档')
+        return f'{title}（{version}）'
     route = _product_route(docs_root)
-    product = PRODUCT_TITLES.get(route, f'{route} 文档')
-    if docs_root.parent.name.endswith('_versioned_docs'):
-        return f'{product} ({docs_root.name})'
-    return product
+    return PRODUCT_TITLES.get(route, f'{route} 文档')
 
 
 def infer_output_name(docs_root: Path) -> str:
-    route = _product_route(docs_root)
-    if docs_root.parent.name.endswith('_versioned_docs'):
-        return f'{route}-{docs_root.name}.pdf'
+    content_parts = _content_docs_parts(docs_root)
+    if content_parts:
+        product, version, language = content_parts
+        suffix = '' if language == 'zh' else f'-{language}'
+        return f'{product}-{version}{suffix}.pdf'
     return f'{docs_root.name}.pdf'
 
 
@@ -605,23 +633,13 @@ def sanitize_output_name(value: str, fallback: str) -> str:
     return value
 
 
-def find_sidebar(repo_root: Path, docs_root: Path) -> Path | None:
-    for name in ('sidebars.js', 'sidebars.mjs', 'sidebars.cjs'):
-        candidate = docs_root / name
-        if candidate.is_file():
-            return candidate
-
-    if docs_root.parent.name.endswith('_versioned_docs'):
-        product = docs_root.parent.name[:-len('_versioned_docs')]
-        sidebar_dir = repo_root / f'{product}_versioned_sidebars'
-        candidates = [
-            sidebar_dir / f'{docs_root.name}-sidebars.json',
-            sidebar_dir / f'{docs_root.name}-sidebars.js',
-        ]
-        for candidate in candidates:
-            if candidate.is_file():
-                return candidate
-    return None
+def find_sidebar(repo_root: Path, docs_root: Path) -> tuple[Path, str | None] | None:
+    content_parts = _content_docs_parts(docs_root)
+    if not content_parts:
+        return None
+    product, version, _ = content_parts
+    candidate = repo_root / 'content' / product / 'sidebars.json'
+    return (candidate, version) if candidate.is_file() else None
 
 
 def run_sidebar_converter(
@@ -629,6 +647,7 @@ def run_sidebar_converter(
     sidebar: Path,
     docs_root: Path,
     work_dir: Path,
+    version: str | None = None,
 ) -> list[dict[str, Any]] | None:
     output = work_dir / 'sidebar.json'
     command = [
@@ -637,6 +656,8 @@ def run_sidebar_converter(
         '--docs-root', str(docs_root),
         '--output', str(output),
     ]
+    if version:
+        command.extend(['--version', version])
     result = subprocess.run(command, text=True, capture_output=True)
     if result.returncode != 0:
         print('::warning::侧边栏解析失败，将使用按目录自动生成的导航')
@@ -869,16 +890,19 @@ def prepare(args: argparse.Namespace) -> dict[str, Any]:
     title = args.title.strip() or infer_title(docs_root)
     output_name = sanitize_output_name(args.output_name, infer_output_name(docs_root))
     sidebar = find_sidebar(repo_root, docs_root)
+    sidebar_path: Path | None = None
     sidebar_items: list[dict[str, Any]] | None = None
     if sidebar:
+        sidebar_path, sidebar_version = sidebar
         sidebar_items = run_sidebar_converter(
             Path(__file__).with_name('sidebar_to_nav.mjs'),
-            sidebar,
+            sidebar_path,
             docs_root,
             work_dir,
+            sidebar_version,
         )
     else:
-        print('::notice::未找到 sidebars.js/版本侧边栏，按目录自动生成导航')
+        print('::notice::未找到 content/<产品>/sidebars.json，按目录自动生成导航')
 
     visited: set[str] = set()
     nav = _normalize_sidebar_items(
@@ -934,7 +958,7 @@ def prepare(args: argparse.Namespace) -> dict[str, Any]:
         'missing_assets': len(asset_collector.missing),
         'excluded_files': excluded_count,
         'jsx_fallback_files': jsx_fallback_files,
-        'sidebar': str(sidebar) if sidebar else None,
+        'sidebar': str(sidebar_path) if sidebar_path else None,
     }
     metadata_path = Path(args.metadata).resolve()
     metadata_path.parent.mkdir(parents=True, exist_ok=True)

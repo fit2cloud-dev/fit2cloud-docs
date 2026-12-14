@@ -19,7 +19,7 @@
 #
 # 内容安全护栏（2026-10-10 事故后新增）:
 #   模型生成的正文曾出现裸尖括号占位符「在<参数>中配置」，MDX 把它当 JSX 标签解析，
-#   导致 Deploy to Aliyun OSS 的 npm run build 失败、整站发布中断 —— 而坏内容此时已合入 main。
+#   导致 Deploy to Aliyun OSS 的 pnpm build 失败、整站发布中断 —— 而坏内容此时已合入 main。
 #   现在脚本在写回页面前做三重防护：
 #     1) 提示词层：PASS2_SYSTEM 明令禁止裸尖括号占位符 / 裸 HTML 标签 / 裸链接；
 #     2) 转义层：sanitize_entry 把代码块之外的裸 < 与 { 转成 HTML 实体（渲染不变、内容不丢）；

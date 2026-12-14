@@ -479,11 +479,11 @@ def insert(content: str, block: str, nl: str) -> str:
 def sanity_check(version: str, path: Path, content: str) -> None:
     """写入前的护栏：确认 version 与目标文件确实匹配。
 
-    TARGET_MAP 是硬编码的。每次产品做大版本快照后，主目录代表下一个大版本，
-    但配置不会自动跟着变；若不检查，旧大版本的补丁会被静默写进新大版本文档。
+    TARGET_MAP 是硬编码的。新增主版本后要把新目录补进 targets，
+    否则旧大版本的补丁会落到默认目录里且不报错。
 
     规则:
-      1. 目标是 *_versioned_docs/version-vX/ 时, X 必须等于 version 的主版本
+      1. 目标路径是 content/<产品>/vX/ 时, X 必须等于 version 的主版本
       2. 目标文件中已出现比 version 更大的主版本 -> 报错(映射漂移的铁证)
       3. 目标文件中既无同主版本、也无更大主版本 -> 只警告(新大版本首发属正常)
     """
@@ -492,8 +492,8 @@ def sanity_check(version: str, path: Path, content: str) -> None:
         raise ValueError(f'无法解析主版本号: {version}')
     major = int(m0.group(1))
 
-    m = re.search(r'(?:version-v(\d+)|/v(\d+))/', str(path).replace('\\', '/'))
-    found = (m.group(1) or m.group(2)) if m else None
+    m = re.search(r'/v(\d+)/', str(path).replace('\\', '/'))
+    found = m.group(1) if m else None
     if found and int(found) != major:
         raise ValueError(
             f'目标文件 {path} 属于 v{found}，与 {version} 的主版本不符；'
