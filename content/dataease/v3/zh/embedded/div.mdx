@@ -14,7 +14,7 @@ DIV 嵌入的初始化图表不依赖监听触发，DIV 嵌入需要定义好容
 
 仪表板嵌入支持嵌入单个仪表板，并可浏览嵌入的仪表板。仪表板嵌入还支持外部参数设置。
 
-```
+```vue
 #
 1、DIV 嵌入需要引用嵌入式 JS，一般可以在 index.html 里进行引用.
 2、定义一个 DIV 容器，并且设置好宽高。
@@ -80,7 +80,7 @@ getToken().then(result => {
 
 a) 前端传参
 在仪表板嵌入的基础上，加入外部参数即可。
-```
+```vue
 
 #
 1、DIV 嵌入需要引用嵌入式 JS，一般可以在 index.html 里进行引用.
@@ -126,7 +126,7 @@ getToken().then(result => {
 
 b) 后端传参
 DataEase 支持后端 token 加密传参。
-```
+```java
 @RestController
 public class TokenApi {
 #
@@ -159,7 +159,7 @@ public String generate(@PathVariable("account") String account) throws JsonProce
 }
 ```
 2. 查看看板时，可点击第三方系统的查询组件等，过滤 DataEase 的看板数据。
-```
+```vue
 <template>
   <div class="card content-box">
     <div style="float: right; cursor: pointer; margin-top: 0.5vh">
@@ -221,7 +221,7 @@ DataEase 向第三方系统传参
 
 以下为 DataEase 传递内部消息的解析后得到的参数例子，这些参数均可以在 DataEase 获取数据大屏的接口详情里得到。
    
-```
+```json
 1.完整 data json 如下。
 {
     "msgOrigin": "de-fit2cloud",
@@ -252,7 +252,7 @@ DataEase 向第三方系统传参
 "quotaList": [ ]}
 ```
 
-```
+```vue
 #
 1、DIV 嵌入需要引用嵌入式 JS，一般可以在 index.html 里进行引用.
 2、定义一个 DIV 容器，并且设置好宽高。
@@ -318,7 +318,7 @@ const onMessage = function (event: any) {
 
 仪表板编辑嵌入，嵌入整个仪表板设计器界面，可浏览嵌入仪表板也可编辑该仪表板。
 
-```
+```vue
 #
    1、DIV 嵌入需要引用嵌入式 JS，一般可以在 index.html 里进行引用.
    2、定义一个 DIV 容器，并且设置好宽高。
@@ -363,7 +363,7 @@ getToken().then(result => {
 
 数据大屏嵌入支持嵌入单个数据大屏，并可浏览嵌入的数据大屏。数据大屏嵌入还支持外部参数设置。
 
-```
+```vue
 #
    1、DIV 嵌入需要引用嵌入式 JS，一般可以在 index.html 里进行引用.
    2、定义一个 DIV 容器，并且设置好宽高。
@@ -424,7 +424,7 @@ getToken().then(result => {
 
 数据大屏设计器嵌入，嵌入整个数据大屏设计器界面，可浏览嵌入数据大屏也可编辑该数据大屏。
 
-```
+```vue
 #
    1、DIV 嵌入需要引用嵌入式 JS，一般可以在 index.html 里进行引用.
    2、定义一个 DIV 容器，并且设置好宽高。
@@ -469,7 +469,7 @@ getToken().then(result => {
 
 图表嵌入支持嵌入单个图表，并可浏览嵌入的图表。图表嵌入还支持外部参数设置。
 
-```
+```vue
 #
    1、DIV 嵌入需要引用嵌入式 JS，一般可以在 index.html 里进行引用.
    2、定义一个 DIV 容器，并且设置好宽高。
@@ -531,7 +531,7 @@ getToken().then(result => {
 
 支持我的填报的嵌入，查看填报信息。
 
-```
+```vue
 #
    1、DIV 嵌入需要引用嵌入式 JS，一般可以在 index.html 里进行引用.
    2、定义一个 DIV 容器，并且设置好宽高。
@@ -573,7 +573,7 @@ DataEase 现有模块，数据源、数据集、数据大屏、仪表板等模�
 
 嵌入整个仪表板模块，嵌入后可实现仪表板模块的整体使用，包括新建仪表板，编辑仪表板、删除仪表板。
 
-```
+```vue
 <template>
     <div class="card content-box">
         <div style="width: 100%; height: 100%" id="div-dashboard-module-view"></div>
@@ -609,7 +609,7 @@ getToken().then(result => {
 
 嵌入整个数据大屏模块，嵌入后可实现数据大屏模块的整体使用，包括新建数据大屏，编辑数据大屏，删除数大屏。
 
-```
+```vue
 #
    1、DIV 嵌入需要引用嵌入式 JS，一般可以在 index.html 里进行引用.
    2、定义一个 DIV 容器，并且设置好宽高。
@@ -649,7 +649,7 @@ getToken().then(result => {
 
 嵌入整个数据集模块，嵌入后可实现数据集模块的整体使用，包括新建数据集，编辑数据集，删除数集。
 
-```
+```vue
 #
    1、DIV 嵌入需要引用嵌入式 JS，一般可以在 index.html 里进行引用.
    2、定义一个 DIV 容器，并且设置好宽高。
@@ -690,7 +690,7 @@ getToken().then(result => {
 
 嵌入整个数据源，嵌入后可实现数据源模块的整体使用，包括新建数据源，编辑数据源，删除数源。
 
-```
+```vue
 #
 1、DIV 嵌入需要引用嵌入式 JS，一般可以在 index.html 里进行引用.
 2、定义一个 DIV 容器，并且设置好宽高。
@@ -732,7 +732,7 @@ getToken().then(result => {
 
 嵌入整个数据源，嵌入后可实现数据源模块的整体使用，包括新建数据源，编辑数据源，删除数源。
 
-```
+```vue
 <template>
   <div class="card content-box">
     <div style="width: 100%; height: 100%" id="div-datafilling-module-view"></div>
@@ -765,7 +765,7 @@ getToken().then(result => {
 
 ### 7.6 模版管理模块
 
-```
+```vue
 <template>
   <div class="card content-box">
     <div style="width: 100%; height: 100%" id="div-templatemanage-module-view"></div>
