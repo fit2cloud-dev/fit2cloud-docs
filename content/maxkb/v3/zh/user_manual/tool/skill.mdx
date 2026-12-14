@@ -22,7 +22,7 @@ Skill 文件仅支持 `.zip` 格式，大小须小于 100 MB。上传后显示�
 
 压缩包解压后，包含 `SKILL.md` 的目录即被视为一个技能，`SKILL.md` 同级可放置脚本、模板等文件：
 
-```
+```text
 text-summary/
 ├── SKILL.md
 └── scripts/
@@ -31,7 +31,7 @@ text-summary/
 
 `SKILL.md` 由 YAML frontmatter 与正文组成。frontmatter 声明技能元数据，正文写清技能的使用方式，供模型在调用时阅读：
 
-```
+```yaml
 ---
 name: text-summary
 description: "把长文本拆分为最多 N 条要点摘要，用户需要压缩长文或提炼要点时使用。"
@@ -56,7 +56,7 @@ description: "把长文本拆分为最多 N 条要点摘要，用户需要压缩
 
 创建或编辑 Skill 时填写的启动参数会以 `KEY=VALUE` 的形式写入每个技能目录下的 `.env` 文件，技能脚本可按需读取：
 
-```
+```python
 import os
 
 def load_env(path):

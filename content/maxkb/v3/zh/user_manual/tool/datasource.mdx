@@ -35,7 +35,7 @@ title: 数据源
 
 `get_form_list` 的返回值需符合动态表单的字段结构。下例在导入界面中提供一个可逐级展开的文件树：
 
-```
+```python
 def get_form_list(node, **kwargs):
     return [
         {
@@ -53,7 +53,7 @@ def get_form_list(node, **kwargs):
 
 `fetch_list_function` 的值为代码中的函数名，平台只允许调用 `get_form_list` 返回字段中声明过的函数。该函数接收 `current_node`（当前展开的目录节点），返回其下一级目录与文件。文件项需包含 `label`（显示名称）与 `value`（文件标识），可补充 `type`、`leaf` 等字段控制图标与层级：
 
-```
+```python
 FILE_INDEX = {
     "hr": ["员工手册.pdf", "考勤制度.pdf"],
     "finance": ["费用报销管理办法.pdf"],
@@ -74,7 +74,7 @@ def get_file_list(**kwargs):
 
 定义 `get_download_file_list` 后，平台会先调用该函数获取待下载的文件项，再逐项调用 `download`。`download` 返回的 `name` 为写入知识库的文件名，`file_bytes` 为文件内容的 base64 字符串列表：
 
-```
+```python
 import base64
 
 def get_download_file_list(**kwargs):

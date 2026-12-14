@@ -9,7 +9,7 @@ title: Ollama 离线部署 LLM 模型
 
 
 访问 huggingface 并下载 qwen1_5-0_5b-chat-q5_k_m.gguf 模型文件。
-```
+```text
 https://huggingface.co/Qwen/Qwen1.5-0.5B-Chat-GGUF/tree/main
 ```
 
@@ -26,7 +26,7 @@ https://huggingface.co/Qwen/Qwen1.5-0.5B-Chat-GGUF/tree/main
 
 
 创建一个名为 Modelfile 的文件，内容如下：
-```
+```dockerfile
 FROM ./qwen1_5-0_5b-chat-q5_k_m.gguf
 
 TEMPLATE """{{ if .System }}<|im_start|>system
@@ -48,11 +48,11 @@ PARAMETER stop "<|im_end|>"
 
 
 执行以下命令，创建模型：
-```
+```sh
 ollama create qwen:0.5b -f Modelfile
 ```
 执行以下命令，确认模型创建成功：
-```
+```sh
 ollama list
 ```
 

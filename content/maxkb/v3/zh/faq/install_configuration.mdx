@@ -32,7 +32,7 @@ Docker 版本太老可能会导致安装失败，建议环境建议使用安装�
 
 某些旧版本的依赖包与新版本不兼容，导致系统无法正常运行。进入依赖包的存储目录：
 执行以下命令，创建模型：
-```
+```sh
 cd /opt/maxkb/python-packages
 ```
 找到导致依赖冲突的包，通常通过查看错误日志来确定具体冲突的包名。完成依赖包的清理后，重启服务 `mkctl restart` 以确保更改生效。
@@ -41,15 +41,15 @@ cd /opt/maxkb/python-packages
 
 
 这表明当前配置的客户端连接数已达到上限，需要调整配置以允许更多的连接。进入 PostgreSQL 配置文件所在的目录：
-```
+```sh
 cd /opt/maxkb/data/postgresql/pgdata/
 ```
 在 postgresql.conf 文件中找到 max_connections 参数，将其值设置为所需的连接数。例如，将最大连接数设置为 200
-```
+```ini
 max_connections = 200
 ```
 停止当前运行的 MaxKB 服务，删除 PostgreSQL 容器：
-```
+```sh
 docker stop maxkb
 
 docker rm maxkb
@@ -67,11 +67,11 @@ docker rm maxkb
 如果无法执行 PowerShell 脚本，可能需要修改执行策略：
 
 - 临时修改（推荐）
-```
+```powershell
 Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process       
 ```
 - 永久修改（需管理员权限）
-```
+```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope LocalMachine     
 ```
 
@@ -106,7 +106,7 @@ Docker Desktop 安装的 MaxKB 迁移后挂载路径内容为空，但 MaxKB 能
 
 安装 MaxKB V2 时，容器数据的挂载目录为 /opt/maxkb，修改挂载目录即可。
 
-```
+```text
 V1:/var/lib/postgresql/data
 V2:/opt/maxkb
 ```
