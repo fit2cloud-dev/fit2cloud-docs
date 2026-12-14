@@ -31,7 +31,7 @@ title: 在线安装
 
 在配置 Docker 环境的操作系统中，进行以下操作：
 
-```
+```sh
 docker run -d \
 --name cordys-crm \
 --restart unless-stopped \
@@ -47,10 +47,10 @@ docker run -d \
 
  如需调整 MySQL、Redis 等内部组件的配置文件，可直接编辑宿主机目录下的：
   
-```
+```text
 ~/cordys/conf/cordys-crm.properties
 ``` 
-```
+```properties
 # 需要修改的配置把前面的 # 号去掉，修改对应的值即可，例如：
 logger.sql.level=info
 # MySQL 数据库配置，默认使用内置 MySQL
@@ -93,7 +93,7 @@ logger.sql.level=info
 
 ### 4.1 停止并移除现有的容器
 
-```
+```sh
 docker stop cordys-crm
 docker rm cordys-crm
 ```
@@ -101,13 +101,13 @@ docker rm cordys-crm
 ### 4.2 拉取最新的镜像
      
 
-```
+```sh
 docker pull 1panel/cordys-crm
 ```
 
 ### 4.3 重新启动容器
 
-```
+```sh
 docker run -d \
 --name cordys-crm \
 --restart unless-stopped \
@@ -124,7 +124,7 @@ docker run -d \
 
 安装成功后即可通过浏览器访问地址 `http://目标服务器 IP 地址:8081`，并使用默认的管理员用户和密码登录 Cordys CRM。
 
-```
+```text
 用户名：admin
 
 默认密码：CordysCRM

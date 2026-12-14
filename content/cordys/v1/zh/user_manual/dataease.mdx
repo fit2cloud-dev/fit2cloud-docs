@@ -62,7 +62,7 @@ title: 集成 DataEase 进行数据分析
 
 Cordys CRM 通过数据权限的设计，使得不同角色能够访问到不同数据范围的数据；经过数据同步后，DataEase 会创建对应的用户与角色，并且创建数据权限和部门ID的系统变量，用户可以在编写数据集时，使用这些变量过滤数据，确保用户只能访问到有权限的数据。
 
-```
+```sql
 -- 关键SQL
 select c.*
 from opportunity c
@@ -81,7 +81,7 @@ and
 )
 ```
 
-```
+```sql
 -- 示例SQL
 select 
 c.id,
