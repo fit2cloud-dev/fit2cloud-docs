@@ -34,108 +34,129 @@ const aliases = {
 
 for (const project of projects.filter((p) => p.href.startsWith("/"))) {
   const { id } = project;
-  const version = project.versions[0];
-  const origin = path.join(source, `${id}-docs`);
-  const dest = `content/${id}/${version}/zh`;
-  const publicDir = `content/${id}/public`;
-  const intro = path.join(dest, "product-intro.mdx");
-  if (!existsSync(intro)) await cp(path.join(dest, "index.mdx"), intro);
+  for (const [index, version] of project.versions.entries()) {
+    const current = index === 0;
+    const origin = path.join(
+      source,
+      current ? `${id}-docs` : `${id}_versioned_docs/version-${version}`,
+    );
+    // Historical versions may ship a landing page after being forked from the
+    // current docs (MaxKB v2 did); convert it the same way.
+    if (!existsSync(path.join(origin, "product_landing.md"))) continue;
+    const dest = `content/${id}/${version}/zh`;
+    const publicDir = `content/${id}/public`;
+    const intro = path.join(dest, "product-intro.mdx");
+    if (!existsSync(intro)) await cp(path.join(dest, "index.mdx"), intro);
 
-  // Only these two new documents are needed by the updated landing page.
-  if (id === "ai-gateway") {
-    for (const name of ["offline_installation", "cli"]) {
-      const text = (
-        await readFile(path.join(origin, `installation/${name}.md`), "utf8")
-      )
-        .replace(/^(:{3,})[ \t]*$/gm, "\n$1\n")
-        .replace(/\.md(?=[#)])/g, ".mdx");
-      await writeFile(
-        path.join(dest, `installation/${name}.mdx`),
-        scopeImagePaths(text, id),
-      );
-      for (const [, asset] of text.matchAll(/src="(\/img\/[^"]+)"/g)) {
-        await mkdir(path.dirname(path.join(publicDir, asset)), {
-          recursive: true,
-        });
-        await cp(
-          path.join(origin, "static", asset),
-          path.join(publicDir, asset),
+    // Only these two new documents are needed by the updated landing page.
+    if (current && id === "ai-gateway") {
+      for (const name of ["offline_installation", "cli"]) {
+        const text = (
+          await readFile(path.join(origin, `installation/${name}.md`), "utf8")
+        )
+          .replace(/^(:{3,})[ \t]*$/gm, "\n$1\n")
+          .replace(/\.md(?=[#)])/g, ".mdx");
+        await writeFile(
+          path.join(dest, `installation/${name}.mdx`),
+          scopeImagePaths(text, id),
         );
+        for (const [, asset] of text.matchAll(/src="(\/img\/[^"]+)"/g)) {
+          await mkdir(path.dirname(path.join(publicDir, asset)), {
+            recursive: true,
+          });
+          await cp(
+            path.join(origin, "static", asset),
+            path.join(publicDir, asset),
+          );
+        }
       }
     }
-  }
 
-  let text = await readFile(path.join(origin, "product_landing.md"), "utf8");
-  const title = text.match(/^title: (.+)$/m)[1];
-  const description = text.match(/^description: (.+)$/m)[1];
-  text = text
-    .replace(
-      /^---[\s\S]*?---/,
-      `---\ntitle: ${title}\ndescription: ${description}\nfooter: false\n---`,
-    )
-    .replace(
-      "import Link from '@docusaurus/Link';",
-      "import { Link } from '@rspress/core/theme';",
-    )
-    .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
-    .replace(
-      /className=\{styles.videoCoverLogo\}/g,
-      "className={`${styles.videoCoverLogo} no-zoom`}",
-    )
-    .replace(/<h1 className=\{styles.heroTitle\}>([^<]+)<\/h1>/, "")
-    .replace(/\bto="([^"]+)"/g, (_, href) => {
-      if (!href.startsWith(`/${id}/`)) return `href="${href}"`;
-      const [pathname, hash] = href.slice(id.length + 2).split("#");
-      let route = pathname.replace(/\/$/, "");
-      route = aliases[id]?.[route] || route;
-      const exists = (value) =>
-        [".md", ".mdx", "/index.md", "/index.mdx"].some((suffix) =>
-          existsSync(path.join(dest, value + suffix)),
-        );
-      if (route && !exists(route)) {
-        const expanded = `${route}/${path.basename(route)}`;
-        const parent = route.slice(0, -path.basename(route).length - 1);
-        if (exists(expanded)) route = expanded;
-        else if (
-          parent &&
-          path.basename(parent) === path.basename(route) &&
-          exists(parent)
-        )
-          route = parent;
-        else throw new Error(`Missing landing link: ${id}/${route}`);
-      }
-      return `href="/${route}${hash ? `#${hash}` : ""}"`;
-    });
-  for (const [, asset] of text.matchAll(/src="(\/img\/[^"]+)"/g)) {
-    await mkdir(path.dirname(path.join(publicDir, asset)), { recursive: true });
-    await cp(path.join(origin, "static", asset), path.join(publicDir, asset));
-  }
-  const start = text.indexOf("<div className={styles.hero}>");
-  text =
-    text.slice(0, start) +
-    `# ${title}\n\n` +
-    "<div className={`${styles.landing} rp-not-doc`}>\n" +
-    text.slice(start) +
-    "\n</div>\n";
-  await writeFile(
-    path.join(dest, "index.mdx"),
-    scopeImagePaths(text, id)
-      .replace(/[ \t]+$/gm, "")
-      .replace(/\n{3,}/g, "\n\n"),
-  );
-  let css = await readFile(
-    path.join(origin, "product_landing.module.css"),
-    "utf8",
-  );
-  css = css
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/--ifm-[\w-]+/g, (name) => variables[name] || name)
-    .replace(/\.heroTitle/g, ":global(.rp-doc):has(.landing) > h1")
-    .replace(
-      /repeat\(4, minmax\(0, 1fr\)\)/g,
-      "repeat(auto-fill, minmax(min(160px, 100%), 1fr))",
+    let text = await readFile(path.join(origin, "product_landing.md"), "utf8");
+    const title = text.match(/^title: (.+)$/m)[1];
+    const description = text.match(/^description: (.+)$/m)[1];
+    text = text
+      .replace(
+        /^---[\s\S]*?---/,
+        `---\ntitle: ${title}\ndescription: ${description}\nfooter: false\n---`,
+      )
+      .replace(
+        "import Link from '@docusaurus/Link';",
+        "import { Link } from '@rspress/core/theme';",
+      )
+      .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
+      .replace(
+        /className=\{styles.videoCoverLogo\}/g,
+        "className={`${styles.videoCoverLogo} no-zoom`}",
+      )
+      .replace(/<h1 className=\{styles.heroTitle\}>([^<]+)<\/h1>/, "")
+      .replace(/\bto="([^"]+)"/g, (_, href) => {
+        if (!href.startsWith(`/${id}/`)) return `href="${href}"`;
+        const [pathname, hash] = href.slice(id.length + 2).split("#");
+        let route = pathname.replace(/\/$/, "");
+        // Historical landing pages carry their version segment (/maxkb/v2/...);
+        // keep it in the href, but resolve files inside this version's directory.
+        const versioned = route.startsWith(`${version}/`);
+        if (versioned) route = route.slice(version.length + 1);
+        route = aliases[id]?.[route] || route;
+        const exists = (value) =>
+          [".md", ".mdx", "/index.md", "/index.mdx"].some((suffix) =>
+            existsSync(path.join(dest, value + suffix)),
+          );
+        if (route && !exists(route)) {
+          const expanded = `${route}/${path.basename(route)}`;
+          const parent = route.slice(0, -path.basename(route).length - 1);
+          if (exists(expanded)) route = expanded;
+          else if (
+            parent &&
+            path.basename(parent) === path.basename(route) &&
+            exists(parent)
+          )
+            route = parent;
+          else throw new Error(`Missing landing link: ${id}/${route}`);
+        }
+        // Rspress strips a trailing `index` segment from hrefs, so a
+        // `<dir>/index` document has to keep the trailing slash.
+        const directoryIndex =
+          route &&
+          [".md", ".mdx"].some((suffix) =>
+            existsSync(path.join(dest, route, `index${suffix}`)),
+          );
+        if (versioned) route = `${version}/${route}`;
+        return `href="/${route}${directoryIndex ? "/" : ""}${hash ? `#${hash}` : ""}"`;
+      });
+    for (const [, asset] of text.matchAll(/src="(\/img\/[^"]+)"/g)) {
+      await mkdir(path.dirname(path.join(publicDir, asset)), {
+        recursive: true,
+      });
+      await cp(path.join(origin, "static", asset), path.join(publicDir, asset));
+    }
+    const start = text.indexOf("<div className={styles.hero}>");
+    text =
+      text.slice(0, start) +
+      `# ${title}\n\n` +
+      "<div className={`${styles.landing} rp-not-doc`}>\n" +
+      text.slice(start) +
+      "\n</div>\n";
+    await writeFile(
+      path.join(dest, "index.mdx"),
+      scopeImagePaths(text, id)
+        .replace(/[ \t]+$/gm, "")
+        .replace(/\n{3,}/g, "\n\n"),
     );
-  css += `
+    let css = await readFile(
+      path.join(origin, "product_landing.module.css"),
+      "utf8",
+    );
+    css = css
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/--ifm-[\w-]+/g, (name) => variables[name] || name)
+      .replace(/\.heroTitle/g, ":global(.rp-doc):has(.landing) > h1")
+      .replace(
+        /repeat\(4, minmax\(0, 1fr\)\)/g,
+        "repeat(auto-fill, minmax(min(160px, 100%), 1fr))",
+      );
+    css += `
 /* Keep the imported design scoped to this page, including native heading UI. */
 .landing { font-size: 14px; line-height: 1.75; }
 /* The Markdown title stays at the root so Rspress detects it without a fallback. */
@@ -147,40 +168,41 @@ for (const project of projects.filter((p) => p.href.startsWith("/"))) {
 }
 @media (max-width: 996px) { .videoCard { margin-top: 24px; } }
 `;
-  await writeFile(path.join(dest, "product_landing.module.css"), css);
+    await writeFile(path.join(dest, "product_landing.module.css"), css);
 
-  if (id !== "halo") {
-    const sidebarFile = `content/${id}/sidebars.json`;
-    const sidebars = JSON.parse(await readFile(sidebarFile, "utf8"));
-    // Preserve existing interior ordering and historical version sidebars.
-    sidebars[version] = sidebars[version].filter(
-      (item) =>
-        item.id !== "product_landing" &&
-        !(item.id === "index" && item.label === "概览"),
-    );
-    for (const item of sidebars[version])
-      if (item.id === "index") item.id = "product-intro";
-    sidebars[version].unshift({ type: "doc", id: "index", label: "概览" });
-    if (id === "ai-gateway") {
-      const items = sidebars[version].find(
-        (item) => item.label === "安装部署",
-      ).items;
-      for (const [name, label] of [
-        ["offline_installation", "离线安装"],
-        ["cli", "1gctl 命令行工具"],
-      ]) {
-        if (!items.some((item) => item.id === `installation/${name}`))
-          items.push({ type: "doc", id: `installation/${name}`, label });
+    if (id !== "halo") {
+      const sidebarFile = `content/${id}/sidebars.json`;
+      const sidebars = JSON.parse(await readFile(sidebarFile, "utf8"));
+      // Preserve existing interior ordering and historical version sidebars.
+      sidebars[version] = sidebars[version].filter(
+        (item) =>
+          item.id !== "product_landing" &&
+          !(item.id === "index" && item.label === "概览"),
+      );
+      for (const item of sidebars[version])
+        if (item.id === "index") item.id = "product-intro";
+      sidebars[version].unshift({ type: "doc", id: "index", label: "概览" });
+      if (id === "ai-gateway") {
+        const items = sidebars[version].find(
+          (item) => item.label === "安装部署",
+        ).items;
+        for (const [name, label] of [
+          ["offline_installation", "离线安装"],
+          ["cli", "1gctl 命令行工具"],
+        ]) {
+          if (!items.some((item) => item.id === `installation/${name}`))
+            items.push({ type: "doc", id: `installation/${name}`, label });
+        }
       }
+      await json(sidebarFile, sidebars);
+      const titlesFile = `content/${id}/titles.json`;
+      const titles = JSON.parse(await readFile(titlesFile, "utf8"));
+      titles[`${version}/product-intro`] = "产品介绍";
+      titles[`${version}/index`] = title;
+      await json(titlesFile, titles);
     }
-    await json(sidebarFile, sidebars);
-    const titlesFile = `content/${id}/titles.json`;
-    const titles = JSON.parse(await readFile(titlesFile, "utf8"));
-    titles[`${version}/product-intro`] = "产品介绍";
-    titles[`${version}/index`] = title;
-    await json(titlesFile, titles);
+    console.log(`Synced ${id} ${version} homepage`);
   }
-  console.log(`Synced ${id} ${version} homepage`);
 }
 await json("content/homepages-source.json", {
   repository: "fit2cloud-docs",
@@ -188,5 +210,5 @@ await json("content/homepages-source.json", {
     encoding: "utf8",
   }).trim(),
   scope:
-    "Current product landing pages, CSS and video covers; AI Gateway offline installation and CLI dependencies",
+    "Current product landing pages, CSS and video covers; AI Gateway offline installation, CLI dependencies and content masking images",
 });

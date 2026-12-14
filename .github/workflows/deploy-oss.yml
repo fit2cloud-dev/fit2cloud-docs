@@ -40,7 +40,8 @@ permissions:
 
 concurrency:
   group: deploy-oss
-  cancel-in-progress: true
+  # 关闭并发取消：避免新 run 触发时把正在构建中的旧 run 中断
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:

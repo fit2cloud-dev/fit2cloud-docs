@@ -2,6 +2,7 @@
   "v1/admin-user-manual/account_pool": "账号池",
   "v1/admin-user-manual/call-logs": "调用日志",
   "v1/admin-user-manual/content_compliance": "内容合规",
+  "v1/admin-user-manual/content_masking": "内容脱敏",
   "v1/admin-user-manual/model_group": "模型",
   "v1/admin-user-manual/overview": "概览",
   "v1/admin-user-manual/settings": "网关设置",

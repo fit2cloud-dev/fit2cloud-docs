@@ -39,7 +39,7 @@
     "logo": "MaxKB-03.png",
     "description": "MaxKB 是强大易用的企业级智能体平台，广泛应用于智能客服、知识库问答、员工 AI 助手等场景。",
     "href": "/maxkb/",
-    "versions": ["v2", "v1"],
+    "versions": ["v3", "v2", "v1"],
     "locales": ["zh"],
     "website": "https://maxkb.cn/"
   },

@@ -112,7 +112,7 @@ for (const project of projects.filter((p) => p.id !== "halo")) {
       if (!/\.mdx?$/.test(file)) continue;
       const relative = path.relative(origin, file);
       const relativeWithoutExt = relative.replace(/\.mdx?$/, "");
-      if (index === 0 && relative === "product_landing.md") continue;
+      if (relative === "product_landing.md") continue;
       if (relative.split(path.sep).some((s) => s.startsWith("."))) continue;
       let text = await readFile(file, "utf8");
       // Rspress expects closing callout fences to end their own paragraph.

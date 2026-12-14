@@ -119,6 +119,11 @@
             },
             {
               "type": "doc",
+              "id": "admin-user-manual/content_masking",
+              "label": "内容脱敏"
+            },
+            {
+              "type": "doc",
               "id": "admin-user-manual/call-logs",
               "label": "调用日志"
             },
