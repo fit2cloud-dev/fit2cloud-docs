@@ -4,7 +4,7 @@ title: "接口测试"
 
 ## 1 离线包安装，如何引用 Python3 第三方依赖包？
 
-:::note[注意]
+:::note 注意
 
 Python3 引用第三方依赖包有【挂载本地目录】和【容器共享目录】两种方式，任选其中一种方式即可。
 
@@ -12,7 +12,7 @@ Python3 引用第三方依赖包有【挂载本地目录】和【容器共享目
 :::
 
 
-:::note[挂载本地目录]
+:::note 挂载本地目录
 
 ```
 # 安装python3.11 及虚拟环境
@@ -48,7 +48,7 @@ pip install pinyin
 :::
 
 
-:::note[容器共享目录]
+:::note 容器共享目录
 
 使用 Dockerfile 制作一个 python 容器
 
@@ -106,7 +106,7 @@ services:
 
 ## 2 本地执行检测，出现 “网络异常，请检查您的网络连接是否正常”
 
-:::note[配置 localhost 异常]
+:::note 配置 localhost 异常
 
 【个人执行-本地执行】配置 [http://localhost:8000](http://localhost:8000)，页面报“网络异常，请检查您的网络连接是否正常”
 
@@ -118,7 +118,7 @@ services:
 
 图 3  本地执行 localhost
 
-:::note
+:::note 提示
 
 在 Chrome 浏览器上访问【chrome://flags/#block-insecure-private-network-requests】将该项设置为【disabled】，重启浏览器即可
 
@@ -130,7 +130,7 @@ services:
 
 图 4  localhost 设置
 
-:::note
+:::note 提示
 
 若是 Edge 浏览器，则输入【edge://flags】后，搜索【block-insecure-private-network-requests】将其设置【disabled】
 
@@ -142,7 +142,7 @@ services:
 
 图 5  Edge 浏览器
 
-:::note
+:::note 提示
 
 点击【检测并保存】即可检测通过
 
@@ -154,7 +154,7 @@ services:
 
 图 6  localhost 检测通过
 
-:::note[配置本地IP异常]
+:::note 配置本地IP异常
 
 【本地执行】配置 `http://本地IP:8000` 则会出现如下的跨域问题。
 
@@ -166,7 +166,7 @@ services:
 
 图 7  本地执行
 
-:::note
+:::note 提示
 
 在 Chrome 浏览器上访问【chrome://settings/】后，点击【隐私和安全-网站设置-更多内容设置-不安全内容-允许显示不安全内容-添加】
 
@@ -182,7 +182,7 @@ services:
 
 图 9  IP 不安全内容
 
-:::note
+:::note 提示
 
 添加 MeterSphere 平台域名后，点击小三角后，在"不安全内容"处设置"允许"
 
@@ -198,7 +198,7 @@ services:
 
 图 11  不安全内容允许
 
-:::note
+:::note 提示
 
 若是 Edge 浏览器，则输入【edge://settings】后，搜索【不安全内容】后，点击不安全内容，添加 MeterSphere 平台域名即可
 
@@ -214,7 +214,7 @@ services:
 
 图 13  Edge 添加域名
 
-:::note
+:::note 提示
 
 点击【检测并保存】即可检测通过
 
@@ -228,7 +228,7 @@ services:
 
 ## 3 资源池无法访问当前站点
 
-:::note[问题现象]
+:::note 问题现象
 
 【接口测试】执行请求时，页面提示"资源池无法访问当前站点"
 
@@ -240,7 +240,7 @@ services:
 
 图 15  资源池无法访问当前站点
 
-:::note[解决方法]
+:::note 解决方法
 
 【系统设置-系统-资源池】编辑页面，工作节点 URL 填写为 MeterSphere 服务地址，该地址与 task-runner 容器服务之间网络要通。
 

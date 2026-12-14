@@ -59,7 +59,7 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 ## 2 配置开发环境
 ### 2.1 拉取代码
 
-:::note
+:::note 提示
 
 需要拉取 [metersphere](https://github.com/metersphere/metersphere) 服务代码，并切换到 v2.10 分支。 <br />
 
@@ -69,7 +69,7 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 
 ### 2.2 后端
 
-:::note
+:::note 提示
 
 在启动 MeterSphere 服务之前要先启动 Mysql、Redis、Kafka、Minio 等服务。<br />
 MeterSphere 后端使用了 Java 语言的 Spring Cloud 框架，并使用 Maven 作为项目管理工具。开发者需要先在开发环境中安装 JDK 17 及 Maven。<br />
@@ -126,7 +126,7 @@ CREATE DATABASE metersphere_dev /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE u
 :::
 
 
-:::note
+:::note 提示
 
 （2）MeterSphere 配置文件<br />
 MeterSphere 会默认加载该路径下的配置文件 /opt/metersphere/conf/metersphere.properties，请参考下列配置创建对应目录及配置文件。
@@ -184,7 +184,7 @@ minio.secretKey=Password123@minio
 :::
 
 
-:::note
+:::note 提示
 
 （3）Redis 配置文件<br />
 MeterSphere 会默认加载该路径下的配置文件 /opt/metersphere/conf/redisson.yml，请参考下列配置创建对应目录及配置文件。
@@ -201,7 +201,7 @@ database: 1
 :::
 
 
-:::note
+:::note 提示
 
 （4）项目打包<br />
 
@@ -226,7 +226,7 @@ database: 1
 
 图 1  项目打包
 
-:::note
+:::note 提示
 
 - **启动顺序**<br />
 先启动 eureka 服务，再启动 system-setting，到这一步可以启动成功，可以访问页面了。
@@ -243,7 +243,7 @@ database: 1
 
 图 3  Eureka 与 Gateway 服务启动成功
 
-:::note
+:::note 提示
 
 如果要进行多模块联调的话需要启动 gateway 和其他服务，可以通过 eureka 查看服务信息，注册成功，就可以多模块联调了。
 
@@ -255,7 +255,7 @@ database: 1
 
 图 4  Gateway 服务启动成功
 
-:::note
+:::note 提示
 
 - **启动**<br />
 运行某一模块，比如 测试跟踪模块（test-track）,选择 test-track 的 Spring Boot 启动项，直接启动即可。
@@ -266,7 +266,7 @@ database: 1
 
 ### 2.3 前端
 
-:::note
+:::note 提示
 
 MeterSphere 前端使用了 Vue.js 作为前端框架，ElementUI 作为 UI 框架，并使用 npm 作为包管理工具。开发者请先下载 Node.js 作为运行环境，IDEA 用户建议安装 Vue.js 插件，便于开发。
 
