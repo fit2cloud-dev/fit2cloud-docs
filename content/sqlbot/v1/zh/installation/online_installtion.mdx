@@ -32,7 +32,7 @@ title: 在线安装
 
 在配置 Docker 环境的操作系统中，进行以下操作：
 
-```
+```sh
 docker run -d \
     --name sqlbot \
     --restart unless-stopped \
@@ -48,7 +48,7 @@ docker run -d \
 ```
 
 如果执行过程中遇到镜像无法拉取的情况，可以替换一下镜像地址：
-```
+```sh
 docker run -d \
     --name sqlbot \
     --restart unless-stopped \
@@ -64,7 +64,7 @@ docker run -d \
 ```
 
 如果需要使用 MCP 功能的话，在启动命令中加上 SERVER_IMAGE_HOST 参数，注意将 IP 和端口替换成自己的实际 IP 和端口：
-```
+```sh
 docker run -d \
     --name sqlbot \
     --restart unless-stopped \
@@ -86,7 +86,7 @@ docker run -d \
 
 安装成功后即可通过浏览器访问地址 `http://目标服务器 IP 地址:8000`，并使用默认的管理员用户和密码登录 SQLBot。
 
-```
+```text
 用户名：admin
 
 默认密码：SQLBot@123456
