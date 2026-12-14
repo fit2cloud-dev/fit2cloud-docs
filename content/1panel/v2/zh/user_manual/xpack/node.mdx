@@ -24,7 +24,7 @@ keywords: [1Panel 节点管理, 多节点管理, 服务器集群, 节点监控, 
 
 在节点概览页面，可以查看当前集群所有节点的整体状态，包括节点数量、在线状态、资源使用情况、应用分布等统计信息。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/xpack/node_overview.png"} alt="图 1 节点概览" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/xpack/v2_node_overview.png"} alt="图 1 节点概览" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 节点概览</div>
 
@@ -57,6 +57,8 @@ keywords: [1Panel 节点管理, 多节点管理, 服务器集群, 节点监控, 
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 节点信息配置</div>
 
+添加面板节点时，可以一并配置从主节点到目标节点的 SSH 免密登录。启用后，主节点会自动把公钥写入目标节点的授权列表，后续 Agent 安装、升级和日常通信无需再重复输入 SSH 密码，也避免因密码变更导致节点失联。若目标节点禁止自动写入公钥，可按页面提示手动完成免密配置后再继续添加。
+
 ### 3.2 可用性检查
 
 添加节点前，需要先进行可用性检查，以验证网络连通性和认证信息的正确性。只有通过可用性检查的节点才能成功添加。
@@ -84,7 +86,7 @@ keywords: [1Panel 节点管理, 多节点管理, 服务器集群, 节点监控, 
 - **资源使用率**：显示 CPU、内存、磁盘、网络的使用情况 
 - **数据同步状态**：显示节点的数据同步状态 
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/xpack/node_list.png"} alt="图 5 节点状态监控——应用卡片" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/xpack/v2_node_list.png"} alt="图 5 节点状态监控——应用卡片" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5 节点状态监控——应用卡片</div>
 
