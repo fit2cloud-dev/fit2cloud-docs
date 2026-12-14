@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { UserConfig, SidebarItem, SidebarGroup } from "@rspress/core";
 import projects from "./projects.json" with { type: "json" };
+import { searchTextPlugin } from "./search-text.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteOrigin = "https://docs.fit2cloud.com";
@@ -180,7 +181,13 @@ export async function createSiteConfig(id = "portal"): Promise<UserConfig> {
             : [],
       },
     },
-    plugins: [mermaid(), fileTree(), ga({ id: "G-PRP2HJ49K6" })],
+    plugins: [
+      mermaid(),
+      fileTree(),
+      ga({ id: "G-PRP2HJ49K6" }),
+      // Strip JSX tags and markup leftovers from the built-in search index.
+      searchTextPlugin(),
+    ],
     builderConfig: {
       root: path.join(root, ".site-work", id),
       // 统一开发服务器按路径把 HMR 连接分发到各站点，避免全部落到门户。
