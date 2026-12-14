@@ -177,6 +177,11 @@ export function DocSwitcher() {
         title={project.name}
         onClick={() => toggle("project")}
       >
+        <img
+          className="doc-switcher__logo"
+          src={`/img/logo/${project.logo}`}
+          alt=""
+        />
         <span className="doc-switcher__label">{project.name}</span>
         {caret("project")}
       </button>
@@ -208,6 +213,11 @@ export function DocSwitcher() {
             aria-current={item.id === project.id ? "true" : undefined}
             onClick={close}
           >
+            <img
+              className="doc-switcher-menu__logo"
+              src={`/img/logo/${item.logo}`}
+              alt=""
+            />
             {item.name}
           </a>
         )),
