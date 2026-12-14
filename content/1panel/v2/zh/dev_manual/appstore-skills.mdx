@@ -72,7 +72,7 @@ git clone https://github.com/1Panel-dev/1Panel-appstore-skills.git
 5. 使用校验脚本检查目录结构和基础字段；
 6. 将应用包放入 1Panel 本地应用目录，完成安装和生命周期测试。
 
-:::caution[信息来源]
+:::caution 信息来源
     Docker 安装方式必须来自应用官方仓库或官方文档。优先使用官方镜像；只有官方没有公开镜像或仅提供源码构建方式，并且用户明确接受时，才可以使用来源清晰的第三方镜像。无法确认可靠容器化方案时，应停止生成应用包。
 
 
@@ -151,7 +151,7 @@ python3 scripts/validate_app_package.py apps/<app-key>
 - 卸载时的数据保留或删除行为符合页面选项；
 - 页面访问地址、端口和依赖服务正常。
 
-:::caution[敏感信息]
+:::caution 敏感信息
     不要把真实密码、Token、API Key 或私有仓库凭据写入 spec、README、`docker-compose.yml` 或示例文件。敏感参数应通过 `data.yml` 的密码字段由用户在安装时填写。
 
 

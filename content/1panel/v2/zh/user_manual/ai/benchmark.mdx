@@ -19,7 +19,7 @@ keywords: [1Panel 基准测试, Benchmark, 测试方案, TTFT, TPOT, 吞吐量, 
 
 **Benchmark 镜像**：显示 **镜像名** 与就绪状态，未就绪时可通过 **拉取镜像** 准备。
 
-:::tip[镜像拉取失败]
+:::tip 镜像拉取失败
 
 若 **拉取镜像** 长时间无进展、超时或提示拉取失败，可先配置 Docker 镜像加速：进入 **容器 → 配置 → 镜像加速**，填写加速地址 `https://docker.1panel.live` 后保存，再回到本页重新拉取。配置方法参见 [容器配置](../containers/setting.mdx)。
 
@@ -68,7 +68,7 @@ keywords: [1Panel 基准测试, Benchmark, 测试方案, TTFT, TPOT, 吞吐量, 
 </tbody>
 </table>
 
-:::caution[注意]
+:::caution 注意
 
 共享前缀比例为配置的前缀 Token 数占输入长度的比例，不代表实测缓存命中率；创建前请确认 Benchmark 镜像、测试方案与分词器均已就绪。
 
@@ -120,7 +120,7 @@ keywords: [1Panel 基准测试, Benchmark, 测试方案, TTFT, TPOT, 吞吐量, 
 </tbody>
 </table>
 
-:::tip[用途]
+:::tip 用途
 
 参数抽屉保存的是该次测试的配置快照，便于在对比多轮结果时确认各轮使用的镜像、分词器与场景是否一致；如需再次执行，可在测试记录中使用 **重新测试**。
 

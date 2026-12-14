@@ -35,7 +35,7 @@ sudo reboot
 
 再次执行 `nvidia-smi` 确认驱动生效，也可用 `cat /proc/driver/nvidia/version` 查看已加载的驱动版本。
 
-:::caution[启动与兼容]
+:::caution 启动与兼容
 
 - 开源驱动 `nouveau` 与 NVIDIA 专有驱动冲突，若 `nvidia-smi` 返回 `No devices were found`，先执行 `lsmod | grep nouveau` 检查，有输出则需禁用该模块、执行 `sudo update-initramfs -u` 并重启后再验证。
 - 驱动与内核、操作系统和硬件型号相关。升级内核或驱动可能影响现有 GPU 工作负载，生产环境应先确认兼容性并安排维护窗口。
@@ -72,7 +72,7 @@ sudo apt install -y nvidia-container-toolkit
 
 ### 1.3 配置 Docker
 
-:::caution[仅安装 Toolkit 还不够]
+:::caution 仅安装 Toolkit 还不够
 
 工具包安装完成并不等于 Docker 已能识别 NVIDIA 运行时。若跳过本节直接安装带 GPU 支持的应用（如 Ollama），启动时会报 `could not select device driver "nvidia" with capabilities: [[gpu]]`。
 
@@ -137,7 +137,7 @@ sudo docker run --rm --gpus all nvidia/cuda:12.2.0-base-ubuntu22.04 nvidia-smi
 - **vLLM Recipes**：保存和管理模型的启动命令，部署时可直接选用，也可从 `recipes.vllm.ai` 导入。Recipe 分为「系统同步」与「自定义」两类，包含名称、类型、GPU 类型、模型、描述等字段，支持部署、克隆与编辑。新版以 Recipe 管理启动命令，不再使用旧版的启动命令模板。
 - **设置**：配置模型目录、分词器目录，以及 HuggingFace、ModelScope 的加速地址与访问 Token。
 
-:::caution[模型与硬件匹配]
+:::caution 模型与硬件匹配
 
 启动命令中的端口需与实际部署端口保持一致；模型的精度与体积须与显存、GPU 架构匹配，例如 FP8、NVFP4 等量化模型对硬件有特定要求，请按实际显卡选择。部分机型需使用对应的 CUDA 版本镜像。
 
