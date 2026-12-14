@@ -24,7 +24,7 @@ SQLBot 的运行参数保存在 `.env` 与 `conf/sqlbot.conf`。调整跨域、�
 </tbody>
 </table>
 
-:::note[.env 与 sqlbot.conf]
+:::note .env 与 sqlbot.conf
 安装时由 `.env` 渲染生成 `sqlbot.conf`（如 `SQLBOT_SERVER_IMAGE_HOST` → `SERVER_IMAGE_HOST`）。安装后改参请两处保持一致。
 
 :::
@@ -47,7 +47,7 @@ vi /opt/sqlbot/conf/sqlbot.conf
 sctl restart
 ```
 
-:::warning[修改后需重启]
+:::warning 修改后需重启
 须执行 `sctl restart` 才会生效；`sctl reload` 不能替代重启。见 [命令行工具](../installation/cli.mdx)。
 
 :::

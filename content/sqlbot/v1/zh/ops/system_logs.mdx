@@ -30,7 +30,7 @@ SQLBot 以容器方式部署，应用运行日志写入安装目录下的日志�
 
 - **SQLBot**： 常见日志文件为 `info.log`、`debug.log`、`error.log`。
 
-:::note[清理历史日志]
+:::note 清理历史日志
 可使用 `sctl clear-logs` 清理 SQLBot 历史日志。详见 [命令行工具](../installation/cli.mdx)。
 
 :::
@@ -50,7 +50,7 @@ ls -lh /opt/sqlbot/data/sqlbot/logs
 tail -f /opt/sqlbot/data/sqlbot/logs/info.log
 ```
 
-:::warning[及时留存日志]
+:::warning 及时留存日志
 历史日志可能被清理。排查重要问题时，请先将相关日志复制到其他目录留存。
 
 :::
@@ -78,7 +78,7 @@ docker logs -f sqlbot
 docker logs --since 30m sqlbot
 ```
 
-:::note[容器日志的留存范围]
+:::note 容器日志的留存范围
 `docker logs` 输出的内容随容器生命周期存在，容器重建（如升级、重新部署）后历史输出不再保留。需要长期留存，请导出宿主机日志目录下的日志文件。
 
 :::

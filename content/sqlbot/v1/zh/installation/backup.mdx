@@ -29,7 +29,7 @@ grep POSTGRES_SERVER /opt/sqlbot/conf/sqlbot.conf
 | 业务文件 | `data/sqlbot/excel`、`data/sqlbot/file`、`data/sqlbot/images` | 与库中记录对应；日志 `logs` 可不备份 |
 | 配置 | `.env`、`conf/sqlbot.conf`、`docker-compose.yml` | 须与数据库成套还原；尤其保留原 `SECRET_KEY` |
 
-:::warning
+:::warning 注意
 
 外置库时，宿主机 `data/postgresql` **不是** 业务数据，请备份外部 PostgreSQL。外置库需支持向量扩展（pgvector）。
 
