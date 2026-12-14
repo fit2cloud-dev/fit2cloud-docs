@@ -17,7 +17,7 @@
 #   3. 用 aliyun-cli 调用 CDN RefreshObjectCaches 刷新(目录或批量URL, 见 cdn_refresh_mode 输入)
 #      (需要 RAM 子账号具备 cdn:RefreshObjectCaches 权限, 否则该步会 Forbidden.RAM)
 
-name: Deploy to Aliyun OSS
+name: New Deploy to Aliyun OSS
 
 on:
   workflow_dispatch:
