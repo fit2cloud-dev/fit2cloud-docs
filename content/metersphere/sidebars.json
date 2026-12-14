@@ -1,0 +1,1211 @@
+{
+  "v3": [
+    {
+      "type": "doc",
+      "id": "index",
+      "label": "概览"
+    },
+    {
+      "type": "doc",
+      "id": "product-intro",
+      "label": "产品介绍"
+    },
+    {
+      "type": "doc",
+      "id": "system_arch",
+      "label": "系统架构"
+    },
+    {
+      "type": "category",
+      "label": "快速入门",
+      "collapsed": false,
+      "items": [
+        {
+          "type": "doc",
+          "id": "quick_start/test_case",
+          "label": "使用用例管理"
+        },
+        {
+          "type": "doc",
+          "id": "quick_start/api_test",
+          "label": "使用接口测试"
+        }
+      ]
+    },
+    {
+      "type": "doc",
+      "id": "about/changelog",
+      "label": "更新日志"
+    },
+    {
+      "type": "link",
+      "label": "版本对比",
+      "href": "https://metersphere.io/v3/pricing.html"
+    },
+    {
+      "type": "category",
+      "label": "安装部署",
+      "collapsed": false,
+      "items": [
+        {
+          "type": "doc",
+          "id": "installation/network_port",
+          "label": "网络端口要求"
+        },
+        {
+          "type": "doc",
+          "id": "installation/offline_installation",
+          "label": "离线安装",
+          "className": "sidebar-item-badge-rec"
+        },
+        {
+          "type": "doc",
+          "id": "installation/online_installation",
+          "label": "在线安装"
+        },
+        {
+          "type": "doc",
+          "id": "installation/1Panel",
+          "label": "1Panel 安装"
+        },
+        {
+          "type": "doc",
+          "id": "installation/aliyun",
+          "label": "云市场部署"
+        },
+        {
+          "type": "doc",
+          "id": "installation/installation_k8s",
+          "label": "Kubernetes 部署"
+        },
+        {
+          "type": "doc",
+          "id": "installation/offline_installation_windows",
+          "label": "Windows 离线安装"
+        },
+        {
+          "type": "doc",
+          "id": "installation/task_runner",
+          "label": "Task Runner 部署"
+        },
+        {
+          "type": "doc",
+          "id": "installation/backup_data",
+          "label": "数据备份与还原"
+        },
+        {
+          "type": "doc",
+          "id": "installation/cli",
+          "label": "命令行工具"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "功能手册",
+      "collapsed": false,
+      "items": [
+        {
+          "type": "doc",
+          "id": "video_index",
+          "label": "教学视频"
+        },
+        {
+          "type": "doc",
+          "id": "user_manual/general",
+          "label": "通用功能"
+        },
+        {
+          "type": "category",
+          "label": "工作台",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/workstation/index",
+              "label": "首页"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/workstation/todo",
+              "label": "我的待办"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/workstation/focus",
+              "label": "我关注的"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/workstation/create",
+              "label": "我创建的"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "项目管理",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/overview",
+              "label": "概述",
+              "key": "project-management-overview"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/project_permissions",
+              "label": "项目与权限"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/template_management",
+              "label": "模板管理"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/file_management",
+              "label": "文件管理"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/message_management",
+              "label": "消息管理"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/public_script",
+              "label": "公共脚本"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/environment",
+              "label": "环境管理"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/log",
+              "label": "日志"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "测试计划",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/test_plan/intro",
+              "label": "概述",
+              "key": "test-plan-overview"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/test_plan/index",
+              "label": "计划"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/test_plan/test_plan_report",
+              "label": "报告",
+              "key": "test-plan-report"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "测试用例",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/test_case/intro",
+              "label": "概述",
+              "key": "test-case-overview"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/test_case/index",
+              "label": "用例"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/test_case/test_case_review",
+              "label": "评审"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "接口测试",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/intro",
+              "label": "概述",
+              "key": "api-test-overview"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/debug",
+              "label": "接口调试"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/api_definition",
+              "label": "接口定义"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/request_params",
+              "label": "请求参数介绍"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/api_automation",
+              "label": "场景管理"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/functions",
+              "label": "内置函数"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/test_report",
+              "label": "报告",
+              "key": "api-test-report"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "缺陷管理",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/defect_management/overview",
+              "label": "概述",
+              "key": "defect-management-overview"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/defect_management/index",
+              "label": "缺陷管理"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "系统设置",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/system_management/intro",
+              "label": "概述",
+              "key": "system-settings-overview"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/system_management/system",
+              "label": "系统"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/system_management/organization",
+              "label": "组织",
+              "key": "system-organization"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "个人中心",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/personal_center/information",
+              "label": "个人信息"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "X-Pack",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/x-pack/intro",
+              "label": "概述",
+              "key": "xpack-overview"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/x-pack/organization",
+              "label": "组织",
+              "key": "xpack-organization"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/x-pack/custom_theme",
+              "label": "自定义主题"
+            },
+            {
+              "type": "category",
+              "label": "单点认证",
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/x-pack/work_weixin",
+                  "label": "企业微信"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/x-pack/dingding",
+                  "label": "钉钉"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/x-pack/feishu",
+                  "label": "飞书"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/x-pack/cas",
+                  "label": "CAS"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/x-pack/oidc",
+                  "label": "OIDC"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/x-pack/oauth2",
+                  "label": "OAuth2.0"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/x-pack/ldap",
+                  "label": "LDAP"
+                }
+              ]
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/x-pack/message",
+              "label": "消息模板"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/x-pack/controller",
+              "label": "资源池"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "doc",
+      "id": "plugin",
+      "label": "插件列表"
+    },
+    {
+      "type": "category",
+      "label": "常见问题",
+      "collapsed": false,
+      "items": [
+        {
+          "type": "doc",
+          "id": "ask_question/install_question",
+          "label": "安装部署"
+        },
+        {
+          "type": "doc",
+          "id": "ask_question/api_question",
+          "label": "接口测试"
+        },
+        {
+          "type": "doc",
+          "id": "ask_question/ai_service",
+          "label": "如何接入 AI"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "开发文档",
+      "collapsed": false,
+      "items": [
+        {
+          "type": "doc",
+          "id": "dev_manual/index",
+          "label": "开发环境搭建"
+        },
+        {
+          "type": "doc",
+          "id": "dev_manual/api_plugin_dev",
+          "label": "接口自动化插件开发"
+        },
+        {
+          "type": "doc",
+          "id": "dev_manual/platform_plugin_dev",
+          "label": "第三方平台插件开发"
+        },
+        {
+          "type": "doc",
+          "id": "dev_manual/script_json",
+          "label": "插件脚本示例"
+        }
+      ]
+    },
+    {
+      "type": "doc",
+      "id": "case_studies/user_cases",
+      "label": "最佳实践"
+    },
+    {
+      "type": "doc",
+      "id": "about/contact",
+      "label": "联系我们"
+    }
+  ],
+  "v2": [
+    {
+      "type": "doc",
+      "id": "index",
+      "label": "项目介绍",
+      "key": "v2-doc:index"
+    },
+    {
+      "type": "doc",
+      "id": "system_arch",
+      "label": "系统架构",
+      "key": "v2-doc:system_arch"
+    },
+    {
+      "type": "category",
+      "label": "快速入口",
+      "collapsed": false,
+      "key": "v2-cat:快速入口",
+      "items": [
+        {
+          "type": "doc",
+          "id": "quick_start/index",
+          "label": "一键部署",
+          "key": "v2-doc:quick_start/quick_start"
+        },
+        {
+          "type": "doc",
+          "id": "quick_start/create_project",
+          "label": "创建项目",
+          "key": "v2-doc:quick_start/create_project"
+        },
+        {
+          "type": "doc",
+          "id": "quick_start/test_track",
+          "label": "使用测试跟踪",
+          "key": "v2-doc:quick_start/test_track"
+        },
+        {
+          "type": "doc",
+          "id": "quick_start/api_test",
+          "label": "使用接口测试",
+          "key": "v2-doc:quick_start/api_test"
+        },
+        {
+          "type": "doc",
+          "id": "quick_start/ui_test",
+          "label": "使用 UI 测试",
+          "key": "v2-doc:quick_start/ui_test"
+        },
+        {
+          "type": "doc",
+          "id": "quick_start/load_test",
+          "label": "使用性能测试",
+          "key": "v2-doc:quick_start/load_test"
+        }
+      ]
+    },
+    {
+      "type": "doc",
+      "id": "about/changelog",
+      "label": "更新日志",
+      "key": "v2-doc:about/changelog"
+    },
+    {
+      "type": "category",
+      "label": "安装部署",
+      "collapsed": false,
+      "key": "v2-cat:安装部署",
+      "items": [
+        {
+          "type": "doc",
+          "id": "installation/network_port",
+          "label": "网络端口要求",
+          "key": "v2-doc:installation/network_port"
+        },
+        {
+          "type": "doc",
+          "id": "installation/pre_work",
+          "label": "前置准备",
+          "key": "v2-doc:installation/pre_work"
+        },
+        {
+          "type": "category",
+          "label": "Linux 单机部署",
+          "collapsed": false,
+          "key": "v2-cat:Linux 单机部署",
+          "items": [
+            {
+              "type": "doc",
+              "id": "installation/offline_installation",
+              "label": "离线安装",
+              "key": "v2-doc:installation/offline_installation"
+            },
+            {
+              "type": "doc",
+              "id": "installation/offline_upgrade",
+              "label": "离线升级",
+              "key": "v2-doc:installation/offline_upgrade"
+            },
+            {
+              "type": "doc",
+              "id": "installation/online_installation",
+              "label": "在线安装",
+              "key": "v2-doc:installation/online_installation"
+            },
+            {
+              "type": "doc",
+              "id": "installation/online_upgrade",
+              "label": "在线升级",
+              "key": "v2-doc:installation/online_upgrade"
+            },
+            {
+              "type": "doc",
+              "id": "installation/offline_installation_windows",
+              "label": "Windows 离线安装",
+              "key": "v2-doc:installation/offline_installation_windows"
+            },
+            {
+              "type": "doc",
+              "id": "installation/offline_installation_mac",
+              "label": "Mac 离线安装",
+              "key": "v2-doc:installation/offline_installation_mac"
+            }
+          ]
+        },
+        {
+          "type": "doc",
+          "id": "installation/kubernetes_installation",
+          "label": "Kubernetes 部署",
+          "key": "v2-doc:installation/kubernetes_installation"
+        },
+        {
+          "type": "doc",
+          "id": "installation/backup_data",
+          "label": "数据备份与还原",
+          "key": "v2-doc:installation/backup_data"
+        },
+        {
+          "type": "doc",
+          "id": "installation/cli",
+          "label": "命令行工具",
+          "key": "v2-doc:installation/cli"
+        },
+        {
+          "type": "category",
+          "label": "组件构建",
+          "collapsed": false,
+          "key": "v2-cat:组件构建",
+          "items": [
+            {
+              "type": "doc",
+              "id": "installation/build_kafka",
+              "label": "Kafka 构建",
+              "key": "v2-doc:installation/build_kafka"
+            },
+            {
+              "type": "doc",
+              "id": "installation/build_node_controller",
+              "label": "Node Controller 构建",
+              "key": "v2-doc:installation/build_node_controller"
+            },
+            {
+              "type": "doc",
+              "id": "installation/build_data_streaming",
+              "label": "数据流构建",
+              "key": "v2-doc:installation/build_data_streaming"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "用户手册",
+      "collapsed": false,
+      "key": "v2-cat:用户手册",
+      "items": [
+        {
+          "type": "doc",
+          "id": "teach_video/video_index",
+          "label": "教学视频",
+          "key": "v2-doc:teach_video/video_index"
+        },
+        {
+          "type": "doc",
+          "id": "user_manual/general",
+          "label": "通用功能",
+          "key": "v2-doc:user_manual/general"
+        },
+        {
+          "type": "doc",
+          "id": "user_manual/access_matrix",
+          "label": "权限矩阵",
+          "key": "v2-doc:user_manual/access_matrix"
+        },
+        {
+          "type": "category",
+          "label": "我的工作台",
+          "collapsed": false,
+          "key": "v2-cat:我的工作台",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/my_desk/dashboard",
+              "label": "我的仪表盘",
+              "key": "v2-doc:user_manual/my_desk/dashboard"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/my_desk/todo",
+              "label": "我的待办",
+              "key": "v2-doc:user_manual/my_desk/todo"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/my_desk/attention",
+              "label": "我的关注",
+              "key": "v2-doc:user_manual/my_desk/attention"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/my_desk/created",
+              "label": "我创建的",
+              "key": "v2-doc:user_manual/my_desk/created"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "测试跟踪",
+          "collapsed": false,
+          "key": "v2-cat:测试跟踪",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/test_track/intro",
+              "label": "概述",
+              "key": "v2-doc:user_manual/test_track/intro"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/test_track/home",
+              "label": "首页",
+              "key": "v2-doc:user_manual/test_track/home"
+            },
+            {
+              "type": "category",
+              "label": "功能用例",
+              "collapsed": false,
+              "key": "v2-cat:功能用例",
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/test_track/test_case/test_case_module",
+                  "label": "模块树管理",
+                  "key": "v2-doc:user_manual/test_track/test_case/test_case_module"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/test_track/test_case/index",
+                  "label": "用例管理",
+                  "key": "v2-doc:user_manual/test_track/test_case/test_case"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/test_track/test_case/public_test_case",
+                  "label": "公共用例库",
+                  "key": "v2-doc:user_manual/test_track/test_case/public_test_case"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/test_track/test_case/switch_project",
+                  "label": "切换工作空间",
+                  "key": "v2-doc:user_manual/test_track/test_case/switch_project"
+                }
+              ]
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/test_track/test_case_review",
+              "label": "用例评审",
+              "key": "v2-doc:user_manual/test_track/test_case_review"
+            },
+            {
+              "type": "category",
+              "label": "测试计划",
+              "collapsed": false,
+              "key": "v2-cat:测试计划",
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/test_track/test_plan/test_plan_list",
+                  "label": "计划列表",
+                  "key": "v2-doc:user_manual/test_track/test_plan/test_plan_list"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/test_track/test_plan/test_plan_manage",
+                  "label": "管理计划",
+                  "key": "v2-doc:user_manual/test_track/test_plan/test_plan_manage"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/test_track/test_plan/test_plan_batch",
+                  "label": "批量操作",
+                  "key": "v2-doc:user_manual/test_track/test_plan/test_plan_batch"
+                }
+              ]
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/test_track/test_defect",
+              "label": "缺陷管理",
+              "key": "v2-doc:user_manual/test_track/test_defect"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/test_track/test_report",
+              "label": "测试跟踪报告",
+              "key": "v2-doc:user_manual/test_track/test_report"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "接口测试",
+          "collapsed": false,
+          "key": "v2-cat:接口测试",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/intro",
+              "label": "概述",
+              "key": "v2-doc:user_manual/api_test/intro"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/home",
+              "label": "首页",
+              "key": "v2-doc:user_manual/api_test/home"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/api_definition",
+              "label": "接口定义",
+              "key": "v2-doc:user_manual/api_test/api_definition"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/api_automation",
+              "label": "接口自动化",
+              "key": "v2-doc:user_manual/api_test/api_automation"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/test_report",
+              "label": "接口测试报告",
+              "key": "v2-doc:user_manual/api_test/test_report"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/api_step",
+              "label": "接口用例操作",
+              "key": "v2-doc:user_manual/api_test/api_step"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/api_scenario",
+              "label": "接口场景编排",
+              "key": "v2-doc:user_manual/api_test/api_scenario"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test/functions",
+              "label": "内置函数",
+              "key": "v2-doc:user_manual/api_test/functions"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/api_test",
+              "label": "接口测试（旧版）",
+              "key": "v2-doc:user_manual/api_test"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "UI 测试",
+          "collapsed": false,
+          "key": "v2-cat:UI 测试",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/ui_test/intro",
+              "label": "概述",
+              "key": "v2-doc:user_manual/ui_test/intro"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/ui_test/ui_element_store",
+              "label": "元素库",
+              "key": "v2-doc:user_manual/ui_test/ui_element_store"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/ui_test/ui_automation",
+              "label": "UI 自动化",
+              "key": "v2-doc:user_manual/ui_test/ui_automation"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/ui_test/ui_test_report",
+              "label": "UI 测试报告",
+              "key": "v2-doc:user_manual/ui_test/ui_test_report"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/ui_test/info",
+              "label": "环境说明",
+              "key": "v2-doc:user_manual/ui_test/info"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "性能测试",
+          "collapsed": false,
+          "key": "v2-cat:性能测试",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/load_test/intro",
+              "label": "概述",
+              "key": "v2-doc:user_manual/load_test/intro"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/load_test/home",
+              "label": "首页",
+              "key": "v2-doc:user_manual/load_test/home"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/load_test/index",
+              "label": "性能测试",
+              "key": "v2-doc:user_manual/load_test/load_test"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/load_test/test_report",
+              "label": "性能测试报告",
+              "key": "v2-doc:user_manual/load_test/test_report"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "报表统计",
+          "collapsed": false,
+          "key": "v2-cat:报表统计",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/report_statistics/project_statistics",
+              "label": "项目报表",
+              "key": "v2-doc:user_manual/report_statistics/project_statistics"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/report_statistics/report",
+              "label": "项目报告",
+              "key": "v2-doc:user_manual/report_statistics/report"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "项目设置",
+          "collapsed": false,
+          "key": "v2-cat:项目设置",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/project_info",
+              "label": "项目信息",
+              "key": "v2-doc:user_manual/project_management/project_info"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/project_user",
+              "label": "项目成员",
+              "key": "v2-doc:user_manual/project_management/project_user"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/usergroup_permission",
+              "label": "用户组与权限",
+              "key": "v2-doc:user_manual/project_management/usergroup_permission"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/project_environment",
+              "label": "项目环境",
+              "key": "v2-doc:user_manual/project_management/project_environment"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/file_management",
+              "label": "文件管理",
+              "key": "v2-doc:user_manual/project_management/file_management"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/false_library",
+              "label": "误报库",
+              "key": "v2-doc:user_manual/project_management/false_library"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/template_management",
+              "label": "模版管理",
+              "key": "v2-doc:user_manual/project_management/template_management"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/notice_management",
+              "label": "消息设置",
+              "key": "v2-doc:user_manual/project_management/notice_management"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/operation_log",
+              "label": "操作日志",
+              "key": "v2-doc:user_manual/project_management/operation_log"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/version_management",
+              "label": "版本管理",
+              "key": "v2-doc:user_manual/project_management/version_management"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/application_management",
+              "label": "应用管理",
+              "key": "v2-doc:user_manual/project_management/application_management"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/project_management/customcode_snippets",
+              "label": "自定义代码片段",
+              "key": "v2-doc:user_manual/project_management/customcode_snippets"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "系统设置",
+          "collapsed": false,
+          "key": "v2-cat:系统设置",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/system_management/intro",
+              "label": "概述",
+              "key": "v2-doc:user_manual/system_management/intro"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/system_management/system",
+              "label": "系统",
+              "key": "v2-doc:user_manual/system_management/system"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/system_management/workspace",
+              "label": "工作空间",
+              "key": "v2-doc:user_manual/system_management/workspace"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "插件使用",
+          "collapsed": false,
+          "key": "v2-cat:插件使用",
+          "items": [
+            {
+              "type": "doc",
+              "id": "user_manual/plugin_use/api_test_plugin",
+              "label": "接口测试插件",
+              "key": "v2-doc:user_manual/plugin_use/api_test_plugin"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/plugin_use/chrome_plugin",
+              "label": "Chrome 插件",
+              "key": "v2-doc:user_manual/plugin_use/chrome_plugin"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/plugin_use/idea_plugin",
+              "label": "IDEA 插件",
+              "key": "v2-doc:user_manual/plugin_use/idea_plugin"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/plugin_use/jenkins_plugin",
+              "label": "Jenkins 插件",
+              "key": "v2-doc:user_manual/plugin_use/jenkins_plugin"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/plugin_use/selenium_ide_plugin",
+              "label": "Selenium IDE 插件",
+              "key": "v2-doc:user_manual/plugin_use/selenium_ide_plugin"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/plugin_use/service_integration_plugin",
+              "label": "服务集成插件",
+              "key": "v2-doc:user_manual/plugin_use/service_integration_plugin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "doc",
+      "id": "tutorial/use_tutorial",
+      "label": "使用教程",
+      "key": "v2-doc:tutorial/use_tutorial"
+    },
+    {
+      "type": "category",
+      "label": "常见问题",
+      "collapsed": false,
+      "key": "v2-cat:常见问题",
+      "items": [
+        {
+          "type": "doc",
+          "id": "faq/installation",
+          "label": "安装部署相关",
+          "key": "v2-doc:faq/installation"
+        },
+        {
+          "type": "doc",
+          "id": "faq/test_track",
+          "label": "测试跟踪相关",
+          "key": "v2-doc:faq/test_track"
+        },
+        {
+          "type": "doc",
+          "id": "faq/api_test",
+          "label": "接口测试相关",
+          "key": "v2-doc:faq/api_test"
+        },
+        {
+          "type": "doc",
+          "id": "faq/ui_test",
+          "label": "UI 测试相关",
+          "key": "v2-doc:faq/ui_test"
+        },
+        {
+          "type": "doc",
+          "id": "faq/load_test",
+          "label": "性能测试相关",
+          "key": "v2-doc:faq/load_test"
+        },
+        {
+          "type": "doc",
+          "id": "faq/report_statistics",
+          "label": "报表统计相关",
+          "key": "v2-doc:faq/report_statistics"
+        },
+        {
+          "type": "doc",
+          "id": "faq/system_management",
+          "label": "系统设置相关",
+          "key": "v2-doc:faq/system_management"
+        },
+        {
+          "type": "doc",
+          "id": "faq/service_integration",
+          "label": "服务集成相关",
+          "key": "v2-doc:faq/service_integration"
+        },
+        {
+          "type": "doc",
+          "id": "faq/enterprise",
+          "label": "企业版相关",
+          "key": "v2-doc:faq/enterprise"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "开发文档",
+      "collapsed": false,
+      "key": "v2-cat:开发文档",
+      "items": [
+        {
+          "type": "doc",
+          "id": "dev_manual",
+          "label": "开发环境搭建",
+          "key": "v2-doc:dev_manual"
+        },
+        {
+          "type": "doc",
+          "id": "automation_plugin_dev",
+          "label": "接口自动化插件开发",
+          "key": "v2-doc:automation_plugin_dev"
+        },
+        {
+          "type": "doc",
+          "id": "awesome-jmeter",
+          "label": "JMeter 学习资源",
+          "key": "v2-doc:awesome-jmeter"
+        }
+      ]
+    },
+    {
+      "type": "doc",
+      "id": "case_studies/user_cases",
+      "label": "用户案例",
+      "key": "v2-doc:case_studies/user_cases"
+    },
+    {
+      "type": "doc",
+      "id": "about/security_bulletins",
+      "label": "安全公告",
+      "key": "v2-doc:about/security_bulletins"
+    },
+    {
+      "type": "doc",
+      "id": "about/contact",
+      "label": "联系我们",
+      "key": "v2-doc:about/contact"
+    }
+  ]
+}
