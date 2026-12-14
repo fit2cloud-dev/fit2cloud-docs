@@ -31,7 +31,7 @@ title: "请求参数介绍"
 点击【批量添加】，按如下格式要求输入批量导入文本，点击【应用】完成批量导入。<br />
 **书写格式**：<br />
 
-```
+```text
 参数名:参数值，如 name:natural，多条记录以换行分隔。
 批量添加里的参数名重复，默认以最后一条数据为最新数据。
 ```
@@ -287,7 +287,7 @@ binary 只能上传或关联一个文件。
 【前置脚本】在请求发送前执行，用于生成认证签名或获取 token、修改请求内容、初始化请求需要的参数值等场景。<br />
 **脚本语言支持：**
 
-```
+```text
 BeanShell-JSR223（默认，相比 BeanShell 执行速度更快，多在性能测试场景下使用）
 BeanShell
 Python3
@@ -303,14 +303,14 @@ JavaScript
 
 - **执行过程中在控制台打印日志。**
 
-    ```
+    ```java
     //打印 `Hello World!` 到控制台的日志中
     log.info("Hello World!");
     ```
 
 - **在前置脚本中获取请求参数。**
 
-    ```
+    ```java
     import org.apache.jmeter.config.Arguments;
 
     //获取请求的body参数
@@ -327,7 +327,7 @@ JavaScript
 
 - **操作变量。**
 
-    ```
+    ```java
     //获取变量 VAR1 的值
     vars.get("VAR1");
     //设置变量 VAR2 的值为 value
@@ -531,7 +531,7 @@ JavaScript
 【后置脚本】在请求发送后执行，用于处理响应数据并进行数据转换、验证等操作。<br />
 **脚本语言支持：**
 
-```
+```text
 BeanShell-JSR223（默认，相比 BeanShell 执行速度更快，多在性能测试场景下使用）
 BeanShell
 Python3
@@ -547,7 +547,7 @@ JavaScript
 
 - **特殊字符转义。**
 
-    ```
+    ```java
     String rel = "\u7533\u51ef\u6ce2";
     try {
         String a = URLDecoder.decode(rel,"utf-8");
@@ -559,7 +559,7 @@ JavaScript
 
 - **将文件响应内容存储到服务器。**
 
-    ```
+    ```java
     import java.io.*;
 
     byte[] result = prev.getResponseData();
@@ -572,7 +572,7 @@ JavaScript
 
 - **操作变量。**
 
-    ```
+    ```java
     //获取变量 VAR1 的值
     vars.get("VAR1");
     //设置变量 VAR2 的值为 value
