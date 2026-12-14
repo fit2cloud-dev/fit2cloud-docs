@@ -1,7 +1,7 @@
 import { Layout as OriginalLayout } from "@rspress/core/theme-original";
 import { FooterColumns } from "../../theme/FooterColumns";
 import { Header } from "../shared/Header";
-import { ProjectSwitch } from "./ProjectSwitch";
+import { DocSwitcher } from "./DocSwitcher";
 import { ProjectTitle } from "./ProjectTitle";
 import "./index.css";
 
@@ -12,7 +12,7 @@ export function Layout() {
   return (
     <OriginalLayout
       beforeNav={<Header />}
-      beforeNavTitle={<ProjectSwitch />}
+      beforeSidebar={<DocSwitcher />}
       navTitle={<ProjectTitle />}
       bottom={__DOCS_PROJECT__ === "halo" ? <FooterColumns /> : undefined}
     />

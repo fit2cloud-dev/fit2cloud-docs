@@ -86,12 +86,15 @@ summary::-webkit-details-marker {
   max-width: 100%;
   margin: 40px auto 0;
 }
+/* 搜索框样式对齐老 Docusaurus 分支（main: HomeSearch/index.module.css
+   与 NavbarItem/HomeNavbarSearch.module.css），位置保持不变。 */
 .portal-search {
   position: relative;
   height: 52px;
   background: #fff;
   border-radius: 12px;
-  box-shadow: 0 8px 28px #1c4baa14;
+  font-size: 14px;
+  box-shadow: 0 8px 28px rgb(28 75 170 / 8%);
   display: flex;
   align-items: center;
 }
@@ -99,20 +102,22 @@ summary::-webkit-details-marker {
   min-width: 0;
   width: 100%;
   height: 100%;
-  padding: 0 80px 0 20px;
+  padding: 0 72px 0 20px;
   border: 0;
   outline: none;
   background: transparent;
   font-size: 15px;
+  font-weight: 500;
   color: #1f2329;
   border-radius: inherit;
 }
 .portal-search input::placeholder {
   color: #c8cbcb;
   font-size: 13px;
+  font-weight: 400;
 }
-.portal-search:focus-within {
-  outline: 1px solid #0c7be0;
+.portal-search input::-webkit-search-cancel-button {
+  display: none;
 }
 .portal-search button {
   position: absolute;
@@ -120,25 +125,44 @@ summary::-webkit-details-marker {
   top: 8px;
   width: 64px;
   height: 36px;
+  border: 0;
   border-radius: 8px;
-  background: linear-gradient(90deg, #0c7be0, #333dff);
+  background: linear-gradient(
+    90deg,
+    rgb(12 123 224 / 100%) 0%,
+    rgb(51 61 255 / 100%) 100%
+  );
   color: #fff;
+  font-size: 14px;
   font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+/* 老分支大搜索框无 focus outline；仅 compact 框聚焦时改边框色。 */
+.portal-search:focus-within {
+  outline: none;
 }
 .portal-search--compact {
   width: 215px;
   height: 32px;
+  box-sizing: border-box;
+  background: #fff;
   border: 1px solid #e4e8f0;
   border-radius: 20px;
   box-shadow: none;
 }
+.portal-search--compact:focus-within {
+  outline: none;
+  border-color: #0c7be0;
+}
 .portal-search--compact > svg {
-  margin-left: 12px;
+  margin-left: 10px;
   color: #9aa4b1;
 }
 .portal-search--compact input {
-  padding: 0 12px;
-  font-size: 13px;
+  padding: 0 12px 0 8px;
+  font-size: 14px;
+  font-weight: 400;
 }
 .portal-search-results {
   position: fixed;
@@ -173,12 +197,15 @@ summary::-webkit-details-marker {
 }
 .portal-result-title {
   display: flex;
-  gap: 12px;
   align-items: center;
   font-size: 16px;
   line-height: 32px;
   white-space: nowrap;
   overflow: hidden;
+}
+/* 标题内是文字流（高亮词与前后文字紧挨），只拉开标题与产品标签的间距。 */
+.portal-result-title > small {
+  margin-left: 12px;
 }
 .portal-result-title small {
   font-size: 12px;
@@ -207,7 +234,8 @@ summary::-webkit-details-marker {
 mark {
   background: #0c7be024;
   color: inherit;
-  border-radius: 2px;
+  padding: 0;
+  border-radius: 0;
 }
 .portal-pagination {
   display: flex;
