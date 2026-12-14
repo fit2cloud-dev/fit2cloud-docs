@@ -20,7 +20,7 @@ description: 介绍 JumpServer PAM 中账号风险检测任务的创建、检测
 - 已使用具备 PAM 权限的账号登录 JumpServer（如系统管理员）。
 - 目标资产或节点须已存在，且账号已纳管并配置凭据。资产维护请参见 [资产列表](../../console/assets/assets_list.mdx)，账号维护请参见 [账号列表](../../console/account_management/account_list.mdx)。
 
-:::note[先纳管再检测]
+:::note 先纳管再检测
 风险检测只检查系统中已纳管的账号凭据，不会连接资产去发现账号。若要核对资产上的实际账号，请先执行 [账号发现](../automation/account_discovery.mdx)，并完成账号纳管和凭据配置。
 
 :::
@@ -37,7 +37,7 @@ description: 介绍 JumpServer PAM 中账号风险检测任务的创建、检测
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  检测结果更多操作</div>
 
-:::note[先有任务才有结果]
+:::note 先有任务才有结果
 **检测结果** 来自已执行的检测任务。当前环境该页为空时，须先在 **检测任务** 中创建任务并执行。
 
 :::
