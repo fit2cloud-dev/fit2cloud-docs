@@ -65,7 +65,7 @@ GaussDB 连接信息格式说明：
 - 驱动类：`com.huawei.gaussdb.jdbc.Driver`
 - 支持选择 Schema 后加载对应模式下的数据表
 
-:::note[注意]
+:::note 注意
 若 DataEase 与 GaussDB 分别运行在不同 Docker 容器中，请勿在数据源中填写 `127.0.0.1`（该地址指向 DataEase 容器自身）。可将两者加入同一 Docker 网络后填写容器名并使用容器内端口，或填写宿主机网桥 IP 并使用宿主机映射端口。
 
 :::
