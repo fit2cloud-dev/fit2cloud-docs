@@ -7,6 +7,60 @@
   box-shadow: none;
 }
 
+/* 产品与版本切换已合并到侧栏顶部的 DocSwitcher 盒子（beforeSidebar），
+   隐藏导航栏桌面端的版本下拉、其分隔线及移动端抽屉里的版本分组，
+   避免同一页出现两套版本入口。 */
+.rp-nav__others > .rp-nav-menu__item,
+.rp-nav__others > .rp-nav-menu__divider,
+.rp-nav-screen-versions,
+.rp-nav-screen-versions-group {
+  display: none;
+}
+
+/* 文档页导航栏搜索框对齐老 Docusaurus 分支的 pill 样式
+   （main: NavbarItem/HomeNavbarSearch.module.css）：215×32、白底、
+   1px #e4e8f0 描边、圆角 20、放大镜 #9aa4b1、占位文字 #c8cbcb。
+   只改外观，位置与 Rspress 内置搜索面板功能保持不变。 */
+.rp-search-button {
+  width: 215px;
+  min-width: 215px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #e4e8f0;
+  border-radius: 20px;
+  background: #fff;
+  box-sizing: border-box;
+  backdrop-filter: none;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+.rp-search-button:hover {
+  border-color: #0c7be0;
+}
+.rp-search-button__content {
+  gap: 0;
+  font-size: 14px;
+  padding-left: 10px;
+}
+.rp-search-button__icon {
+  font-size: 18px;
+  color: #9aa4b1;
+}
+.rp-search-button__word {
+  padding: 0 8px 0 8px;
+  color: #c8cbcb;
+  font-size: 14px;
+  font-weight: 400;
+}
+.rp-search-button:hover .rp-search-button__word {
+  color: #c8cbcb;
+}
+.rp-search-button__hotkey {
+  background: transparent;
+  color: #9aa4b1;
+  padding: 0 12px 0 0;
+}
+
 /* Halo docs keep these content classes from halo-dev/docs, whose custom theme
    styled them. Mirror those rules so badges sit in one row and image links get
    their play overlay instead of an external-link arrow. */
