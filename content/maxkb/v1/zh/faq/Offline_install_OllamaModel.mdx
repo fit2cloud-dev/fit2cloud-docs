@@ -2,7 +2,7 @@
 title: Ollama 离线部署 LLM 模型
 ---
 
-:::note
+:::note 提示
 
 以 qwen:0.5b 模型为例，详细说明 Ollama 离线部署 LLM 大语言模型的过程和步骤。
 
@@ -11,7 +11,7 @@ title: Ollama 离线部署 LLM 模型
 
 ## 1 下载模型
 
-:::note
+:::note 提示
 
 访问 huggingface 并下载 qwen1_5-0_5b-chat-q5_k_m.gguf 模型文件。
 ```
@@ -24,7 +24,7 @@ https://huggingface.co/Qwen/Qwen1.5-0.5B-Chat-GGUF/tree/main
 
 ## 2 上传模型
 
-:::note
+:::note 提示
 
 将下载好的 Qwen1.5-0.5B-Chat-GGUF 模型文件上传到 Ollama 所在服务器。
 
@@ -33,7 +33,7 @@ https://huggingface.co/Qwen/Qwen1.5-0.5B-Chat-GGUF/tree/main
 
 ## 3 创建Ollama Modelfile
 
-:::note
+:::note 提示
 
 创建一个名为 Modelfile 的文件，内容如下：
 ```
@@ -57,7 +57,7 @@ PARAMETER stop "<|im_end|>"
 
 ## 4 在 Ollama 中创建模型
 
-:::note
+:::note 提示
 
 执行以下命令，创建模型：
 ```
