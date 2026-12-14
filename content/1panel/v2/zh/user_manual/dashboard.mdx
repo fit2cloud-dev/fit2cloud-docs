@@ -14,18 +14,29 @@ keywords: [1Panel 首页, 服务器状态, 快捷入口, 已安装应用, 多节
 
 CPU、内存、负载和磁盘属于不同维度。负载表示等待运行或不可中断任务的数量，不等同于 CPU 使用率；排查异常时应结合进程管理和系统监控查看。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/dashboard/dashboard-status.png"} alt="图 1 服务器状态与监控" />
+状态区域右上角的 `系统` / `GPU` 切换用于查看不同维度的资源占用：选择 `GPU` 后可查看显卡型号、显存占用与使用率；接入外部 vLLM 实例后，其运行状态也会纳入概览监控。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/dashboard/v2_dashboard-status.png"} alt="图 1 服务器状态与监控" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 服务器状态与监控</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/dashboard/v2_dashboard-status.png"} alt="图 1 概览与状态监控" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 概览与状态监控</div>
 
 ## 2 快捷入口
+需要突出显示某些功能时，可以在快捷入口区域添加自定义快捷目录，并且支持同时添加多个，将常用页面按目录归类，便于快速定位。
 
+
+
+概览页右侧提供 **备忘录** 区域，点击编辑按钮后可记录常用信息，适合临时存放服务器用途、账号说明等备注内容。
 快捷入口根据当前账号可访问的菜单生成，可用于快速进入应用商店、网站、数据库、容器、文件、计划任务等页面。无权限的菜单不会作为可用入口显示。
 
 ## 3 已安装应用
 
 应用区域展示部分已安装应用及其运行状态。应用存在可访问端口时，可以从页面跳转到应用服务；实际访问地址取决于 **面板设置 -> 面板 -> 默认访问地址** 和应用端口配置。
 
+
+## 5 监控视图
+
+状态区域下方的监控卡片支持在 `流量`、`磁盘 IO`、`Token 吞吐` 和 `网卡` 之间切换。其中 `Token 吞吐` 用于观察模型服务的 Token 消耗趋势，便于掌握大模型应用的调用量；网卡维度可切换查看指定网卡的上下行速率。
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/dashboard/dashboard-apps.png"} alt="图 2 已安装应用" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 已安装应用</div>

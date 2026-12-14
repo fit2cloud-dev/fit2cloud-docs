@@ -8,7 +8,7 @@ title: 自签证书
 
 1Panel 默认创建了名为 `1Panel` 的证书颁发机构，如果没有特殊要求，用户可以使用该颁发机构快速创建自签证书。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/websites/certificate_self_sign_1.png"} alt="图 1 证书颁发机构界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/websites/v2_certificate_self_sign_1.png"} alt="图 1 证书颁发机构界面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 证书颁发机构界面</div>
 
@@ -16,6 +16,12 @@ title: 自签证书
 
 在证书颁发机构列表中，点击【签发证书】按钮，弹出签发证书页面。在该页面中可以创建自签证书。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/websites/certificate_self_sign_2.png"} alt="图 2 签发证书" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/websites/v2_certificate_self_sign_2.png"} alt="图 2 签发证书" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 签发证书</div>
+
+## 3 导入自签根证书
+
+除在面板内创建证书颁发机构并签发证书外，还可以导入已有的自签根证书。将根证书导入信任列表后，由该根证书签发的服务证书在访问时不会再被浏览器提示为不受信任，适用于内网或自签名证书场景。
+
+在证书管理页面选择导入根证书，按提示上传证书文件并填写名称即可完成导入。
