@@ -10,13 +10,13 @@ DataEase 提供官方迁移工具，用于将 **DataEase 2.0** 的文件与元�
 
 官方已发布公共镜像，可直接拉取使用（多架构，含 amd64 与 arm64），无需自行构建：
 
-```
+```text
 registry.cn-qingdao.aliyuncs.com/dataease/dataease-migration:latest
 ```
 
 启动示例：
 
-```
+```sh
 docker run -d --name migration \
   -p 8080:8080 \
   -e SERVER_PORT=8080 \
@@ -60,7 +60,7 @@ docker run -d --name migration \
 
 可直接使用官方已发布的公共镜像（`docker run` 时会自动拉取）：
 
-```
+```sh
 docker run -d --name migration \
   -p 8080:8080 \
   -e SERVER_PORT=8080 \
@@ -73,7 +73,7 @@ docker run -d --name migration \
 
 也可在具备 JDK 的机器上直接运行发行包中的 JAR（发行包同时包含 `tools`、`plugins` 目录）：
 
-```
+```sh
 java -jar dataease-migration-1.0.0.jar
 ```
 
@@ -106,7 +106,7 @@ java -jar dataease-migration-1.0.0.jar
 
 同步任务物理日志默认不复制。如需复制，可在页面勾选，或启动时增加：
 
-```
+```sh
 java -jar dataease-migration-1.0.0.jar --migration.files.copy-sync-task-logs=true
 ```
 
