@@ -29,9 +29,29 @@ function loadIndex() {
       throw e;
     }));
 }
+// 查询按空白拆成若干片段；每个片段都要求作为连续子串出现（只忽略大小写），
+// 比如「校验MFA」只会命中「校验MFA」「校验 mfa」，不会把散落在长文里的
+// 「校验」和「MFA」拼起来，避免命中过宽。
+function splitTerms(query: string) {
+  return [
+    ...new Set(
+      query
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((term) => term.toLocaleLowerCase()),
+    ),
+  ];
+}
+// 标题、正文、项目名拼在一起作为检索范围；不先拼接的话，「校验MFA」的
+// 后半截排在正文、前半截只出现在标题里这种跨字段命中会漏掉。
+function documentOf(item: SearchItem) {
+  return `${item.title} ${item.text} ${item.project}`.toLocaleLowerCase();
+}
 function search(items: SearchItem[], query: string, scope?: string) {
-  const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  if (!words.length) return [];
+  const terms = splitTerms(query);
+  if (!terms.length) return [];
+  const phrase = terms.join(" ");
   return items
     .filter((item) =>
       scope
@@ -39,32 +59,88 @@ function search(items: SearchItem[], query: string, scope?: string) {
           (scope.split("/").filter(Boolean).length > 1 || item.current)
         : item.current,
     )
-    .filter((item) =>
-      words.every((w) =>
-        `${item.title} ${item.text} ${item.project}`
-          .toLocaleLowerCase()
-          .includes(w),
-      ),
-    )
+    .filter((item) => terms.every((term) => documentOf(item).includes(term)))
     .sort(
       (a, b) =>
-        Number(
-          b.title.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
-        ) -
-        Number(a.title.toLocaleLowerCase().includes(query.toLocaleLowerCase())),
+        Number(documentOf(b).includes(phrase)) -
+        Number(documentOf(a).includes(phrase)),
     );
 }
+function escapeRegExp(term: string) {
+  return term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+// 高亮优先级：完整查询片段（如整段「校验mfa」）优先，没命中时再退回
+// 单独高亮词（中文与拉丁字符交界处切开，如「校验」「mfa」）。两者用同一
+// 个正则按长度从长到短匹配，避免短词先吃掉长串的一部分。
 function Highlight({ text, query }: { text: string; query: string }) {
-  const terms = query
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  if (!terms.length) return text;
-  const expression = new RegExp(`(${terms.join("|")})`, "gi");
+  const phrases = splitTerms(query);
+  const words = splitTerms(
+    phrases
+      .join(" ")
+      .replace(/(?<=[㐀-鿿])(?=[a-z0-9])|(?<=[a-z0-9])(?=[㐀-鿿])/g, " "),
+  );
+  const patterns = [...phrases, ...words.filter((w) => !phrases.includes(w))]
+    .sort((a, b) => b.length - a.length)
+    .map(escapeRegExp);
+  if (!patterns.length) return text;
+  const expression = new RegExp(`(${patterns.join("|")})`, "gi");
   return text
     .split(expression)
     .map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part));
+}
+// interface 里字段非空，但索引数据可能缺失，这里统一兜底成空串，
+// 避免某个条目缺 description 时整个高亮组件抛错导致下拉框不渲染。
+function HighlightField({
+  text,
+  query,
+}: {
+  text: string | undefined;
+  query: string;
+}) {
+  return <Highlight text={text || ""} query={query} />;
+}
+// 摘要：正文里有完整片段时，截取片段附近的一段正文；没有完整片段时，
+// 只有当所有查询词都落在同一段正文里才截取，避免把分散命中的长文
+// 截出来误导用户。正文不满足时用能命中完整片段的 description。
+const SNIPPET_RADIUS = 40;
+function snippet(item: SearchItem, query: string) {
+  const text = item.text || "";
+  const lower = text.toLocaleLowerCase();
+  const phrases = splitTerms(query);
+  const phrase = phrases.join(" ");
+  const words = phrases.flatMap((term) =>
+    term
+      .replace(/(?<=[㐀-鿿])(?=[a-z0-9])|(?<=[a-z0-9])(?=[㐀-鿿])/g, " ")
+      .split(" ")
+      .filter(Boolean),
+  );
+  let start = lower.indexOf(phrase);
+  if (start < 0) {
+    const positions = words
+      .map((word) => lower.indexOf(word))
+      .filter((index) => index >= 0);
+    if (!positions.length) return "";
+    start = Math.min(...positions);
+    const end = Math.max(...positions);
+    if (end - start > SNIPPET_RADIUS * 6) return "";
+    const from = Math.max(0, start - SNIPPET_RADIUS);
+    const to = Math.min(text.length, end + SNIPPET_RADIUS * 2);
+    return `${from > 0 ? "…" : ""}${text.slice(from, to)}${to < text.length ? "…" : ""}`;
+  }
+  const from = Math.max(0, start - SNIPPET_RADIUS);
+  const to = Math.min(text.length, start + phrase.length + SNIPPET_RADIUS * 2);
+  return `${from > 0 ? "…" : ""}${text.slice(from, to)}${to < text.length ? "…" : ""}`;
+}
+function SnippetContext({ item, query }: { item: SearchItem; query: string }) {
+  const description = item.description || "";
+  const text =
+    snippet(item, query) ||
+    (!splitTerms(query).some((term) =>
+      description.toLocaleLowerCase().includes(term),
+    )
+      ? ""
+      : description);
+  return text ? <Highlight text={text} query={query} /> : null;
 }
 function searchUrl(query: string, scope?: string) {
   return `/search?${new URLSearchParams({ q: query.trim(), ...(scope ? { scope } : {}) })}`;
@@ -213,11 +289,11 @@ export function SearchBox({
                   <FileIcon aria-hidden="true" />
                   <span>
                     <span className="portal-result-title">
-                      <Highlight text={item.title} query={query} />
+                      <HighlightField text={item.title} query={query} />
                       <small>{item.project}</small>
                     </span>
                     <span className="portal-result-desc">
-                      <Highlight text={item.description} query={query} />
+                      <SnippetContext item={item} query={query} />
                     </span>
                   </span>
                 </a>
@@ -284,12 +360,12 @@ export function SearchPage() {
               <span className={styles.rowBody}>
                 <span className={styles.rowTitleRow}>
                   <span className={styles.rowTitle}>
-                    <Highlight text={item.title} query={query} />
+                    <HighlightField text={item.title} query={query} />
                   </span>
                   <span className={styles.rowTag}>{item.project}</span>
                 </span>
                 <span className={styles.rowDesc}>
-                  <Highlight text={item.description} query={query} />
+                  <SnippetContext item={item} query={query} />
                 </span>
               </span>
             </a>

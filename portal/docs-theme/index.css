@@ -61,6 +61,24 @@
   padding: 0 12px 0 0;
 }
 
+/* 原生搜索按钮已搬到上部门户 Header 右侧，第二层导航栏不再渲染，
+   避免同一页出现两个搜索入口（样式规则仍作用于门户 Header 里的按钮）。 */
+.rp-nav__right .rp-search-button,
+.rp-nav__right .rp-search-button--mobile {
+  display: none;
+}
+
+/* 门户 Header aside 插槽里的官网链接样式，与门户导航其他链接一致。 */
+.portal-nav-aside-link {
+  font-size: 14px;
+  color: #4b5563;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.portal-nav-aside-link:hover {
+  color: #0c7be0;
+}
+
 /* Halo docs keep these content classes from halo-dev/docs, whose custom theme
    styled them. Mirror those rules so badges sit in one row and image links get
    their play overlay instead of an external-link arrow. */
