@@ -12,6 +12,17 @@
   font-size: 13px;
   line-height: 20px;
   overflow: hidden; /* 子元素 hover 底色不溢出圆角 */
+  /* 侧栏 aside 是 overflow:auto 的滚动容器，sticky 的参照就是它自身：
+     下滑时盒子贴住侧栏可滚动区域顶部（top:0）不再移动。 */
+  position: sticky;
+  top: 0;
+  z-index: 3; /* 高于侧栏目录项（relative, auto），遮罩才能盖住滚动文字 */
+  /* 盒子上方、左侧、右侧的空白遮罩：box-shadow 不受 overflow:hidden 影响，
+     且会随 sticky 盒子一起固定在滚动容器顶部，盖住从边缘透出的目录文字。 */
+  box-shadow:
+    0 calc(-1 * var(--rp-sidebar-padding)) 0 0 var(--rp-c-bg),
+    calc(-1 * var(--rp-sidebar-padding)) 0 0 0 var(--rp-c-bg),
+    var(--rp-sidebar-padding) 0 0 0 var(--rp-c-bg);
 }
 
 .doc-switcher button {
