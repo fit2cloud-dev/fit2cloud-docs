@@ -2,7 +2,7 @@
 title: 1.0.0-1.4.3 升级到 1.4.4
 ---
 
-:::warning[注意]
+:::warning 注意
 
 - 升级及迁移请保持 SECRET_KEY 与旧版本一致，否则会导致数据库加密数据无法解密。
 - 更新前请一定要做好备份 数据库 和 JumpServer 源代码的工作。
@@ -18,7 +18,7 @@ mysqldump -uroot -p jumpserver > /opt/jumpserver.sql
 ```
 
 ## 2 升级步骤
-:::warning[注意，请务必认真详细阅读每一个文字并理解后才能操作升级事宜。]
+:::warning 注意，请务必认真详细阅读每一个文字并理解后才能操作升级事宜。
 
 - 请先检查自己各组件的当前版本。
 - 不支持从 0.x 版本升级到 1.x 版本。
@@ -108,7 +108,7 @@ sh make_migrations.sh
 # 请升级数据库后重新操作
 ```
 
-:::warning[注意]
+:::warning 注意
 
 - 升级前版本小于 1.1.0 需要执行此步骤。
 
@@ -119,7 +119,7 @@ sh 2018_04_11_migrate_permissions.sh
 :::
 
 
-:::warning[注意]
+:::warning 注意
 
 - 升级前版本小于 1.4.0 需要执行此步骤。
 
