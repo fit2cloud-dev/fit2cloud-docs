@@ -39,15 +39,15 @@
 #     3. Secrets: ZHIMA_BASE_URL / ZHIMA_ACCOUNT / ZHIMA_PASSWORD / LLM_API_KEY
 #        （以上四项**都是必填**；另可选 ZHIMA_DEPT_STAFF；
 #          公司仓库建议配成组织级 Secret）。
-#        LLM_API_KEY = 百度千帆的 Bearer Token（形如 bce-v3/ALTAK-xxxx/yyyy），
+#        LLM_API_KEY = 飞致云自有网关（https://ai.fit2cloud.cn/gateway/v1）的 Bearer Token，
 #        直接配在 Secret 里即可，**不要写进本文件**；
 #        ⚠️ 这是本工作流**唯一**需要配置的模型相关项：网关
-#        https://qianfan.baidubce.com/v2 与模型名 deepseek-v4.1-flash 已在下方 env 里
+#        https://ai.fit2cloud.cn/gateway/v1 与模型名 f2c-auto 已在下方 env 里
 #        写死，不再读仓库 Variables（历史配过同名 Variables 会静默覆盖默认值、排查困难）。
-#        ⚠️ deepseek-v4.1-flash 是**推理型模型**：思维链 token 与正文共享 max_tokens 预算，
-#        实测开启思考时 600 预算里 582 都被 reasoning 吃掉、content 直接为空。
-#        本任务的调用都是「按固定格式吐 JSON」，思维链无收益，因此脚本默认发
-#        thinking={"type": "disabled"} 把它关掉（实测同样请求：600 → 38 token）。
+#        ⚠️ f2c-auto 是自动路由别名，实际落到哪个模型由网关决定；若落到推理型模型，
+#        思维链 token 与正文共享 max_tokens 预算（实测开启思考时 600 预算里 582 都被
+#        reasoning 吃掉、content 直接为空）。本任务的调用都是「按固定格式吐 JSON」，
+#        思维链无收益，因此脚本默认发 thinking={"type": "disabled"} 把它关掉。
 #        如需临时打开，把仓库 Variables 的 LLM_DISABLE_REASONING 设为 0 即可。
 #        ZHIMA_DEPT_STAFF = 官方人员名单 JSON，如 [{"name":"张三"},{"name":"李四","aliases":["小李"]}]。
 #        ⚠️ 它**不是过滤白名单**，而是「官方人员」身份标记：名单内的人的答复被标为高信任来源，
@@ -70,9 +70,10 @@
 #     该限制与脚本、账号、负载、请求大小都无关，也**不是偶发**：同一地址在国内本机
 #     TCP/TLS/HTTP 全通（HTTP 401 = 服务活着），而在 runner 上三次尝试全部连不上；
 #     **加大超时无效**（是 TCP 连接建不起来，不是响应慢）。
-#     ✅ 因此默认网关已改为**公网可达**的百度千帆 v2（qianfan.baidubce.com），
-#     托管 runner 不再需要为「模型网关跨境不通」而切到国内自托管 runner。
-#     ⚠️ 若把下方 env 里的 LLM_BASE_URL 换回国内自建网关，上面这段跨境限制会重新生效。
+#     ✅ 因此默认网关曾改为**公网可达**的百度千帆 v2（qianfan.baidubce.com）；
+#     现因公有云欠费，默认网关已切回飞致云自有网关 https://ai.fit2cloud.cn/gateway/v1
+#     （模型 f2c-auto）。该网关仅国内可达，托管 runner 跨境连不上时需切国内自托管 runner。
+#     ⚠️ 若把下方 env 里的 LLM_BASE_URL 换成仅国内可达的自建网关，上面这段跨境限制会重新生效。
 #   - Preflight 里的连通性自检会把「芝麻」与「模型网关」**分别**探明并打印解析到的 IP，
 #     15 秒内给出结论，不必等取数跑完。
 #   - **国内自托管 runner（跨不过跨境链路时用）**：不要改本文件的 env 网关地址，只在仓库 Variables 里设
@@ -237,9 +238,9 @@ env:
   ZHIMA_SCOPE_STAFF_USERID: ${{ vars.ZHIMA_SCOPE_STAFF_USERID || 'SheQuXiaoZhuShou' }}
   # 网关与模型名直接写死，不复用仓库 Variables —— 避免历史 Variables 静默覆盖默认值。
   # 改网关/换模型时改这里，同时把脚本里的 DEFAULT_LLM_BASE_URL / DEFAULT_LLM_MODEL 一起改。
-  LLM_BASE_URL: https://qianfan.baidubce.com/v2
+  LLM_BASE_URL: https://ai.fit2cloud.cn/gateway/v1
   LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-  LLM_MODEL: deepseek-v4.1-flash
+  LLM_MODEL: f2c-auto
   # 默认关闭推理型模型的思维链（1=关闭）。reasoning token 计入 max_tokens，
   # 本任务只需固定格式的 JSON，思考纯属浪费预算。设 0 可临时打开（见文件头说明）。
   # 此项保留 Variables 覆盖能力，方便不改代码就能临时打开思考。
@@ -290,9 +291,9 @@ jobs:
     # 各自仓库按需配置（不配即为默认值，行为与从前完全相同）：
     #   未配置 RUNNER_LABELS            -> ["ubuntu-latest"]（GitHub 托管，境外）
     #   RUNNER_LABELS=["self-hosted","f2c"] -> 落到国内自托管 runner（见文件头「运行环境」）
-    # 默认模型网关是公网可达的百度千帆 v2（已写死在 env 里，不受 Variables 影响），
-    # 托管 runner 可直接用；只有把 env 里的 LLM_BASE_URL 换成**仅国内可达**的自建网关
-    # （如 ai.fit2cloud.cn，国内电信 IP）时，托管 runner 才会连不上，届时再切国内自托管 runner。
+    # 默认模型网关是飞致云自有网关 https://ai.fit2cloud.cn/gateway/v1（已写死在 env 里，
+    # 不受 Variables 影响），仅国内可达；托管 runner 跨境连不上时，把 RUNNER_LABELS
+    # 设为 ["self-hosted","f2c"] 落到国内自托管 runner。
     runs-on: ${{ fromJSON(vars.RUNNER_LABELS || '["ubuntu-latest"]') }}
     timeout-minutes: 40
     strategy:
@@ -534,10 +535,10 @@ jobs:
               print("::error::芝麻与模型网关都不可达 —— runner 自身出网可能有问题，或两个地址都只在特定网络内可达。")
               sys.exit(1)
           if not l_ok:
-              print("::error::只有模型网关不可达（芝麻正常）→ 默认网关是公网可达的百度千帆 v2"
-                    "（https://qianfan.baidubce.com/v2，已写死在 workflow env 里，不受 Variables 影响），"
-                    "连不上多为 runner 出网/DNS 问题，与脚本、账号、负载无关，加大超时也不会变好。")
-              print("::error::若你改过 env 里的 LLM_BASE_URL 指向仅特定网络内可达的地址，"
+              print("::error::只有模型网关不可达（芝麻正常）→ 默认网关是飞致云自有网关"
+                    "（https://ai.fit2cloud.cn/gateway/v1，已写死在 workflow env 里，不受 Variables 影响），"
+                    "该网关仅国内可达，托管 runner 跨境连不上时请设 RUNNER_LABELS=[\"self-hosted\",\"f2c\"]。")
+              print("::error::若你改过 env 里的 LLM_BASE_URL 指向其它地址，"
                     "请改回默认值，或设 RUNNER_LABELS=[\"self-hosted\",\"f2c\"] 把本任务落到能访问它的自托管 runner。")
               sys.exit(1)
           if not z_ok:
@@ -694,7 +695,7 @@ jobs:
             2) echo "::error::配置或参数错误（退出码 2）[${{ matrix.product }}]：请核对 Secrets/Variables，以及 ${FAQ_PAGE} 是否存在。"
                exit 2 ;;
             4) echo "::error::大模型环节失败（退出码 4）：无法访问模型网关 ${LLM_BASE_URL}、LLM_API_KEY 无效，或模型无返回。"
-               echo "::error::网关与模型名已写死在 workflow env 里，不受仓库 Variables 影响 —— 优先核对 LLM_API_KEY 是否为有效的千帆 API Key（形如 bce-v3/ALTAK-xxxx/yyyy）。"
+               echo "::error::网关与模型名已写死在 workflow env 里，不受仓库 Variables 影响 —— 优先核对 LLM_API_KEY 是否为飞致云自有网关（https://ai.fit2cloud.cn/gateway/v1）的有效 Bearer Token。"
                echo "::error::若错误信息里含 thinking / HTTP 400，检查 LLM_DISABLE_REASONING 是否被设成了 0（本模型默认必须关闭思维链，否则预算被 reasoning 吃光、正文为空）。"
                echo "::error::若报 TCP 连接超时且你改过 env 里的 LLM_BASE_URL（如换成仅国内可达的自建网关），把 RUNNER_LABELS 设为 [\"self-hosted\",\"f2c\"] 落到国内自托管 runner。"
                exit 4 ;;
