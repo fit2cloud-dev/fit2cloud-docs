@@ -10,6 +10,10 @@
   box-shadow: none;
 }
 
+.rp-header-anchor[data-version-anchor]::before {
+  content: "#";
+}
+
 /* 文档页搜索按钮对齐老 Docusaurus 分支的 pill 样式
    （main: NavbarItem/HomeNavbarSearch.module.css）：215×32、白底、
    1px #e4e8f0 描边、圆角 20、放大镜 #9aa4b1、占位文字 #c8cbcb。
