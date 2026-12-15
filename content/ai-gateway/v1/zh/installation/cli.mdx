@@ -118,7 +118,7 @@ description: 介绍 1Panel AI 网关离线安装内置的命令行运维工具 1
 1gctl logs postgres               # 查看数据库容器日志
 1gctl logs -f                     # 持续输出最新日志
 1gctl logs --tail 200             # 仅显示最后 200 行
-1gctl logs --since <时间>          # 仅显示指定时间之后的日志
+1gctl logs --since "<时间>"        # 仅显示指定时间之后的日志
 ```
 
 可指定的服务名与容器编排文件中的服务名一致，即 `ai-gateway` 与 `postgres`。

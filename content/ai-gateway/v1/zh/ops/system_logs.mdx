@@ -32,25 +32,25 @@ description: 介绍 1Panel AI 网关通过 Docker 容器查看运行日志的方
 
 1. 查看最近的日志：
 
-```sh
+```bash
 docker logs --tail 100 1panel-ai-gateway
 ```
 
 2. 实时跟踪容器日志，按 `Ctrl + C` 结束：
 
-```sh
+```bash
 docker logs -f 1panel-ai-gateway
 ```
 
 3. 按时间范围查看，例如查看最近 30 分钟的日志：
 
-```sh
+```bash
 docker logs --since 30m 1panel-ai-gateway
 ```
 
 4. 首次启动后查找初始管理员临时密码：
 
-```sh
+```bash
 docker logs 1panel-ai-gateway 2>&1 | grep "initial administrator created"
 ```
 

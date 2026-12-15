@@ -57,7 +57,7 @@ MaxKB 图、音、视多模态工作流知识库完整逻辑如图所示：
 
 原图路径生成及渲染函数：
 
-``` 
+```python
 def image(data):
     try:
         # 1. 使用f-string将data变量嵌入到图片路径中，生成完整的Markdown图片语法字符串
@@ -71,7 +71,7 @@ def image(data):
 
 
 图片理解组件提示词:
-```
+```text
 请严格遵循以下步骤，分析并描述提供的图片：
 
 **第一步：全面解析图片视觉信息**
@@ -89,7 +89,7 @@ def image(data):
 
 
 生成“文档分段”组件所能接收的格式:
-``` 
+```python
 import re
 def all_content(content: str,content_name: str,content_id: str) -> str:
     result = [
@@ -112,7 +112,7 @@ def all_content(content: str,content_name: str,content_id: str) -> str:
 
 
 语音源文件生成及渲染函数：
-``` 
+```python
 def voice(data):
     try:
         # 1. 使用f-string将data变量嵌入到语音路径中，生成HTML的audio标签字符串
@@ -135,7 +135,7 @@ def voice(data):
 
 
 视频源文件生成及渲染函数：
-```
+```python
 def video(data):
     try:
         # 1. 使用f-string将data变量嵌入到视频路径中，生成HTML的video标签字符串（支持本地/oss视频文件）

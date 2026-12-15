@@ -377,19 +377,21 @@ openclaw configure --section model
 配置向导不方便使用时，可以直接编辑配置文件 `~/.openclaw/openclaw.json`（Windows 上位于 `C:\Users\<你的用户名>\.openclaw\openclaw.json`），在 `models.providers` 下添加自定义供应商节点，核心字段如下：
 
 ```json
-"models": {
-  "mode": "merge",
-  "providers": {
-    "1panel-auto": {
-      "baseUrl": "https://1router.1panel.cn/v1",
-      "apiKey": "sk-你的APIKey",
-      "api": "openai-completions",
-      "models": [
-        {
-          "id": "1Panel-Auto",
-          "name": "1Panel-Auto"
-        }
-      ]
+{
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "1panel-auto": {
+        "baseUrl": "https://1router.1panel.cn/v1",
+        "apiKey": "sk-你的APIKey",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "1Panel-Auto",
+            "name": "1Panel-Auto"
+          }
+        ]
+      }
     }
   }
 }
@@ -475,7 +477,9 @@ npm install -g opencode-ai
 
 OpenCode 的配置文件位于用户目录下的 `~/.config/opencode`（Windows 上即 `C:\Users\<你的用户名>\.config\opencode`），初次安装该目录可能不存在，需要手动创建。同时，由于 OpenCode 调用大模型依赖 OpenAI 兼容协议，还需要在配置目录内安装对应的 SDK 包：
 
-```bash
+Windows 下可在命令提示符（CMD）中执行：
+
+```bat
 mkdir "%USERPROFILE%\.config\opencode"
 cd /d "%USERPROFILE%\.config\opencode"
 npm install @ai-sdk/openai-compatible

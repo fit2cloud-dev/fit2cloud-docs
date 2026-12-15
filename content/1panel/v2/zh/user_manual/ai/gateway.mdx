@@ -98,21 +98,21 @@ API Key 只会在创建时完整展示，请妥善保存。重置 Token 后，�
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5 API Key界面</div>
 
 :::tip 客户端调用示例
-    ```bash
-    curl http://<服务器 IP>:4000/v1/chat/completions \
-      -H "Authorization: Bearer <API Key>" \
-      -H "Content-Type: application/json" \
-      -d '{
-        "model": "deepseek-v4-flash",
-        "messages": [
-          {
-            "role": "user",
-            "content": "Hello"
-          }
-        ],
-        "stream": true
-      }'
-    ```
+```bash
+curl "http://<服务器 IP>:4000/v1/chat/completions" \
+  -H "Authorization: Bearer <API Key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "deepseek-v4-flash",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Hello"
+      }
+    ],
+    "stream": true
+  }'
+```
 
 
 :::

@@ -119,7 +119,7 @@ var source_val = localStorage.getItem('sqlbot-embedded-token')
   - 示例代码：
 
 ```js
-source_val = `Bearer ${JSON.parse(JSON.parse(source_val).v)}` 
+source_val = `Bearer ${JSON.parse(JSON.parse(source_val).v)}`
 ```
 
 目标凭证位置
@@ -307,21 +307,21 @@ sqlbot_assistant_handler 用于浮动窗口模式（页面悬浮小助手），�
 |field.type |String |TEXT |跟随具体数据库的字段类型 require|
 
 响应示例：
-```json
+```jsonc
 {
     "code": 200,
     "data": [
         {
-            "name": "数据源" ,                   //（数据库IP  | 类型：string）
-            "type": "mysql " ,                 //（数据库种类 | 类型：string）
-            "host": "192.168.1.1 ",             //（数据库IP  | 类型：string）
+            "name": "数据源",                    //（数据库IP  | 类型：string）
+            "type": "mysql",                   //（数据库种类 | 类型：string）
+            "host": "192.168.1.1",              //（数据库IP  | 类型：string）
             "port": 3306,                      //（数据库开放的端口 | 类型：integer(int32)）
             "user": "user",                     //（数据库用户名 | 类型：string）
             "password": "password",            //（数据库密码 | 类型：string）
             "dataBase": "sqlbot_demo",          //（数据库内的库名 | 类型：string）
             "schema": "schema",                //（数据库模式，部分数据库会有 | 类型：string）
             "comment": "数据源备注信息",         //（针对数据源的描述，可在数据源处查看编辑，详细的描述可以帮助 SQLBot 生成答案 | 类型：string）
-            "tables": [ 
+            "tables": [
                                                   // 无权限规则的数据表
                 {
                     "name": "数据表",             //（构建数据集的数据表名称 | 类型：string）
@@ -344,22 +344,22 @@ sqlbot_assistant_handler 用于浮动窗口模式（页面悬浮小助手），�
                 {
                     "name": "数据表2",            //（构建数据集的数据表名称 | 类型：string）
                     "comment": "数据表 2",       //（数据集的名字，详细的以及和问题相关的描述也能够帮助 SQLBot 生成答案 | 类型：string）
-                    "rule": "" ,               //（DataEase 无具体赋值 在 SQLBot 中该字段会传值给 AiModelQuestion 类，帮助 AI 以字段内容规定回答格式 | 类型：string）
-                    "sql": "select name, gender, class, score from student where class = 1 and score > 80 //（展示了数据表到数据集的 SQL 语句，当有行列权限限制时，将会进行一次查询的嵌套，实现行列权限的规定 | 类型：string）",
+                    "rule": "",                //（DataEase 无具体赋值 在 SQLBot 中该字段会传值给 AiModelQuestion 类，帮助 AI 以字段内容规定回答格式 | 类型：string）
+                    "sql": "select name, gender, class, score from student where class = 1 and score > 80", //（展示了数据表到数据集的 SQL 语句，当有行列权限限制时，将会进行一次查询的嵌套，实现行列权限的规定 | 类型：string）
                     "fields": [
                         {
                             "name": "name",       //（字段名 | 类型：string）
-                            "type": "TEXT" ,     //（字段的数据类型 | 类型：string）
+                            "type": "TEXT",      //（字段的数据类型 | 类型：string）
                             "comment": "姓名"    //（字段描述 | 类型：string）
                         },
                         {
-                            "name": "class" ,      //（字段名 | 类型：string）
-                            "type": "int" ,       //（字段的数据类型 | 类型：string）
+                            "name": "class",       //（字段名 | 类型：string）
+                            "type": "int",        //（字段的数据类型 | 类型：string）
                             "comment": "字段2"    //（字段描述 | 类型：string）
                         },
                         {
-                            "name": "score" ,      //（字段名 | 类型：string）
-                            "type": "int" ,       //（字段的数据类型 | 类型：string）
+                            "name": "score",       //（字段名 | 类型：string）
+                            "type": "int",        //（字段的数据类型 | 类型：string）
                             "comment": "字段3"    //（字段描述 | 类型：string）
                         }
                     ]
@@ -380,13 +380,14 @@ API 接口可 预留 dsId、tableId 等参数，用于限定问数范围到指�
 图 19 高级接口
 
 
-前端代码执行 localStorage.setItem(‘dsId’, xxx)
+前端代码执行 `localStorage.setItem("dsId", "<dsId>")`
 
 使用问数功能时，SQLBot 会获取存储在 localStorage 中的 dsId 拼接到 API 接口地址中 `http://localhost:3000/api/datasource?dsId=xxx`
 
 若需要将问数范围精确限定到某一张数据表，只需要在宿主页面前端执行：
 
 ```js
-localStorage.setItem(‘dsId’, xxx);localStorage.setItem(‘tableId’, xxx)
+localStorage.setItem("dsId", "<dsId>");
+localStorage.setItem("tableId", "<tableId>");
 ```
 

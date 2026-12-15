@@ -42,9 +42,8 @@ SQLBot v1.5.0 版本开始正式支持了 API 的调用。可以在 API Key 页�
 图 2 API JWT
 
 
-生成 token 后，可以通过 API 调用工具来使用该 token 调用对应的接口。这里用在线工具（[https://getman.cn/](https://getman.cn/)）举例。将生成的 token 复制下来，在请求的 header 里输入：
+生成 token 后，可以通过 API 调用工具来使用该 token 调用对应的接口。这里用在线工具（[https://getman.cn/](https://getman.cn/)）举例。将生成的 token 复制下来，在请求的 header 里输入（将 `xxx` 替换为实际 token）：
 ```http
-# 下面的 xxx 为 token
 x-sqlbot-ask-token: sk xxx
 ```
 在 URL 里输入需要调用的 API 接口地址，如下图所示：

@@ -8,7 +8,7 @@ SQLBot 的 `sctl` **不提供** backup / restore 命令。升级、迁移前请�
 
 先确认当前是内置库还是外置库：
 
-```bash
+```sh
 grep SQLBOT_EXTERNAL_DB /opt/sqlbot/.env
 grep POSTGRES_SERVER /opt/sqlbot/conf/sqlbot.conf
 ```
@@ -46,7 +46,7 @@ grep POSTGRES_SERVER /opt/sqlbot/conf/sqlbot.conf
 
 停服后打包运行数据与配置，一致性最好：
 
-```bash
+```sh
 sctl stop
 
 tar -zcvf /opt/sqlbot-backup-$(date +%F).tar.gz \
@@ -64,22 +64,22 @@ sctl start
 
 （1）备份外部库（连接信息以 `conf/sqlbot.conf` 为准）：
 
-```bash
+```sh
 export PGPASSWORD='YourPassword'
-pg_dump -h <DB_HOST> -p 5432 -U root -d sqlbot -Fc -f ./sqlbot-$(date +%F).dump
+pg_dump -h "<DB_HOST>" -p 5432 -U root -d sqlbot -Fc -f ./sqlbot-$(date +%F).dump
 ```
 
 本机无客户端时：
 
-```bash
+```sh
 docker run --rm -e PGPASSWORD='YourPassword' \
   -v $(pwd):/backup pgvector/pgvector:pg17 \
-  pg_dump -h <DB_HOST> -p 5432 -U root -d sqlbot -Fc -f /backup/sqlbot.dump
+  pg_dump -h "<DB_HOST>" -p 5432 -U root -d sqlbot -Fc -f /backup/sqlbot.dump
 ```
 
 （2）再打包业务文件与配置：
 
-```bash
+```sh
 tar -zcvf ./sqlbot-files-$(date +%F).tar.gz \
   --exclude='sqlbot/data/sqlbot/logs' \
   -C /opt sqlbot/data/sqlbot sqlbot/conf sqlbot/.env sqlbot/docker-compose.yml
@@ -97,7 +97,7 @@ tar -zcvf ./sqlbot-files-$(date +%F).tar.gz \
 ### 3.1 内置库
 
 
-```bash
+```sh
 sctl stop
 mv /opt/sqlbot /opt/sqlbot-$(date +%F)-bak
 # 先安装相同版本后，再覆盖数据与配置
@@ -109,11 +109,11 @@ sctl start
 ### 3.2 外置库
 
 
-```bash
+```sh
 export PGPASSWORD='YourPassword'
-psql -h <DB_HOST> -p 5432 -U root -d postgres -c "CREATE DATABASE sqlbot;"
-psql -h <DB_HOST> -p 5432 -U root -d sqlbot -c "CREATE EXTENSION IF NOT EXISTS vector;"
-pg_restore -h <DB_HOST> -p 5432 -U root -d sqlbot --clean --if-exists ./sqlbot-YYYY-MM-DD.dump
+psql -h "<DB_HOST>" -p 5432 -U root -d postgres -c "CREATE DATABASE sqlbot;"
+psql -h "<DB_HOST>" -p 5432 -U root -d sqlbot -c "CREATE EXTENSION IF NOT EXISTS vector;"
+pg_restore -h "<DB_HOST>" -p 5432 -U root -d sqlbot --clean --if-exists ./sqlbot-YYYY-MM-DD.dump
 ```
 
 再解压文件备份到运行目录，确认 `POSTGRES_*`、`SECRET_KEY` 与备份一致后执行 `sctl restart`。

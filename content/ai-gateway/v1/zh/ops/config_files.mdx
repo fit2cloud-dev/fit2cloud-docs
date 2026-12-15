@@ -27,13 +27,13 @@ AI 网关的业务配置（上游账号、模型组、密钥等）在管理界�
 
 修改前先备份数据目录：
 
-```sh
+```bash
 cp -a /opt/ai-gateway /opt/ai-gateway.bak.$(date +%F)
 ```
 
 变更端口或环境变量时，先停删旧容器（**不要删除** `/opt/ai-gateway`），再按新参数重建并继续挂载原目录：
 
-```sh
+```bash
 docker stop 1panel-ai-gateway
 docker rm 1panel-ai-gateway
 docker run --pull always -d \

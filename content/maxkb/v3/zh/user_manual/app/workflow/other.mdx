@@ -31,15 +31,18 @@ description: MaxKB v3 其他组件，说明 MCP 调用、文档内容提取、�
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  MCP 调用</div>
 
 
+MCP Server Config 格式参考如下：
+
 ```json
-// MCP Server Config 格式参考如下
 {
     "amap-maps": {
       "url": "http://IP:端口/MCPserver名称",
-      "transport": "sse"  // 如果使用 Streamable_HTTP 协议，需将 sse 替换成 streamable_http
+      "transport": "sse"
     }
 }
 ```
+
+如果使用 Streamable_HTTP 协议，需将 `sse` 替换成 `streamable_http`。
 
 ## 3 文档内容提取
 

@@ -39,53 +39,53 @@ description: 介绍在 Windows 上通过 Docker Desktop 部署 SQLBot 的环境�
 ## 4 安装部署
 
 
-安装完 docker 环境之后，进行以下操作：
+安装完 Docker 环境后，在 PowerShell 中执行以下操作：
 
-```sh
-docker run -d \
-    --name sqlbot \
-    --restart unless-stopped \
-    -p 8000:8000 \
-    -p 8001:8001 \
-    -v D:\data\sqlbot\excel:/opt/sqlbot/data/excel \
-    -v D:\data\sqlbot\file:/opt/sqlbot/data/file \
-    -v D:\data\sqlbot\images:/opt/sqlbot/images \
-    -v D:\data\sqlbot\logs:/opt/sqlbot/logs \
-    -v D:\data\postgresql:/var/lib/postgresql/data \
-    --privileged=true \
+```powershell
+docker run -d `
+    --name sqlbot `
+    --restart unless-stopped `
+    -p 8000:8000 `
+    -p 8001:8001 `
+    -v "D:\data\sqlbot\excel:/opt/sqlbot/data/excel" `
+    -v "D:\data\sqlbot\file:/opt/sqlbot/data/file" `
+    -v "D:\data\sqlbot\images:/opt/sqlbot/images" `
+    -v "D:\data\sqlbot\logs:/opt/sqlbot/logs" `
+    -v "D:\data\postgresql:/var/lib/postgresql/data" `
+    --privileged=true `
     dataease/sqlbot
 ```
 
 如果执行过程中遇到镜像无法拉取的情况，可以替换一下镜像地址：
-```sh
-docker run -d \
-    --name sqlbot \
-    --restart unless-stopped \
-    -p 8000:8000 \
-    -p 8001:8001 \
-    -v D:\data\sqlbot\excel:/opt/sqlbot/data/excel \
-    -v D:\data\sqlbot\file:/opt/sqlbot/data/file \
-    -v D:\data\sqlbot\images:/opt/sqlbot/images \
-    -v D:\data\sqlbot\logs:/opt/sqlbot/logs \
-    -v D:\data\postgresql:/var/lib/postgresql/data \
-    --privileged=true \
+```powershell
+docker run -d `
+    --name sqlbot `
+    --restart unless-stopped `
+    -p 8000:8000 `
+    -p 8001:8001 `
+    -v "D:\data\sqlbot\excel:/opt/sqlbot/data/excel" `
+    -v "D:\data\sqlbot\file:/opt/sqlbot/data/file" `
+    -v "D:\data\sqlbot\images:/opt/sqlbot/images" `
+    -v "D:\data\sqlbot\logs:/opt/sqlbot/logs" `
+    -v "D:\data\postgresql:/var/lib/postgresql/data" `
+    --privileged=true `
     registry.cn-qingdao.aliyuncs.com/dataease/sqlbot
 ```
 
 如果需要使用 MCP 功能的话，在启动命令中加上 SERVER_IMAGE_HOST 参数，注意将 IP 和端口替换成自己的实际 IP 和端口：
-```sh
-docker run -d \
-    --name sqlbot \
-    --restart unless-stopped \
-    -p 8000:8000 \
-    -p 8001:8001 \
-    -e SERVER_IMAGE_HOST=http://47.92.75.231:8001/images/ \
-    -v D:\data\sqlbot\excel:/opt/sqlbot/data/excel \
-    -v D:\data\sqlbot\file:/opt/sqlbot/data/file \
-    -v D:\data\sqlbot\images:/opt/sqlbot/images \
-    -v D:\data\sqlbot\logs:/opt/sqlbot/logs \
-    -v D:\data\postgresql:/var/lib/postgresql/data \
-    --privileged=true \
+```powershell
+docker run -d `
+    --name sqlbot `
+    --restart unless-stopped `
+    -p 8000:8000 `
+    -p 8001:8001 `
+    -e "SERVER_IMAGE_HOST=http://47.92.75.231:8001/images/" `
+    -v "D:\data\sqlbot\excel:/opt/sqlbot/data/excel" `
+    -v "D:\data\sqlbot\file:/opt/sqlbot/data/file" `
+    -v "D:\data\sqlbot\images:/opt/sqlbot/images" `
+    -v "D:\data\sqlbot\logs:/opt/sqlbot/logs" `
+    -v "D:\data\postgresql:/var/lib/postgresql/data" `
+    --privileged=true `
     dataease/sqlbot
 ```
 
