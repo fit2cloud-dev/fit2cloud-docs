@@ -4,7 +4,7 @@ title: "第三方平台插件开发"
 
 ## 1 项目结构
 
-:::note
+:::note 提示
 
 父工程 metersphere-platform-plugin 下, 创建插件子工程, 主要包括基本的实现类 impl 目录, 前端配置文件 script 目录, 静态文件 static 目录, POM 文件。
 
@@ -16,7 +16,7 @@ title: "第三方平台插件开发"
 
 图 1  项目结构
 
-:::note[POM文件]
+:::note POM文件
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -47,7 +47,7 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
 :::
 
 
-:::note[依赖关系]
+:::note 依赖关系
 
 - metersphere-plugin-platform-sdk：定义了 MS 对接第三方项目平台的一些公共domain, 枚举, 以及开发中需要实现对应的接口。
 - metersphere-plugin-sdk：封装 MS 插件的抽象接口规范, 及公共的工具类, 包含插件的日志类实现, 实现插件的热更新，同时支持将插件的静态资源上传到不同存储的机制，MS 平台插件将会上传到对象存储。
@@ -59,7 +59,7 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
 :::
 
 
-:::note[注意]
+:::note 注意
 
 插件子工程项目直接依赖该项目父工程 `metersphere-platform-plugin` 即可，具体参考上面的POM文件，父工程有打包依赖上述所有的依赖。
 
@@ -73,7 +73,7 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
 
 ## 2 前端配置文件
 
-:::note
+:::note 提示
 
 - account.json：个人信息相关的配置文件。
 - bug-inject.json：缺陷内置的平台字段相关配置文件（目前用来内置并替换MS的一些特殊字段，例如：处理人）。
@@ -85,7 +85,7 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
 :::
 
 
-:::note[说明]
+:::note 说明
 
 具体配置参考 Form-create 官网，或者其他子工程静态资源 script 目录；可以配置文件不同名，但注意每个脚本文件内容中的脚本 ID 需与 AbstractPlatformPlugin
 里面的方法返回的 getXXXScriptId 一致，当然也可以重写 getXXXScriptId 方法。
@@ -96,7 +96,7 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
 
 ### 2.1 平台插件基础信息抽象类 AbstractPlatformPlugin（需实现）
 
-:::note
+:::note 提示
 
 ```
 @Override
@@ -121,7 +121,7 @@ public String getLogo() {
 
 ### 2.2 平台接口抽象类AbstractPlatform（需实现）
 
-:::note
+:::note 提示
 
 ```
 /**

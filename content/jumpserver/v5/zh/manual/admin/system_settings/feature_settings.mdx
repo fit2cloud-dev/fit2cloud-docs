@@ -56,7 +56,7 @@ description: 介绍 JumpServer 系统设置中功能设置页的各项开关与�
 
 点击页面上方的 **账号存储** 即进入账号存储设置页面。账号密钥支持对接 HashiCorp Vault 第三方密钥存储系统：需要在 `config.txt` 配置文件中修改参数 `VAULT_ENABLED = true`，并按照存储引擎配置 `VAULT_BACKEND = [local/hcp/azure/aws]`，然后回到页面完成配置即可。
 
-:::warning[同步前请备份数据]
+:::warning 同步前请备份数据
 
 数据同步是单向的，只会从本地数据库同步到远端 Vault；同步完成后本地数据库不再存储密码，请提前备份好数据。二次修改 Vault 配置后需要重启服务。
 

@@ -5,7 +5,7 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 
 ## 1 环境要求
 
-:::note[部署服务器要求]
+:::note 部署服务器要求
 
 * 操作系统: CentOS 7.x / Redhat 7.x
 * CPU/内存: 最低要求 4C8G，推荐 8C16G (企业版最低配置 8C16G)
@@ -19,7 +19,7 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 
 ## 2 一键安装
 
-:::note
+:::note 提示
 
 在服务器上以 `root` 用户执行如下命令一键安装 MeterSphere。<br />
 ```
@@ -39,7 +39,7 @@ curl -sSL https://resource.fit2cloud.com/metersphere/metersphere/releases/latest
 :::
 
 
-:::note[安装目录目录结构说明]
+:::note 安装目录目录结构说明
 
 ```
 /opt/metersphere/
@@ -76,7 +76,7 @@ curl -sSL https://resource.fit2cloud.com/metersphere/metersphere/releases/latest
 ## 3 手动安装
 ### 3.1 手动安装
 
-:::note
+:::note 提示
 
 MeterSphere 安装包下载链接: https://github.com/metersphere/metersphere/releases
 ```
@@ -106,7 +106,7 @@ cd metersphere-online-installer-v2.x.y
 
 图 1  服务状态
 
-:::note
+:::note 提示
 
 等待几分钟后，使用命令 `msctl status` 检查服务运行情况，若各个组件都是 healthy 状态，通过浏览器访问如下页面登录 MeterSphere。
 ```
@@ -124,7 +124,7 @@ cd metersphere-online-installer-v2.x.y
 
 ### 3.2 安装配置文件说明
 
-:::note[安装配置文件说明]
+:::note 安装配置文件说明
 
 如果无特殊需求可以不进行修改采用默认参数安装（首次安装可修改配置 install.conf 文件中相关配置，修改完后执行 `/bin/bash install.sh` 命令进行安装，已安装成功如需再修改配置参数，需要到 $\{MS_BASE\}/metersphere/.env 里修改，修改完后执行 `msctl reload` 即可重新加载配置文件）。
 ```
@@ -218,7 +218,7 @@ MS_API_MEM_LIMIT=1073741824（默认为 1g）
 
 ### 3.3 数据库配置文件说明
 
-:::note[注意]
+:::note 注意
 
 MeterSphere 使⽤ MySQL 8.0 对系统数据进⾏存储。同时 MeterSphere 对数据库部分配置项有要求，请参考下附的数据库配置，修改环境中的数据库配置文件。
 
@@ -272,7 +272,7 @@ CREATE DATABASE `metersphere` /*!40100 DEFAULT CHARACTER SET utf8mb4 */
 
 ## 4 配置反向代理
 
-:::note
+:::note 提示
 
 如果使用了 Nginx、HAProxy 进行反向代理配置，需要增加对 websocket 的支持。以 Nginx 为例，参考配置如下:
 ```

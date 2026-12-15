@@ -23,7 +23,7 @@ slug: /user_manual/ai_gateway/settings
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  基础设置</div>
 
-:::caution[协议转换并非无损]
+:::caution 协议转换并非无损
 协议转换并非无损。协议专属字段、工具调用、思考内容或多模态能力可能无法安全转换，并导致请求在调用上游前失败。
 
 :::
@@ -118,7 +118,7 @@ slug: /user_manual/ai_gateway/settings
 
 - **测试模型决策**：输入请求样本，查看命中的目标名称与置信度，用于验证目标定义是否清晰。
 
-:::note[数据边界]
+:::note 数据边界
 模型决策为外部服务，启用后请求内容会发往 1Panel-laya-server。请根据自身业务的数据合规要求评估是否启用，并务必配置兜底模型组。
 
 :::
@@ -148,7 +148,7 @@ slug: /user_manual/ai_gateway/settings
 
 网关产生的调用日志、审计日志等数据量较大且需要检索能力。通过对接 Elasticsearch，可将日志数据写入其中，便于高效存储、检索与分析。
 
-:::caution[仅支持 Elasticsearch 9.x 版本]
+:::caution 仅支持 Elasticsearch 9.x 版本
 当前仅支持 Elasticsearch **9.x** 版本（如 9.5.3），连接 8.x 及更早版本会提示"Elasticsearch 版本不受支持"。
 
 :::

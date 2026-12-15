@@ -4,7 +4,7 @@ title: "接口自动化插件开发"
 
 ## 1 概述
 
-:::note
+:::note 提示
 
 v3 插件进行全面升级改造，包括对基础JMeter组件的最低版本兼容性、平台 SDK 的升级以及 UI 渲染的全面改进。
 
@@ -15,7 +15,7 @@ v3 插件进行全面升级改造，包括对基础JMeter组件的最低版本�
 ## 2 开发流程
 ### 2.1 JMeter 插件准备
 
-:::note
+:::note 提示
 
 要求插件能够兼容 JMeter 5.6.3 及以上版本，并确保插件在安全性和合规性方面达到标准，同时保持性能的稳定性。[插件下载及开发标准](https://jmeter-plugins.org/)
 
@@ -25,7 +25,7 @@ v3 插件进行全面升级改造，包括对基础JMeter组件的最低版本�
 
 ### 2.2 基础环境准备
 
-:::note
+:::note 提示
 
 - 最低要求 JDK 21 及以上版本。
 - 添加 SDK 依赖到 pom.xml
@@ -34,7 +34,7 @@ v3 插件进行全面升级改造，包括对基础JMeter组件的最低版本�
 :::
 
 
-:::note
+:::note 提示
 
 在项目的 pom.xml 文件中添加 SDK（dependencies）的依赖项。[SDK源码](https://github.com/metersphere/metersphere/tree/v3.x/backend/framework/plugin/plugin-api-sdk)
 
@@ -59,7 +59,7 @@ v3 插件进行全面升级改造，包括对基础JMeter组件的最低版本�
 
 ### 2.3 插件代码编写
 
-:::note
+:::note 提示
 
 继承抽象类 AbstractProtocolPlugin，重写相关方法。
 
@@ -71,7 +71,7 @@ v3 插件进行全面升级改造，包括对基础JMeter组件的最低版本�
 
 图 1  重写方法
 
-:::note
+:::note 提示
 
 编写数据转换类，继承基类 AbstractMsProtocolTestElement ，添加注解 “@PluginSubType” 并添加自身相关属性，添加用于 pf4j 识别的注解 “@Extension”。
 
@@ -83,7 +83,7 @@ v3 插件进行全面升级改造，包括对基础JMeter组件的最低版本�
 
 图 2  编写数据转换类
 
-:::note
+:::note 提示
 
 编写核心解析器，添加用于 pf4j 识别的注解 “@Extension” 继承基础解析器 AbstractJmeterElementConverter，并重写 toHashTree() 方法。
 
@@ -95,7 +95,7 @@ v3 插件进行全面升级改造，包括对基础JMeter组件的最低版本�
 
 图 3  编写核心解析器
 
-:::note[注意:]
+:::note 注意:
 
 一定要设置
 
@@ -108,7 +108,7 @@ v3 插件进行全面升级改造，包括对基础JMeter组件的最低版本�
 :::
 
 
-:::note
+:::note 提示
 
 支持通过在线编辑器 [在线编辑器](https://form-create.com/v3/designer) 进行UI界面设计，[具体属性标准1](https://form-create.com/v3/arco-design/)， [具体属性标准2](https://arco.design/vue/component/form)
 
@@ -120,7 +120,7 @@ v3 插件进行全面升级改造，包括对基础JMeter组件的最低版本�
 
 图 4  在线编辑器
 
-:::note[API 脚本 Props]
+:::note API 脚本 Props
 
 在完成页面绘制后，将脚本内容复制到 resources/script 目录下，并创建一个 JSON 文件。在该文件中，按照示例中的脚本格式写入脚本内容。[脚本示例](./script_json.mdx#1-api-scriptjson)
 
@@ -187,7 +187,7 @@ v3 插件进行全面升级改造，包括对基础JMeter组件的最低版本�
     </tbody>
 </table>
 
-:::note
+:::note 提示
 
 环境脚本 Props，可参考 [脚本示例](./script_json.mdx#2-env-scriptjson)
 
@@ -256,7 +256,7 @@ v3 插件进行全面升级改造，包括对基础JMeter组件的最低版本�
 
 ### 2.4 打包
 
-:::note[注意]
+:::note 注意
 
 SDK JAR 文件已经作为主应用的依赖项存在，因此在打包过程中无需再将其包含在当前包中，以避免导致 JAR 文件过大。
 
@@ -264,7 +264,7 @@ SDK JAR 文件已经作为主应用的依赖项存在，因此在打包过程中
 :::
 
 
-:::note
+:::note 提示
 
 以下提到的内置 JAR 包同样适用相同的逻辑。如果已经在当前项目中使用，那在打包阶段无需再次将其包含在当前项目中。这样可以避免导致项目打包文件过大。
 
@@ -276,7 +276,7 @@ SDK JAR 文件已经作为主应用的依赖项存在，因此在打包过程中
 
 图 7  打包
 
-:::note
+:::note 提示
 
 上传插件到平台使用。
 

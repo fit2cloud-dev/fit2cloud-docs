@@ -69,7 +69,7 @@ grep -n "ERROR" /opt/maxkb/logs/maxkb.log | tail -n 50
 docker exec -it maxkb ls -lh /opt/maxkb/logs
 ```
 
-:::warning[及时留存日志]
+:::warning 及时留存日志
 日志会按策略滚动并清理。排查重要问题时，请先将相关日志复制到其他目录留存。
 
 :::
@@ -97,7 +97,7 @@ docker logs -f maxkb
 docker logs --since 30m maxkb
 ```
 
-:::note[容器日志的留存范围]
+:::note 容器日志的留存范围
 `docker logs` 输出的内容随容器生命周期存在，容器重建（如升级、重新部署）后历史输出不再保留。需要长期留存，请导出宿主机日志目录下的日志文件。
 
 :::
@@ -119,7 +119,7 @@ docker run -d --name=maxkb --restart=always \
 
 需要延长日志保留时间时，在启动参数中增加 `-e MAXKB_LOG_RETENTION_DAYS=15`，按实际天数调整。
 
-:::note[DEBUG 级别的影响]
+:::note DEBUG 级别的影响
 `DEBUG` 级别会记录更详细的过程信息，日志文件增长较快。问题排查完成后，请及时改回 `INFO`。
 
 :::

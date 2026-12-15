@@ -4,7 +4,7 @@ title: "LDAP"
 
 ## 1 配置 LDAP
 
-:::note
+:::note 提示
 
 LDAP 系统登录进入后，可看到 DN、OU、CN 等信息。
 
@@ -16,7 +16,7 @@ LDAP 系统登录进入后，可看到 DN、OU、CN 等信息。
 
 图 1  LDAP 内容
 
-:::note[示例说明]
+:::note 示例说明
 
 - CN=Zhang San,OU=TestGroup,DC=BeiJing,DC=Base，即 CN=Zhang San 代表一个用户名，OU=TestGroup 代表一个组织单位（测试组），说明 Zhang San 这个用户是处在 BeiJing.Base 的TestGroup（测试组）下
 
@@ -24,7 +24,7 @@ LDAP 系统登录进入后，可看到 DN、OU、CN 等信息。
 :::
 
 
-:::note
+:::note 提示
 
 点击【系统-系统参数-认证设置-添加认证】进入认证配置页面，配置 LDAP 地址、绑定 DN、填写密码、用户 OU、用户过滤器、LDAP 属性映射等信息内容后，点击【测试连接】即可。
 
@@ -36,7 +36,7 @@ LDAP 系统登录进入后，可看到 DN、OU、CN 等信息。
 
 图 2  LDAP 配置图
 
-:::note[字段说明]
+:::note 字段说明
 
 - 【LDAP 地址】ldap://ldapserver:389 或者 ldap://ldapserver:636
 - 【绑定 DN】一定要是完整的 DN，可以使用工具查询，格式为 cn=admin,dc=f2cldap,dc=test
@@ -48,7 +48,7 @@ LDAP 系统登录进入后，可看到 DN、OU、CN 等信息。
 :::
 
 
-:::note
+:::note 提示
 
 点击【测试登录】，输入登录用户名和密码后，测试登录成功后，点击【添加】即可。
 
@@ -60,7 +60,7 @@ LDAP 系统登录进入后，可看到 DN、OU、CN 等信息。
 
 图 3  LDAP 测试登录成功
 
-:::note
+:::note 提示
 
 点击【启用-确认启用】，即可启用 LDAP 认证登录。
 
@@ -74,7 +74,7 @@ LDAP 系统登录进入后，可看到 DN、OU、CN 等信息。
 
 ## 2 LDAP 登录
 
-:::note
+:::note 提示
 
 在 MeterSphere 登录页面，点击【LDAP】跳转 LDAP 登录页面进行登录。
 

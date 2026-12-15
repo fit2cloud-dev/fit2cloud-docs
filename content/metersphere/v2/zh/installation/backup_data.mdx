@@ -3,7 +3,7 @@ title: "数据备份与还原"
 description: "MeterSphere 一站式开源持续测试平台官方文档。MeterSphere 涵盖测试管理、接口测试、UI 测试和性能测试等功能，全面兼容 JMeter、Selenium 等主流开源标准，有效助力开发和测试团队充分利用云弹性进行高度可 扩展的自动化测试，加速高质量的软件交付。"
 ---
 
-:::note[概述]
+:::note 概述
 
 本文介绍了手动和自动两种备份方式，备份完成后打包推送到指定服务器目录。<br />
 备份脚本中有多个变量可根据实际情况修改，用于满足不同的使用场景。
@@ -12,7 +12,7 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 :::
 
 
-:::note[注意]
+:::note 注意
 
 1. 备份脚本中，默认保留最近的7份备份文件。（如每天备份一次，则保留最近7天的备份文件。）<br />
 2. 为加强数据的安全性，备份脚本中采取的本地加异地备份。
@@ -24,7 +24,7 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 ## 1 数据备份
 ### 1.1 手动备份
 
-:::note
+:::note 提示
 
 ```
 # 数据库备份：
@@ -40,7 +40,7 @@ tar -cvf ms_data_backup.tar /opt/metersphere/data --exclude=/opt/metersphere/dat
 
 ### 1.2 自动备份
 
-:::note
+:::note 提示
 
 1. 自动备份前需先生成 SSH 密钥对，并将公钥复制到备份服务器。
 ```
@@ -164,7 +164,7 @@ fi
 
 ## 2 数据还原
 
-:::note
+:::note 提示
 
 还原 sql 数据，进入备份 sql 目录，将 sql 复制到 mysql 容器的挂载目录 /opt/metersphere/data/mysql 下
 ```
@@ -187,7 +187,7 @@ source /var/lib/mysql/metersphere.sql
 :::
 
 
-:::note
+:::note 提示
 
 还原 data 目录数据，进入 ms_data_backup.tar 所在目录
 ```

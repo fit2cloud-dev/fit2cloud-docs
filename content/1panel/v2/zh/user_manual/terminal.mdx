@@ -14,7 +14,7 @@ keywords: [1Panel 终端, Web 终端, SSH 终端, 远程主机, 快速命令, �
 
 打开页面后，可以连接当前节点的本地服务器、选择已保存的远程主机，或通过 **新建连接** 临时添加主机。终端支持多标签、重新连接、全屏、批量输入和快速命令。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/hosts/terminal.png"} alt="图 1 终端" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/hosts/v2_terminal.png"} alt="图 1 终端" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 终端</div>
 
@@ -30,7 +30,7 @@ keywords: [1Panel 终端, Web 终端, SSH 终端, 远程主机, 快速命令, �
 
 **主机** 标签页用于维护远程 SSH 连接和主机分组。添加或编辑时配置名称、地址、端口、用户、认证方式、密码或私钥，并先测试连接。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/hosts/host.png"} alt="图 2 主机界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/hosts/v2_host.png"} alt="图 2 主机界面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 主机界面</div>
 
@@ -41,6 +41,8 @@ keywords: [1Panel 终端, Web 终端, SSH 终端, 远程主机, 快速命令, �
 快速命令是在终端底部可直接选择的常用命令。可逐条创建，也可按页面提供的 CSV 或批量文本格式导入；批量文本每行使用 `名称---命令` 格式。
 
 快速命令只是命令模板，选择后仍应检查目标主机和命令内容再执行。包含变量、管道或重定向的命令，应先在非生产环境验证。
+
+终端支持 SSH 会话保留与断线恢复：网络短暂中断后重新连接时，可以恢复到原有会话，而不必重新登录。页面右下角提供可展开的快捷入口，便于在终端与其他功能之间快速切换；如不需要，可在终端配置中关闭其显示。
 
 ## 4 配置
 

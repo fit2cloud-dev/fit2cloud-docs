@@ -34,7 +34,7 @@ DataEase 以容器方式部署，主服务及可选组件会把运行日志写�
 - **同步任务**： 与主服务共用 `logs` 挂载；任务处理日志位于 `logs/dataease/sync-task/task-handler-log/`。
 - **APISIX**： 企业版等场景下可选启用；日志写入 `apisix/logs`。社区版默认安装不一定包含该组件。
 
-:::note[清理历史日志]
+:::note 清理历史日志
 可使用 `dectl clear-logs` 清理 DataEase 历史日志。详见 [命令行工具](./cli.mdx)。
 
 :::
@@ -54,7 +54,7 @@ ls -lh /opt/dataease3.0/logs/dataease
 tail -f /opt/dataease3.0/logs/dataease/info.log
 ```
 
-:::warning[及时留存日志]
+:::warning 及时留存日志
 历史日志可能被清理或轮转。排查重要问题时，请先将相关日志复制到其他目录留存。
 
 :::
@@ -82,7 +82,7 @@ docker logs -f dataease
 docker logs --since 30m dataease
 ```
 
-:::note[容器日志的留存范围]
+:::note 容器日志的留存范围
 `docker logs` 输出的内容随容器生命周期存在，容器重建（如升级、重新部署）后历史输出不再保留。需要长期留存，请导出宿主机日志目录下的日志文件。
 
 :::
