@@ -70,7 +70,7 @@ function NavLinks() {
     </>
   );
 }
-export function Header() {
+export function Header({ aside }: { aside?: ReactNode } = {}) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
@@ -143,6 +143,7 @@ export function Header() {
           <div className="portal-nav-links">
             <NavLinks />
           </div>
+          {aside && <div className="portal-nav-aside">{aside}</div>}
         </nav>
       </header>
       {open && (

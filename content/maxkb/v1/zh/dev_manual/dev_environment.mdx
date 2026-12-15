@@ -1,10 +1,11 @@
 ---
 title: 开发环境搭建
+description: MaxKB v1 本地开发环境搭建，涵盖前后端项目结构、Node 与 Python 环境准备、数据库与 vector 扩展配置、配置文件修改及启动调试。
 ---
 
 ## 1 项目结构
 
-:::note
+:::note 提示
 
 ```
 .          
@@ -33,7 +34,7 @@ title: 开发环境搭建
 
 ## 2 环境准备          
 
-:::note
+:::note 提示
 
 - **前端环境准备**       
   安装 [node](https://nodejs.org/) ，v16及以上版本     
@@ -50,7 +51,7 @@ title: 开发环境搭建
 
 ### 3.1 创建数据库
 
-:::note
+:::note 提示
 
 在 PostgreSql 中手动创建 MaxKB 应用数据库，名称为`maxkb`。
 ```
@@ -67,7 +68,7 @@ CREATE EXTENSION "vector";
 
 ### 3.2 配置文件
 
-:::note
+:::note 提示
 
   项目启动之前，需要准备配置文件及目录
 
@@ -103,7 +104,7 @@ CREATE EXTENSION "vector";
 
 ### 4.1 启动前端
 
-:::note
+:::note 提示
 
 ```bash
 # 在 `ui`目录 执行安装前端需要的依赖
@@ -122,7 +123,7 @@ npm run dev
 
 ### 4.2 启动后端
 
-:::note
+:::note 提示
 
 后端系统，需要启动 web服务、本地模型服务、和异步任务队列服务。  
 注意：在项目根目录执行
@@ -130,7 +131,7 @@ npm run dev
 :::
 
 
-:::note
+:::note 提示
 
 在 MaxKB 项目根目录下依次执行以下命令，启动 Web 服务。
 
@@ -151,7 +152,7 @@ python main.py start
 
 <img alt="启动Web服务" src={"/maxkb/img/maxkb-v1/dev/main_start.png"} width="500" style={{maxWidth:'100%', height:'auto'}}/>
 
-:::note
+:::note 提示
 
 在 MaxKB 项目根目录下依次执行以下命令，启动本地模型服务。
 
@@ -165,7 +166,7 @@ python main.py dev local_model
 
 <img alt="启动本地模型服务" src={"/maxkb/img/maxkb-v1/dev/main_localmodel.png"} width="500" style={{maxWidth:'100%', height:'auto'}}/>
 
-:::note
+:::note 提示
 
 在 MaxKB 项目根目录下依次执行以下命令，启动异步任务服务。
 
@@ -181,7 +182,7 @@ python main.py dev celery
 
 ## 5 访问项目
 
-:::note
+:::note 提示
 
 前后端都启动成功后，就可以通过前端路由（前端启动出现的访问地址）在浏览器中进行访问。
 

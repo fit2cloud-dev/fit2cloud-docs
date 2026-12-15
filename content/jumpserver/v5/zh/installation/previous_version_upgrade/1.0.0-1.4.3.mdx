@@ -1,8 +1,9 @@
 ---
 title: 1.0.0-1.4.3 升级到 1.4.4
+description: 介绍 JumpServer 从 1.0.0 至 1.4.3 升级到 1.4.4 的步骤，包括数据库备份、停止 Core、切换分支、更新依赖、执行升级与启动 Core。
 ---
 
-:::warning[注意]
+:::warning 注意
 
 - 升级及迁移请保持 SECRET_KEY 与旧版本一致，否则会导致数据库加密数据无法解密。
 - 更新前请一定要做好备份 数据库 和 JumpServer 源代码的工作。
@@ -18,7 +19,7 @@ mysqldump -uroot -p jumpserver > /opt/jumpserver.sql
 ```
 
 ## 2 升级步骤
-:::warning[注意，请务必认真详细阅读每一个文字并理解后才能操作升级事宜。]
+:::warning 注意，请务必认真详细阅读每一个文字并理解后才能操作升级事宜。
 
 - 请先检查自己各组件的当前版本。
 - 不支持从 0.x 版本升级到 1.x 版本。
@@ -103,12 +104,12 @@ sh make_migrations.sh
 
 - You have an error in your SQL syntax; check the manual than corresponds to your MySql server version for the right syntax to use near '(6) NOT NULL'
 
-```vim
+```text
 # 这是因为你的数据库版本不对，从 1.4.x 版本开始 mysql 版本需要大于等于 5.7
 # 请升级数据库后重新操作
 ```
 
-:::warning[注意]
+:::warning 注意
 
 - 升级前版本小于 1.1.0 需要执行此步骤。
 
@@ -119,7 +120,7 @@ sh 2018_04_11_migrate_permissions.sh
 :::
 
 
-:::warning[注意]
+:::warning 注意
 
 - 升级前版本小于 1.4.0 需要执行此步骤。
 

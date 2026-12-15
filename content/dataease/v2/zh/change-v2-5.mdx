@@ -1,5 +1,6 @@
 ---
 title: v2.5.0
+description: DataEase v2.5.0 更新日志，加入外部参数、气泡地图、时钟组件、资源树排序与字段描述获取等能力。
 ---
 
 ## 1  仪表板与数据大屏
@@ -82,23 +83,22 @@ title: v2.5.0
 
 支持在 /opt/dataease2.0/conf/application.yml 配置文件中，通过设置参数 dataease.http.cache 来控制是否启用 html 缓存，默认情况下关闭 html 缓存。
 
-```
+```yaml
 server:
-tomcat:
-connection-timeout: 70000
+  tomcat:
+    connection-timeout: 70000
 spring:
-servlet:
-multipart:
-max-file-size: 500MB
-max-request-size: 500MB
-datasource:
-url: jdbc:mysql://mysql-de:3306/dataease?
-username: root
-password: Password123@mysql
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+  datasource:
+    url: jdbc:mysql://mysql-de:3306/dataease?
+    username: root
+    password: Password123@mysql
 dataease:
-http:
-cache: true
-
+  http:
+    cache: true
 ```
 
 ### 4.2 集成 MaxKB，新增 DataEaseAI 小助手

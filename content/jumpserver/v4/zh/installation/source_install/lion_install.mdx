@@ -1,5 +1,6 @@
 ---
 title: Lion 环境部署
+description: 介绍 JumpServer Lion 组件的部署流程，说明 RDP/VNC 代理能力、Guacd 构建与启动、Lion 源码或 Release 部署及配置文件修改步骤。
 ---
 
 ## 1 Lion 组件概述
@@ -85,7 +86,7 @@ CORE_HOST: http://127.0.0.1:8080   # Core 的地址
 
 # Bootstrap Token, 预共享秘钥, 用来注册使用的service account和terminal
 # 请和jumpserver 配置文件中保持一致，注册完成后可以删除
-BOOTSTRAP_TOKEN: ********  # 和 Core config.yml 的值保持一致
+BOOTSTRAP_TOKEN: "********"  # 和 Core config.yml 的值保持一致
 
 # 启动时绑定的ip, 默认 0.0.0.0
 BIND_HOST: 0.0.0.0

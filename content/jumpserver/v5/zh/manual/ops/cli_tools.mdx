@@ -22,7 +22,7 @@ JumpServer 安装目录内置命令行运维工具 `jmsctl`，用于安装、启
 
 输出示例：
 
-```sh
+```text
 JumpServer 部署管理脚本
 
 Usage:
@@ -60,7 +60,7 @@ More Commands:
 - **恢复数据库**： `./jmsctl.sh restore_db` 后接备份文件路径
 - **查看组件日志**： `./jmsctl.sh tail [service]`
 
-:::warning[停机影响]
+:::warning 停机影响
 `stop`、`down`、`restart`、`uninstall` 会使正在进行的会话中断。生产环境请在维护窗口执行，并提前通知用户。
 
 :::
@@ -78,7 +78,7 @@ More Commands:
 
 输出示例：
 
-```sh
+```text
 Usage:
   ./jmsctl.sh config [ARGS...]
   -h, --help
@@ -91,7 +91,7 @@ Args:
   env              配置 JumpServer 环境变量
 ```
 
-:::important[改配置后重启]
+:::important 改配置后重启
 通过 `config env` 或直接编辑 `config.txt` 后，须执行 `./jmsctl.sh restart` 才会生效。修改前请先停止或在维护窗口重启，见 [系统参数设置](./system_params.mdx)。
 
 :::

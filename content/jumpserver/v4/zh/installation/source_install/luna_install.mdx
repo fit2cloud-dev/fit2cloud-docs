@@ -1,5 +1,6 @@
 ---
 title: Luna 环境部署
+description: 介绍 JumpServer Luna Web 终端前端组件的部署流程，包括环境要求、Angular 项目源码或 Release 获取、构建依赖与前端静态资源部署。
 ---
 
 ## 1 Luna 组件概述
@@ -47,35 +48,35 @@ yarn install
 sed -i "s@[0-9].[0-9].[0-9]@@g" src/environments/environment.prod.ts
 vi proxy.conf.json
 ```
-```yaml
+```jsonc
 {
   "/koko": {
-    "target": "http://localhost:5000",  # KoKo 地址
+    "target": "http://localhost:5000",  // KoKo 地址
     "secure": false,
     "ws": true
   },
   "/media/": {
-    "target": "http://localhost:8080",  # Core 地址
+    "target": "http://localhost:8080",  // Core 地址
     "secure": false,
     "changeOrigin": true
   },
   "/api/": {
-    "target": "http://localhost:8080",  # Core 地址
-    "secure": false,                    # https ssl 需要开启
+    "target": "http://localhost:8080",  // Core 地址
+    "secure": false,                    // https ssl 需要开启
     "changeOrigin": true
   },
   "/core": {
-    "target": "http://localhost:8080",  # Core 地址
+    "target": "http://localhost:8080",  // Core 地址
     "secure": false,
     "changeOrigin": true
   },
   "/static": {
-    "target": "http://localhost:8080",  # Core 地址
+    "target": "http://localhost:8080",  // Core 地址
     "secure": false,
     "changeOrigin": true
   },
   "/lion": {
-    "target": "http://localhost:9529",  # Lion 地址
+    "target": "http://localhost:9529",  // Lion 地址
     "secure": false,
     "pathRewrite": {
       "^/lion/monitor": "/monitor"

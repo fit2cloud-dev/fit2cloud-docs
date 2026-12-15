@@ -1,5 +1,6 @@
 ---
 title: Linux SSH
+description: 列出 Linux SSH 资产接入 JumpServer 所需的 OpenSSH 服务端配置、防火墙端口放行与 hosts.allow、sshd_config 登录限制检查要点。
 ---
 
 
@@ -7,6 +8,6 @@ title: Linux SSH
 - 防火墙 ssh 端口必须开放给 JumpServer 所有服务器访问。
 - 请检查 `/etc/hosts.allow` `/etc/hosts.deny` `/etc/ssh/sshd_config` 是否有登录限制。
 - 资产连接超时 timeout 请检查 `/etc/ssh/sshd_config` 的 `USEDNS` 项是否为 `no`。
-```vim
+```ssh-config
 UseDNS no
 ```

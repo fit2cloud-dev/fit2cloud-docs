@@ -1,5 +1,6 @@
 ---
 title: 在线安装
+description: 介绍 JumpServer 在线安装脚本的使用方法，按中国大陆与其他地区区分安装命令，并说明部署后配置 DOMAINS 与访问服务的步骤。
 ---
 
 
@@ -32,7 +33,7 @@ cd jumpserver-installer-v4.10.17
 # 根据需要修改配置文件模板, 如果不清楚用途可以跳过修改
 cat config-example.txt
 ```
-```vim
+```dotenv
 # JumpServer configuration file example.
 #
 # If you don't understand the purpose, you can skip modifying this configuration file, the system will automatically fill in
@@ -224,7 +225,7 @@ cd /opt/jumpserver-installer-v4.10.17
 
 ## 2 环境访问
 
-```sh
+```text
 地址: http://<JumpServer服务器IP地址>:<服务运行端口>
 用户名: admin
 密码: ChangeMe

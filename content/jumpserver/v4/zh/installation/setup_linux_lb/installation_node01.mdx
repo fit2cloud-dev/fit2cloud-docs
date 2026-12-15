@@ -1,5 +1,6 @@
 ---
 title: 部署 JumpServer 01 节点
+description: 介绍 JumpServer 高可用集群中 01 节点的部署流程，包括环境准备、挂载 NFS 共享目录、安装 JumpServer 服务并启动节点。
 ---
 
 ## 1 准备工作
@@ -7,7 +8,7 @@ title: 部署 JumpServer 01 节点
 
 - JumpServer_Node_01 服务器信息如下: 
 
-```sh 
+```text
 192.168.100.21
 ```
 
@@ -46,7 +47,7 @@ echo "192.168.100.11:/data /data/jumpserver/core/data nfs defaults 0 0" >> /etc/
 ```sh
 ./jmsctl.sh install
 ```
-```shell hl_lines="11 21 24 27 43 46 50 59 67 71 103 107 114 118 122"
+```console {11,21,24,27,41,44,48,57,65,69,101,105,112,116,120}
 
        ██╗██╗   ██╗███╗   ███╗██████╗ ███████╗███████╗██████╗ ██╗   ██╗███████╗██████╗
        ██║██║   ██║████╗ ████║██╔══██╗██╔════╝██╔════╝██╔══██╗██║   ██║██╔════╝██╔══██╗
@@ -170,7 +171,7 @@ sftp -P2222 admin@192.168.100.21
 我们的官网: https://www.jumpserver.org/
 我们的文档: /jumpserver/
 ```
-:::warning[注意：配置文件中的 bootstrap_token , SECRET_KEY 必须要和集群内其他 JumpServer 节点一致, 否则数据库数据和组件注册将受到影响。首次安装会自动生成随机值，节点 01 完成安装后需要记录这些值并在其他节点中使用。]
+:::warning 注意：配置文件中的 bootstrap_token , SECRET_KEY 必须要和集群内其他 JumpServer 节点一致, 否则数据库数据和组件注册将受到影响。首次安装会自动生成随机值，节点 01 完成安装后需要记录这些值并在其他节点中使用。
 
 
 :::
@@ -180,7 +181,7 @@ sftp -P2222 admin@192.168.100.21
 ```sh
 ./jmsctl.sh start
 ```
-```nginx
+```console
 Creating network "jms_net" with driver "bridge"
 Creating jms_core      ... done
 Creating jms_celery    ... done

@@ -1,8 +1,9 @@
 ---
 title: 交互命令
+description: 说明 JumpServer 交互命令的操作方法，包括直接读写数据库中的用户、资产和密文，以及查看、解密系统设置字段前的注意事项。
 ---
 
-:::warning[操作不当将导致数据丢失]
+:::warning 操作不当将导致数据丢失
 交互命令可直接读写数据库中的用户、资产和密文。操作前请确认组织与对象，避免误改或误删生产数据。
 
 :::
@@ -138,13 +139,13 @@ a = Account.objects.get(id='81aef7ac-e432-4d1b-aaf5-a3bc37c2b230')
 ```python
 a.secret_type
 ```
-```nginx
+```text
 Out[4]: 'password'
 ```
 ```python
 a.secret
 ```
-```nginx
+```text
 Out[6]: '-----BEGIN RSA PRIVATE KEY-----
 MIIEpAIBAAKCAQEAxg4C1KKD5mz+3arCKETugJggR4HzEvIjAutKv+zZwAYm5SbB
 3IGXoEzdXbk/9u1btyTGbmTpKubsJh5MeGlHWExqzA2n9NsC/3hYenjwm1OP1Vhc
@@ -188,6 +189,6 @@ s = Setting.objects.get(name='EMAIL_HOST_PASSWORD')
 ```python
 s.cleaned_value
 ```
-```nginx
+```text
 Out[9]: '123456'
 ```

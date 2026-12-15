@@ -1,5 +1,6 @@
 ---
 title: 环境要求
+description: 说明 JumpServer Linux 单机部署的操作系统、数据库与资源环境要求，列出 Debian、Ubuntu、RedHat、CentOS 等系统的依赖准备。
 ---
 
 ## 1 操作系统
@@ -47,7 +48,7 @@ yum install -y wget curl tar gettext iptables
 ```sql
 create database jumpserver default charset 'utf8';
 ```
-```sql
+```console
 mysql> show create database jumpserver;
 +------------+---------------------------------------------------------------------+
 | Database   | Create Database                                                     |
@@ -62,7 +63,7 @@ mysql> show create database jumpserver;
 ```sql
 create database jumpserver default charset 'utf8';
 ```
-```sql
+```console
 MariaDB> show create database jumpserver;
 +------------+-----------------------------------------------------------------------+
 | Database   | Create Database                                                       |

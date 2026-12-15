@@ -1,5 +1,6 @@
 ---
 title: Lina 环境部署
+description: 介绍 JumpServer Lina 前端 UI 组件的部署流程，包括环境要求、源码或 Release 获取、构建与配置，以及前端静态资源的部署方式。
 ---
 
 ## 1 Lina 组件简述
@@ -58,7 +59,7 @@ echo 'export PATH=/usr/local/node/bin:$PATH' >> ~/.bashrc
         sed -i "s@Version <strong>.*</strong>@Version <strong>v3.10.21</strong>@g" src/layout/components/Footer/index.vue
         vi .env.development
         ```
-        ```yaml
+        ```dotenv
         # 全局环境变量 请勿随意改动
         ENV = 'development'
 

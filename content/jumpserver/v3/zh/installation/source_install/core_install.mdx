@@ -1,5 +1,6 @@
 ---
 title: Core 环境部署
+description: 介绍 JumpServer Core 组件的源码部署流程，包括环境要求、下载源代码、安装 Python3 与依赖、修改配置并启动 Gunicorn、Celery 等服务。
 ---
 
 ## 1 Core 组件简述
@@ -31,7 +32,7 @@ wget https://download.jumpserver.org/files/ip/ipipfree.ipdb -O apps/common/utils
 ```bash
 ls -l requirements/
 ```
-```vim
+```text
 requirements/           # 对应操作系统需要的依赖包
 ├── apk_pkg.sh          # Alpine
 ├── deb_pkg.sh          # 基于 Debian 的发行版(如: Ubuntu)
@@ -47,7 +48,7 @@ requirements/           # 对应操作系统需要的依赖包
 apt-get install -y pkg-config libxmlsec1-dev libpq-dev libffi-dev libxml2 libxslt-dev libldap2-dev libsasl2-dev sshpass mariadb-client bash-completion g++ make sshpass
 ```
 
-:::warning[如果你安装的是 MySQL, 将 mariadb 开发包自行替换成 mysql, 或者不要将 数据库 和 Core 部署在一起]
+:::warning 如果你安装的是 MySQL, 将 mariadb 开发包自行替换成 mysql, 或者不要将 数据库 和 Core 部署在一起
 
 
 :::
@@ -66,7 +67,7 @@ apt-get install -y python3.11 python3.11-dev python3.11-venv
 ```bash
 python3.11
 ```
-```python
+```console
 Python 3.11.10 (default, Nov 23 2021, 15:27:38)
 [GCC 9.3.0] on linux
 Type "help", "copyright", "credits" or "license" for more information.
@@ -98,12 +99,12 @@ vi config.yml
 # SECURITY WARNING: keep the secret key used in production secret!
 # 加密秘钥 生产环境中请修改为随机字符串，请勿外泄, 可使用命令生成
 # $ cat /dev/urandom | tr -dc A-Za-z0-9 | head -c 48;echo
-SECRET_KEY: ****************  # 必填项, 长度推荐 50 位以上
+SECRET_KEY: "****************"  # 必填项, 长度推荐 50 位以上
 
 # SECURITY WARNING: keep the bootstrap token used in production secret!
 # 预共享Token koko 和 lion 用来注册服务账号，不在使用原来的注册接受机制
 # $ cat /dev/urandom | tr -dc A-Za-z0-9 | head -c 24;echo
-BOOTSTRAP_TOKEN: ***********  # 必填项, 长度推荐 20 位以上
+BOOTSTRAP_TOKEN: "***********"  # 必填项, 长度推荐 20 位以上
 
 # Development env open this, when error occur display the full process track, Production disable it
 # DEBUG 模式 开启DEBUG后遇到错误时可以看到更多日志
@@ -133,7 +134,7 @@ DB_ENGINE: mysql
 DB_HOST: 127.0.0.1       # 自行配置 数据库相关
 DB_PORT: 3306
 DB_USER: jumpserver
-DB_PASSWORD: ********
+DB_PASSWORD: "********"
 DB_NAME: jumpserver
 
 # When Django start it will bind this host and port
@@ -147,7 +148,7 @@ WS_LISTEN_PORT: 8070
 # Redis配置
 REDIS_HOST: 127.0.0.1    # 自行配置 Redis 相关
 REDIS_PORT: 6379
-REDIS_PASSWORD: ********
+REDIS_PASSWORD: "********"
 # REDIS_DB_CELERY: 3
 # REDIS_DB_CACHE: 4
 

@@ -1,5 +1,6 @@
 ---
 title: 部署 NFS 服务
+description: 介绍 JumpServer 集群部署中 NFS 服务端的安装与配置，包括环境准备、安装依赖、启动 NFS、配置共享目录、exports 与防火墙规则。
 ---
 
 ## 1 NFS 服务器端安装与配置
@@ -7,7 +8,7 @@ title: 部署 NFS 服务
 
 - NFS 服务器信息如下: 
 
-```sh
+```text
 192.168.100.11
 ```
 
@@ -47,7 +48,7 @@ chmod 777 -R /data
 
 vi /etc/exports
 ```
-```vim
+```text
 # 设置 NFS 访问权限, /data 是刚才创建的将被共享的目录, 192.168.100.* 表示整个 192.168.100.* 的资产都有括号里面的权限
 # 也可以写具体的授权对象 /data 192.168.100.30(rw,sync,no_root_squash) 192.168.100.31(rw,sync,no_root_squash)
 /data 192.168.100.*(rw,sync,all_squash,anonuid=0,anongid=0)

@@ -1,5 +1,6 @@
 ---
 title: Redis SSL 连接
+description: 说明 JumpServer 连接 Redis 时启用 SSL 的配置流程，包括准备 CA 文件、测试连接、编辑配置文件并重启 JumpServer 服务使其生效。
 ---
 
 ## 1 操作过程
@@ -49,7 +50,7 @@ vi /opt/jumpserver/config/config.txt
 
 - 在配置文件配置使用 Redis SSL。
 
-```vim
+```dotenv
 REDIS_USE_SSL=True
 ```
 
@@ -61,7 +62,7 @@ cd /opt/jumpserver-installer-v4.10.17
 ./jmsctl.sh start
 ```
 
-:::warning[其他方式部署的 JumpServer 请将 Redis SSL 证书放到各组件 data/certs 目录重启即可]
+:::warning 其他方式部署的 JumpServer 请将 Redis SSL 证书放到各组件 data/certs 目录重启即可
 
 - /opt/jumpserver/data/certs
 - /opt/koko/data/certs

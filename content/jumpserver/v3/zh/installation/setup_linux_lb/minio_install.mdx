@@ -1,5 +1,6 @@
 ---
 title: 部署 MinIO 服务
+description: 介绍在 JumpServer 部署方案中安装配置 MinIO 对象存储服务的方法，包括环境准备、Docker 部署、创建 Bucket 以及接入 JumpServer 录像存储。
 ---
 
 
@@ -10,7 +11,7 @@ title: 部署 MinIO 服务
 
 - MinIO 服务器信息如下: 
 
-```sh 
+```text
 192.168.100.41
 ```
 
@@ -53,7 +54,7 @@ systemctl start docker
 ```sh
 docker pull minio/minio:latest
 ```
-```vim
+```console
 latest: Pulling from minio/minio
 a591faa84ab0: Pull complete
 76b9354adec6: Pull complete
@@ -75,15 +76,15 @@ mkdir -p /opt/jumpserver/minio/data /opt/jumpserver/minio/config
 
 ### 3.3 启动 MinIO 服务
 
-```vim
+```dotenv
 ## 请自行修改账号密码并牢记，丢失后可以删掉容器后重新用新密码创建，数据不会丢失
 # 9000                                  # api     访问端口
 # 9001                                  # console 访问端口
 # MINIO_ROOT_USER=minio                 # minio 账号
-# MINIO_ROOT_PASSWORD=KXOeyNgDeTdpeu9q  # minio 密码
+# MINIO_ROOT_PASSWORD=CHANGE_ME  # minio 密码
 ```
 ```sh
-docker run --name jms_minio -d -p 9000:9000 -p 9001:9001 -e MINIO_ROOT_USER=minio -e MINIO_ROOT_PASSWORD=KXOeyNgDeTdpeu9q -v /opt/jumpserver/minio/data:/data -v /opt/jumpserver/minio/config:/root/.minio --restart=always minio/minio:latest server /data --console-address ":9001"
+docker run --name jms_minio -d -p 9000:9000 -p 9001:9001 -e MINIO_ROOT_USER=minio -e MINIO_ROOT_PASSWORD=CHANGE_ME -v /opt/jumpserver/minio/data:/data -v /opt/jumpserver/minio/config:/root/.minio --restart=always minio/minio:latest server /data --console-address ":9001"
 ```
 
 ### 3.5 在 MinIO 中创建 Buckets
@@ -103,7 +104,7 @@ docker run --name jms_minio -d -p 9000:9000 -p 9001:9001 -e MINIO_ROOT_USER=mini
 | 类型 (Type)     | Ceph                       | 固定, 不可更改       |
 | 桶名称 (Bucket) | jumpserver                 | Bucket Name         |
 | Access key      | minio                      | MINIO_ROOT_USER     |
-| Secret key      | KXOeyNgDeTdpeu9q           | MINIO_ROOT_PASSWORD |
+| Secret key      | CHANGE_ME           | MINIO_ROOT_PASSWORD |
 | 端点 (Endpoint) | `http://192.168.100.41:9000` | minio 服务访问地址   |
 | 默认存储        |                            | 新组件将自动使用该存储 |
 

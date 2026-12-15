@@ -24,7 +24,7 @@ MaxKB 的运行参数主要保存在运行目录的 `.env`。调整服务端口�
 </tbody>
 </table>
 
-:::note[mkctl 适用范围]
+:::note mkctl 适用范围
 `mkctl` 用于离线安装包环境；在线安装、1Panel 安装方式默认不内置该工具。
 
 :::
@@ -45,7 +45,7 @@ vi /opt/maxkb/.env
 mkctl reload
 ```
 
-:::warning[修改后需重新加载]
+:::warning 修改后需重新加载
 配置不会热更新，须执行 `mkctl reload`（或等价的容器重建 / 重启）。见 [命令行工具](../installation/cli.mdx)。
 
 :::
@@ -68,7 +68,7 @@ mkctl reload
 </tbody>
 </table>
 
-:::note[其他可调项]
+:::note 其他可调项
 - 暴露内置 PostgreSQL 端口：在 `/opt/maxkb/.env` 中调整端口映射后执行 `mkctl reload`，见 [安装部署 FAQ](../faq/install_configuration.mdx)。
 - 工作流无限循环上限：默认最大循环 1000 次，可在 `.env` 中修改后执行 `mkctl reload`，见 [工作流应用](../user_manual/app/workflow_app.mdx)。
 

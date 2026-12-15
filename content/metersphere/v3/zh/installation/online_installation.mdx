@@ -1,10 +1,11 @@
 ---
 title: "在线安装"
+description: 介绍 MeterSphere 在线一键安装与升级流程，包括服务器环境要求、安装脚本执行和反向代理配置。
 ---
 
 ## 1 环境要求
 
-:::note[部署服务器要求]
+:::note 部署服务器要求
 
 * 操作系统: Ubuntu 22 / CentOS 7 64 位系统
 * CPU/内存: 2C4G
@@ -18,16 +19,16 @@ title: "在线安装"
 
 ## 2 一键安装
 
-:::note
+:::note 提示
 
 通过 docker run 命令一键安装 metersphere：
 
-```
+```sh
 docker run -d -p 8081:8081 --name=metersphere -v ~/.metersphere/data:/opt/metersphere/data metersphere/metersphere-ce-allinone
 ```
 
 安装成功后，通过浏览器访问如下页面登录 MeterSphere。<br />
-```
+```text
 地址: http://目标服务器IP地址:8081
 用户名: admin
 密码: metersphere
@@ -41,16 +42,16 @@ docker run -d -p 8081:8081 --name=metersphere -v ~/.metersphere/data:/opt/meters
 
 ## 3 在线升级
 
-:::note[升级步骤]
+:::note 升级步骤
 
 下载最新镜像：
 
-```
+```sh
 docker pull cr2.fit2cloud.com/metersphere/metersphere-ce-allinone
 ```
 
 查看并确认安装时的数据持久化目录，复制保存，以便后续使用
-```
+```sh
 docker inspect metersphere
 ```
 ![VirtualBox](</img/metersphere/installation/在线升级.png>)
@@ -58,7 +59,7 @@ docker inspect metersphere
 图 1  在线升级
 
 删除正在运行的 metersphere 容器
-```
+```sh
 docker rm -f metersphere
 ```
 
@@ -66,7 +67,7 @@ docker rm -f metersphere
 :::
 
 
-:::note[注意：]
+:::note 注意：
 
 务必确认数据持久化目录，否则启动后数据为空。
 
@@ -74,15 +75,15 @@ docker rm -f metersphere
 :::
 
 
-:::note
+:::note 提示
 
 创建并启动 metersphere 容器
-```
+```sh
 docker run -d -p 8081:8081 --name=metersphere -v ~/.metersphere/data:/opt/metersphere/data cr2.fit2cloud.com/metersphere/metersphere-ce-allinone
 ```
 
 查看服务状态
-```
+```sh
 docker ps -a|grep metersphere-ce-allinone
 ```
 
@@ -92,10 +93,10 @@ docker ps -a|grep metersphere-ce-allinone
 
 ## 4 配置反向代理
 
-:::note
+:::note 提示
 
 如果使用了 Nginx、HAProxy 进行反向代理配置，需要增加对 websocket 的支持。以 Nginx 为例，参考配置如下:
-```
+```nginx
 server {
     listen 80;
     server_name demo.metersphere.com;

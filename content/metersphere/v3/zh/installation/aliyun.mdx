@@ -1,8 +1,9 @@
 ---
 title: "云市场部署指南"
+description: 介绍在阿里云云市场购买 MeterSphere 镜像、启动服务并开放访问端口的部署流程，附服务器购买优惠入口。
 ---
 
-:::note
+:::note 提示
 
 本指南将介绍如何通过阿里云云市场购买、部署和使用 **MeterSphere** 镜像，并提供购买服务器的优惠链接。
 
@@ -12,7 +13,7 @@ title: "云市场部署指南"
 
 ## 1 购买镜像
 
-:::note
+:::note 提示
 
 - MeterSphere 已经上架到阿里云云市场，您可以通过以下链接直接购买镜像：
 [MeterSphere 云市场购买链接](https://market.aliyun.com/products/205871403/cmjj00068384.html?userCode=kmemb8jp)
@@ -23,7 +24,7 @@ title: "云市场部署指南"
 :::
 
 
-:::note
+:::note 提示
 
 如果您还没有服务器，可以通过以下优惠链接购买阿里云服务器：
 
@@ -35,11 +36,11 @@ title: "云市场部署指南"
 
 ## 2 启动服务
 
-:::note
+:::note 提示
 
 镜像启动后，您可以通过浏览器访问以下地址登录 MeterSphere：
 
-```
+```text
 服务访问地址: http://服务器IP:8081
 默认用户名: admin
 默认密码: metersphere
@@ -53,7 +54,7 @@ title: "云市场部署指南"
 
 ## 3 开放端口
 
-:::note
+:::note 提示
 
 - 为了确保外部能够正常访问 MeterSphere 服务，您需要在阿里云服务器的安全组规则中开放 `8081` 端口。
 - 具体的开放步骤可以参考阿里云的 [端口放行教程](https://help.aliyun.com/document_detail/25471.html)。

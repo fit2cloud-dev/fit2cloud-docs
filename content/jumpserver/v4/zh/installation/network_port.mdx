@@ -1,5 +1,6 @@
 ---
 title: 网络端口说明
+description: 列出 JumpServer 各组件运行所需的网络端口与防火墙命令，并说明自 v4.10.19 起 Magnus 统一使用 5525 端口及旧版本的端口调整规则。
 ---
 
 ## 1 网络端口列表
@@ -33,7 +34,7 @@ title: 网络端口说明
 ```sh
 firewall-cmd --state
 ```
-```sh
+```text
 running
 ```
 
@@ -76,7 +77,7 @@ firewall-cmd --reload
 ```sh
 firewall-cmd --list-all
 ```
-```sh
+```text
 public (active)
   target: default
   icmp-block-inversion: no

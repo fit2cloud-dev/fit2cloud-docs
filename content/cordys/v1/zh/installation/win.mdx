@@ -1,5 +1,6 @@
 ---
 title: Windows 安装
+description: 介绍在 Windows 上通过 Docker Desktop 图形界面或命令行安装 Cordys CRM 的方法，并说明容器启动、在线升级与登录访问流程。
 ---
 
 ## 1 环境要求
@@ -44,7 +45,7 @@ docker pull 1panel/cordys-crm:latest
 ```
 
 2.拉取完成后, 执行以下命令启动容器:
-```
+```sh
 docker run -d --name cordys-crm --restart unless-stopped -p 8081:8081 -p 8082:8082 -v ~/cordys:/opt/cordys 1panel/cordys-crm
 ```
    
@@ -67,7 +68,7 @@ docker run -d --name cordys-crm --restart unless-stopped -p 8081:8081 -p 8082:80
 
 * 安装成功后即可通过浏览器访问地址 `http://IP 地址:8081` (本机可用 127.0.0.1)，并使用默认的管理员用户和密码登录 Cordys CRM。
 
-```
+```text
 用户名：admin
 
 默认密码：CordysCRM

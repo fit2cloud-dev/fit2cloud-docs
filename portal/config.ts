@@ -175,14 +175,14 @@ export async function createSiteConfig(id = "portal"): Promise<UserConfig> {
       image: { checkDeadImages: true },
       shiki: {
         theme: "github-dark",
-        transformers:
-          id === "halo"
-            ? [transformerCompatibleMetaHighlight(), transformerNotationDiff()]
-            : [],
+        transformers: [
+          transformerCompatibleMetaHighlight(),
+          transformerNotationDiff(),
+        ],
       },
     },
     plugins: [
-      mermaid(),
+      mermaid({ mermaidConfig: { layout: "dagre", look: "classic" } }),
       fileTree(),
       ga({ id: "G-PRP2HJ49K6" }),
       // Strip JSX tags and markup leftovers from the built-in search index.
@@ -289,7 +289,8 @@ export async function createSiteConfig(id = "portal"): Promise<UserConfig> {
                 }
               : {
                   lastUpdated: false,
-                  nav: [{ text: "官网", link: project!.website }],
+                  // 「官网」入口由文档布局放到上部门户 Header 右侧，不再重复配置。
+                  nav: [],
                   sidebar: projectSidebar(id),
                 }),
           },

@@ -1,5 +1,6 @@
 ---
 title: 在线安装指南
+description: DataEase v3 在线安装指南，从环境检查、安装包下载、端口准备到参数配置和服务部署，完成在线部署流程。
 ---
 
 ## 1 环境要求
@@ -37,7 +38,7 @@ title: 在线安装指南
 
 以 root 用户 SSH 登录到目标机器，并执行如下命令：
 
-```
+```sh
 cd /tmp
 # 解压安装包（dataease-online-installer-v3.0.0.tar.gz 为示例名称，请替换为实际包名）
 tar zxvf dataease-online-installer-v3.0.0.tar.gz
@@ -51,7 +52,7 @@ DataEase 支持以配置文件设置安装参数（安装目录、服务端口�
 
 具体参数请参见安装包中的 `install.conf` 文件：
 
-```
+```dotenv
 # 基础配置
 ## 安装目录
 DE_BASE=/opt
@@ -116,7 +117,7 @@ DE_SPRING_PROFILE=mysql
 
 ### 4.3 执行安装脚本
 
-```
+```sh
 # 进入安装包目录（请替换为实际解压目录名称）
 cd dataease-online-installer-v3.0.0
 
@@ -126,7 +127,7 @@ cd dataease-online-installer-v3.0.0
 
 安装成功后，通过浏览器访问如下页面登录：
 
-```
+```text
 地址: http://目标服务器IP地址:服务运行端口
 用户名: admin
 密码: DataEase@123456
@@ -136,7 +137,7 @@ cd dataease-online-installer-v3.0.0
 
 在可连接互联网的情况下，执行以下命令即可完成在线升级：
 
-```
+```sh
 # 升级至最新版本
 dectl upgrade
 ```

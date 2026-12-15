@@ -1,23 +1,16 @@
-/* The shared portal header sits above the native 64px project navigation. */
+/* 文档页只保留共享的门户 Header（70px）：原生第二层导航栏 <header class="rp-nav">
+   已由 ./Nav 覆盖成空组件。--rp-nav-height 置 0，保证锚点滚动补偿只算门户
+   Header；门户 Header 仍参与文档流，0 值不会让内容被遮住。 */
 :root {
   --rp-banner-height: 70px;
+  --rp-nav-height: 0px;
 }
 
 .portal-nav {
   box-shadow: none;
 }
 
-/* 产品与版本切换已合并到侧栏顶部的 DocSwitcher 盒子（beforeSidebar），
-   隐藏导航栏桌面端的版本下拉、其分隔线及移动端抽屉里的版本分组，
-   避免同一页出现两套版本入口。 */
-.rp-nav__others > .rp-nav-menu__item,
-.rp-nav__others > .rp-nav-menu__divider,
-.rp-nav-screen-versions,
-.rp-nav-screen-versions-group {
-  display: none;
-}
-
-/* 文档页导航栏搜索框对齐老 Docusaurus 分支的 pill 样式
+/* 文档页搜索按钮对齐老 Docusaurus 分支的 pill 样式
    （main: NavbarItem/HomeNavbarSearch.module.css）：215×32、白底、
    1px #e4e8f0 描边、圆角 20、放大镜 #9aa4b1、占位文字 #c8cbcb。
    只改外观，位置与 Rspress 内置搜索面板功能保持不变。 */
@@ -59,6 +52,17 @@
   background: transparent;
   color: #9aa4b1;
   padding: 0 12px 0 0;
+}
+
+/* 门户 Header aside 插槽里的官网链接样式，与门户导航其他链接一致。 */
+.portal-nav-aside-link {
+  font-size: 14px;
+  color: #4b5563;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.portal-nav-aside-link:hover {
+  color: #0c7be0;
 }
 
 /* Halo docs keep these content classes from halo-dev/docs, whose custom theme

@@ -1,5 +1,6 @@
 ---
 title: 触发器
+description: MaxKB v3 触发器配置，说明创建定时触发器按每日、每周、每月、间隔或 Cron 表达式执行任务，以及通过带 Bearer Token 的 Webhook 事件触发器调用智能体或工具。
 ---
 
 ## 1 触发器概述
@@ -101,7 +102,7 @@ curl -X POST 'http://<MaxKB 服务地址>/admin/api/trigger/v1/webhook/<触发�
 
 请求成功后返回 true，触发器关联的全部任务将依次执行，执行结果可在【执行记录】中查看。
 
-:::note[调用说明]
+:::note 调用说明
 - 事件 URL 中的触发器 ID 由系统生成，请勿修改。
 - 请求参数的字段名需与配置一致，取值类型需与配置的数据类型匹配，否则触发失败。
 - 触发器处于禁用状态或已被删除时，请求返回 404；Bearer Token 不正确时鉴权失败。
@@ -109,7 +110,7 @@ curl -X POST 'http://<MaxKB 服务地址>/admin/api/trigger/v1/webhook/<触发�
 :::
 
 
-:::warning[Token 安全]
+:::warning Token 安全
 Bearer Token 等同于该事件触发器的调用凭证，请勿写入前端代码或对外公开。Token 泄露后应立即单击刷新图标重新生成。
 
 :::
@@ -125,7 +126,7 @@ Bearer Token 等同于该事件触发器的调用凭证，请勿写入前端代�
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  批量启用/禁用触发器</div>
 
-:::note[定时触发与事件触发的差异]
+:::note 定时触发与事件触发的差异
 定时触发器的下次执行时间只在启用后计算；事件触发器没有执行时间计划，仅在被调用时执行。
 
 :::

@@ -1,5 +1,6 @@
 ---
 title: 智能体操作
+description: MaxKB v3 智能体日常操作说明，涵盖去对话、概览与设置、触发器、MCP 服务配置、资源授权、查看关联资源、复制、移动、上架门户、导入导出及删除。
 ---
 ## 1 概述
 
@@ -88,7 +89,7 @@ MaxKB 支持对智能体设置每个客户端提问次数限制、**身份认证
 
 配置中各字段的含义如下：**agent 名称**为系统自动生成的智能体标识；**url** 为该智能体 MCP 服务的访问地址；**transport** 为传输方式，固定为 `streamable_http`；**headers** 中的 `Authorization` 为鉴权信息，需将 `<CHAT_USER_API_KEY>` 替换为对话用户的 API Key。将上述 JSON 复制到 MCP 客户端的 services 配置中，即可通过 MCP 协议调用该智能体。
 
-:::warning[注意]
+:::warning 注意
 MCP 服务配置中的 URL 与 API Key 属于敏感信息，分享配置时请注意脱敏，避免泄露。
 
 :::
@@ -152,7 +153,7 @@ MCP 服务配置中的 URL 与 API Key 属于敏感信息，分享配置时请�
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  导入</div>
 
-:::warning[注意]
+:::warning 注意
 导入时需要目标环境中存在智能体所依赖的**知识库**、**模型**与**工具**，否则导入后相关节点会显示为异常状态，需要重新绑定。
 
 :::

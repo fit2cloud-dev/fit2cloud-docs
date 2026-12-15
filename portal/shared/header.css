@@ -72,6 +72,14 @@
   align-items: center;
   gap: 10px;
 }
+/* 文档站把导航栏原生的搜索框和官网入口搬到门户 Header 右侧，用自动外边距
+   推到最右侧；内容由文档布局通过 Header 的 aside 属性传入。 */
+.portal-nav-aside {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
 .portal-nav-links > a,
 .portal-dropdown > summary {
   padding: 0 12px;

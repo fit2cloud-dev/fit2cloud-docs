@@ -1,5 +1,6 @@
 ---
 title: CAS
+description: 介绍 JumpServer 的 CAS 单点登录对接方法，包括阿里云 IDaaS、Casdoor 等平台的操作步骤与 CAS 认证参数说明，并说明如何将 CAS 用户作为 JumpServer 登录用户。
 ---
 
 
@@ -16,7 +17,7 @@ title: CAS
 ```sh
 vi /opt/jumpserver/config/config.txt
 ```
-```vim
+```dotenv
 AUTH_CAS=True
 CAS_SERVER_URL=https://account.jumpserver.org/cas/
 CAS_ROOT_PROXIED_AS=https://demo.jumpserver.org:8443
@@ -45,7 +46,7 @@ CAS_CREATE_USER=True
 | `CAS_RENAME_ATTRIBUTES`        | 	A dict used to rename the (key of the) attributes that the CAS server may retrun. For example, if CAS_RENAME_ATTRIBUTES = &#123;"casUserUid": "username", "casUser": "name", "casUserEmail", "email"&#125; the ln attribute returned by the cas server will be renamed as last_name. Used with CAS_APPLY_ATTRIBUTES_TO_USER = True, this provides an easy way to fill in Django Users’ info independently from the attributes’ keys returned by the CAS server. |
 | `CAS_CREATE_USER`              | Create a user when the CAS authentication is successful. The default is True. |
 
-:::warning[注意]
+:::warning 注意
 
 - `CAS_VERSION` 可选 `1`、`2`、`3`、`CAS_2_SAML_1_0`
 

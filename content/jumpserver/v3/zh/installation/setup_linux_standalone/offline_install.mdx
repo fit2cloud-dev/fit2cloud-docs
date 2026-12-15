@@ -1,5 +1,6 @@
 ---
 title: 安装指南
+description: 介绍 JumpServer 离线安装包的下载、上传与安装流程，说明 linux/amd64 架构支持范围、解压操作、安装部署及安装后的环境访问。
 ---
 
 
@@ -10,7 +11,7 @@ title: 安装指南
 
 ## 1 安装部署
 
-:::warning
+:::warning 注意
 
 - 社区版的离线安装目前只支持 linux/amd64 架构, 其他架构需要： [申请企业版试用](https://jinshuju.net/f/kyOYpi)
 
@@ -32,7 +33,7 @@ cd jumpserver-offline-installer-v3.10.21-amd64
 # 根据需要修改配置文件模板, 如果不清楚用途可以跳过修改
 cat config-example.txt
 ```
-```vim
+```dotenv
 # JumpServer configuration file example.
 #
 # 如果不了解用途可以跳过修改此配置文件, 系统会自动填入
@@ -204,7 +205,7 @@ cd jumpserver-offline-release-v3.10.21-amd64
 ```
 ## 2 环境访问
 
-```sh
+```text
 地址: http://<JumpServer服务器IP地址>:<服务运行端口>
 用户名: admin
 密码: admin

@@ -1,8 +1,9 @@
 ---
 title: 在线升级
+description: 介绍 JumpServer 在线升级脚本的使用方法，按中国大陆与其他地区区分升级命令，并说明跨版本升级要求、升级前备份与注意事项。
 ---
 
-:::warning[JumpServer V3 如果要升级到 V4 版本，需要先升级到 V3 的最新版本，否则升级会失败！]
+:::warning JumpServer V3 如果要升级到 V4 版本，需要先升级到 V3 的最新版本，否则升级会失败！
 
 
 :::
@@ -12,7 +13,7 @@ title: 在线升级
 
 | OS/Arch       | Architecture | Linux Kernel | Offline Name                                     |
 | :------------ | :----------- | :----------- | :----------------------------------------------- |
-| linux/amd64   | x86_64       | &gt;= 4.0       | jumpserver-installer-v4.10.17.tar.gz |
+| linux/amd64   | x86_64       | &gt;= 4.0       | jumpserver-installer-v5.2.1.tar.gz |
 
 ## 1 升级部署
 
@@ -21,18 +22,18 @@ title: 在线升级
 
 ```sh
 cd /opt
-wget https://resource.fit2cloud.com/jumpserver/installer/releases/download/v4.10.17/jumpserver-installer-v4.10.17.tar.gz
-tar -xf jumpserver-installer-v4.10.17.tar.gz
-cd jumpserver-installer-v4.10.17
+wget https://resource.fit2cloud.com/jumpserver/installer/releases/download/v5.2.1/jumpserver-installer-v5.2.1.tar.gz
+tar -xf jumpserver-installer-v5.2.1.tar.gz
+cd jumpserver-installer-v5.2.1
 ```
 ### 其他地区
 
 
 ```sh
 cd /opt
-wget https://github.com/jumpserver/installer/releases/download/v4.10.17/jumpserver-installer-v4.10.17.tar.gz
-tar -xf jumpserver-installer-v4.10.17.tar.gz
-cd jumpserver-installer-v4.10.17
+wget https://github.com/jumpserver/installer/releases/download/v5.2.1/jumpserver-installer-v5.2.1.tar.gz
+tar -xf jumpserver-installer-v5.2.1.tar.gz
+cd jumpserver-installer-v5.2.1
 ```
 
 ```sh

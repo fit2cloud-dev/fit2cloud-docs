@@ -1,5 +1,6 @@
 ---
 title: 环境要求
+description: 说明 JumpServer Linux 单机部署的操作系统、数据库与资源环境要求，列出 Debian、Ubuntu、RedHat、CentOS 等系统的依赖准备。
 ---
 
 ## 1 操作系统
@@ -61,7 +62,7 @@ JumpServer 缓存依赖 Redis，版本要求如下：
 ```sql
 create database jumpserver with encoding='UTF8';
 ```
-```sql
+```console
 postgres=# \l
                                                          List of databases
     Name      |   Owner    | Encoding | Locale Provider |  Collate   |   Ctype    | ICU Locale | ICU Rules |   Access privileges   
@@ -76,7 +77,7 @@ jumpserver    | postgres   | UTF8     | libc            | en_US.utf8 | en_US.utf
 ```sql
 create database jumpserver default charset 'utf8';
 ```
-```sql
+```console
 mysql> show create database jumpserver;
 +------------+---------------------------------------------------------------------+
 | Database   | Create Database                                                     |
@@ -92,7 +93,7 @@ mysql> show create database jumpserver;
 ```sql
 create database jumpserver default charset 'utf8';
 ```
-```sql
+```console
 MariaDB> show create database jumpserver;
 +------------+-----------------------------------------------------------------------+
 | Database   | Create Database                                                       |

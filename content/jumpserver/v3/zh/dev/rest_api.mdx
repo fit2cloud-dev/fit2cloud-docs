@@ -1,5 +1,6 @@
 ---
 title: API 文档
+description: 介绍 JumpServer 内置 REST API 文档的访问入口，以及使用 Session、Token、Private Token 等方式进行接口认证的方法，并附 Python、Golang、Java 示例。
 ---
 
 
@@ -18,7 +19,6 @@ API 文档默认已经集成在代码里面，部署完成后可以通过下面�
 vi config.yml
 ```
 ```yaml
-...
 # 如果版本更低的话，配置文件是 config.py
 # Debug = true
 DEBUG: true
@@ -30,7 +30,7 @@ DEBUG: true
 ## 2 API 认证
 
 
-```
+```text
 Session         登录后可以直接使用 session_id 作为认证方式
 Token           获取一次性 Token，该 Token 有有效期, 过期作废
 Private Token   永久 Token
@@ -250,6 +250,8 @@ public class HttpsClientTest {
 docker exec -it jms_core /bin/bash
 cd /opt/jumpserver/apps
 python manage.py shell
+```
+```python
 from users.models import User
 u = User.objects.get(username='admin')
 u.create_private_token()
@@ -258,10 +260,10 @@ u.create_private_token()
 ```python
 u.private_token
 ```
-以 PrivateToken: 937b38011acf499eb474e2fecb424ab3 为例:
+以 PrivateToken: your-private-token 为例:
 ```sh
 curl http://demo.jumpserver.org/api/v1/users/users/ \
-     -H 'Authorization: Token 937b38011acf499eb474e2fecb424ab3' \
+     -H 'Authorization: Token <private-token>' \
      -H 'Content-Type: application/json' \
      -H 'X-JMS-ORG: 00000000-0000-0000-0000-000000000002'
 ```
@@ -283,7 +285,7 @@ def get_user_info(jms_url, token):
 
 if __name__ == '__main__':
     jms_url = 'https://demo.jumpserver.org'
-    token = '937b38011acf499eb474e2fecb424ab3'
+    token = '<private-token>'
     get_user_info(jms_url, token)
 ```
         ### Golang

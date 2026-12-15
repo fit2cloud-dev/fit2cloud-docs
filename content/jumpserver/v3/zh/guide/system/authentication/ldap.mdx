@@ -1,5 +1,6 @@
 ---
 title: LDAP
+description: 介绍 JumpServer 的 LDAP 与 Windows AD 认证配置，说明 LDAP/LDAPS 连接参数、选项含义，以及 stunnel 代理等使用注意事项。
 ---
 
 
@@ -33,7 +34,7 @@ title: LDAP
 | LADP属性映射 | &#123;"username": "cn", "name": "sn", "email": "mail"&#125; |
 | 启动LDAP认证 | ☑️                                                 |
 | CA 证书     | /opt/jumpserver/core/data/certs/ldap_ca.pem        |
-:::warning[注意]
+:::warning 注意
 
 - 部分 LDAP 如 ldap.google.com，需要开启账号密码认证且 [配置 stunnel 代理](https://support.google.com/a/answer/9089736?hl=en#stunnel)
 
@@ -57,7 +58,7 @@ title: LDAP
 - `LADP属性映射` username name email 这三项不可修改删除  
 - `{"username": "uid", "name": "sn", "email": "mail"}` 或 `{"username": "sAMAccountName", "name": "cn", "email": "mail"}`
 
-:::warning[注意]
+:::warning 注意
 
 - 用户过滤器用什么筛选，LDAP属性映射字段要与其一致，过滤器用 uid，LDAP属性映射也要用 uid
 
@@ -69,7 +70,7 @@ title: LDAP
 - LDAP 的部分功能在 jumpserver/config/config.txt 进行设置
 - LDAP 参数说明如下：
 
-```vim
+```dotenv
 # LDAP/AD settings
 # LDAP 搜索分页数量
 AUTH_LDAP_SEARCH_PAGED_SIZE=1000

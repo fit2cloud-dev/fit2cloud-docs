@@ -37,10 +37,10 @@
                                仅用于**标记**「这是官方人员的答复」（高信任来源），**不做过滤**：
                                名单外同事的答复仍会保留，只是标记为「普通同事答复」（低信任），
                                两级来源都交给第二轮按分级标准审核。未设置时全部按普通同事处理
-    LLM_BASE_URL               模型网关（OpenAI 兼容）。默认 https://qianfan.baidubce.com/v2，
-    LLM_API_KEY                模型 Key（百度千帆用 IAM/API Key 形式的 Bearer Token）
-                               由 workflow 从 secrets.LLM_API_KEY 注入，不要写进仓库文件
-    LLM_MODEL                  模型名，默认 deepseek-v4.1-flash；置空则列出网关可用模型
+    LLM_BASE_URL               模型网关（OpenAI 兼容）。默认 https://ai.fit2cloud.cn/gateway/v1
+    LLM_API_KEY                模型网关的 Bearer Token，由 workflow 从 secrets.LLM_API_KEY 注入，
+                               不要写进仓库文件
+    LLM_MODEL                  模型名，默认 f2c-auto；置空则列出网关可用模型
     LLM_DISABLE_REASONING      非 0 即关闭推理型模型的思维链，默认开启（见脚本内常量注释）
     PRODUCT_KEYWORD            群名过滤关键词**覆盖项**：只对 jumpserver 生效（历史兼容）；
                                其它产品的关键词一律取自 PRODUCTS 表。传 --product 时，
@@ -317,13 +317,13 @@ QUESTION_MIN_CHARS = 8
 # 自动应答机器人（欢迎语 / 客服助理），不计为「同事解答」
 BOT_USERIDS = frozenset({"130132198901303490", "wbVkCUDAAAt_oq-BtwsvQ2ImoABXjiuw"})
 
-# 默认模型：百度千帆 v2（OpenAI 兼容）上的 deepseek-v4.1-flash。
+# 默认模型：飞致云自有网关（OpenAI 兼容）上的自动路由别名 f2c-auto。
 # ⚠️ workflow 的 env 里已把同一对「网关 + 模型名」写死，env 优先于这里的默认值；
 # 换模型时两处都要改（见文件头「模型相关配置」）。
-DEFAULT_LLM_MODEL = "deepseek-v4.1-flash"
+DEFAULT_LLM_MODEL = "f2c-auto"
 
 # 默认网关：必须与 DEFAULT_LLM_MODEL 在同一处维护，避免「模型换了、默认地址没换」
-DEFAULT_LLM_BASE_URL = "https://qianfan.baidubce.com/v2"
+DEFAULT_LLM_BASE_URL = "https://ai.fit2cloud.cn/gateway/v1"
 
 
 # 是否关闭推理型模型的思维链（payload 里发 thinking={"type": "disabled"}），默认关。
@@ -2312,9 +2312,9 @@ def set_action_output(changed: bool, count: int, report: str) -> None:
 
 # ---------------------------------------------------------------- MDX 安全护栏
 # 背景（2026-10-10 线上事故）：模型生成的正文里出现裸尖括号占位符「在<参数>中配置」,
-# Docusaurus 的 MDX 会把它当 JSX 标签解析，报
+# Rspress 的 MDX 会把它当 JSX 标签解析，报
 #   Expected a closing tag for `<参数>` before the end of `paragraph`
-# 导致 npm run build 退出码 1、整站发布失败。而这条坏内容是在合入 main 之后、
+# 导致 pnpm build 退出码 1、整站发布失败。而这条坏内容是在合入 main 之后、
 # 发布时才被发现的。下面的护栏在「写回页面」之前拦住这类词法炸弹。
 
 MDX_COMPILE_JS = (

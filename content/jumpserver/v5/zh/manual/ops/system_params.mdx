@@ -11,7 +11,7 @@ JumpServer 的运行参数保存在安装目录的 `config.txt`，控制数据�
 
 默认路径如下，具体参数名称、默认值与含义见 [参数说明](./env.mdx)。
 
-```sh
+```text
 /opt/jumpserver/config/config.txt
 ```
 
@@ -30,7 +30,7 @@ vi /opt/jumpserver/config/config.txt
 ./jmsctl.sh restart
 ```
 
-:::warning[配置不会热更新]
+:::warning 配置不会热更新
 可先执行 `./jmsctl.sh stop` 再启动，避免写到一半导致组件连接异常。启停命令见 [命令行工具](./cli_tools.mdx)。
 
 :::

@@ -1,5 +1,6 @@
 ---
 title: Windows SSH
+description: 介绍 Windows 资产接入 JumpServer 的 OpenSSH 安装、协议组配置、私钥使用方式，以及资产测试连接和账号自动推送的前提条件。
 ---
 
 
@@ -25,7 +26,7 @@ cp $env:USERPROFILE\.ssh\id_rsa.pub $env:USERPROFILE\.ssh\authorized_keys
 ```powershell
 notepad C:\ProgramData\ssh\sshd_config
 ```
-```vim hl_lines="88-89"
+```ssh-config {88-89}
 # This is the sshd server system-wide configuration file.  See
 # sshd_config(5) for more information.
 
@@ -124,6 +125,9 @@ net start sshd
 ## 3 Private Key 使用方式
 
 ```powershell
-ssh user@ip -i <private_key_absolute_path>        (local users)
-ssh user@domain@ip -i <private_key_absolute_path> (Domain users)
+# 本地用户
+ssh user@ip -i "<private_key_absolute_path>"
+
+# 域用户
+ssh user@domain@ip -i "<private_key_absolute_path>"
 ```

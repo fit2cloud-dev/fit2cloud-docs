@@ -1,5 +1,6 @@
 ---
 title: 远程应用
+description: 介绍 JumpServer 远程应用（RemoteApp）功能，说明应用发布机的部署要求与配置、Website 资产创建，以及通过远程应用访问 Web 系统的方法。
 ---
 
 
@@ -178,7 +179,7 @@ title: 远程应用
 
 - Applet 是一个包含 Python 脚本的目录，必须至少包含以下文件：
 
-```sh
+```text
 ├── i18n.yml
 ├── icon.png
 ├── main.py
@@ -201,7 +202,7 @@ title: 远程应用
 
 - manifest.yml 定义了 Applet 的元数据，如名称、作者、版本、支持的协议。
 
-```yml
+```yaml
 name: mysql_workbench8 （required）
 display_name: MySQL Workbench8
 comment: A tool for working with MySQL, to execute SQL and design tables (required）
@@ -231,7 +232,7 @@ protocols: (required）
 
 - setup.yml 定义了 Applet 拉起程序的安装方式。
 
-```yml
+```yaml
 type: msi # exe, zip, manual
 source: https://jms-pkg.oss-cn-beijing.aliyuncs.com/windows-pkgs/mysql-workbench-community-8.0.31-winx64.msi
 arguments:
@@ -263,7 +264,7 @@ md5: d628190252133c06dad399657666974a
 - JumpServer 的 Remoteapp 程序 tinker 将通过调用 python main.py base64_json_data 的方式执行。
 - base64_json_data 是 JSON 数据进行 base64 之后的字符串，包含资产、账号等认证信息。数据格式大致如下，依据 api 变化做相应调整：
 
-```py
+```json
 {
   "app_name": "mysql_workbench8",
   "protocol": "mysql",

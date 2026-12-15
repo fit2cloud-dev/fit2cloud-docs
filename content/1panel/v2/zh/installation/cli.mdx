@@ -1,5 +1,6 @@
 ---
 title: 1pctl 命令行工具
+description: 介绍 1Panel 内置命令行工具 1pctl 的基本用法，以及 reset 重置系统信息、listen-ip 修改监听 IP 和 update 更新面板信息等常用命令。
 ---
 
 
@@ -7,7 +8,7 @@ title: 1pctl 命令行工具
 
 1Panel 默认内置了命令行运维工具 **1pctl**，通过执行 1pctl help，可以查看相关的命令说明。
 
-```
+```text
 Usage:
   ./1pctl [COMMAND] [ARGS...]
   ./1pctl --help
@@ -32,7 +33,7 @@ Commands:
 
 **重置 1Panel 系统信息，包括取消安全入口登录，取消两步验证等**
 
-```
+```text
 Usage:
   1panel reset [command]
 
@@ -49,7 +50,7 @@ Available Commands:
 
 **修改 1Panel 监听 IP**
 
-```
+```text
 Usage:
   1pctl listen-ip [COMMAND] [ARGS...]
   1pctl listen-ip --help
@@ -63,7 +64,7 @@ Commands:
 
 **修改 1Panel 系统信息**
 
-```
+```text
 Usage:
   1pctl update [COMMAND] [ARGS...]
   1pctl update --help

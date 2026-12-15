@@ -1,9 +1,9 @@
 name: Markdown Docs to PDF
-description: Convert a selected Docusaurus Markdown directory to a downloadable PDF.
+description: Convert a selected Rspress documentation directory to a downloadable PDF.
 
 inputs:
   docs_dir:
-    description: Repository-relative documentation directory, such as dataease-docs.
+    description: Repository-relative documentation directory, such as content/dataease/v3/zh.
     required: true
   output_name:
     description: Optional PDF filename. The .pdf suffix is added automatically.

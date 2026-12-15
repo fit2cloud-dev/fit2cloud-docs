@@ -1,5 +1,6 @@
 ---
 title: 反向代理
+description: 介绍 JumpServer 通过 Nginx 配置 SSL 反向代理的方法，包括多层 Nginx 反向代理与其他负载均衡器接入时的配置要点和证书要求。
 ---
 
 
@@ -21,7 +22,7 @@ title: 反向代理
 # 编辑 JumpServer 主配置文件
 vi /opt/jumpserver/config/config.txt
 ```
-```vim
+```dotenv
 ...
 
 ## Nginx 配置
@@ -40,12 +41,12 @@ SSL_CERTIFICATE_KEY=xxx.key  # /opt/jumpserver/config/nginx/cert 目录下你的
 ./jmsctl.sh start
 ```
 
-:::warning[如果需要自定义 Nginx 配置文件, 可以参考此处]
+:::warning 如果需要自定义 Nginx 配置文件, 可以参考此处
 
 ```sh
 vi /opt/jumpserver/config/nginx/lb_http_server.conf
 ```
-```nginx hl_lines="10 16 18-19 25 29"
+```nginx {10,16,18-19,25,29}
 # Todo: May be can auto discovery
 upstream http_server {
   sticky name=jms_route;
@@ -109,7 +110,7 @@ server {
 # 编辑配置文件
 vi /etc/nginx/conf.d/jumpserver.conf
 ```
-```vim hl_lines="4 6 10"
+```nginx {4,6,10}
 server {
 
     listen 80;
@@ -134,7 +135,7 @@ server {
 
 - 遵循 [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/) 建议。
 
-```vim hl_lines="3 8-10 13 18 21"
+```nginx {3,8-10,13,18,21}
 server {
     listen 80;
     server_name demo.jumpserver.org;  # 自行修改成你的域名
@@ -167,7 +168,7 @@ server {
 }
 ```
 
-:::warning
+:::warning 注意
 
 - 二级代理可以参考 (https://github.com/jumpserver/docs/pull/213/files)
 

@@ -1,10 +1,11 @@
 ---
 title: 仓库
+description: 介绍在 1Panel 中添加 Docker 镜像仓库的方法，以及仓库认证登录和 HTTP 仓库授信后重启 Docker 服务的注意事项。
 ---
 
 ## 1 添加仓库
 
-:::note
+:::note 提示
 
     - 仓库存在认证信息时，后端会自动执行 docker login 操作。
     - 添加 http 协议仓库后，会自动在配置文件中添加该仓库的授信信息，需要重启 Docker 服务。
