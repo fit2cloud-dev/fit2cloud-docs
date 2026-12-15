@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import type { UserConfig, SidebarItem, SidebarGroup } from "@rspress/core";
 import projects from "./projects.json" with { type: "json" };
 import { searchTextPlugin } from "./search-text.ts";
+import { headerAnchorText } from "./header-anchor.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteOrigin = "https://docs.fit2cloud.com";
@@ -173,6 +174,7 @@ export async function createSiteConfig(id = "portal"): Promise<UserConfig> {
       showLineNumbers: id === "halo",
       link: { checkDeadLinks: true },
       image: { checkDeadImages: true },
+      rehypePlugins: [headerAnchorText],
       shiki: {
         theme: "github-dark",
         transformers: [
