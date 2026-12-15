@@ -1,10 +1,11 @@
 ---
 title: "Kubernetes 部署"
+description: 介绍使用 Helm Chart 在 Kubernetes 上部署和升级 MeterSphere 的方法，包括 values 配置与 NodePort 访问方式。
 ---
 
 ## 1 helm-chart 部署
 
-:::note[下载 helm-chart 包]
+:::note 下载 helm-chart 包
 
 下载地址：https://github.com/metersphere/helm-chart/releases
 
@@ -16,9 +17,9 @@ title: "Kubernetes 部署"
 
 图 1  下载 helm-chart 包
 
-:::note[修改配置文件]
+:::note 修改配置文件
 
-```
+```sh
 tar -zxvf metersphere3-3.4.0.tgz
 cd metersphere3
 vi values.yaml
@@ -36,7 +37,7 @@ vi values.yaml
 
 图 3  外置中间件
 
-:::note[配置说明]
+:::note 配置说明
 
 - 【StorageClass】默认是 defalut，根据需要修改为已有的 StorageClass 即可。
 - 【enabled】默认内置为 true，外置则改为 false。
@@ -49,9 +50,9 @@ vi values.yaml
 :::
 
 
-:::note[执行安装命令]
+:::note 执行安装命令
 
-```
+```sh
 helm install metersphere metersphere3-3.4.0.tgz -f values.yaml -n ms
 ```
 
@@ -63,9 +64,9 @@ helm install metersphere metersphere3-3.4.0.tgz -f values.yaml -n ms
 
 图 4  执行安装命令
 
-:::note[查询服务状态]
+:::note 查询服务状态
 
-```
+```sh
  kubectl get pod -n ms
 ```
 
@@ -77,7 +78,7 @@ helm install metersphere metersphere3-3.4.0.tgz -f values.yaml -n ms
 
 图 5  查询服务状态
 
-:::note[注意：]
+:::note 注意：
 
 若是无网环境，先下载离线包导入镜像后，再执行安装命令，下载地址：https://community.fit2cloud.com/#/products/metersphere/downloads
 
@@ -89,9 +90,9 @@ helm install metersphere metersphere3-3.4.0.tgz -f values.yaml -n ms
 
 图 6  下载离线镜像
 
-:::note
+:::note 提示
 
-```
+```sh
 tar -zxvf metersphere-ce-offline-installer-v3.4.0.tar.gz
 cd metersphere-ce-offline-installer-v3.4.0/images
 docker load < metersphere.tar
@@ -107,10 +108,10 @@ docker load < metersphere.tar
 
 ## 2 helm-chart 升级
 
-:::note[升级步骤]
+:::note 升级步骤
 
 下载新版本镜像导入环境、下载最新的离线 helm-chart 包，修改 values.yaml 配置文件，均可参考 [离线安装](offline_installation.mdx)，执行更新命令即可。
-```
+```sh
 helm upgrade metersphere metersphere3-3.4.0.tgz -f values.yml -n ms
 ```
 
@@ -120,10 +121,10 @@ helm upgrade metersphere metersphere3-3.4.0.tgz -f values.yml -n ms
 
 ## 3 创建Node Port访问方式
 
-:::note[操作步骤]
+:::note 操作步骤
 
 使用命令 kubectl get svc -n ms 可查看 metersphere 所占用的端口号。如果不使用 ingress 的访问方式，可以创建一个 nodeport。
-```
+```text
 vi ms-nodeport.yaml
 
 apiVersion: v1

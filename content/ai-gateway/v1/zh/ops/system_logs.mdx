@@ -54,7 +54,7 @@ docker logs --since 30m 1panel-ai-gateway
 docker logs 1panel-ai-gateway 2>&1 | grep "initial administrator created"
 ```
 
-:::note[容器日志的留存范围]
+:::note 容器日志的留存范围
 `docker logs` 输出的内容随容器生命周期存在，容器重建（如升级、重新部署）后历史输出不再保留。需要长期留存时，可将 `docker logs` 结果重定向保存到其他目录。
 
 :::

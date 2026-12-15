@@ -1,5 +1,6 @@
 ---
 title: 模拟登录
+description: 在未部署单点登录时，通过同域或跨域模拟登录将 DataEase v3 嵌入第三方系统，说明流程、Token 写入与 Nginx 配置。
 ---
 
 本文假设需要将DataEase嵌入第三方业务系统(简称A系统)。
@@ -83,7 +84,7 @@ Nginx 通过特定路径拦截到请求重定向至自定义的 HTML 页面，�
 
 Nginx 还需要配置一个静态网页，用于设置 LocalStorage 用。Nginx 配置参考如下：
 
-```
+```nginx
 location / {
     proxy_pass <DataEase服务器地址>
     proxy_set_header X-Real-IP $remote_addr;

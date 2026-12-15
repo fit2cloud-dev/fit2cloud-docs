@@ -1,10 +1,11 @@
 ---
 title: "离线安装"
+description: 介绍 MeterSphere 离线安装与升级流程，涵盖环境要求、安装包解压、配置文件说明、安装脚本执行和反向代理设置。
 ---
 
 ## 1 环境要求
 
-:::note[部署服务器要求]
+:::note 部署服务器要求
 
 * 操作系统: Ubuntu 22 / CentOS 7 64 位系统
 * CPU/内存: 4C8G
@@ -16,7 +17,7 @@ title: "离线安装"
 
 ## 2 下载安装包
 
-:::note
+:::note 提示
 
 请自行下载 MeterSphere 最新版本的离线安装包，并复制到目标机器的 /tmp 目录下。<br />
 安装包下载链接: https://community.fit2cloud.com/#/products/metersphere/downloads
@@ -27,11 +28,11 @@ title: "离线安装"
 
 ## 3 解压安装包
 
-:::note
+:::note 提示
 
 以 root 用户 ssh 登录到目标机器， 并执行如下命令。
 
-```
+```sh
 cd /tmp
 # 解压安装包
 tar zxvf metersphere-offline-installer-v3.x.y.tar.gz 
@@ -45,11 +46,11 @@ tar zxvf metersphere-offline-installer-v3.x.y.tar.gz
 
 ### 4.1 安装配置文件
 
-:::note[安装配置文件说明]
+:::note 安装配置文件说明
 
 如果无特殊需求可直接采用默认配置进行安装，如需修改配置参数，则修改配置文件 install.conf，详细说明如下。
 
-```
+```dotenv
 # 基础配置
 ## 安装路径, MeterSphere 配置及数据文件默认将安装在 ${MS_BASE}/metersphere 目录下
 MS_BASE=/opt
@@ -126,7 +127,7 @@ MS_TOTP_SECRET=Password123@totp
 :::
 
 
-:::note[注意]
+:::note 注意
 
 安装前可以直接修改 install.conf进行配置，如果安装成功后还需要再次修改配置参数，则需要在安装后的 $\{MS_BASE\}/metersphere/.env 文件中进行修改，并在修改完后执行 `msctl reload` ，重新加载配置参数。
 
@@ -136,10 +137,10 @@ MS_TOTP_SECRET=Password123@totp
 
 ### 4.2  数据库配置文件
 
-:::note[注意]
+:::note 注意
 
 MeterSphere 采用 MySQL 8.0 存储系统数据，并对数据库部分配置项有指定要求，如果采用外置数据库，请参考如下数据库配置进行修改。
-```
+```ini
 
 [mysqld]
 datadir=/var/lib/mysql
@@ -181,7 +182,7 @@ default-character-set=utf8mb4
 ```
 
 参考建库语句创建 MeterSphere 使用的数据库，MeterSphere 服务启动时会初始化表结构和数据。
-```
+```sql
 CREATE DATABASE `metersphere` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */ /*!80016 DEFAULT ENCRYPTION='N' */
 ```
 
@@ -191,9 +192,9 @@ CREATE DATABASE `metersphere` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf
 
 ## 5 执行安装脚本
 
-:::note
+:::note 提示
 
-```
+```sh
 # 进入安装包目录
 cd metersphere-offline-installer-v3.x.y
 # 运行安装脚本
@@ -210,10 +211,10 @@ cd metersphere-offline-installer-v3.x.y
 
 图 1  服务状态
 
-:::note
+:::note 提示
 
  待所有组件运行状态都是 healthy 状态时，即可通过浏览器访问并登录 MeterSphere。
- ```
+ ```text
  URL: http://服务器IP:8081
  用户名: admin
  初始密码: metersphere
@@ -225,11 +226,11 @@ cd metersphere-offline-installer-v3.x.y
 
 ## 6 安装目录结构
 
-:::note
+:::note 提示
 
 默认情况下，安装完成后， /opt/metersphere 为 MeterSphere 应用目录， 配置文件、数据及日志等均存放在该目录下。
 
-```
+```text
 /opt/metersphere/
 ├── compose_files                               #-- 根据不同的安装模式，保存需要使用到的 compose 文件信息
 ├── conf                                        #-- MeterSphere 各组件及数据库等中间件的配置文件
@@ -256,11 +257,11 @@ cd metersphere-offline-installer-v3.x.y
 
 ## 7 配置反向代理
 
-:::note[注意]
+:::note 注意
 
 如果使用了 Nginx、HAProxy 进行反向代理配置，需要增加对 websocket 的支持。以 Nginx 为例，参考配置如下:
 
-```
+```nginx
 server {
     listen 80;
     server_name demo.metersphere.com;
@@ -303,12 +304,12 @@ server {
 
 ## 8 离线升级
 
-:::note[注意]
+:::note 注意
 
 【特别注意事项】：由于v3版本产品定位发生了变化，不支持从 v1.x 和 v2.x 版本升级到 v3.x。本文档离线升级操作仅适用于v3.x系列升级。<br />
 升级前务必检查磁盘容量是否充足，并关闭正在运行的定时任务，避免在升级过程因执行定时任务造成数据损坏。然后再对数据库进行备份，详细操作请参考 [MeterSphere 数据备份](./backup_data.mdx)。
 
- ```
+ ```text
  # 进入数据库
  docker exec -it mysql sh
  mysql -uroot -pPassword123@mysql
@@ -325,9 +326,9 @@ server {
 :::
 
 
-:::note[离线升级步骤]
+:::note 离线升级步骤
 
-```
+```text
 # 完成数据备份并停止服务
 msctl stop
 
@@ -352,11 +353,11 @@ msctl status
 :::
 
 
-:::note
+:::note 提示
 
  升级完成后，批量启用定时任务。
 
- ```
+ ```text
  # 进入数据库
  docker exec -it mysql sh
  mysql -uroot -pPassword123@mysql

@@ -1,5 +1,6 @@
 ---
 title: 源码部署
+description: 在 Linux 环境准备 JDK 21、Git、Maven、Node.js 等依赖，编译 DataEase v3 源码并启动社区版开发环境。
 ---
 
 请使用 DataEase **v3.0.0** 等已发布版本的代码运行。请勿使用 `dev`、`dev-v3` 等分支，开发或测试分支的部分依赖可能未上传到中央仓库，编译时容易出现依赖缺失。
@@ -8,7 +9,7 @@ title: 源码部署
 
 ## 1 项目结构
 
-```
+```text
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
 ├── Dockerfile                                # 构建容器镜像使用的 Dockerfile
@@ -33,7 +34,7 @@ title: 源码部署
 
 DataEase v3 使用 JDK 21，可到 [Oracle 官网](https://www.oracle.com/java/technologies/downloads/#java21) 按 CPU 架构下载安装包。以下以 x64 RPM 为例：
 
-```
+```sh
 # 下载 JDK 21 RPM 安装包
 wget https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.rpm
 
@@ -43,13 +44,13 @@ yum -y install jdk-21_linux-x64_bin.rpm
 
 验证 JDK 已正确安装：
 
-```
+```sh
 java -version
 ```
 
 输出类似：
 
-```
+```text
 java version "21.0.10" 2026-01-20 LTS
 Java(TM) SE Runtime Environment (build 21.0.10+7-LTS)
 Java HotSpot(TM) 64-Bit Server VM (build 21.0.10+7-LTS, mixed mode, sharing)
@@ -59,13 +60,13 @@ Java HotSpot(TM) 64-Bit Server VM (build 21.0.10+7-LTS, mixed mode, sharing)
 
 执行命令安装 Git：
 
-```
+```sh
 yum install -y git
 ```
 
 验证 Git：
 
-```
+```sh
 git --version
 ```
 
@@ -75,7 +76,7 @@ git --version
 
 执行命令安装 Maven：
 
-```
+```sh
 wget https://dlcdn.apache.org/maven/maven-3/3.9.6/binaries/apache-maven-3.9.6-bin.tar.gz
 tar zxvf apache-maven-3.9.6-bin.tar.gz
 mv apache-maven-3.9.6 /opt
@@ -87,7 +88,7 @@ source ~/.bashrc
 
 验证 Maven（`Java version` 应为 21）：
 
-```
+```sh
 mvn -v
 ```
 
@@ -103,7 +104,7 @@ mvn -v
 
 下载源码到本地：
 
-```
+```sh
 cd /opt
 git clone -b v3.0 https://github.com/dataease/dataease.git
 ```
@@ -114,7 +115,7 @@ git clone -b v3.0 https://github.com/dataease/dataease.git
 
 根目录 `pom.xml` 主要构建 `sdk`，社区版可运行 JAR 需再进入 `core` 使用 `standalone`  profile 打包：
 
-```
+```sh
 cd dataease
 mvn clean install
 
@@ -132,7 +133,7 @@ mvn clean package -Pstandalone -U -Dmaven.test.skip=true
 
 增加系统监听文件数量：
 
-```
+```sh
 echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p
 ```
 
@@ -142,7 +143,7 @@ echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo s
 
 **说明：** 安装器默认使用内置 MySQL。如需改用外部 MySQL 或其他元数据库（达梦、KingbaseES、Oracle、PostgreSQL、SQL Server、GreatSQL），请参考 [外部数据库部署](./multi_database_deployment)。
 
-```
+```ini
 [mysqld]
 datadir=/var/lib/mysql
 
@@ -172,7 +173,7 @@ default-character-set=utf8
 
 创建 DataEase 运行时使用的数据库，例如 `dataease`：
 
-```
+```sql
 CREATE DATABASE `dataease` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 ```
 
@@ -180,7 +181,7 @@ CREATE DATABASE `dataease` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general
 
 创建 DataEase 运行目录：
 
-```
+```sh
 mkdir -p /opt/dataease3.0/config \
   /opt/dataease3.0/drivers \
   /opt/dataease3.0/cache \
@@ -192,31 +193,31 @@ mkdir -p /opt/dataease3.0/config \
 
 内置数据源驱动目录为 `/opt/dataease3.0/drivers`；`/opt/dataease3.0/data/driver` 给 Spring Boot `loader.path` 加载额外 JDBC。进入源码目录，将 `drivers` 复制到 `/opt/dataease3.0/drivers`：
 
-```
+```sh
 cp -rp /opt/dataease/drivers/* /opt/dataease3.0/drivers/
 ```
 
 将源码 `mapFiles` 复制到 `/opt/dataease3.0/data/map-origin`（v3 内置地图目录为 `map-origin`，不再使用 v2 的 `data/map` 作为原始地图目录）：
 
-```
+```sh
 cp -rp /opt/dataease/mapFiles/* /opt/dataease3.0/data/map-origin/
 ```
 
 将源码 `staticResource` 复制到 `/opt/dataease3.0/data/static-resource`：
 
-```
+```sh
 cp -rp /opt/dataease/staticResource/* /opt/dataease3.0/data/static-resource/
 ```
 
 进入配置目录：
 
-```
+```sh
 cd /opt/dataease3.0/config
 ```
 
 创建 `application.yml`，将 `YOUR_IP` / `YOUR_DATABASE` / `YOUR_USER` / `YOUR_PASSWORD` 改为实际数据库信息。v3 默认使用 MariaDB JDBC 驱动连接 MySQL：
 
-```
+```yaml
 server:
     tomcat:
         connection-timeout: 70000
@@ -242,7 +243,7 @@ dataease:
 
 将 `core/core-backend/target/CoreApplication.jar` 复制到运行目录后启动。v3 需指定额外配置目录，并加载外部驱动路径：
 
-```
+```sh
 cp /opt/dataease/core/core-backend/target/CoreApplication.jar /opt/dataease3.0/
 cd /opt/dataease3.0
 java -Dfile.encoding=utf-8 \
@@ -255,7 +256,7 @@ java -Dfile.encoding=utf-8 \
 
 登录页会请求 `/de2api/setting/authentication/status`（企业认证方式状态）。社区版源码没有该接口时，浏览器会提示 `Request failed with status code 404`，页面停在「加载中」，无法输入账号。编译前在 `core/core-backend` 增加空实现即可，例如：
 
-```
+```java
 package io.dataease.community;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -279,7 +280,7 @@ public class CommunityAuthenticationController {
 
 启动完成后可通过 `http://服务器IP:8100` 访问：
 
-```
+```text
 用户名: admin
 密码: DataEase@123456
 ```
@@ -292,7 +293,7 @@ public class CommunityAuthenticationController {
 
 在服务器上安装 Docker。可使用 DataEase 项目组提供的脚本，也可自行安装（需同时具备 docker compose）：
 
-```
+```sh
 curl -fsSL https://resource.fit2cloud.com/get-docker-linux.sh | bash
 
 # 设置 docker 开机自启，并启动 docker 服务
@@ -305,7 +306,7 @@ service docker start
 
 先完成第 3.2 节编译，再进入项目根目录执行：
 
-```
+```sh
 cd /opt/dataease
 docker build -t registry.cn-qingdao.aliyuncs.com/dataease/dataease:v3.0.0 .
 ```
@@ -318,7 +319,7 @@ docker build -t registry.cn-qingdao.aliyuncs.com/dataease/dataease:v3.0.0 .
 
 创建运行目录：
 
-```
+```sh
 mkdir -p /opt/dataease3.0/conf \
   /opt/dataease3.0/logs \
   /opt/dataease3.0/data \
@@ -327,7 +328,7 @@ mkdir -p /opt/dataease3.0/conf \
 
 在运行目录下创建 `docker-compose.yml`：
 
-```
+```yaml
 services:
   dataease:
     image: registry.cn-qingdao.aliyuncs.com/dataease/dataease:v3.0.0
@@ -343,7 +344,7 @@ services:
 
 创建配置文件目录及 `application.yml`：
 
-```
+```sh
 mkdir -p /opt/dataease3.0/conf
 ```
 
@@ -353,7 +354,7 @@ mkdir -p /opt/dataease3.0/conf
 
 在运行目录下执行：
 
-```
+```sh
 cd /opt/dataease3.0
 docker compose up -d
 # 或者 docker-compose up -d

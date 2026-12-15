@@ -1,5 +1,6 @@
 ---
 title: 外部数据库部署
+description: DataEase v3 外部元数据库部署说明，支持 MySQL、GreatSQL、达梦、KingbaseES、Oracle、PostgreSQL 和 SQL Server。
 ---
 
 v3 元数据库除默认内置 MySQL 外，还支持 GreatSQL、达梦（DM）、KingbaseES、Oracle、PostgreSQL、SQL Server 等。
@@ -35,7 +36,7 @@ CREATE DATABASE `dataease` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general
 - **交互安装**：直接执行 `install.sh`，按提示选择是否使用外部数据库、数据库类型，并填写连接信息。
 - **预配置**：编辑 `install.conf`，例如：
 
-```
+```dotenv
 DE_EXTERNAL_DB=true
 DE_DB_TYPE=mysql
 DE_DB_HOST=外部数据库地址
@@ -57,7 +58,7 @@ DE_DB_PASSWORD=密码
 
 若外部库为 MySQL，可参考如下参数（与安装包模板接近）：
 
-```
+```ini
 [mysqld]
 default-storage-engine=INNODB
 character_set_server=utf8
@@ -81,13 +82,13 @@ skip-name-resolve
 
 使用达梦、KingbaseES、Oracle、PostgreSQL、SQL Server 等外部库时，若启动日志出现 `Cannot load driver class: ...`，请将对应 JDBC 驱动 jar 放到：
 
-```
+```text
 /opt/dataease3.0/data/driver/
 ```
 
 然后执行：
 
-```
+```sh
 dectl restart
 ```
 

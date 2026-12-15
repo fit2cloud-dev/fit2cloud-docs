@@ -2312,9 +2312,9 @@ def set_action_output(changed: bool, count: int, report: str) -> None:
 
 # ---------------------------------------------------------------- MDX 安全护栏
 # 背景（2026-10-10 线上事故）：模型生成的正文里出现裸尖括号占位符「在<参数>中配置」,
-# Docusaurus 的 MDX 会把它当 JSX 标签解析，报
+# Rspress 的 MDX 会把它当 JSX 标签解析，报
 #   Expected a closing tag for `<参数>` before the end of `paragraph`
-# 导致 npm run build 退出码 1、整站发布失败。而这条坏内容是在合入 main 之后、
+# 导致 pnpm build 退出码 1、整站发布失败。而这条坏内容是在合入 main 之后、
 # 发布时才被发现的。下面的护栏在「写回页面」之前拦住这类词法炸弹。
 
 MDX_COMPILE_JS = (

@@ -40,7 +40,7 @@ JumpServer 以容器方式部署，各组件（Core、Koko、Chen 等）会把�
 - **Koko**： 日志文件 `koko.log`。
 - **Web**： Nginx 的访问与错误日志，位于 `nginx` 子目录。
 
-:::note[日志级别]
+:::note 日志级别
 日志内容详略由 `LOG_LEVEL` 控制，取值包括 `DEBUG`、`INFO`、`WARNING`、`ERROR`、`CRITICAL`，调整后需重启服务生效，见 [系统参数设置](./system_params.mdx)。
 
 :::
@@ -60,7 +60,7 @@ ls -lh /data/jumpserver/core/data/logs
 tail -f /data/jumpserver/core/data/logs/jumpserver.log
 ```
 
-:::warning[及时留存日志]
+:::warning 及时留存日志
 系统日志按天滚动并受定期清理策略影响，历史日志可能被清理。排查重要问题时，请先将相关日志复制到其他目录留存。
 
 :::
@@ -88,7 +88,7 @@ docker logs -f jms_core
 docker logs --since 30m jms_core
 ```
 
-:::note[容器日志的留存范围]
+:::note 容器日志的留存范围
 `docker logs` 输出的内容随容器生命周期存在，容器重建（如升级、重新部署）后历史输出不再保留。需要长期留存，请导出组件日志目录下的日志文件。
 
 :::

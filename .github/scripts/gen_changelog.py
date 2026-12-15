@@ -163,14 +163,11 @@ def insert(content: str, block: str) -> str:
 def sanity_check(version: str, path: Path, content: str) -> None:
     """写入前的护栏：确认 version 与目标文件确实匹配。
 
-    为什么需要: TARGET_MAP 是硬编码的。每次发布新大版本都要做版本快照
-    (docusaurus docs:version:jumpserver v5)，它会把整个 jumpserver-docs/
-    复制成 jumpserver_versioned_docs/version-v5/，而 jumpserver-docs/ 随即
-    代表下一个大版本；但 TARGET_MAP 不会自动跟着变。若不检查，旧大版本的
-    补丁会被静默写进新大版本的文档里，且不报任何错。
+    为什么需要: TARGET_MAP 是硬编码的。新增主版本时要把新目录补进映射，
+    否则旧大版本的补丁会落到 DEFAULT_TARGET（当前大版本）里，且不报任何错。
 
     规则:
-      1. 目标是 *_versioned_docs/version-vX/ 时, X 必须等于 version 的主版本
+      1. 目标路径是 content/<产品>/vX/ 时, X 必须等于 version 的主版本
       2. 目标文件中已出现比 version 更大的主版本 -> 报错(映射漂移的铁证)
       3. 目标文件中既无同主版本、也无更大主版本 -> 只警告(新大版本首发属正常)
 
@@ -178,11 +175,12 @@ def sanity_check(version: str, path: Path, content: str) -> None:
     """
     major = int(re.match(r'v(\d+)', version).group(1))
 
-    m = re.search(r'version-v(\d+)/', str(path).replace('\\', '/'))
-    if m and int(m.group(1)) != major:
+    m = re.search(r'/v(\d+)/', str(path).replace('\\', '/'))
+    found = m.group(1) if m else None
+    if found and int(found) != major:
         raise ValueError(
-            f'目标文件 {path} 是 v{m.group(1)} 的版本快照，与 {version} 的主版本不符；'
-            f'请检查 TARGET_MAP 是否已随版本快照更新')
+            f'目标文件 {path} 属于 v{found}，与 {version} 的主版本不符；'
+            f'请检查 TARGET_MAP 是否已随版本更新')
 
     majors = {int(x) for x in re.findall(r'^v(\d+)\.', content, re.M)}
     if not majors:

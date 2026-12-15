@@ -3,7 +3,7 @@ title: "Kafka 构建"
 description: "MeterSphere 一站式开源持续测试平台官方文档。MeterSphere 涵盖测试管理、接口测试、UI 测试和性能测试等功能，全面兼容 JMeter、Selenium 等主流开源标准，有效助力开发和测试团队充分利用云弹性进行高度可 扩展的自动化测试，加速高质量的软件交付。"
 ---
 
-:::note
+:::note 提示
 
 MeterSphere 配置 kafka 集群方案采用安装包自带的 kafka3.4 配置集群。本方案分别部署了三个独立的 MeterSphere 服务，然后把这三个独立的 MeterSphere 的 kafka 关联成集群。如需做流量转发可以将三个服务配置到 NGINX 做流量转发。<br />
 Kafka 3.0 之前的架构: 元数据在 zookeeper 中，运行时动态选举 controller，由 controller 进行 Kafka 集群管理。kraft 模式架构: 不再依赖 zookeeper 集群，而是用三台 controller 节点代替 zookeeper，元数据保存在 controller 中，由 controller 直接进行 Kafka 集群管理。<br />
@@ -15,7 +15,7 @@ Kafka 集群提供了高可靠性、高吞吐量、水平扩展性、容错性�
 
 ## 1 kraft 架构的好处
 
-:::note
+:::note 提示
 
 - Kafka 不再依赖外部框架，而是能够独立运行。 <br />
 - controller 管理集群时，不再需要从 zookeeper 中先读取数据，集群性能上升。 <br />
@@ -28,7 +28,7 @@ Kafka 集群提供了高可靠性、高吞吐量、水平扩展性、容错性�
 
 ## 2 部署 MeterSphere 服务
 
-:::note
+:::note 提示
 
 申请三台服务器分别部署 MeterSphere 服务，部署步骤请参考 [Linux单机部署离线安装](../installation/offline_installation.mdx)。
 
@@ -38,7 +38,7 @@ Kafka 集群提供了高可靠性、高吞吐量、水平扩展性、容错性�
 
 ## 3 服务安装完成后，三台服务分别修改docker-compose-kafka.yml 配置文件为集群模式。
 
-:::note
+:::note 提示
 
 vi /opt/metersphere/docker-compose-kafka.yml 配置
 ```
@@ -102,7 +102,7 @@ vi /opt/metersphere/docker-compose-kafka.yml 配置
 
 ## 4 分别修改三台 MeterSphere 服务docker配置文件，将使用到 kafka 集群的配置项改为 KAFKA_BOOTSTRAP-SERVERS：ip1:9092,ip2:9092,ip3:9092。
 
-:::note
+:::note 提示
 
 cd /opt/metersphere 需修改文件:
 
@@ -128,7 +128,7 @@ cd /opt/metersphere 需修改文件:
 
 ## 5 所有配置修改完成，msctl reload 生效即可创建 kraft 集群。
 
-:::note
+:::note 提示
 
 以上内容配置好之后，使用 msctl reload 命令重新加载配置文件，即可创建 kraft 集群。
 ![配置](</img/metersphere-v2/installation/dis_pressure/reload.png>)

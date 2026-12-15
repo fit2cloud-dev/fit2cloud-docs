@@ -1,5 +1,6 @@
 ---
 title: DeepSeek Harness
+description: 介绍在 1Panel 应用商店部署 DeepSeek Harness 智能体运行环境的方法，包括 HTTPS 端口、访问地址、Web 账号配置，以及接入 DeepSeek 或第三方模型和创建任务。
 ---
 
 # DeepSeek Harness 安装部署
@@ -56,7 +57,7 @@ https://<访问地址>:<HTTPS 端口>
 
 浏览器会先要求输入安装时设置的 Web 用户名和密码，认证通过后即可进入 DeepSeek Harness。
 
-:::caution
+:::caution 注意
     Caddy 使用内部 CA 自动签发证书，首次访问时浏览器可能提示证书不受信任。测试体验时可以确认地址无误后继续访问；正式环境建议配置受浏览器信任的证书。
 
 
@@ -97,7 +98,7 @@ DeepSeek Harness 也支持配置第三方模型提供方。以 OpenCode Go 为�
 
 ## 6 安全与升级建议
 
-:::caution
+:::caution 注意
     DeepSeek Harness 目前仍处于开发者预览阶段，建议仅用于测试体验，并注意以下事项：
 
     - 妥善保管 API Key 和 Web 访问密码

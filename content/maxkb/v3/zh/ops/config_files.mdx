@@ -54,7 +54,7 @@ mkctl reload
 
 若安装目录下还有 `/opt/maxkb/.env`，它是 Compose 编排变量；数据库地址等参数可能同时出现在两个文件中，修改时需保持一致。修改过 `MAXKB_BASE` 时，把 `/opt/maxkb` 换成 `${MAXKB_BASE}/maxkb`。
 
-:::warning[install.conf 仅在安装前生效]
+:::warning install.conf 仅在安装前生效
 已安装环境修改 `install.conf` 不会生效，请修改 `maxkb.env`（及 `.env`）后执行 `mkctl reload`。
 
 :::
@@ -74,7 +74,7 @@ docker run -d --name=maxkb --restart=always \
   registry.fit2cloud.com/maxkb/maxkb
 ```
 
-:::warning[重建前确认挂载路径]
+:::warning 重建前确认挂载路径
 重建容器只删除容器本身，数据目录不受影响。执行 `docker rm` 前先用 `docker inspect maxkb` 确认 `-v` 的宿主机路径，避免新容器挂载到空目录。
 
 :::
@@ -101,7 +101,7 @@ LOG_RETENTION_DAYS: 7
 docker restart maxkb
 ```
 
-:::note[配置文件读取顺序]
+:::note 配置文件读取顺序
 `conf` 目录按 `config_example.yml`、`config.yaml`、`config.yml` 的顺序读取，命中第一个文件即停止。使用 `config.yml` 时，请确认同目录不存在前两个文件，否则修改不会生效。
 
 :::
@@ -165,7 +165,7 @@ docker restart maxkb
 </tbody>
 </table>
 
-:::note[内置依赖说明]
+:::note 内置依赖说明
 内置 PostgreSQL、Redis、SeaweedFS 仅在容器内运行，默认不对外暴露端口。使用外置服务时，将上表对应地址改为外部地址即可。使用配置文件模式时，`DB_PASSWORD`、`REDIS_PASSWORD` 须与内置服务实际密码（`POSTGRES_PASSWORD`、`REDIS_PASSWORD`）保持一致，否则应用无法连接内置服务。
 
 :::

@@ -1,5 +1,6 @@
 ---
 title: 容器
+description: 介绍 1Panel 容器管理中的创建、检查、日志查看、控制台连接，以及 CPU、内存、磁盘 IO 和网络统计信息查看方法。
 ---
 
 ## 1 添加容器
@@ -8,7 +9,7 @@ title: 容器
 - 根据需要配置容器设置
 - 镜像需要从镜像菜单手动拉取
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/container_create.png"} alt="图 1 添加容器界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_container_create.png"} alt="图 1 添加容器界面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 添加容器界面</div>
 
@@ -55,3 +56,24 @@ title: 容器
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/container_monitor.png"} alt="图 5 查看容器统计信息界面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5 查看容器统计信息界面</div>
+
+## 6 容器列表与批量操作
+
+容器列表顶部按 `所有`、`已启动`、`已停止` 分类统计容器数量，并提供名称、状态、资源使用率、IP 地址、关联资源、端口等列，便于快速定位目标容器。
+
+勾选多个容器后，列表左下角会出现批量操作入口，可统一执行启动、停止、重启、删除等操作；需要批量升级容器镜像时，也可以通过这里选择目标容器后执行。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_container_list.png"} alt="图 6 容器列表与批量操作" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6 容器列表与批量操作</div>
+
+## 7 检查镜像更新
+
+列表顶部的 **检查更新镜像** 用于发现容器所用镜像是否有新版本，点击后可选择 `立即检查` 或 `定时检查`：
+
+- **立即检查**：马上对当前容器的镜像执行一次更新检测，检测结果会标记在容器行上，便于判断是否需要升级。
+- **定时检查**：按设定的周期自动检查镜像更新，适合长期运行、需要持续关注版本变化的容器。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_container_check_update.png"} alt="图 7 检查更新镜像" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7 检查更新镜像</div>

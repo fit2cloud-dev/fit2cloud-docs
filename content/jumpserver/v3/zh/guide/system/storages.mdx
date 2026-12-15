@@ -1,5 +1,6 @@
 ---
 title: 存储设置
+description: 介绍 JumpServer 存储设置页面，说明如何配置对象存储（如 S3、Ceph、Swift、OSS、Azure、OBS、COS、SFTP）作为会话录像存储，以及命令存储的创建与切换。
 ---
 
 ## 1 对象存储
@@ -18,7 +19,7 @@ title: 存储设置
 - 创建完成后，即在组件管理中更新对象存储，将录像存储在 腾讯云COS 存储桶中。
 ![update_component01](</img/jumpserver-v3/update_component01.png>)
 
-:::warning[注意]
+:::warning 注意
 
 - JumpServer 录像存储对接外部存储后，定期清理页面中的会话日志保存时间对录像存储失效。
 
@@ -41,7 +42,7 @@ title: 存储设置
 - 创建完成后，即在组件管理中更新命令存储，将录像存储在 Elasticsearch 中。
 ![update_component02](</img/jumpserver-v3/update_component02.png>)
 
-:::warning[注意]
+:::warning 注意
 
 - JumpServer 命令存储对接外部存储后，定期清理页面中的会话日志保存时间对命令存储失效。
 

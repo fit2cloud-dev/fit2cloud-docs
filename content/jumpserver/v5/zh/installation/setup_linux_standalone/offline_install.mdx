@@ -1,5 +1,6 @@
 ---
 title: 安装指南
+description: 介绍 JumpServer 离线安装包的下载、上传与安装流程，说明 linux/amd64 架构支持范围、JDMC 组件处理、解压安装及安装后的环境访问。
 ---
 
 JumpServer 离线安装包支持的系统与架构如下：
@@ -14,7 +15,7 @@ JumpServer 离线安装包支持的系统与架构如下：
 
 本节说明离线安装包的下载与安装步骤。
 
-:::warning
+:::warning 注意
 
 - 社区版的离线安装目前只支持 linux/amd64 架构, 其他架构需要： [申请企业版试用](https://jinshuju.net/f/kyOYpi)
 
@@ -364,7 +365,7 @@ JDMC 的启停随 JumpServer 一并管理，执行 `./jmsctl.sh start`、`stop`�
 
 也可以使用 `systemctl restart jdmc` 单独重启 JDMC 服务。
 
-:::info[版本与持久化目录]
+:::info 版本与持久化目录
 
 - JDMC 为企业版组件，仅在使用企业版（`USE_XPACK=1`）时安装；社区版不会下载或安装 JDMC。
 - JDMC 会继承安装器配置的 `VOLUME_DIR`，其数据目录位于 `VOLUME_DIR` 的同级 `jdmc` 目录下，因此无需为了升级而迁移持久化路径。修改已安装环境的 `VOLUME_DIR` 不会自动迁移已有的 JDMC 数据，需要先停止服务再手动迁移对应目录。
