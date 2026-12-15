@@ -11,7 +11,7 @@ description: 介绍将 Kubernetes 集群作为资产接入 JumpServer 的准备�
 ```sh
 kubectl config view --minify
 ```
-```yaml hl_lines="5"
+```yaml {5}
 apiVersion: v1
 clusters:
 - cluster:
@@ -40,7 +40,7 @@ users:
 ```sh
 kubectl get secret -n kube-system
 ```
-```console hl_lines="22"
+```console {22}
 > kubectl get secret -n kube-system
 NAME                                             TYPE                                  DATA   AGE
 attachdetach-controller-token-qss79              kubernetes.io/service-account-token   3      44m
@@ -86,7 +86,7 @@ ttl-controller-token-cgqcd                       kubernetes.io/service-account-t
 ```sh
 kubectl describe secret ko-admin-token-kprl9 -n kube-system
 ```
-```console hl_lines="14"
+```console {14}
 > kubectl describe secret ko-admin-token-kprl9 -n kube-system
 Name:         ko-admin-token-kprl9
 Namespace:    kube-system

@@ -175,10 +175,10 @@ export async function createSiteConfig(id = "portal"): Promise<UserConfig> {
       image: { checkDeadImages: true },
       shiki: {
         theme: "github-dark",
-        transformers:
-          id === "halo"
-            ? [transformerCompatibleMetaHighlight(), transformerNotationDiff()]
-            : [],
+        transformers: [
+          transformerCompatibleMetaHighlight(),
+          transformerNotationDiff(),
+        ],
       },
     },
     plugins: [
