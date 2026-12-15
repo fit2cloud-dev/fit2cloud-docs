@@ -97,6 +97,14 @@ MaxKB 的 Skill 是上传的 ZIP 包，运行时被解压到按会话隔离的�
 
 工具创建后默认状态为【已禁用】，需先启用工具，并在智能体编排中保存发布后才会被调用。
 
+### 1.12 上传知识库用 PDF 还是 Word 更好？
+
+**问题**：上传知识库时，用 PDF 和 Word 哪种格式效果更好？
+
+**处理方式**：
+
+两种格式效果差不多，PDF 和 DOCX 均在支持的文件格式范围内（TXT、Markdown、PDF、DOCX、HTML、XLS、XLSX、CSV、ZIP），按需选择即可。
+
 ## 2 系统集成与权限
 
 ### 2.1 WorkBuddy 与 MaxKB 如何关联？
@@ -154,3 +162,19 @@ MaxKB 技能仅适用于 MaxKB 商业版部署，不适用社区版。社区版�
 先停止并卸载旧容器，再手动删除数据目录，然后用离线安装包重新安装，即可得到全新的空环境。依次执行：`mkctl stop`、`mkctl uninstall`（只删容器、不删数据）、`rm -rf /opt/maxkb` 删除数据与配置目录，再进入 v2.1.0 离线安装包目录执行 `bash install.sh`，最后用 `mkctl status` 确认所有容器状态为 healthy。
 
 卸载命令请参阅[命令行工具](../installation/online_installtion.mdx)，安装步骤请参阅[离线安装](../installation/online_installtion.mdx)。
+
+### 3.4 1Panel 应用商店的 MaxKB 版本更新慢吗？
+
+**问题**：1Panel 应用商店里的 MaxKB 还没更新到新版本，什么时候能升级？
+
+**处理方式**：
+
+1Panel 应用商店的 MaxKB 版本更新会比官方发布慢一些，具体上线时间以 1Panel 应用商店实际提供的版本为准。
+
+### 3.5 备份文档链接打不开怎么办？
+
+**问题**：MaxKB 备份还原文档的链接打不开了，在哪里还能看到备份说明？
+
+**处理方式**：
+
+备份还原文档已迁移至新地址：https://docs.fit2cloud.com/maxkb/installation/backup/ 。备份 MaxKB 主要备份运行路径 `/opt/maxkb` 目录即可。
