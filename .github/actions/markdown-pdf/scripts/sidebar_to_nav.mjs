@@ -19,19 +19,20 @@ function parseArgs(argv) {
   return args;
 }
 
-function chooseSidebar(moduleValue) {
+function chooseSidebar(moduleValue, version) {
   if (Array.isArray(moduleValue)) return moduleValue;
   if (!moduleValue || typeof moduleValue !== 'object') return null;
+  if (version && Array.isArray(moduleValue[version])) return moduleValue[version];
   const arrays = Object.values(moduleValue).filter(Array.isArray);
   if (!arrays.length) return null;
   return arrays[0];
 }
 
-async function loadSidebar(sidebarPath) {
+async function loadSidebar(sidebarPath, version) {
   const extension = path.extname(sidebarPath).toLowerCase();
   if (extension === '.json') {
     const parsed = JSON.parse(fs.readFileSync(sidebarPath, 'utf8'));
-    return chooseSidebar(parsed);
+    return chooseSidebar(parsed, version);
   }
 
   const source = fs.readFileSync(sidebarPath, 'utf8');
@@ -43,7 +44,7 @@ async function loadSidebar(sidebarPath) {
     try {
       fs.writeFileSync(temporary, source, 'utf8');
       const module = await import(pathToFileURL(temporary).href);
-      return chooseSidebar(module.default || module);
+      return chooseSidebar(module.default || module, version);
     } finally {
       fs.rmSync(temporary, { force: true });
     }
@@ -56,7 +57,7 @@ async function loadSidebar(sidebarPath) {
   try {
     fs.writeFileSync(temporary, source, 'utf8');
     const module = await import(pathToFileURL(temporary).href);
-    return chooseSidebar(module.default || module);
+    return chooseSidebar(module.default || module, version);
   } finally {
     fs.rmSync(temporary, { force: true });
   }
@@ -188,7 +189,7 @@ async function main() {
   const args = parseArgs(process.argv);
   const sidebarPath = path.resolve(args.sidebar);
   const docsRoot = path.resolve(args['docs-root']);
-  const sidebar = await loadSidebar(sidebarPath);
+  const sidebar = await loadSidebar(sidebarPath, args.version);
   if (!Array.isArray(sidebar)) throw new Error('侧边栏文件没有导出数组');
 
   const visited = new Set();
