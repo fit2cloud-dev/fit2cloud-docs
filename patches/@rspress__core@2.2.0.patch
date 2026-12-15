@@ -1,0 +1,22 @@
+diff --git a/dist/theme/layout/DocLayout/index.js b/dist/theme/layout/DocLayout/index.js
+index 59ecbd4666beec75825a7a70df9ba738cec94f79..3860dbad3a7204db61afe85291690d9672c1d8be 100644
+--- a/dist/theme/layout/DocLayout/index.js
++++ b/dist/theme/layout/DocLayout/index.js
+@@ -52,7 +52,7 @@ function DocLayout(props) {
+                         } : {}
+                     }) : null,
+                     isOverviewPage ? /*#__PURE__*/ jsx(Fragment, {
+-                        children: /*#__PURE__*/ jsxs("main", {
++                        children: /*#__PURE__*/ jsxs("article", {
+                             className: "rp-doc-layout__overview",
+                             children: [
+                                 beforeDocContent,
+@@ -67,7 +67,7 @@ function DocLayout(props) {
+                         })
+                     }) : /*#__PURE__*/ jsx("div", {
+                         className: clsx('rp-doc-layout__doc', isDocWide && 'rp-doc-layout__doc--wide'),
+-                        children: /*#__PURE__*/ jsxs("main", {
++                        children: /*#__PURE__*/ jsxs("article", {
+                             className: "rp-doc-layout__doc-container",
+                             children: [
+                                 beforeDocContent,
