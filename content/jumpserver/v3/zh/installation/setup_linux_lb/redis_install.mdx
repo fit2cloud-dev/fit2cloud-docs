@@ -8,7 +8,7 @@ description: 介绍 JumpServer 部署方案中 Redis 服务的安装与配置，
 
 - Redis 服务器信息如下: 
 
-```sh 
+```text
 192.168.100.11
 ```
 
@@ -30,7 +30,7 @@ yum install -y redis6
 ```sh
 sed -i "s/bind 127.0.0.1/bind 0.0.0.0/g" /etc/redis.conf
 sed -i "561i maxmemory-policy allkeys-lru" /etc/redis.conf
-sed -i "481i requirepass KXOeyNgDeTdpeu9q" /etc/redis.conf
+sed -i "481i requirepass CHANGE_ME" /etc/redis.conf
 ```
 
 ### 2.3 启动 Redis

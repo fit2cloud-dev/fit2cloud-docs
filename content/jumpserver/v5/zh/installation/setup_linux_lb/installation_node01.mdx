@@ -8,7 +8,7 @@ description: 介绍 JumpServer 高可用集群中 01 节点的部署流程，包
 
 - JumpServer_Node_01 服务器信息如下: 
 
-```sh 
+```text
 192.168.100.21
 ```
 
@@ -47,7 +47,7 @@ echo "192.168.100.11:/data /data/jumpserver/core/data nfs defaults 0 0" >> /etc/
 ```sh
 ./jmsctl.sh install
 ```
-```shell hl_lines="11 21 24 27 43 46 50 59 67 71 103 107 114 118 122"
+```console hl_lines="11 21 24 27 43 46 50 59 67 71 103 107 114 118 122"
 
        ██╗██╗   ██╗███╗   ███╗██████╗ ███████╗███████╗██████╗ ██╗   ██╗███████╗██████╗
        ██║██║   ██║████╗ ████║██╔══██╗██╔════╝██╔════╝██╔══██╗██║   ██║██╔════╝██╔══██╗
@@ -181,7 +181,7 @@ sftp -P2222 admin@192.168.100.21
 ```sh
 ./jmsctl.sh start
 ```
-```nginx
+```console
 Creating network "jms_net" with driver "bridge"
 Creating jms_core      ... done
 Creating jms_celery    ... done

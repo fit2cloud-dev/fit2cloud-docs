@@ -46,7 +46,7 @@ yum install -y wget curl tar gettext iptables
 ```sql
 create database jumpserver with encoding='UTF8';
 ```
-```sql
+```console
 postgres=# \l
                                                          List of databases
     Name      |   Owner    | Encoding | Locale Provider |  Collate   |   Ctype    | ICU Locale | ICU Rules |   Access privileges   
@@ -60,7 +60,7 @@ jumpserver    | postgres   | UTF8     | libc            | en_US.utf8 | en_US.utf
 ```sql
 create database jumpserver default charset 'utf8';
 ```
-```sql
+```console
 mysql> show create database jumpserver;
 +------------+---------------------------------------------------------------------+
 | Database   | Create Database                                                     |
@@ -75,7 +75,7 @@ mysql> show create database jumpserver;
 ```sql
 create database jumpserver default charset 'utf8';
 ```
-```sql
+```console
 MariaDB> show create database jumpserver;
 +------------+-----------------------------------------------------------------------+
 | Database   | Create Database                                                       |

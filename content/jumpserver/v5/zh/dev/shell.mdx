@@ -139,13 +139,13 @@ a = Account.objects.get(id='81aef7ac-e432-4d1b-aaf5-a3bc37c2b230')
 ```python
 a.secret_type
 ```
-```nginx
+```text
 Out[4]: 'password'
 ```
 ```python
 a.secret
 ```
-```nginx
+```text
 Out[6]: '-----BEGIN RSA PRIVATE KEY-----
 MIIEpAIBAAKCAQEAxg4C1KKD5mz+3arCKETugJggR4HzEvIjAutKv+zZwAYm5SbB
 3IGXoEzdXbk/9u1btyTGbmTpKubsJh5MeGlHWExqzA2n9NsC/3hYenjwm1OP1Vhc
@@ -189,6 +189,6 @@ s = Setting.objects.get(name='EMAIL_HOST_PASSWORD')
 ```python
 s.cleaned_value
 ```
-```nginx
+```text
 Out[9]: '123456'
 ```

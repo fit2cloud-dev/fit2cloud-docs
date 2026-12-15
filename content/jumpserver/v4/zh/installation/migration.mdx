@@ -26,7 +26,7 @@ description: 说明 JumpServer 的迁移步骤与注意事项，包括保持 SEC
 DB_HOST: 127.0.0.1   # 数据库服务器 IP
 DB_PORT: 3306        # 数据库服务器 端口
 DB_USER: jumpserver  # 连接数据库的用户
-DB_PASSWORD: ******  # 连接数据库用户的密码
+DB_PASSWORD: "******"  # 连接数据库用户的密码
 DB_NAME: jumpserver  # JumpServer 使用的数据库
 # mysqldump -h<DB_HOST> -P<DB_PORT> -u<DB_USER> -p<DB_PASSWORD> <DB_NAME> > /opt/<DB_NAME>.sql
 ```
@@ -182,7 +182,7 @@ cd jumpserver-installer-v4.10.17
 ```sh
 vi config-example.txt
 ```
-```vim hl_lines="3 9-10"
+```dotenv hl_lines="3 9-10"
 # 修改下面选项, 其他保持默认
 ### 数据持久化目录, 安装完成后请勿随意更改, 可以使用其他目录如: /data/jumpserver
 VOLUME_DIR=/opt/jumpserver
@@ -207,7 +207,7 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE=True  # 关闭浏览器后 session 过期
 ```sh
 ./jmsctl.sh install
 ```
-```nginx hl_lines="31 48 57 61 65 69"
+```console hl_lines="31 48 57 61 65 69"
 
        ██╗██╗   ██╗███╗   ███╗██████╗ ███████╗███████╗██████╗ ██╗   ██╗███████╗██████╗
        ██║██║   ██║████╗ ████║██╔══██╗██╔════╝██╔════╝██╔══██╗██║   ██║██╔════╝██╔══██╗
@@ -259,8 +259,8 @@ Docker: Pulling from jumpserver/lion: 	    [ OK ]
 完成
 
 2. 配置加密密钥
-SECRETE_KEY:     YTE2YTVkMTMtMGE3MS00YzI5LWFlOWEtMTc2OWJlMmIyMDE2
-BOOTSTRAP_TOKEN: YTE2YTVkMTMtMGE3
+SECRET_KEY:     ****************
+BOOTSTRAP_TOKEN: ****************
 完成
 
 3. 配置持久化目录
@@ -342,7 +342,7 @@ docker exec -it jms_mysql /bin/bash
 # 如果变量 $MARIADB_ROOT_PASSWORD 不存在，请使用 $MYSQL_ROOT_PASSWORD
 mysql -uroot -p$MARIADB_ROOT_PASSWORD
 ```
-```sql
+```console
 drop database jumpserver;
 create database jumpserver default charset 'utf8';
 exit
@@ -352,7 +352,7 @@ exit
 # /opt/jumpserver.sql 为旧版本数据库
 ./jmsctl.sh restore_db /opt/jumpserver.sql
 ```
-```nginx
+```console
 开始还原数据库: /opt/jumpserver.sql
 mysql: [Warning] Using a password on the command line interface can be insecure.
 数据库恢复成功！
@@ -366,7 +366,7 @@ mysql: [Warning] Using a password on the command line interface can be insecure.
 # 登录外置数据库操作
 mysql -h192.168.100.11 -P3306 -ujumpserver -pweakPassword
 ```
-```sql
+```console
 create database jumpserver default charset 'utf8';
 create user 'jumpserver'@'%' identified by 'weakPassword';
 grant all on jumpserver.* to 'jumpserver'@'%';
@@ -376,7 +376,7 @@ exit
 ```sh
 ./jmsctl.sh install
 ```
-```nginx hl_lines="31 48 57 61-66 70-73 77"
+```console hl_lines="31 48 57 61-66 70-73 77"
 
        ██╗██╗   ██╗███╗   ███╗██████╗ ███████╗███████╗██████╗ ██╗   ██╗███████╗██████╗
        ██║██║   ██║████╗ ████║██╔══██╗██╔════╝██╔════╝██╔══██╗██║   ██║██╔════╝██╔══██╗
@@ -428,8 +428,8 @@ Docker: Pulling from jumpserver/lion: 	    [ OK ]
 完成
 
 2. 配置加密密钥
-SECRETE_KEY:     YTE2YTVkMTMtMGE3MS00YzI5LWFlOWEtMTc2OWJlMmIyMDE2
-BOOTSTRAP_TOKEN: YTE2YTVkMTMtMGE3
+SECRET_KEY:     ****************
+BOOTSTRAP_TOKEN: ****************
 完成
 
 3. 配置持久化目录
@@ -516,7 +516,7 @@ sftp -P2222 admin@192.168.100.212
 ```sh
 ./jmsctl.sh start
 ```
-```nginx
+```console
 Creating network "jms_net" with driver "bridge"
 Creating jms_core      ... done
 Creating jms_celery    ... done
@@ -530,7 +530,7 @@ Creating jms_web       ... done
 # 如果之前使用的数据库符合版本要求, 可以直接使用 (注意备份)
 ./jmsctl.sh install
 ```
-```nginx hl_lines="31 48 57 61-66 70-73 77"
+```console hl_lines="31 48 57 61-66 70-73 77"
 
        ██╗██╗   ██╗███╗   ███╗██████╗ ███████╗███████╗██████╗ ██╗   ██╗███████╗██████╗
        ██║██║   ██║████╗ ████║██╔══██╗██╔════╝██╔════╝██╔══██╗██║   ██║██╔════╝██╔══██╗
@@ -582,8 +582,8 @@ Docker: Pulling from jumpserver/lion: 	    [ OK ]
 完成
 
 2. 配置加密密钥
-SECRETE_KEY:     YTE2YTVkMTMtMGE3MS00YzI5LWFlOWEtMTc2OWJlMmIyMDE2
-BOOTSTRAP_TOKEN: YTE2YTVkMTMtMGE3
+SECRET_KEY:     ****************
+BOOTSTRAP_TOKEN: ****************
 完成
 
 3. 配置持久化目录
@@ -670,7 +670,7 @@ sftp -P2222 admin@192.168.100.212
 ```sh
 ./jmsctl.sh start
 ```
-```nginx
+```console
 Creating network "jms_net" with driver "bridge"
 Creating jms_core      ... done
 Creating jms_celery    ... done
