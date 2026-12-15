@@ -12,11 +12,11 @@ keywords: [1Panel 镜像仓库, Docker Registry, 镜像仓库认证, Harbor, Doc
 
 点击 **创建**，填写名称、协议、下载地址，以及是否认证、用户名和密码。启用认证后，1Panel 会使用所填凭证执行 Docker 登录。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/repo_create.png"} alt="图 1 创建仓库界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_repo_create.png"} alt="图 1 创建仓库界面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 创建仓库界面</div>
 
-:::caution
+:::caution 注意
     使用 HTTP 仓库时，1Panel 会按确认提示把地址加入 Docker 不安全仓库配置，并需要重启 Docker 服务。重启会影响当前节点上正在进行的镜像操作，并可能短暂影响容器管理。
 
 
@@ -26,7 +26,7 @@ keywords: [1Panel 镜像仓库, Docker Registry, 镜像仓库认证, Harbor, Doc
 
 列表支持检查连接、编辑和删除。编辑或删除 1Panel 中的仓库记录不会删除仓库服务端已有镜像；凭证变更后应重新检查连接。
 
-:::caution[仓库安全]
+:::caution 仓库安全
     优先使用 HTTPS 仓库并为账号分配最小权限。HTTP 传输和长期保存的高权限凭证会增加镜像与认证信息泄露风险。
 
 

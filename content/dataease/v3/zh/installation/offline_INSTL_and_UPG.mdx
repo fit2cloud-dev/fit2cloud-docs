@@ -1,5 +1,6 @@
 ---
 title: 离线安装指南
+description: DataEase v3 离线安装指南，涵盖环境要求、安装包下载、端口准备、安装参数设置、服务部署与升级流程。
 ---
 
 ## 1 环境要求
@@ -37,7 +38,7 @@ title: 离线安装指南
 
 以 root 用户 SSH 登录到目标机器，并执行如下命令：
 
-```
+```sh
 cd /tmp
 # 解压安装包（dataease-offline-installer-v3.0.0.tar.gz 为示例名称，请替换为实际包名）
 tar zxvf dataease-offline-installer-v3.0.0.tar.gz
@@ -51,7 +52,7 @@ DataEase 支持以配置文件设置安装参数（安装目录、服务端口�
 
 具体参数请参见安装包中的 `install.conf` 文件：
 
-```
+```dotenv
 # 基础配置
 ## 安装目录
 DE_BASE=/opt
@@ -116,7 +117,7 @@ DE_SPRING_PROFILE=mysql
 
 ### 4.3 执行安装脚本
 
-```
+```sh
 # 进入安装包目录（请替换为实际解压目录名称）
 cd dataease-offline-installer-v3.0.0
 
@@ -126,7 +127,7 @@ cd dataease-offline-installer-v3.0.0
 
 安装成功后，通过浏览器访问如下页面登录：
 
-```
+```text
 地址: http://目标服务器IP地址:服务运行端口
 用户名: admin
 密码: DataEase@123456
@@ -136,7 +137,7 @@ cd dataease-offline-installer-v3.0.0
 
 与安装步骤相同：下载新版本离线安装包并上传解压后，重新执行安装命令进行升级。
 
-```
+```sh
 # 进入安装包目录
 cd dataease-offline-installer-v3.0.0
 
@@ -161,7 +162,7 @@ DataEase 在安装时默认向系统添加了 dataease Service，支持的命令
 
 DataEase 默认内置命令行运维工具 `dectl`，执行 `dectl help` 可查看帮助：
 
-```
+```text
 DATAEASE 控制脚本
 
 Usage:

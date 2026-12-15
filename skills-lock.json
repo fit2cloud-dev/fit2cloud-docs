@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "rspress-best-practices": {
+      "commit": "0d363c333959d2aefd6a9bdbd04f73353c7a753c",
+      "computedHash": "36fd5ee1a92d29bbaa3a3388ece5a3357afcfd4cf7844c4a806cab057876dde0",
+      "skillPath": "skills/rspress-best-practices/SKILL.md",
+      "source": "rstackjs/agent-skills",
+      "sourceType": "github"
+    },
+    "rspress-custom-theme": {
+      "commit": "0d363c333959d2aefd6a9bdbd04f73353c7a753c",
+      "computedHash": "a7a055e3accb765ac5be7531a7404324180d9c9aedcb815f0318b2fe6dddc95b",
+      "skillPath": "skills/rspress-custom-theme/SKILL.md",
+      "source": "rstackjs/agent-skills",
+      "sourceType": "github"
+    },
+    "rspress-description-generator": {
+      "commit": "0d363c333959d2aefd6a9bdbd04f73353c7a753c",
+      "computedHash": "a4699a64768bc41aeb8a84bcb284ae3fbe39a6c4de90bf7b15131bf36f544dd8",
+      "skillPath": "skills/rspress-description-generator/SKILL.md",
+      "source": "rstackjs/agent-skills",
+      "sourceType": "github"
+    },
+    "rspress-docs-generator": {
+      "commit": "0d363c333959d2aefd6a9bdbd04f73353c7a753c",
+      "computedHash": "2e44ca98f9d040d8e1fc8559745d9ba7860bcb4d318dcba8e3b215e9de4debd6",
+      "skillPath": "skills/rspress-docs-generator/SKILL.md",
+      "source": "rstackjs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

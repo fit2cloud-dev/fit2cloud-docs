@@ -1,5 +1,6 @@
 ---
 title: MCP
+description: MaxKB v3 MCP 工具接入，说明通过 SSE 与 Streamable HTTP 连接外部 MCP 服务，配置和测试连接，并在智能体对话或工作流中启用和调用已有工具。
 ---
 
 ## 1 概述
@@ -22,7 +23,7 @@ MaxKB 目前支持 SSE 与 Streamable HTTP 两种远程调用方式，不支持�
 
 MCP 服务配置为 JSON 对象：键为服务名称，可自定义；值为该服务的连接信息。例如接入 DeepWiki 的 MCP 服务：
 
-```
+```json
 {
   "deepwiki": {
     "url": "https://mcp.deepwiki.com/mcp",

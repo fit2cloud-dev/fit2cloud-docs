@@ -50,7 +50,7 @@ tail -f /opt/cordys/logs/cordys-crm/info.log
 tail -f /opt/cordys/logs/cordys-crm/error.log
 ```
 
-:::warning[及时留存日志]
+:::warning 及时留存日志
 日志按大小与时间滚动，默认最多保留约 30 天历史。排查重要问题时，请先将相关日志复制到其他目录留存。
 
 :::
@@ -78,7 +78,7 @@ docker logs -f cordys-crm
 docker logs --since 30m cordys-crm
 ```
 
-:::note[容器日志的留存范围]
+:::note 容器日志的留存范围
 `docker logs` 输出的内容随容器生命周期存在，容器重建（如升级、重新部署）后历史输出不再保留。需要长期留存，请导出宿主机日志目录下的日志文件。
 
 :::

@@ -1,5 +1,6 @@
 ---
 title: 离线安装
+description: 介绍 SQLBot 离线安装的环境要求、安装包下载与解压、端口开放、安装参数配置和部署步骤，适用于生产环境的离线部署。
 ---
 
 ## 1 环境要求
@@ -42,7 +43,7 @@ title: 离线安装
 
 
 以 root 用户通过 ssh 协议登录到部署服务器, 对安装包进行解压：
-```
+```sh
 tar -zxvf sqlbot-v1.0.0-x86_64-offline-installer.tar.gz
 ```
 
@@ -52,7 +53,7 @@ tar -zxvf sqlbot-v1.0.0-x86_64-offline-installer.tar.gz
 
 SQLBot 安装目录、服务运行端口、数据库配置等信息可在安装包解压后中的 install.conf 文件进行配置。
 
-```
+```dotenv
 # 基础配置
 ## 安装目录
 SQLBOT_BASE=/opt
@@ -93,7 +94,7 @@ SQLBOT_SERVER_IMAGE_HOST=http://YOUR_SERVER_IP:MCP_PORT/images/
 ### 4.3 执行安装脚本
 
 
-```
+```sh
 # 进入安装包解压缩后目录  
 cd sqlbot-v1.0.0-x86_64-offline-installer
 
@@ -107,7 +108,7 @@ bash install.sh
 
 安装成功后即可通过浏览器访问地址 `http://目标服务器 IP 地址:8000`，并使用默认的管理员用户和密码登录 SQLBot。
 
-```
+```text
 用户名：admin
 
 默认密码：SQLBot@123456

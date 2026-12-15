@@ -40,7 +40,7 @@ description: 介绍 1Panel AI 网关离线安装内置的命令行运维工具 1
   0 成功/健康  1 执行失败  2 用法错误  3 未找到安装  4 Docker 不可用  5 服务不健康
 ```
 
-:::note[仅离线安装提供该工具]
+:::note 仅离线安装提供该工具
 
 `1gctl` 由离线安装包注册。通过[在线安装](./online_installation.mdx)（Docker 官方镜像）或 [1Panel 安装](./1panel_installation.mdx)（应用商店）方式部署的网关没有该工具，请通过 1Panel 的容器管理功能或 `docker` 命令进行维护。
 
@@ -144,7 +144,7 @@ description: 介绍 1Panel AI 网关离线安装内置的命令行运维工具 1
 - `--purge`：同时删除数据，**仅对标准安装目录生效**。
 - `--yes`：跳过交互确认，便于脚本化调用。
 
-:::warning
+:::warning 注意
 
 `--purge` 会删除数据且不可恢复，执行前请确认数据已备份。
 

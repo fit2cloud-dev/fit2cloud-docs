@@ -90,7 +90,7 @@ Cordys CRM 内置一份基于 Swagger UI 的在线接口文档，随产品一同
 - **创建时间**：API Key 的生成时间。
 - **有效时间**：该 API Key 的生效期限，默认永久有效。
 
-:::important[重要]
+:::important 重要
 Secret Key 与密码同等敏感，请勿写入前端代码、客户端程序或提交到代码仓库。如怀疑已泄露，请删除该 API Key 后重新创建。
 
 :::
@@ -104,7 +104,7 @@ Secret Key 与密码同等敏感，请勿写入前端代码、客户端程序或
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  删除 API Key 的确认提示</div>
 
-:::warning[警告]
+:::warning 警告
 删除 API Key 不可撤销，删除后正在使用该 Key 的集成会立即失效，调用接口将返回 HTTP 401。请在确认没有业务依赖后再执行删除。
 
 :::
@@ -173,7 +173,7 @@ curl -X POST 'https://<产品访问地址>/account/page' \
 
 ## 6 注意事项
 
-:::note[说明]
+:::note 说明
 在线接口文档随产品部署，其访问地址为 `<产品访问地址>/swagger-ui/index.html`。产品升级后接口文档会同步更新，接口的新增与调整以该页面为准。
 
 :::

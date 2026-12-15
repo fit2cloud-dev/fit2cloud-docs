@@ -1,5 +1,6 @@
 ---
 title: V2 升级 V3
+description: MaxKB v2 原地升级到 v3 的操作说明，介绍在线与离线升级步骤、运行安装脚本、检查服务状态，以及升级后对知识库、应用、用户和权限的检查。
 ---
 
 ## 1 升级说明
@@ -36,7 +37,7 @@ MaxKB v2 升级到 v3 属于原地升级：不需要迁移工具，也不需要�
 
 **注意：升级前请先对数据<a data-portal-link href="/maxkb/installation/backup/">进行备份</a>，并在升级完成后确认容器状态为 `healthy` 再登录使用。**
 
-:::warning[仍在 v1 请先迁到 v2]
+:::warning 仍在 v1 请先迁到 v2
 v3 不支持从 v1 直接升级。请先把 v1 升级到 **v1.10.10-lts** 及后续版本，再使用迁移工具迁移到 **v2.1.0**，之后按本页步骤升级到 v3。迁移工具与操作步骤见 <a data-portal-link href="/maxkb/v2/installation/migrate">V2 文档中的迁移工具</a>。
 
 :::
@@ -48,13 +49,13 @@ v3 不支持从 v1 直接升级。请先把 v1 升级到 **v1.10.10-lts** 及后
 
 **（1）下载 v3 最新镜像**
 
-```
+```sh
 docker pull registry.fit2cloud.com/maxkb/maxkb
 ```
 
 **（2）查看并确认上一次数据持久化目录**
 
-```
+```sh
 docker inspect maxkb
 ```
 
@@ -66,7 +67,7 @@ docker inspect maxkb
 
 **（3）删除旧版本的 MaxKB 容器**
 
-```
+```sh
 docker rm -f maxkb
 ```
 
@@ -74,7 +75,7 @@ docker rm -f maxkb
 
 **（4）用相同的数据目录启动 v3 容器**
 
-```
+```sh
 docker run -d --name=maxkb --restart=always -p 8080:8080 -v ~/.maxkb:/opt/maxkb registry.fit2cloud.com/maxkb/maxkb
 ```
 
@@ -82,7 +83,7 @@ docker run -d --name=maxkb --restart=always -p 8080:8080 -v ~/.maxkb:/opt/maxkb 
 
 **（5）确认升级结果**
 
-```
+```sh
 docker ps
 ```
 
@@ -98,7 +99,7 @@ docker ps
 
 **（2）解压安装包**
 
-```
+```sh
 tar -zxvf maxkb-v3.x.y-x86_64-offline-installer.tar.gz
 ```
 
@@ -106,7 +107,7 @@ tar -zxvf maxkb-v3.x.y-x86_64-offline-installer.tar.gz
 
 离线升级与安装操作过程基本一样，进入解压后的目录重新执行安装命令即可，原有的 `/opt/maxkb` 数据目录会被沿用。
 
-```
+```sh
 # 进入新版本目录
 cd maxkb-v3.x.y-x86_64-offline-installer
 

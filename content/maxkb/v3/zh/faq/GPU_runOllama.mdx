@@ -1,5 +1,6 @@
 ---
 title: Ollama 使用 GPU 运行 LLM 模型
+description: 以 Ubuntu 与 NVIDIA 环境为例，说明安装容器工具包、使用 GPU 运行 Ollama 容器、下载大模型以及在 MaxKB 中添加 Ollama 模型的完整步骤。
 ---
 
 
@@ -11,25 +12,25 @@ title: Ollama 使用 GPU 运行 LLM 模型
 以 Ubuntu 22.04 为例（其它系统请参考：[英伟达官方文档](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/arch-overview.html)）
 
 - 配置 apt 源
-```
+```sh
 curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
 && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
     sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
     sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
 ```
 - 更新源
-```
+```sh
 sudo apt-get update
 ```
 - 安装工具包
-```
+```sh
 sudo apt-get install -y nvidia-container-toolkit
 ```
 
 ## 2 使用 GPU 运行 Ollama
 
 
-```
+```sh
 # 以后台模式运行 ollama 容器，并允许容器访问主机上所有可用的 NVIDIA GPU
 docker run --gpus all -d -v /opt/ai/ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
 ```
@@ -37,7 +38,7 @@ docker run --gpus all -d -v /opt/ai/ollama:/root/.ollama -p 11434:11434 --name o
 ## 3 使用 Ollama 下载模型
 
 
-```
+```sh
 # 在线下载并运行模型
 docker exec -it ollama ollama run qwen:7b
 ```

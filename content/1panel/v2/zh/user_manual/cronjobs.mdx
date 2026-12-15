@@ -12,7 +12,7 @@ keywords: [1Panel 计划任务, 定时任务, Cron, 网站备份, 数据库备�
 
 点击 **创建计划任务**，选择任务类型并填写任务名称、执行周期及对应参数。创建后可在列表中启用、停用、立即执行、编辑、复制、查看报告或删除任务。
 
-:::tip[通用参数]
+:::tip 通用参数
     - **执行周期**：可以选择预设周期，也可以使用 Cron 表达式。自定义表达式为“分 时 日 月 周”，例如 `0 0 * * *`。保存前可预览最近执行时间。
     - **保留份数**：仅保留最近成功的指定份数，避免备份或日志持续占用磁盘。
     - **备份账号**：在 **面板设置 -> 备份账号** 中维护。支持选择多个目标，其中默认下载账号用于下载和读取文件大小。
@@ -29,7 +29,7 @@ keywords: [1Panel 计划任务, 定时任务, Cron, 网站备份, 数据库备�
 
 填写脚本内容并选择解释器，也可以从脚本库或服务器文件中选择脚本。启用 **在容器中执行** 后，需要选择容器、用户和命令执行器。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/cronjobs/shell.png"} alt="图 1 Shell 脚本界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/cronjobs/v2_shell.png"} alt="图 1 Shell 脚本界面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 Shell 脚本界面</div>
 
@@ -41,7 +41,7 @@ keywords: [1Panel 计划任务, 定时任务, Cron, 网站备份, 数据库备�
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 备份应用、网站和数据库界面</div>
 
-:::caution[备份可恢复性]
+:::caution 备份可恢复性
     任务执行成功只表示备份流程完成。生产环境应定期执行恢复验证，并确认应用版本、数据库版本、压缩密码和远端文件均可用。
 
 
@@ -87,6 +87,8 @@ keywords: [1Panel 计划任务, 定时任务, Cron, 网站备份, 数据库备�
 
 按所选日志类型和保留策略清理日志。清理前应确认合规留存要求；已清理的日志不能从 1Panel 页面恢复。
 
+访问 URL 类型的任务支持设置 User-Agent 请求头，便于在目标站点按客户端类型放行或统计；脚本库中的脚本支持在多个节点同时执行，适合需要对所有节点批量下发同一维护任务的场景。执行前请确认所选节点范围，避免对生产节点产生重复影响。
+
 ## 3 任务库
 
 任务库用于保存可复用的 Shell 脚本模板。创建 Shell 任务时可从任务库选择，也可以将常用脚本维护到任务库后重复使用。导入外部脚本前，应先审查命令和变量。
@@ -99,7 +101,7 @@ keywords: [1Panel 计划任务, 定时任务, Cron, 网站备份, 数据库备�
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4 执行报告——应用卡片</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/cronjobs/record.png"} alt="图 5 执行报告界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/cronjobs/v2_record.png"} alt="图 5 执行报告界面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5 执行报告界面</div>
 

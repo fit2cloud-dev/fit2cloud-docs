@@ -25,7 +25,7 @@ DataEase 的运行参数主要保存在安装目录的 `conf/application.yml`。
 </tbody>
 </table>
 
-:::note[与 v2 路径的区别]
+:::note 与 v2 路径的区别
 DataEase v2 默认路径为 `/opt/dataease2.0/conf/application.yml`。当前文档面向 v3。
 
 :::
@@ -46,7 +46,7 @@ vi /opt/dataease3.0/conf/application.yml
 dectl restart
 ```
 
-:::warning[修改后需重启]
+:::warning 修改后需重启
 配置不会热更新，须执行 `dectl restart`。见 [命令行工具](./cli.mdx)。
 
 :::
@@ -63,12 +63,12 @@ dectl restart
 <tr><th style={{width:'28%', padding:'8px', textAlign:'left'}}>参数名称</th><th style={{width:'16%', padding:'8px', textAlign:'left'}}>默认值</th><th style={{width:'14%', padding:'8px', textAlign:'left'}}>可选项</th><th style={{width:'42%', padding:'8px', textAlign:'left'}}>说明</th></tr>
 </thead>
 <tbody>
-<tr><td style={{padding:'8px'}}>dataease.origin-list<br />（DE_ORIGIN_LIST）</td><td style={{padding:'8px'}}>http://localhost:8000</td><td style={{padding:'8px'}}>—</td><td style={{padding:'8px'}}>嵌入式跨域白名单，多个地址以逗号分隔；详见 <a href="../embedded/question">嵌入式常见问题</a></td></tr>
+<tr><td style={{padding:'8px'}}>dataease.origin-list<br />（DE_ORIGIN_LIST）</td><td style={{padding:'8px'}}>http://localhost:8000</td><td style={{padding:'8px'}}>—</td><td style={{padding:'8px'}}>嵌入式跨域白名单，多个地址以逗号分隔；详见 <a href="/dataease/embedded/question">嵌入式常见问题</a></td></tr>
 <tr><td style={{padding:'8px'}}>dataease.login_timeout<br />（DE_LOGIN_TIMEOUT）</td><td style={{padding:'8px'}}>960</td><td style={{padding:'8px'}}>—</td><td style={{padding:'8px'}}>登录超时时间，单位：分钟（默认 16 小时）</td></tr>
 <tr><td style={{padding:'8px'}}>dataease.export.views.limit<br />（DE_EXPORT_VIEWS_LIMIT）</td><td style={{padding:'8px'}}>100000</td><td style={{padding:'8px'}}>—</td><td style={{padding:'8px'}}>视图导出条数上限</td></tr>
 <tr><td style={{padding:'8px'}}>dataease.export.dataset.limit<br />（DE_EXPORT_DATASET_LIMIT）</td><td style={{padding:'8px'}}>100000</td><td style={{padding:'8px'}}>—</td><td style={{padding:'8px'}}>数据集导出条数上限</td></tr>
 <tr><td style={{padding:'8px'}}>DE_PORT</td><td style={{padding:'8px'}}>8100</td><td style={{padding:'8px'}}>—</td><td style={{padding:'8px'}}>服务端口</td></tr>
-<tr><td style={{padding:'8px'}}>DE_EXTERNAL_DB</td><td style={{padding:'8px'}}>false</td><td style={{padding:'8px'}}>true <br /> false</td><td style={{padding:'8px'}}>是否使用外部数据库；详见 <a href="./multi_database_deployment">外部数据库部署</a></td></tr>
+<tr><td style={{padding:'8px'}}>DE_EXTERNAL_DB</td><td style={{padding:'8px'}}>false</td><td style={{padding:'8px'}}>true <br /> false</td><td style={{padding:'8px'}}>是否使用外部数据库；详见 <a href="/dataease/installation/multi_database_deployment">外部数据库部署</a></td></tr>
 </tbody>
 </table>
 

@@ -22,7 +22,7 @@ keywords: [1Panel 创建网站, 网站部署, 运行环境, 反向代理, 静态
 - **启用 HTTPS**：开启 HTTPS 并选择 SSL 证书 
 - **备注**：填写对该站点作用的描述 
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/websites/auto_create.png"} alt="图 1 一键部署界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/websites/v2_auto_create.png"} alt="图 1 一键部署界面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 一键部署界面</div>
 
@@ -108,7 +108,7 @@ TCP/UDP 代理使用 OpenResty Stream 模块转发四层流量，适合数据库
 - **代号**：用于在 1Panel 中标识该代理配置。
 - **监听 IPv6**：按服务器网络配置决定是否同时监听 IPv6。
 
-:::caution[端口与访问控制]
+:::caution 端口与访问控制
     创建前应确认监听端口未被占用，并在主机防火墙和云安全组中按需放行。TCP/UDP 代理不提供网站 HTTPS 配置，应由上游协议自身负责认证和加密。
 
 

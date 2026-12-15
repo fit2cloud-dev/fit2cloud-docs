@@ -1,5 +1,6 @@
 ---
 title: 嵌入式常见问题
+description: DataEase v3 嵌入式常见问题排查，覆盖跨域报错、域名匹配、JS 未定义、Token 为空、401 和白屏等场景。
 ---
 
 ## 1 DIV 嵌入后，页面打开空白，浏览器控制台有跨域相关的异常报错
@@ -26,11 +27,11 @@ title: 嵌入式常见问题
 
 解决方案 1：Iframe DIV 嵌入需要在 DataEase 的配置文件 /opt/dataease3.0/conf/application.yml 里增加 origin-list 配置访问 DataEase 地址，多个地址以逗号隔开并重启 DataEase 服务，如下所示：
 
-```
+```yaml
 origin-list: http://localhost:8000，访问 DataEase 地址1（9080）,访问 DataEase 地址2（9080)
 ```
 
-```
+```sh
 #重启 DataEase 服务
 dectl restart
 ```

@@ -1,5 +1,6 @@
 ---
 title: 嵌入式数据交互
+description: DataEase v3 嵌入式外部参数传递说明，涵盖 Iframe 与 DIV 场景、参数设置、过滤条件及父子页面数据交互。
 ---
 
 嵌入式支持外部参数传递，可以使用该功能根据第三方系统传递的参数在 DataEase 中进行数据的过滤，或者 DataEase 向第三方系统传递参数，外部参数可根据业务需求选择使用或者不使用。
@@ -24,7 +25,7 @@ title: 嵌入式数据交互
 以下列出两种嵌入方式所有的参数以及外部参数设置示例。
 Iframe 嵌入式参数以及外部参数示例。
 
-```
+```js
 ## 嵌入式参数
 const params = {
     busiFlag: busiFlag,         ## 业务标识 仪表板 dashboard / 数据大屏 dataV
@@ -46,7 +47,7 @@ const initParams = {
 
 DIV 嵌入式参数以及外部参数示例。
 
-```
+```js
 ## 嵌入式参数
 const dataease = new DataEaseBi('ViewWrapper', {
     baseUrl: domain,                         ## baseUrl：DataEase 企业版访问地址。

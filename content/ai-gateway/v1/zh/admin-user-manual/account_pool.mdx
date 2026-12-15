@@ -99,6 +99,21 @@ description: 介绍 1Panel AI 网关账号池，包括添加上游账号、供�
 
 <div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 8  账号测试弹窗</div>
 
+### 2.3 为上游账号配置代理
+
+当网关所在网络无法直接访问上游服务时，可以为上游账号配置 HTTP/HTTPS 代理，请求经代理转发后到达对应的模型服务。配置入口位于账号的编辑页面，开启「使用网关代理」后填写代理地址，建议先做连通性测试再启用该账号。
+
+<img src={"/ai-gateway/img/account_pool/v2_account_proxy.png"} alt=" 使用网关代理" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 42 使用网关代理</p>
+
+此外，也可以通过网关基础设置中的「上游代理」为上游请求统一配置 HTTP/HTTPS 代理，适合所有上游走同一代理出口的部署场景。填写代理地址及用户名、密码后保存即可生效。
+
+<img src={"/ai-gateway/img/account_pool/v2_upstream_proxy_env.png"} alt=" 上游代理配置" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 43 网关上游代理配置</p>
+
+
 ## 3 对接账号
 
 ### 3.1 对接本地 vLLM

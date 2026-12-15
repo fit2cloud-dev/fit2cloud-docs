@@ -1,6 +1,6 @@
 name: Generate Documentation PDF
 
-run-name: Generate PDF - ${{ inputs.custom_docs_dir || inputs.docs_dir || 'dataease-docs' }}
+run-name: Generate PDF - ${{ inputs.custom_docs_dir || inputs.docs_dir || 'content/dataease/v3/zh' }}
 
 on:
   workflow_dispatch:
@@ -9,17 +9,18 @@ on:
         description: "选择要导出的产品文档目录"
         required: true
         type: choice
-        default: dataease-docs
+        default: content/dataease/v3/zh
         options:
-          - dataease-docs
-          - jumpserver-docs
-          - maxkb-docs
-          - 1panel-docs
-          - ai-gateway-docs
-          - cordys-docs
-          - sqlbot-docs
+          - content/1panel/v2/zh
+          - content/ai-gateway/v1/zh
+          - content/cordys/v1/zh
+          - content/dataease/v3/zh
+          - content/jumpserver/v5/zh
+          - content/maxkb/v3/zh
+          - content/metersphere/v3/zh
+          - content/sqlbot/v1/zh
       custom_docs_dir:
-        description: "自定义文档目录（如旧版 dataease_versioned_docs/version-v2 等未列出目录），填写后覆盖上方选择"
+        description: "自定义文档目录（如历史版本 content/dataease/v2/zh），填写后覆盖上方选择"
         required: false
         type: string
         default: ""
@@ -47,7 +48,7 @@ on:
         type: string
         default: "1600"
       exclude:
-        description: "需排除的文档（相对 docs_dir，逗号或换行分隔，支持通配）。如新版首页页 product_landing.md"
+        description: "需排除的文档（相对 docs_dir，逗号或换行分隔，支持通配）。如产品首页 /index.mdx"
         required: false
         type: string
         default: ""
@@ -69,7 +70,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      DOCS_DIR_EFF: ${{ inputs.custom_docs_dir || inputs.docs_dir || 'dataease-docs' }}
+      DOCS_DIR_EFF: ${{ inputs.custom_docs_dir || inputs.docs_dir || 'content/dataease/v3/zh' }}
 
     steps:
       - name: Checkout
@@ -84,7 +85,7 @@ jobs:
           title: ${{ inputs.title }}
           toc_depth: ${{ inputs.toc_depth || '3' }}
           image_max_width: ${{ inputs.image_max_width || '1600' }}
-          exclude: ${{ inputs.exclude || 'product_landing.md' }}
+          exclude: ${{ inputs.exclude || '' }}
           cover_subtitle: ${{ inputs.cover_subtitle || '' }}
 
       - name: Upload PDF artifact

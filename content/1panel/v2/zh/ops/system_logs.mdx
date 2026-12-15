@@ -31,7 +31,7 @@ description: 介绍 1Panel Core / Agent 系统日志的存放目录，以及通�
 - **Core / Agent**： 日志同时写入文件与标准输出；文件按日期滚动，保留份数由配置中的 `max_backup` 控制（默认 10）。
 - **任务 / SSL 等子目录**： 同目录下还可能存在 `task`、`ssl` 等子目录，用于存放任务执行、证书申请等相关日志。
 
-:::note[面板内查看]
+:::note 面板内查看
 也可在 1Panel 控制台 **日志审计 → 系统日志** 中按级别筛选、查看和下载运行日志，见 [日志审计](../user_manual/logs.mdx)。
 
 :::
@@ -57,7 +57,7 @@ tail -f /opt/1panel/log/1Panel-Core*.log
 tail -f /opt/1panel/log/1Panel*.log
 ```
 
-:::warning[及时留存日志]
+:::warning 及时留存日志
 日志会按策略滚动并可能被清理工具清理。排查重要问题时，请先将相关日志复制到其他目录留存。
 
 :::

@@ -6,10 +6,12 @@ description: 介绍 1Panel 镜像管理的拉取、导入、构建、Tag 标记�
 ## 1 拉取镜像
 
 - 支持从已添加的镜像仓库中拉取，等价于 docker pull 操作
+- **远程搜索**：可直接搜索 Docker Hub 等远程仓库中的镜像，无需先在仓库管理中添加。若当前网络访问远程镜像仓库受限，需先在面板设置中配置代理服务器再使用远程搜索。
 - 拉取镜像将耗费一段时间，如果关闭抽屉后还想查看拉取日志，则可以去【主机 - 文件】中，下载或查看 [安装目录]/1panel/tmp/docker_logs/image_pull_[时间戳].log
 
 ## 2 导入镜像
 
+- 导入时既可以选择服务器路径上已有的镜像文件，也可以直接上传本地镜像文件，适合从本机快速迁移镜像的场景。
 - 选择 1Panel 服务器上已导出的镜像文件，等价于 docker load 操作
 
 ## 3 构建镜像
@@ -17,7 +19,7 @@ description: 介绍 1Panel 镜像管理的拉取、导入、构建、Tag 标记�
 - 直接构建镜像，等价于 docker build 操作
 - 构建镜像将耗费一段时间，如果关闭抽屉后还想查看构建日志，则可以去【主机 - 文件】中，下载或查看 [安装目录]/1panel/tmp/docker_logs/image_build_[时间戳].log
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/image_build.png"} alt="图 1 构建镜像界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_image_build.png"} alt="图 1 构建镜像界面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 构建镜像界面</div>
 
@@ -33,5 +35,21 @@ description: 介绍 1Panel 镜像管理的拉取、导入、构建、Tag 标记�
 - 将镜像推送到镜像仓库，推送过程中，后台将自动修改对应的镜像 Tag，等价于 docker tag + docker push 操作
 
 ## 6 导出镜像
+
+- 将镜像导出为 .tar 文件，等价于 docker save，当需要进行复制或者移动镜像时，可直接在系统执行导入导出操作
+## 7 镜像列表与状态
+
+镜像列表展示 ID、状态、标签、大小、时间等信息。状态列会标记镜像是否正在被容器使用（`已使用` / `未使用`），结合磁盘占用统计可以判断哪些镜像可以安全清理，释放存储空间。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_image_list.png"} alt="图 2 镜像列表与状态" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 镜像列表与状态</div>
+
+点击列表顶部的 **远程搜索** 可以直接检索远程仓库镜像。如果弹出代理配置提示，说明当前环境访问远程镜像仓库需要走代理，按提示前往面板设置配置后即可使用。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_image_remote_search.png"} alt="图 3 远程搜索代理提示" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3 远程搜索代理提示</div>
+
 
 - 将镜像导出为 .tar 文件，等价于 docker save，当需要进行复制或者移动镜像时，可直接在系统执行导入导出操作

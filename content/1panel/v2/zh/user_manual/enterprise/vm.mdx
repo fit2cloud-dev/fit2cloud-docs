@@ -6,7 +6,7 @@ keywords: [1Panel 虚拟机, KVM, libvirt, 虚拟机管理, 镜像上传, ISO, �
 
 # 虚拟机
 
-:::tip[适用版本与权限]
+:::tip 适用版本与权限
 虚拟机管理在 1Panel 社区版、专业版和企业版中均可使用，不同版本可创建的虚拟机台数不同：社区版 1 台，专业版 5 台，企业版不限制。宿主机必须通过页面的虚拟化环境检查。
 
 
@@ -86,7 +86,7 @@ keywords: [1Panel 虚拟机, KVM, libvirt, 虚拟机管理, 镜像上传, ISO, �
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5 存储池</div>
 
-:::danger[宿主机风险]
+:::danger 宿主机风险
 虚拟机占用宿主机 CPU、内存、磁盘和网络。过量分配、错误桥接或删除虚拟磁盘都可能影响宿主机和业务，生产环境操作前应完成容量评估和备份。
 
 
@@ -122,7 +122,7 @@ keywords: [1Panel 虚拟机, KVM, libvirt, 虚拟机管理, 镜像上传, ISO, �
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7 同步虚拟机</div>
 
-:::note[已删除状态的记录]
+:::note 已删除状态的记录
 已置为删除状态的记录不会再驱动宿主机上的任何操作。确认这些域确实不再需要后，可再按需清理其遗留磁盘，清理前须参考「6 孤立资源清理」一节的确认要求。
 
 
@@ -146,3 +146,21 @@ keywords: [1Panel 虚拟机, KVM, libvirt, 虚拟机管理, 镜像上传, ISO, �
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/enterprise/vm/vm-template-sync.png"} alt="图 9 模板同步结果" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9 模板同步结果</div>
+
+## 6 磁盘与高级配置
+
+### 6.1 创建时添加数据盘
+
+创建虚拟机时，除系统盘外还可以额外添加数据盘，用于存放业务数据。将数据盘与系统盘分离，便于后续单独扩容、迁移或备份数据，重装系统时也不会影响数据盘内容。在创建向导的存储配置步骤中按需添加数据盘并指定容量即可。
+
+### 6.2 磁盘管理与离线扩容
+
+虚拟机磁盘支持统一管理，可查看各磁盘的容量与占用情况。当数据盘空间不足时，可在虚拟机处于关机状态下执行离线扩容，增大磁盘容量后进入系统再扩展分区与文件系统即可使用新增空间。
+
+### 6.3 Windows VirtIO 驱动安装引导
+
+使用 VirtIO 总线可以获得更好的磁盘与网络性能，但 Windows 系统安装时默认不包含 VirtIO 驱动。1Panel 提供 Windows VirtIO 驱动安装引导：在安装 Windows 虚拟机的过程中按提示加载驱动镜像，即可让安装程序识别 VirtIO 磁盘与网卡，避免因缺少驱动导致找不到磁盘。
+
+### 6.4 挂载多个 CD-ROM ISO 镜像
+
+一台虚拟机支持同时挂载多个 CD-ROM，并可分别指定不同的 ISO 镜像。该能力适用于需要同时使用系统安装镜像和驱动/工具镜像的场景，例如安装 Windows 时同时挂载系统 ISO 与 VirtIO 驱动 ISO。
