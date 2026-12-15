@@ -49,13 +49,13 @@ v3 不支持从 v1 直接升级。请先把 v1 升级到 **v1.10.10-lts** 及后
 
 **（1）下载 v3 最新镜像**
 
-```
+```sh
 docker pull registry.fit2cloud.com/maxkb/maxkb
 ```
 
 **（2）查看并确认上一次数据持久化目录**
 
-```
+```sh
 docker inspect maxkb
 ```
 
@@ -67,7 +67,7 @@ docker inspect maxkb
 
 **（3）删除旧版本的 MaxKB 容器**
 
-```
+```sh
 docker rm -f maxkb
 ```
 
@@ -75,7 +75,7 @@ docker rm -f maxkb
 
 **（4）用相同的数据目录启动 v3 容器**
 
-```
+```sh
 docker run -d --name=maxkb --restart=always -p 8080:8080 -v ~/.maxkb:/opt/maxkb registry.fit2cloud.com/maxkb/maxkb
 ```
 
@@ -83,7 +83,7 @@ docker run -d --name=maxkb --restart=always -p 8080:8080 -v ~/.maxkb:/opt/maxkb 
 
 **（5）确认升级结果**
 
-```
+```sh
 docker ps
 ```
 
@@ -99,7 +99,7 @@ docker ps
 
 **（2）解压安装包**
 
-```
+```sh
 tar -zxvf maxkb-v3.x.y-x86_64-offline-installer.tar.gz
 ```
 
@@ -107,7 +107,7 @@ tar -zxvf maxkb-v3.x.y-x86_64-offline-installer.tar.gz
 
 离线升级与安装操作过程基本一样，进入解压后的目录重新执行安装命令即可，原有的 `/opt/maxkb` 数据目录会被沿用。
 
-```
+```sh
 # 进入新版本目录
 cd maxkb-v3.x.y-x86_64-offline-installer
 

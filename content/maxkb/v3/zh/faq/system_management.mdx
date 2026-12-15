@@ -18,20 +18,20 @@ description: MaxKB v3 系统管理常见问题，涵盖普通用户密码找回�
 如果已配置邮箱设置，可在登录页面点击【忘记密码】进行密码找回。若未配置邮箱，则需通过修改数据库将密码恢复为默认密码。操作步骤如下：  
 在线安装进入 MaxKB 容器（若是离线安装包，请进入 pgsql 容器） 
 
-```
+```sh
 docker exec -it maxkb bash
 ```
 
 登录 PgSQL
-```
+```sh
 psql -Uroot
 ```
 进入 MaxKB 数据库
-```
+```sql
 \c maxkb;
 ```
 连接到数据库后，执行下面的 SQL 语句可以将用户 admin 的密码重置为 MaxKB@123..
-```
+```sql
 update  "public"."user" set password='d880e722c47a34d8e9fce789fc62389d' where username='admin';
 ```
 
