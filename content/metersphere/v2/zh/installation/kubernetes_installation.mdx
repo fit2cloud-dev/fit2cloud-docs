@@ -5,7 +5,7 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 
 ## 1 Helm Charts 在线部署
 
-:::note
+:::note 提示
 
 ```sh
 kubectl create ns ms
@@ -22,7 +22,7 @@ helm install metersphere metersphere/metersphere -n ms
 
 ## 2 Helm Charts 离线部署
 
-:::note
+:::note 提示
 
 - **导入镜像**<br />
 下载 MeterSphere 最新版本的离线安装包并且解压，将安装包里 `image` 目录下的镜像 tar 包上传到 kubernetes 的镜像库里或者手动 load 到 kubernetes 各个宿主机节点上。<br />
@@ -45,7 +45,7 @@ helm install metersphere metersphere-2.3.0.tgz -f metersphere/values.yml -n ms
 
 ## 3 Helm Charts 在线升级
 
-:::note
+:::note 提示
 
 ```sh
 helm repo update  # 从 chart 仓库中更新本地可用chart的信息
@@ -58,7 +58,7 @@ helm upgrade metersphere metersphere/metersphere -n ms
 
 ## 4 Helm Charts 离线升级
 
-:::note
+:::note 提示
 
 - **导入新版本镜像**<br />
 下载 MeterSphere 最新版本的离线安装包并且解压，将安装包里 `image` 目录下的镜像 tar 包上传到 kubernetes 的镜像库里或者手动 load 到 kubernetes 各个宿主机节点上。 <br />
@@ -82,7 +82,7 @@ helm upgrade metersphere metersphere-2.3.0.tgz -f metersphere/values.yml -n ms
 
 ## 5 values.yaml
 
-:::note
+:::note 提示
 
 以下 values.yaml 内容对应版本为 v2.3.0，最新的 values.yaml 可到 github 上 metersphere helm-chart 仓库中查找对应版本的 values.yaml，例如：v2.9.1 版本 value.yaml 文件为 https://github.com/metersphere/helm-chart/blob/metersphere-2.9.1/charts/metersphere/values.yaml
 
@@ -314,7 +314,7 @@ zookeeper:
 
 ### 5.1 引用外部 Kafka
 
-:::note
+:::note 提示
 
 ```sh
 vim values.yaml
@@ -328,7 +328,7 @@ common.kafka.host、common.kafka.port 改为外部 kafka 的地址和端口
 
 ### 5.2 引用外部 MySQL
 
-:::note
+:::note 提示
 
 ```sh
 vim values.yaml
@@ -342,7 +342,7 @@ common.host.host、common.host.port、common.host.username、common.host.passwor
 
 ### 5.3 引用外部 Redis
 
-:::note
+:::note 提示
 
 ```sh
 vim values.yaml
@@ -356,7 +356,7 @@ common.redis.host、common.redis.port、common.redis.password 改为外部 redis
 
 ### 5.4 使用修改后的 value.yaml 部署
 
-:::note
+:::note 提示
 
 ```sh
 helm -n ms install metersphere ./metersphere-2.3.0.tgz -f values.yaml
@@ -368,7 +368,7 @@ helm -n ms install metersphere ./metersphere-2.3.0.tgz -f values.yaml
 
 ### 5.5 创建 Node Port 访问方式
 
-:::note
+:::note 提示
 
 使用命令 kubectl get svc -n ms 可查看 metersphere-gateway 所占用的端口号。如果不使用 ingress 的访问方式，可以创建一个 nodeport。
 

@@ -4,7 +4,7 @@ title: "安装部署"
 
 ## 1 kafka 服务无法启动
 
-:::note[问题现象]
+:::note 问题现象
 
 kafka 服务起不来，docker logs kafka 看到日志里出现 "/opt/kafka/config/file not writable"
 
@@ -16,7 +16,7 @@ kafka 服务起不来，docker logs kafka 看到日志里出现 "/opt/kafka/conf
 
 图 1  Kafka 起不来日志
 
-:::note[解决方法1]
+:::note 解决方法1
 
 升级 docker 版本即可。若服务器有网环境，执行
 
@@ -38,7 +38,7 @@ service docker start
 :::
 
 
-:::note[解决方法2]
+:::note 解决方法2
 
 若使用的是离线包自带的 docker 也出现该错误，可以在 `/opt/metersphere/docker-compose-kafka.yml` 里添加 privileged: true 参数后，执行 msctl reload 即可。
 
@@ -52,7 +52,7 @@ service docker start
 
 ## 2 mysql 服务无法启动
 
-:::note[问题现象]
+:::note 问题现象
 
 mysql 服务起不来，docker logs mysql 日志里出现 "Fatal glibc error: CPU does not support x86-64-v2"
 
@@ -60,7 +60,7 @@ mysql 服务起不来，docker logs mysql 日志里出现 "Fatal glibc error: CP
 :::
 
 
-:::note[解决方法]
+:::note 解决方法
 
 降低 mysql 的镜像版本。修改安装目录 `/opt/metersphere/docker-compose-mysql.yml` 里 mysql 的镜像版本号后，执行 msctl reload 即可。
 
@@ -74,7 +74,7 @@ mysql 服务起不来，docker logs mysql 日志里出现 "Fatal glibc error: CP
 
 ## 3 MeterSphere 服务日志出现 Schema `metersphere` contains a failed migration to version 3.2.0.2 !
 
-:::note[问题现象]
+:::note 问题现象
 
 metersphere 容器状态 Restarting ，执行 docker logs metersphere 查看日志
 
@@ -86,7 +86,7 @@ metersphere 容器状态 Restarting ，执行 docker logs metersphere 查看日�
 
 图 4  MS 服务没启动
 
-:::note
+:::note 提示
 
 错误为：Schema `metersphere` contains a failed migration to version 3.2.0.2 !
 
@@ -98,7 +98,7 @@ metersphere 容器状态 Restarting ，执行 docker logs metersphere 查看日�
 
 图 5  MS 日志
 
-:::note[解决方法]
+:::note 解决方法
 
 到 github 源码上 https://github.com/metersphere/metersphere/tree/v3.3.0/backend/framework/domain/src/main/resources/migration/3.2.0/ddl 下载文件名为 V3.2.0_2__ga_ddl.sql 的 flyway sql。此处链接 v3.3.0 为安装的版本号，如果不是该版本，可切换到目标版本再下载 sql 文件。
 
@@ -110,7 +110,7 @@ metersphere 容器状态 Restarting ，执行 docker logs metersphere 查看日�
 
 图 6  下载 SQL
 
-:::note
+:::note 提示
 
 连接 mysql 切到 metersphere 库，将 sql 文件手动执行一下。执行成功后，修改 metersphere_version 表对应版本 3.2.0.2 的 success 值为 1 后，msctl reload 重启服务即可。
 ```

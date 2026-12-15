@@ -2,7 +2,7 @@
 title: "数据备份与还原"
 ---
 
-:::note[概述]
+:::note 概述
 
 MeterSphere 的应用数据包括数据库以及 minio，可通过手动和自动两种方式进行数据备份，在备份过程中，为加强数据的安全性，建议采取本地加异地进行双重备份。
 
@@ -12,7 +12,7 @@ MeterSphere 的应用数据包括数据库以及 minio，可通过手动和自�
 
 ## 1 数据备份
 
-:::note[注意]
+:::note 注意
 
 MeterSphere 若通过 1Panel 安装，则在 1Panel 页面进行数据的备份和恢复。若在服务器上使用命令安装，则需要备份数据库 sql 和 minio 目录数据。
 
@@ -22,7 +22,7 @@ MeterSphere 若通过 1Panel 安装，则在 1Panel 页面进行数据的备份�
 
 ### 1.1 手动备份
 
-:::note[备份数据库]
+:::note 备份数据库
 
 ```
 docker exec -i mysql mysqldump -uroot -pPassword123@mysql metersphere > metersphere.sql
@@ -32,7 +32,7 @@ docker exec -i mysql mysqldump -uroot -pPassword123@mysql metersphere > metersph
 :::
 
 
-:::note[备份 minio 目录]
+:::note 备份 minio 目录
 
 在服务器上通过安装包安装，默认 /opt 目录，以实际安装目录为准。
 ```
@@ -50,7 +50,7 @@ tar -cvf ms_data_backup.tar ~/.metersphere/data/minio
 
 ### 1.2 自动备份
 
-:::note
+:::note 提示
 
 1. 自动备份前需先生成 SSH 密钥对，并将公钥复制到备份服务器。
 ```
@@ -173,7 +173,7 @@ fi
 
 ## 2 数据还原
 
-:::note
+:::note 提示
 
 还原 sql 数据，进入备份 sql 目录，将 sql 复制到 mysql 容器的挂载目录 /opt/metersphere/data/mysql 下
 ```
@@ -196,7 +196,7 @@ source /var/lib/mysql/metersphere.sql
 :::
 
 
-:::note
+:::note 提示
 
 将 minio 目录重命名一下
 ```
@@ -207,7 +207,7 @@ mv /opt/metersphere/data/minio /opt/metersphere/data/minio_backup
 :::
 
 
-:::note
+:::note 提示
 
 还原 minio 目录数据，进入 ms_data_backup.tar 所在目录
 ```
