@@ -77,13 +77,13 @@ cd 1panel-v2.5.1-linux-amd64
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/installation/community-restore-offline.png"} alt="恢复社区版（离线恢复）" />
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  恢复社区版（离线恢复）</div>
 
-:::note[切换后的登录与数据]
+:::note 切换后的登录与数据
 版本切换后，可以使用当前企业版超级管理员账号登录社区版。切换过程中会清除企业版专属数据，基础功能可以继续使用。
 
 :::
 
 
-:::warning[不要放入企业版离线包]
+:::warning 不要放入企业版离线包
 第 2 节下载的企业版离线包不能放入 `/opt/1panel/tmp/community-restore`。放错后切换仍会执行完成，但面板仍是企业版，再次登录会回到许可证页面，登录账号也可能被改成 `username`，密码被改成 `password`。
 
 请使用弹窗里 **复制下载链接** 得到的社区版安装包。如果账号已经被改掉，在服务器上执行 `1pctl update username` 和 `1pctl update password` 重新设置。

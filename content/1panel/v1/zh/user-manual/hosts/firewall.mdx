@@ -3,7 +3,7 @@ title: 防火墙
 ---
 
 
-:::note
+:::note 提示
     **1Panel 集成了两种广泛使用的 Linux 防火墙软件：Firewalld 和 UFW。**
 
     - RedHat/CentOS 使用的是 Firewall 防火墙。
@@ -16,7 +16,7 @@ title: 防火墙
 
 
 #### "RedHat / CentOS"
-:::note
+:::note 提示
 **1、更新软件包**
 
 ```bash
@@ -67,7 +67,7 @@ sudo systemctl enable firewalld
 
 
 #### "Ubuntu / Debian"
-:::note
+:::note 提示
 **1、更新软件包**
 
 ```bash
@@ -107,7 +107,7 @@ sudo ufw enable
 
 ## 2 防火墙状态
 
-:::note
+:::note 提示
 **点击防火墙开关按钮，即可开启或关闭防火墙。**
 
 
@@ -115,7 +115,7 @@ sudo ufw enable
 
 ![img.png](</img/1panel-v1/hosts/firewall_switch.png>)
 
-:::note
+:::note 提示
 **点击禁 ping 按钮，即可开启或关闭 PING 命令。**
 
 - 禁用 PING 命令的主要功能是：为了防止用户频繁 PING 服务器而导致服务器性能下降。
@@ -127,7 +127,7 @@ sudo ufw enable
 
 ## 3 端口规则
 
-:::note
+:::note 提示
 **点击创建端口规则按钮，即可设置端口规则。**
 
 - 协议：默认为 TCP 协议，有 TCP、UDP、TCP/UDP 协议，根据你的实际情况选择。
@@ -140,7 +140,7 @@ sudo ufw enable
 :::
 
 
-:::note
+:::note 提示
 **端口放行成功后，可以查看防火墙列表查看当前端口的运行情况。**
 
 
@@ -152,7 +152,7 @@ sudo ufw enable
 
 ## 4 端口转发
 
-:::note
+:::note 提示
 **点击创建端口转发按钮，即可设置端口转发规则。**
 
 - 协议：默认为 TCP 协议，有 TCP、UDP、TCP/UDP 协议，根据你的实际情况选择。
@@ -167,7 +167,7 @@ sudo ufw enable
 
 ## 5 IP 规则
 
-:::note
+:::note 提示
 **点击创建 IP 规则按钮，即可设置IP规则**
 
 - 指定 IP

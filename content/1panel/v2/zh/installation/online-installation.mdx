@@ -52,7 +52,7 @@ PANEL_REPLACE_DAEMON_JSON=n \
 bash -c "$(curl -sSL https://resource.fit2cloud.com/1panel/package/v2/quick_start.sh)"
 ```
 
-:::caution[注意]
+:::caution 注意
     - 请在生产环境中替换示例中的端口、安全入口、用户名和密码。
     - 非交互模式下，未配置的参数将使用默认值。
     - 为避免安装脚本在自动化场景中修改主机环境，Docker 安装和镜像加速默认不启用。如需自动安装 Docker，请显式设置 `PANEL_INSTALL_DOCKER=y`。

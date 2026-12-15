@@ -28,7 +28,7 @@ MCP（Model Context Protocol，模型上下文协议）用于让 AI 客户端以
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  创建 MCP Server 表单</div>
 
-:::note[参数说明]
+:::note 参数说明
     - **名称**：MCP Server 名称，创建后不可修改，同时用于生成默认容器名称和访问路径。
     - **类型**：`npx` 适用于 npx 命令或二进制启动命令；`uvx` 适用于 uvx 命令。
     - **运行命令**：实际启动 stdio MCP Server 的命令，例如 `npx -y @modelcontextprotocol/server-github` 或 `uvx mcp-server-fetch`。
@@ -50,7 +50,7 @@ MCP（Model Context Protocol，模型上下文协议）用于让 AI 客户端以
 
 对于已有 `mcpServers` JSON 配置的场景，可通过导入功能批量还原启动命令与环境变量，避免逐项录入。在 **MCP 服务** 标签页单击 **创建**，选择 **导入 MCP Server 配置**，粘贴配置并核对命令与环境变量后提交即可。
 
-:::note[配置导入说明]
+:::note 配置导入说明
 导入前请检查配置中的命令、参数与环境变量，确认来源可信后再提交。
 
 :::
@@ -66,7 +66,7 @@ MCP（Model Context Protocol，模型上下文协议）用于让 AI 客户端以
 
 客户端连接地址由外部基础地址、端口与当前输出类型的路径共同组成，建议直接使用列表或连接详情中提供的地址，避免手工拼接出错。
 
-:::warning[连接失败排查]
+:::warning 连接失败排查
 如果实例无法连接，请依次检查容器状态与日志、启动命令、外部基础地址、端口监听、防火墙以及反向代理配置。
 
 :::
@@ -82,7 +82,7 @@ MCP（Model Context Protocol，模型上下文协议）用于让 AI 客户端以
 
 在网站侧可进一步启用 HTTPS 证书与访问控制策略，使 MCP 端点继承站点的传输加密与鉴权能力，无需为每个实例单独配置安全规则。
 
-:::note[端口暴露建议]
+:::note 端口暴露建议
 已通过网站提供服务时，建议保持实例端口仅监听本机，避免网站入口与直接端口同时暴露。
 
 :::
@@ -153,7 +153,7 @@ MCP（Model Context Protocol，模型上下文协议）用于让 AI 客户端以
 }
 ```
 
-:::warning[凭据保管]
+:::warning 凭据保管
 凭据 Token 等同于访问身份，请勿提交到代码仓库或对外公开。泄露后应及时删除原凭据并重新创建。
 
 :::
@@ -232,7 +232,7 @@ WorkBuddy 通过自定义连接器接入符合 MCP 协议的服务。将 1Panel 
 
 ## 5 注意事项
 
-:::important[命令与挂载安全]
+:::important 命令与挂载安全
 1Panel 会在服务器上运行所填写的命令。导入第三方配置前，应检查命令、镜像、环境变量与挂载目录，不要运行来源不明或权限范围过大的 MCP Server。
 
 :::
