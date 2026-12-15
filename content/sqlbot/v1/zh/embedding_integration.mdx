@@ -107,7 +107,7 @@ Demo 系统示例：
 
   - 示例代码：
 
-```
+```js
 var source_val = localStorage.getItem('sqlbot-embedded-token')
 ```
 
@@ -118,7 +118,7 @@ var source_val = localStorage.getItem('sqlbot-embedded-token')
   - 含义：基于上一步获取的 source_val 进行解析并拼接成最终凭证。
   - 示例代码：
 
-```
+```js
 source_val = `Bearer ${JSON.parse(JSON.parse(source_val).v)}` 
 ```
 
@@ -156,12 +156,12 @@ source_val = `Bearer ${JSON.parse(JSON.parse(source_val).v)}`
 
 
 在 frontend 目录执行：
-```
+```sh
 npm install;npm run build
 ```
 
 在 backend 目录执行：
-```
+```sh
 npm install;npm run dev
 ```
 
@@ -386,7 +386,7 @@ API 接口可 预留 dsId、tableId 等参数，用于限定问数范围到指�
 
 若需要将问数范围精确限定到某一张数据表，只需要在宿主页面前端执行：
 
-```
+```js
 localStorage.setItem(‘dsId’, xxx);localStorage.setItem(‘tableId’, xxx)
 ```
 

@@ -11,7 +11,7 @@ SQLBot 支持通过 MCP 进行服务端图表渲染与智能问数处理。
 
 SQLBot MCP Server 默认监听端口为 8001，使用 SSE 协议进行通信。基本配置如下：
 
-```
+```jsonc
 {
    "sqlbot_mcp": {
        "url": "http://<your-server-ip>:8001/mcp", // 将 IP 替换为部署机器的地址
@@ -129,7 +129,7 @@ SQLBot 的 MCP Server 对外提供以下工具：
 | password | string | 是 | SQLBot 用户密码 |
 
 返回示例：
-```
+```json
 {
     "code": 0,
     "data": {
@@ -161,7 +161,7 @@ SQLBot 的 MCP Server 对外提供以下工具：
 | oid | string | 否 | 组织（工作空间）ID；不传则使用用户最后一次登录 SQLBot 时所使用的组织 ID。用户必须属于该工作空间，否则会报错 |
 
 返回示例：
-```
+```json
 {
     "code": 0,
     "data": {
@@ -199,7 +199,7 @@ SQLBot 的 MCP Server 对外提供以下工具：
 
 返回结果示例（Markdown 格式）：
 
-```
+```text
 ```sql SELECT "s"."区域", COUNT(*) AS "count" FROM "public"."Sheet1_c27345b66e" "s" GROUP BY "s"."区域" ORDER BY "s"."区域" ``` | 区域 | 数量 | |:-----|-----:| | 东区 | 269 | | 北区 | 321 | | 南区 | 275 | | | 4 | ### generated chart picture ![column](<https://sqlbot.fit2cloud.cn/images/c_1330_r_2976.png>)
 ```
 
@@ -213,7 +213,7 @@ SQLBot 的 MCP Server 对外提供以下工具：
 | token | `access_token` 返回的 `access_token` |
 
 返回示例：
-```
+```json
 { "code": 0, "data": [ { "id": 1, "name": "默认工作空间" } ], "msg": null }
 ```
 
@@ -228,7 +228,7 @@ SQLBot 的 MCP Server 对外提供以下工具：
 | oid | 可选，组织 ID；不传则使用用户最后一次登录时所使用的组织 ID |
 
 返回示例：
-```
+```json
 { "code": 0, "data": [ { "id": 10, "name": "销售数据源", "type": "mysql", ... } ], "msg": null }
 ```
 
@@ -242,7 +242,7 @@ SQLBot 的 MCP Server 对外提供以下工具：
 | oid | string / integer | 是 | 组织（工作空间）ID |
 
 返回示例：
-```
+```json
 {
     "code": 0,
     "data": [
@@ -298,7 +298,7 @@ SQLBot 的 MCP Server 对外提供以下工具：
 添加 MCP 调用节点
 
 - MCP Server Config 服务配置：
-    ```
+    ```json
     {
         "sqlbot_mcp": {
             "url": "http://<SQLBot_MCP_IP>:8001/mcp",
@@ -355,7 +355,7 @@ def main1(arg1):
 条件分支的两条路径在此处汇合。添加 MCP 调用节点，配置问数调用
 
 - MCP Server Config 服务配置：
-```
+```json
 {
     "sqlbot_mcp": {
         "url": "http://<SQLBot_MCP_IP>:8001/mcp",
@@ -405,7 +405,7 @@ def main(input_text):
 配置 MCP 工具参数：
 
 - 输入参数：
-```
+```json
 {
 "username": "{{开始节点的username}}",
 "password": "{{开始节点的password}}"
@@ -413,7 +413,7 @@ def main(input_text):
 
 ```
 - MCP 服务配置：
-```
+```json
 {
     "sqlbot_mcp": {
         "url": "http://<SQLBot_MCP_IP>:8001/mcp",
@@ -427,7 +427,7 @@ def main(input_text):
 - 添加输入变量 “arg1”，选择 “access_token 的 text”
 
 - 添加 代码执行 节点（Python）来解析 JSON：
-```
+```python
 import json
 
 def main(arg1: str) -> dict:
@@ -449,7 +449,7 @@ return {
 调用 MCP 工具 mcp_start，工具名称为 mcp_start
 
 - 参数设置（如需指定工作空间，增加 oid）
-    ```
+    ```json
     {
         "token":"{{#conversation.access_token#}}"
     }
@@ -460,7 +460,7 @@ return {
 
 - 添加输入变量 “arg1”，选择 “mcp_start 的 text”
 - 添加 代码执行 节点（Python）：
-```
+```python
 import json
 
 def main(arg1: str) -> dict:
@@ -477,7 +477,7 @@ return {
 调用 MCP 工具 mcp_question，工具名称为 mcp_question
 
 - 参数设置
-    ```
+    ```json
     {
         "chat_id":{{#conversation.chat_id#}}, 
         "question":"{{#sys.query#}}",
@@ -486,7 +486,7 @@ return {
     ```
 - 执行后续 MCP 业务调用
 
-    ```
+    ```json
     {
         "sqlbot_mcp": {
             "url": "http://<SQLBot_MCP_IP>:8001/mcp",
@@ -511,7 +511,7 @@ return {
 步骤二：在开始节点中设置输入变量： username（必填） 、password（必填）；
 
 步骤三：在开始节点后添加文本处理节点（文本处理节点用于字符串拼接），传入 username 和 password，编辑表达式如下：
-```
+```json
 {"username":"{{String1}}","password":"{{String2}}"}
 ```
 步骤四：调用 MCP 工具 access_token。在文本处理节点后添加 MCP SSE Client 工具节点，设置如下：
@@ -523,7 +523,7 @@ return {
 - SSE URL：`http://SQLBot_MCP_IP:8001/mcp`
 
 步骤五：MCP 将返回包含 access_token 的 JSON。添加 Python 代码节点解析：
-```
+```python
 import json
 
 def main(args) -> dict:
@@ -538,13 +538,13 @@ return {
 设置输出：返回 access_token（String）。
 
 步骤六：添加文本处理节点，将 token 与可选 oid 拼接后调用 mcp_start，表达式如下：
-```
+```json
 {"token":"{{String1}}"}
 ```
 再添加 MCP SSE Client 工具节点：工具名称 mcp_start，SSE URL 与步骤四相同。如需指定工作空间，在 JSON 中增加 `"oid":"\{\{工作空间ID\}\}"`。
 
 步骤七：解析 mcp_start 返回的 chat_id。添加 Python 代码节点：
-```
+```python
 import json
 
 def main(args) -> dict:
@@ -559,7 +559,7 @@ return {
 设置输出：返回 chat_id（String）。
 
 步骤八：添加文本处理节点，将 access_token、chat_id 与开始节点的 question 变量进行拼接，表达式如下：
-```
+```json
 {"token":"{{String1}}","chat_id":"{{String2}}","question":"{{String3}}"}
 ```
 步骤九：调用 MCP 工具 mcp_question。在文本处理节点后添加 MCP SSE Client 工具节点，设置如下：
@@ -589,7 +589,7 @@ return {
 步骤二：定义输入变量。在开始节点中设置以下必填输入变量：username、password、question。
 
 步骤三：添加大模型节点，选择合适的模型。添加技能：MCP Compatible/call_tool。配置输入参数如下：
-```
+```json
 {
 "sqlbot_mcp": {
 "uri": "http://<SQLBot_MCP_IP>:8001/mcp",
@@ -598,7 +598,7 @@ return {
 }
 ```
 传入开始节点的 username 、 password 以及 question 参数，添加系统提示词。提示词参考：
-```
+```text
 # 回答要求：
 按需调用 access_token、mcp_start 和 mcp_question 工具获取信息回答问题。
 
@@ -644,7 +644,7 @@ return {
 步骤二：添加表单触发器节点，节点中定义表单元素： username（必填） 、password（必填）、question（必填）。
 
 步骤三：添加 AI Agent 节点，编辑提示词，提示词参考如下：
-```
+```text
 # 回答要求：
 按需调用 access_token、mcp_start 和 mcp_question 工具获取信息回答问题。
 
@@ -691,7 +691,7 @@ password:{{ $json.password }}
 步骤二：添加聊天触发器节点。
 
 步骤三：添加 AI Agent 节点，编辑提示词，提示词参考如下：
-```
+```text
 # 回答要求：
 按需调用 access_token、mcp_start 和 mcp_question 工具获取信息回答问题。
 

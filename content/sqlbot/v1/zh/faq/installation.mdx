@@ -43,7 +43,7 @@ description: 解答 SQLBot 安装部署问题，涵盖依赖包找不到、安�
 
 
 docker 命令启动的 SQLBot，可以先停止服务，加上 PG 的运行端口： -p 5432:5432
-```
+```sh
 docker run -d \
     --name sqlbot \
     --restart unless-stopped \
@@ -90,7 +90,7 @@ networks:
 ```
 
 默认 PG 的访问信息如下：
-```
+```dotenv
 POSTGRES_PORT=5432
 POSTGRES_DB=sqlbot
 POSTGRES_USER=root

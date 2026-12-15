@@ -43,7 +43,7 @@ scp -r root@192.168.0.1:/opt/sqlbot /opt
 
 
 如果源服务器上为 SQLBot 配置过 MCP 服务的话，需要修改 MCP 相关参数。
-```
+```text
 root@iZf8zg3g62vtajwudlbwgiZ:~# cat /opt/sqlbot/.env | grep SERVER_IMAGE_HOST
 SQLBOT_SERVER_IMAGE_HOST=http://192.168.0.2:8001/images/
 

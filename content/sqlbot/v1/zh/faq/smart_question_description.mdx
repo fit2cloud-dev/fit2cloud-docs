@@ -79,7 +79,7 @@ SQLBot 对大模型返回的问数结果的结构是有要求的，SQLBot 在提
 
 如下所示，在问数请求发起后，模型生成的限制1000行条件：ROWNUM &lt;= 1000，增加到了 SQL 语句的最外层，可能会影响结果的准确性。
 
-```
+```sql
 SELECT "d1"."CITYNAME" AS "city_name",
 COUNT(*) AS "case_count"
 FROM "WGHZHDZ"."DANGECASE_INFO" "d1"
@@ -93,7 +93,7 @@ ORDER BY "city_name"
 
 需要注意：对于oracle版本低于12的情况，建议使用支持深度思考的模型，且开启思考过程，有助于生成符合预期的 SQL 语句。
 
-```
+```text
 如果不开启模型的思考过程，出现了这样的情况，目前暂时没有解决办法，只能第二次提问的时候，问题中加上提示信息（如 limit 1000 加在 SQL 最外层），可能出现的情况：
 1、使用新版 Oracle 的语法（大概率）
 2、完全不加条数限制
