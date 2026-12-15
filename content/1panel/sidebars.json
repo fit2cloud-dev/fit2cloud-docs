@@ -203,119 +203,136 @@
           "collapsed": true,
           "items": [
             {
-              "type": "doc",
-              "id": "user_manual/websites/index",
-              "label": "概述",
-              "key": "doc:user_manual/websites/index @ 功能手册 / 网站"
+              "type": "category",
+              "label": "网站",
+              "collapsed": true,
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/index",
+                  "label": "概述",
+                  "key": "doc:user_manual/websites/index @ 功能手册 / 网站"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/website-create",
+                  "label": "创建网站"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/website-config-basic",
+                  "label": "网站配置"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/website-config-other",
+                  "label": "网站操作"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/website-group",
+                  "label": "网站分组"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/website-backup",
+                  "label": "网站备份"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/openresty",
+                  "label": "OpenResty 设置"
+                }
+              ]
+            },
+            {
+              "type": "category",
+              "label": "证书",
+              "collapsed": true,
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/certificate",
+                  "label": "证书概述"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/certificate-create",
+                  "label": "申请证书"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/certificate-upload",
+                  "label": "上传证书"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/certificate-self-sign",
+                  "label": "自签证书"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/certificate-renew",
+                  "label": "续签证书"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/certificate-acme",
+                  "label": "ACME 账户"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/certificate-dns",
+                  "label": "DNS 账户"
+                }
+              ]
             },
             {
               "type": "doc",
-              "id": "user_manual/websites/website-create",
-              "label": "创建网站"
+              "id": "user_manual/websites/dns-manager",
+              "label": "DNS 管理"
             },
             {
               "type": "doc",
-              "id": "user_manual/websites/website-config-basic",
-              "label": "网站配置"
+              "id": "user_manual/websites/template",
+              "label": "模板"
             },
             {
-              "type": "doc",
-              "id": "user_manual/websites/website-config-other",
-              "label": "网站操作"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/website-group",
-              "label": "网站分组"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/website-backup",
-              "label": "网站备份"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/openresty",
-              "label": "OpenResty 设置"
-            }
-          ]
-        },
-        {
-          "type": "category",
-          "label": "证书",
-          "collapsed": true,
-          "items": [
-            {
-              "type": "doc",
-              "id": "user_manual/websites/certificate",
-              "label": "证书概述"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/certificate-create",
-              "label": "申请证书"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/certificate-upload",
-              "label": "上传证书"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/certificate-self-sign",
-              "label": "自签证书"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/certificate-renew",
-              "label": "续签证书"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/certificate-acme",
-              "label": "ACME 账户"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/certificate-dns",
-              "label": "DNS 账户"
-            }
-          ]
-        },
-        {
-          "type": "category",
-          "label": "运行环境",
-          "collapsed": true,
-          "items": [
-            {
-              "type": "doc",
-              "id": "user_manual/websites/php",
-              "label": "PHP"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/node",
-              "label": "Node.js"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/java",
-              "label": "Java"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/golang",
-              "label": "Go"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/python",
-              "label": "Python"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/websites/dotnet",
-              "label": ".NET"
+              "type": "category",
+              "label": "运行环境",
+              "collapsed": true,
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/php",
+                  "label": "PHP"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/node",
+                  "label": "Node.js"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/java",
+                  "label": "Java"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/golang",
+                  "label": "Go"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/python",
+                  "label": "Python"
+                },
+                {
+                  "type": "doc",
+                  "id": "user_manual/websites/dotnet",
+                  "label": ".NET"
+                }
+              ]
             }
           ]
         },

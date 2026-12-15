@@ -8,7 +8,7 @@ description: 介绍 JumpServer 高可用集群中 01 节点的部署流程，包
 
 - JumpServer_Node_01 服务器信息如下: 
 
-```sh 
+```text
 192.168.100.21
 ```
 
@@ -52,7 +52,7 @@ cd jumpserver-installer-v3.10.21
 ```sh
 vi config-example.txt
 ```
-```vim hl_lines="6 11-15 18-23 26-29 32"
+```dotenv {6,10-14,18-22,26-28,32}
 # 修改下面选项, 其他保持默认, 请勿直接复制此处内容
 ### 注意: SECRET_KEY 和要其他 JumpServer 服务器一致, 加密的数据将无法解密
 
@@ -62,8 +62,8 @@ VOLUME_DIR=/opt/jumpserver
 
 # Core 配置
 ### 启动后不能再修改，否则密码等等信息无法解密, 请勿直接复制下面的字符串
-SECRET_KEY=kWQdmdCQKjaWlHYpPhkNQDkfaRulM6YnHctsHLlSPs8287o2kW    # 要其他 JumpServer 服务器一致 (*)
-BOOTSTRAP_TOKEN=KXOeyNgDeTdpeu9q                                 # 要其他 JumpServer 服务器一致 (*)
+SECRET_KEY=**************************************************    # 要其他 JumpServer 服务器一致 (*)
+BOOTSTRAP_TOKEN=****************                                 # 要其他 JumpServer 服务器一致 (*)
 LOG_LEVEL=ERROR                                                  # 日志等级
 # SESSION_COOKIE_AGE=86400
 SESSION_EXPIRE_AT_BROWSER_CLOSE=True                             # 关闭浏览器 session 过期
@@ -73,14 +73,14 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE=True                             # 关闭浏览�
 DB_HOST=192.168.100.11
 DB_PORT=3306
 DB_USER=jumpserver
-DB_PASSWORD=KXOeyNgDeTdpeu9q
+DB_PASSWORD=CHANGE_ME_DB
 DB_NAME=jumpserver
 
 # Redis 配置
 
 REDIS_HOST=192.168.100.11
 REDIS_PORT=6379
-REDIS_PASSWORD=KXOeyNgDeTdpeu9q
+REDIS_PASSWORD=CHANGE_ME_REDIS
 
 # KoKo Lion 配置
 SHARE_ROOM_TYPE=redis                                            # KoKo Lion 使用 redis 共享
@@ -92,7 +92,7 @@ REUSE_CONNECTION=False                                           # Koko 禁用�
 ```sh
 ./jmsctl.sh install
 ```
-```nginx hl_lines="31 48 57 61-66 70-73 77"
+```console {31,48,57,61-66,70-73,77}
 
        ██╗██╗   ██╗███╗   ███╗██████╗ ███████╗███████╗██████╗ ██╗   ██╗███████╗██████╗
        ██║██║   ██║████╗ ████║██╔══██╗██╔════╝██╔════╝██╔══██╗██║   ██║██╔════╝██╔══██╗
@@ -144,8 +144,8 @@ Docker: Pulling from jumpserver/lion:v3.10.21 	    [ OK ]
 完成
 
 2. 配置加密密钥
-SECRETE_KEY:     YTE2YTVkMTMtMGE3MS00YzI5LWFlOWEtMTc2OWJlMmIyMDE2
-BOOTSTRAP_TOKEN: YTE2YTVkMTMtMGE3
+SECRET_KEY:     ****************
+BOOTSTRAP_TOKEN: ****************
 完成
 
 3. 配置持久化目录
@@ -235,7 +235,7 @@ sftp -P2222 admin@192.168.100.212
 ```sh
 ./jmsctl.sh start
 ```
-```nginx
+```console
 Creating network "jms_net" with driver "bridge"
 Creating jms_core      ... done
 Creating jms_celery    ... done

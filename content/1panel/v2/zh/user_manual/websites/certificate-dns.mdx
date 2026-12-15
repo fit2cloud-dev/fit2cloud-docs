@@ -31,14 +31,3 @@ keywords: [1Panel DNS 账户, DNS API, 域名验证, SSL 证书, Cloudflare, 阿
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 创建 DNS 账户</div>
 
 关于不同类型 DNS 账户需要的认证信息如何获取，请查阅对应服务商的 API 文档获取支持。
-
-
-## 使用已有 DNS 账户管理解析记录
-
-除用于证书验证外，已添加的 DNS 账户还可以直接用于管理域名解析记录。进入 **网站 -> DNS 管理**，页面包含 **DNS 服务商**、**域名** 和 **添加记录** 三个标签：选择已有 DNS 账户后，可按域名查看当前解析记录，并新增、编辑或删除记录，支持设置记录类型、主机记录、记录值、TTL 和优先级。
-
-目前支持通过 Cloudflare、阿里云、腾讯云及 AWS Route 53 的 DNS 账户管理解析记录。使用此功能前需先在 DNS 账户中添加对应服务商的 API 凭据。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/websites/v2_dns_record.png"} alt="图 1 DNS 管理——解析记录" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 DNS 管理——解析记录</div>

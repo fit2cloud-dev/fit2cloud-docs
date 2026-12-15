@@ -8,7 +8,7 @@ description: 介绍 JumpServer 部署方案中 PostgreSQL 服务的安装与配�
 
 - PostgreSQL 服务器信息如下: 
 
-```sh 
+```text
 192.168.100.11
 ```
 
@@ -42,7 +42,7 @@ sudo systemctl status postgresql
 ```sh
 sudo -u postgres psql
 ```
-```sql
+```console
 CREATE DATABASE jumpserver;
 CREATE USER jumpserver WITH PASSWORD 'KXOeyNgDeTdpeu9q';
 GRANT ALL PRIVILEGES ON DATABASE jumpserver TO jumpserver;
@@ -55,7 +55,7 @@ GRANT ALL PRIVILEGES ON DATABASE jumpserver TO jumpserver;
 sudo vim /etc/postgresql/16/main/postgresql.conf
 ```
 找到并修改:
-```sh
+```text
 listen_addresses = '*'
 ```
 ### 2.5 配置客户端认证
@@ -64,7 +64,7 @@ listen_addresses = '*'
 sudo vim /etc/postgresql/16/main/pg_hba.conf
 ```
 在末尾添加:
-```sh
+```text
 host    all             all             0.0.0.0/0               md5
 ```
 重启服务生效:

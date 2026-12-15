@@ -145,7 +145,7 @@ fi
 ```sh
 vi /etc/yum.repos.d/MariaDB.repo
 ```
-```vim
+```ini
 [mariadb]
 name = MariaDB
 baseurl = http://mirrors.ustc.edu.cn/mariadb/yum/10.6/centos7-amd64
@@ -163,9 +163,9 @@ systemctl start mariadb
 ```sh
 mysql -uroot
 ```
-```sql
+```console
 create database jumpserver default charset 'utf8';
-create user 'jumpserver'@'%' identified by 'rBi41SrDqlX4zsx9e1L0cqTP';
+create user 'jumpserver'@'%' identified by 'MYSQL_PASSWORD';
 grant all on jumpserver.* to 'jumpserver'@'%';
 flush privileges;
 use jumpserver;
@@ -187,10 +187,10 @@ systemctl start mysqld
 ```sh
 mysql -uroot
 ```
-```sql
+```console
 create database jumpserver default charset 'utf8';
 set global validate_password_policy=LOW;
-create user 'jumpserver'@'%' identified by 'rBi41SrDqlX4zsx9e1L0cqTP';
+create user 'jumpserver'@'%' identified by 'MYSQL_PASSWORD';
 grant all on jumpserver.* to 'jumpserver'@'%';
 flush privileges;
 use jumpserver;
@@ -217,7 +217,7 @@ systemctl start mysqld
 ```sh
 mysql -uroot
 ```
-```sql
+```console
 create database jumpserver default charset 'utf8';
 set global validate_password.policy=LOW;
 create user 'jumpserver'@'%' identified with mysql_native_password by 'rBi41SrDqlX4zsx9e1L0cqTP';
@@ -232,13 +232,13 @@ exit;
 ```sh
 vi /opt/jumpserver/config/config.txt
 ```
-```vim
+```dotenv
 ## MySQL数据库配置
 DB_ENGINE=mysql
 DB_HOST=mysql
 DB_PORT=3306
 DB_USER=root
-DB_PASSWORD=rBi41SrDqlX4zsx9e1L0cqTP
+DB_PASSWORD=MYSQL_PASSWORD
 DB_NAME=jumpserver
 ```
 ```sh
@@ -253,7 +253,7 @@ docker exec -it jms_mysql /bin/bash
 # 如果变量 $MARIADB_ROOT_PASSWORD 不存在，请使用 $MYSQL_ROOT_PASSWORD
 mysql -uroot -p$MARIADB_ROOT_PASSWORD
 ```
-```sql
+```console
 drop database jumpserver;
 create database jumpserver default charset 'utf8';
 exit

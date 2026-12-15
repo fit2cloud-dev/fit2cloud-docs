@@ -11,7 +11,7 @@ description: 介绍在 JumpServer 负载均衡部署方案中部署 Elasticsearc
 
 - Elasticsearch 服务器信息如下: 
 
-```sh 
+```text
 192.168.100.51
 ```
 
@@ -54,7 +54,7 @@ systemctl start docker
 ```sh
 docker pull docker.elastic.co/elasticsearch/elasticsearch:7.17.6
 ```
-```vim
+```console
 7a0437f04f83: Pull complete
 7718d2f58c47: Pull complete
 cc5c16bd8bb9: Pull complete
@@ -75,7 +75,7 @@ mkdir -p /opt/jumpserver/elasticsearch/data /opt/jumpserver/elasticsearch/logs
 
 ### 3.3 启动 Elasticsearch 服务
 
-```vim
+```dotenv
 ## 请自行修改账号密码并牢记，丢失后可以删掉容器后重新用新密码创建，数据不会丢失
 # 9200                                  # Web 访问端口
 # 9300                                  # 集群通信
@@ -85,10 +85,10 @@ mkdir -p /opt/jumpserver/elasticsearch/data /opt/jumpserver/elasticsearch/logs
 # TAKE_FILE_OWNERSHIP="true"            # 自动修改挂载文件夹的所属用户
 # ES_JAVA_OPTS="-Xms512m -Xmx512m"      # JVM 内存大小, 推荐设置为主机内存的一半
 # elastic                               # Elasticsearch 账号
-# ELASTIC_PASSWORD=KXOeyNgDeTdpeu9q     # Elasticsearch 密码
+# ELASTIC_PASSWORD=CHANGE_ME     # Elasticsearch 密码
 ```
 ```sh
-docker run --name jms_es -d -p 9200:9200 -p 9300:9300 -e cluster.name=docker-cluster -e discovery.type=single-node -e network.host=0.0.0.0 -e bootstrap.memory_lock="true" -e xpack.security.enabled="true" -e TAKE_FILE_OWNERSHIP="true" -e ES_JAVA_OPTS="-Xms512m -Xmx512m" -e ELASTIC_PASSWORD=KXOeyNgDeTdpeu9q -v /opt/jumpserver/elasticsearch/data:/usr/share/elasticsearch/data -v /opt/jumpserver/elasticsearch/logs:/usr/share/elasticsearch/logs --restart=always docker.elastic.co/elasticsearch/elasticsearch:7.17.6
+docker run --name jms_es -d -p 9200:9200 -p 9300:9300 -e cluster.name=docker-cluster -e discovery.type=single-node -e network.host=0.0.0.0 -e bootstrap.memory_lock="true" -e xpack.security.enabled="true" -e TAKE_FILE_OWNERSHIP="true" -e ES_JAVA_OPTS="-Xms512m -Xmx512m" -e ELASTIC_PASSWORD=CHANGE_ME -v /opt/jumpserver/elasticsearch/data:/usr/share/elasticsearch/data -v /opt/jumpserver/elasticsearch/logs:/usr/share/elasticsearch/logs --restart=always docker.elastic.co/elasticsearch/elasticsearch:7.17.6
 ```
 
 ### 3.4 在 JumpServer 中配置 Elasticsearch 
@@ -101,7 +101,7 @@ docker run --name jms_es -d -p 9200:9200 -p 9300:9300 -e cluster.name=docker-clu
 | :-------------  | :-------------------------------------------------  | :--------------------- |
 | 名称 (Name)     | jms-es                                              | 标识, 不可重复          |
 | 类型 (Type)     | Elasticsearch                                       | 固定, 不可更改          |
-| 主机 (Hosts)    | `http://elastic:KXOeyNgDeTdpeu9q@192.168.100.51:9200` | `http://es_host:es_port` |
+| 主机 (Hosts)    | `http://192.168.100.51:9200` | `http://es_host:es_port` |
 | 索引 (Index)    | jumpserver                                          | 索引                   |
 | 忽略证书认证    |                                                     | https 自签 ssl 需要勾选 |
 | 默认存储        |                                                     | 新组件将自动使用该存储   |
