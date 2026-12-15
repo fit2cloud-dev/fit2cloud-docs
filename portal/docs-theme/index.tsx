@@ -1,9 +1,11 @@
 import { Layout as OriginalLayout } from "@rspress/core/theme-original";
 import { Search } from "@rspress/core/theme-original";
 import { FooterColumns } from "../../theme/FooterColumns";
+import { Assistant } from "../shared/Layout";
 import { Header } from "../shared/Header";
 import projects from "../projects.json";
 import { DocSwitcher } from "./DocSwitcher";
+import "../shared/assistant.css";
 import "./index.css";
 
 export * from "@rspress/core/theme-original";
@@ -35,10 +37,13 @@ function HeaderSearch() {
 
 export function Layout() {
   return (
-    <OriginalLayout
-      beforeNav={<Header aside={<HeaderSearch />} />}
-      beforeSidebar={<DocSwitcher />}
-      bottom={__DOCS_PROJECT__ === "halo" ? <FooterColumns /> : undefined}
-    />
+    <>
+      <OriginalLayout
+        beforeNav={<Header aside={<HeaderSearch />} />}
+        beforeSidebar={<DocSwitcher />}
+        bottom={__DOCS_PROJECT__ === "halo" ? <FooterColumns /> : undefined}
+      />
+      <Assistant />
+    </>
   );
 }

@@ -74,7 +74,7 @@ export function Footer() {
     </footer>
   );
 }
-function Assistant() {
+export function Assistant() {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
