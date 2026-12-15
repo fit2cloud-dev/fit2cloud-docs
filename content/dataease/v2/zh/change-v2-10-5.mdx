@@ -53,7 +53,7 @@ description: DataEase v2.10.5 更新日志，新增画布比例缩放、富文�
 PostgreSQL 现已支持外部表功能，允许通过外部数据源访问和查询数据。
 示例外部表结构：
 
-````
+```sql
 CREATE foreign TABLE jinlong.foreign_books
 (
 "_id" varchar(255) NOT NULL,
@@ -66,8 +66,7 @@ title varchar(255) NULL
 )
 SERVER foreign_server_pg
 OPTIONS (schema_name 'public', table_name 'books');
-
-````
+```
 
 支持对外部表数据进行单源查询及跨源查询，同时支持外部表数据的图形化展示。
 

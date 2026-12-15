@@ -28,11 +28,11 @@ description: DataEase v3 嵌入式常见问题排查，覆盖跨域报错、域�
 解决方案 1：Iframe DIV 嵌入需要在 DataEase 的配置文件 /opt/dataease3.0/conf/application.yml 里增加 origin-list 配置访问 DataEase 地址，多个地址以逗号隔开并重启 DataEase 服务，如下所示：
 
 ```yaml
-origin-list: http://localhost:8000，访问 DataEase 地址1（9080）,访问 DataEase 地址2（9080)
+origin-list: http://localhost:8000,http://<DataEase 地址1>:9080,http://<DataEase 地址2>:9080
 ```
 
 ```sh
-#重启 DataEase 服务
+# 重启 DataEase 服务
 dectl restart
 ```
 

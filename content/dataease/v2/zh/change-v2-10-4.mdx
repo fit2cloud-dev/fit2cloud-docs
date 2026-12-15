@@ -180,23 +180,23 @@ Webhook 是组织级别的内容，以便于统一管理和扩展消息推送，
 
 在仪表板和数据大屏中，支持嵌入网页组件实现组件内操作与外部仪表板视图的联动。网页组件通过类似 PostMessage 的方式向外层仪表板传递包含图表 ID 和参数值的消息，触发视图更新。
 
-``` 
 参数说明：
-{
-    type: 'webParams',
-    targetSourceId: '${仪表板或数据大屏ID}',
-    params: {
-        '${图表ID}': [
-         {
-             fieldId: '${数据集字段ID}',
-             operator: 'in',
-             value: ['${字段值}'],
-             viewIds: ['${图表ID}'']
-           }
-        ]
-    }
-}
 
+```json
+{
+  "type": "webParams",
+  "targetSourceId": "${仪表板或数据大屏ID}",
+  "params": {
+    "${图表ID}": [
+      {
+        "fieldId": "${数据集字段ID}",
+        "operator": "in",
+        "value": ["${字段值}"],
+        "viewIds": ["${图表ID}"]
+      }
+    ]
+  }
+}
 ```
 
 传参示例：
