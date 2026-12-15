@@ -17,7 +17,7 @@ description: 介绍 MeterSphere Task Runner 的服务端与本地部署方式，
 
 :::note 提示
 
-```
+```text
 # 下载在线安装包并上传到服务器
 找到和 MeterSphere 主服务相同版本下载安装包，链接:  https://github.com/metersphere/metersphere/releases/
 
@@ -86,7 +86,7 @@ Docker 安装可参考 [官方文档](https://docs.docker.com/desktop/install/wi
 :::note 部署 Task Runner
 
 安装成功并启动 Docker 后，在 cmd 终端中用 Docker 方式启动 Task Runner，命令如下：
-```
+```sh
 docker run -d -p 8000:8000 --name=task-runner registry.fit2cloud.com/metersphere/task-runner:v3.x.y
 ```
 
@@ -124,7 +124,7 @@ Mac 推荐使用 OrbStack 作为 Docker 的客户端，OrbStack 更加轻量化�
 :::note 部署 Task Runner
 
 安装成功并启动 OrbStack 后，在 Mac 终端中用 Docker 方式启动 Task Runner，命令如下：
-```
+```sh
 docker run -d -p 8000:8000 --name=task-runner registry.fit2cloud.com/metersphere/task-runner:v3.x.y
 ```
 

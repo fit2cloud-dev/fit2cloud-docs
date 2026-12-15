@@ -19,7 +19,7 @@ description: 介绍 MeterSphere 第三方平台插件的开发方式，包括项
 
 :::note POM文件
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -99,7 +99,7 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
 
 :::note 提示
 
-```
+```java
 @Override
 public String getName() {
     return PLUGIN_NAME;
@@ -124,7 +124,7 @@ public String getLogo() {
 
 :::note 提示
 
-```
+```java
 /**
  * 校验服务集成配置
  * 服务集成点击校验时调用

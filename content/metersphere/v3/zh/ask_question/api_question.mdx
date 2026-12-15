@@ -15,7 +15,7 @@ Python3 引用第三方依赖包有【挂载本地目录】和【容器共享目
 
 :::note 挂载本地目录
 
-```
+```sh
 # 安装python3.11 及虚拟环境
 apt update && sudo apt upgrade -y
 apt install software-properties-common -y
@@ -53,7 +53,7 @@ pip install pinyin
 
 使用 Dockerfile 制作一个 python 容器
 
-```
+```dockerfile
 FROM python:3.11-alpine
 
 RUN pip install requests pinyin -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple 
@@ -62,7 +62,7 @@ VOLUME ["/usr/local/lib/python3.11/site-packages"]
 ```
 
 修改 docker-compose-task-runner.yml 文件
-```
+```yaml
 version: "3"
 services:
   python:

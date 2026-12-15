@@ -19,7 +19,7 @@ description: 介绍使用 Helm Chart 在 Kubernetes 上部署和升级 MeterSphe
 
 :::note 修改配置文件
 
-```
+```sh
 tar -zxvf metersphere3-3.4.0.tgz
 cd metersphere3
 vi values.yaml
@@ -52,7 +52,7 @@ vi values.yaml
 
 :::note 执行安装命令
 
-```
+```sh
 helm install metersphere metersphere3-3.4.0.tgz -f values.yaml -n ms
 ```
 
@@ -66,7 +66,7 @@ helm install metersphere metersphere3-3.4.0.tgz -f values.yaml -n ms
 
 :::note 查询服务状态
 
-```
+```sh
  kubectl get pod -n ms
 ```
 
@@ -92,7 +92,7 @@ helm install metersphere metersphere3-3.4.0.tgz -f values.yaml -n ms
 
 :::note 提示
 
-```
+```sh
 tar -zxvf metersphere-ce-offline-installer-v3.4.0.tar.gz
 cd metersphere-ce-offline-installer-v3.4.0/images
 docker load < metersphere.tar
@@ -111,7 +111,7 @@ docker load < metersphere.tar
 :::note 升级步骤
 
 下载新版本镜像导入环境、下载最新的离线 helm-chart 包，修改 values.yaml 配置文件，均可参考 [离线安装](offline_installation.mdx)，执行更新命令即可。
-```
+```sh
 helm upgrade metersphere metersphere3-3.4.0.tgz -f values.yml -n ms
 ```
 
@@ -124,7 +124,7 @@ helm upgrade metersphere metersphere3-3.4.0.tgz -f values.yml -n ms
 :::note 操作步骤
 
 使用命令 kubectl get svc -n ms 可查看 metersphere 所占用的端口号。如果不使用 ingress 的访问方式，可以创建一个 nodeport。
-```
+```text
 vi ms-nodeport.yaml
 
 apiVersion: v1
