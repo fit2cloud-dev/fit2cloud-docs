@@ -43,7 +43,7 @@ spring.ai.mcp.server.version=1.0.0
 
 Cordys CRM MCP Server 默认监听端口为 8082，支持 SSE 和 Streamable-HTTP 协议进行通信。基本配置如下：
 
-```
+```jsonc
 {
    "cordys-crm-mcp-server": {
        "url": "http://<your-server-ip>:8082/mcp", // 将 IP 替换为部署机器的地址
@@ -92,7 +92,7 @@ Cordys CRM 的 MCP Server 提供以下工具。
 
 
 以 add_lead 为例，其他工具用法类似，输入参数 (input_schema)
-```
+```json
 {
   "type" : "object",
   "properties" : {
@@ -159,7 +159,7 @@ Cordys CRM 的 MCP Server 提供以下工具。
 添加 MCP 调用节点
 
 - MCP Server Config 服务配置：
-    ```
+    ```json
     {
         "cordys-crm-mcp-server": {
             "url": "http://<Cordys_MCP_IP>:8082/mcp",
@@ -191,7 +191,7 @@ Cordys CRM 的 MCP Server 提供以下工具。
 
 
 第一步: 配置 `MCP Server`
-```
+```json
 {
     "cordys-crm-mcp-server": {
         "url": "http://<Cordys_MCP_IP>:8082/mcp",
