@@ -39,7 +39,7 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 参考[在 Windows 10 上安装 WSL | Microsoft Docs](https://docs.microsoft.com/zh-cn/windows/wsl/install)进行 Windows 宿主机 WSL 的安装和配置。
 
 使用管理员身份运行以下命令，然后重启操作系统。
-```
+```bat
 dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
 dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
 ```
@@ -47,7 +47,7 @@ dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /nores
 下载并安装 [适用于 x64 计算机的 WSL2 Linux 内核更新包](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
 
 以管理员身份执行以下命令，设置 WSL 默认版本：<br />
-```
+```bat
 wsl --set-default-version 2
 ```
 
@@ -73,7 +73,7 @@ wsl --set-default-version 2
 
 :::note 以管理员身份执行：
 
-```
+```bat
 wsl.exe -l -v
 ```
 
@@ -88,7 +88,7 @@ wsl.exe -l -v
 :::note 提示
 
 示例中安装的 Ubuntu Name 为 "Ubuntu"， 如像上图出现 Ubuntu 版本为 1， 则继续执行命令：
-```
+```bat
 wsl.exe --set-version Ubuntu 2
 ```
 
@@ -162,7 +162,7 @@ Docker Desktop 安装完成后，进入 Settings 界面，选择 Resources 菜�
 :::note 提示
 
 在 Ubuntu 中，以 root 用户执行如下命令：
-```
+```bash
 # 假设安装包存放路径为 c:\metersphere-offline-installer-v2.10.0.tar.gz
 cd /mnt/c
 # 解压安装包
@@ -187,7 +187,7 @@ MeterSphere 支持以配置文件的形式来设置安装参数，如安装目�
 
 :::note 提示
 
-```
+```bash
 # 进入安装包目录
 cd metersphere-offline-installer-v2.10.0
 # 运行安装脚本
@@ -196,7 +196,7 @@ cd metersphere-offline-installer-v2.10.0
 
 安装成功后，使用 `msctl status` 查看后台服务状态，待所有服务运行状态都为 `healthy` 后，则通过浏览器访问 MeterSphere。
 
-```
+```text
 地址: http://目标服务器IP地址:服务运行端口
 用户名: admin
 密码: metersphere

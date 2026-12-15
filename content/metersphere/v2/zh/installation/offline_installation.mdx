@@ -31,7 +31,7 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 :::note 提示
 
 以 root 用户 ssh 登录到目标机器， 并执行如下命令。
-```
+```bash
 cd /tmp
 # 解压安装包
 tar zxvf metersphere-offline-installer-v2.3.0.tar.gz
@@ -47,7 +47,7 @@ tar zxvf metersphere-offline-installer-v2.3.0.tar.gz
 :::note 提示
 
 在安装包解压后的目录，编辑修改安装参数。
-```
+```bash
 cd metersphere-offline-installer-v2.3.0
 vi install.conf
 ```
@@ -61,7 +61,7 @@ vi install.conf
 :::note 安装配置文件说明
 
 如果无特殊需求可以不进行修改采用默认参数安装（首次安装可修改配置 install.conf 文件中相关配置，修改完后执行 `/bin/bash install.sh` 命令进行安装，已安装成功如需再修改配置参数，需要到 $\{MS_BASE\}/metersphere/.env 里修改，修改完后执行 `msctl reload` 即可重新加载配置文件）。
-```
+```dotenv
 # 基础配置
 ## 安装路径， MeterSphere 配置及数据文件默认将安装在 ${MS_BASE}/metersphere 目录下
 MS_BASE=/opt
@@ -143,7 +143,7 @@ MS_MINIO_ACCESS_KEY=admin
 MS_MINIO_SECRET_KEY=Password123@minio
 
 # 修改组件最大内存限制（v2.7以上可以在 /opt/metersphere/.env 里修改某容器服务的最大内存限制，在/opt/metersphere/ 目录下的docker-compose分别定义各自服务的最大属性值，如 api-test 的属性在 docker-compose-api-test.yml 中定义，为 MS_API_MEM_LIMIT）
-MS_API_MEM_LIMIT=1073741824（默认为 1g）
+MS_API_MEM_LIMIT=1073741824 # 默认为 1g
 ```
 
 
@@ -155,7 +155,7 @@ MS_API_MEM_LIMIT=1073741824（默认为 1g）
 :::note 注意
 
 MeterSphere 使⽤ MySQL 8.0 对系统数据进⾏存储。同时 MeterSphere 对数据库部分配置项有要求，请参考下附的数据库配置，修改环境中的数据库配置文件。
-```
+```ini
 [mysqld]
 datadir=/var/lib/mysql
 
@@ -195,7 +195,7 @@ default-character-set=utf8mb4
 ```
 
 请参考文档中的建库语句创建 MeterSphere 使用的数据库，metersphere-server 服务启动时会自动在配置的库中创建所需的表结构及初始化数据。
-```
+```sql
 CREATE DATABASE `metersphere` /*!40100 DEFAULT CHARACTER SET utf8mb4 */
 ```
 
@@ -209,7 +209,7 @@ CREATE DATABASE `metersphere` /*!40100 DEFAULT CHARACTER SET utf8mb4 */
 
 :::note 安装目录结构说明
 
-```
+```text
 /opt/metersphere/
 ├── bin                                         #-- 安装过程中需要加载到容器中的脚本
 ├── compose_files                               #-- 根据不同的安装模式，保存需要使用到的 compose 文件信息
@@ -217,15 +217,15 @@ CREATE DATABASE `metersphere` /*!40100 DEFAULT CHARACTER SET utf8mb4 */
 ├── data                                        #-- MeterSphere 各组件及数据库等中间件的数据持久化目录
 ├── docker-compose-gateway.yml                  #-- MeterSphere 的 API 网关
 ├── docker-compose-eureka.yml                   #-- MeterSphere 的服务注册中心
-├── docker-compose-base.yml                     #-- MeterSphere 基础 Docker Compose 文件，定义了网络等基础信息 
-├── docker-compose-workstation.yml              #-- MeterSphere 工作台模块的 Docker Compose 文件 
-├── docker-compose-test-track.yml               #-- MeterSphere 测试跟踪模块的 Docker Compose 文件 
-├── docker-compose-api-test.yml                 #-- MeterSphere 接口测试模块的 Docker Compose 文件 
-├── docker-compose-ui-test.yml                  #-- MeterSphere UI 测试模块的 Docker Compose 文件 
-├── docker-compose-performance-test.yml         #-- MeterSphere 性能测试模块的 Docker Compose 文件  
-├── docker-compose-report-stat.yml              #-- MeterSphere 报表统计模块的 Docker Compose 文件  
-├── docker-compose-project-management.yml       #-- MeterSphere 项目管理模块的 Docker Compose 文件  
-├── docker-compose-system-setting.yml           #-- MeterSphere 系统设置模块的 Docker Compose 文件  
+├── docker-compose-base.yml                     #-- MeterSphere 基础 Docker Compose 文件，定义了网络等基础信息
+├── docker-compose-workstation.yml              #-- MeterSphere 工作台模块的 Docker Compose 文件
+├── docker-compose-test-track.yml               #-- MeterSphere 测试跟踪模块的 Docker Compose 文件
+├── docker-compose-api-test.yml                 #-- MeterSphere 接口测试模块的 Docker Compose 文件
+├── docker-compose-ui-test.yml                  #-- MeterSphere UI 测试模块的 Docker Compose 文件
+├── docker-compose-performance-test.yml         #-- MeterSphere 性能测试模块的 Docker Compose 文件
+├── docker-compose-report-stat.yml              #-- MeterSphere 报表统计模块的 Docker Compose 文件
+├── docker-compose-project-management.yml       #-- MeterSphere 项目管理模块的 Docker Compose 文件
+├── docker-compose-system-setting.yml           #-- MeterSphere 系统设置模块的 Docker Compose 文件
 ├── docker-compose-kafka.yml                    #-- MeterSphere 自带的 Kafka 所需的 Docker Compose 文件
 ├── docker-compose-mysql.yml                    #-- MeterSphere 自带的 MySQL 所需的 Docker Compose 文件
 ├── docker-compose-node-controller.yml          #-- MeterSphere Node-Controller 组件所需的 Docker Compose文件
@@ -245,7 +245,7 @@ CREATE DATABASE `metersphere` /*!40100 DEFAULT CHARACTER SET utf8mb4 */
 
 :::note 提示
 
-```
+```bash
 # 进入安装包目录
 cd metersphere-offline-installer-v2.3.0
 # 运行安装脚本
@@ -265,13 +265,12 @@ cd metersphere-offline-installer-v2.3.0
 :::note 提示
 
 等待几分钟后，使用命令 `msctl status` 检查服务运行情况，若各个组件都是 healthy 状态，通过浏览器访问如下页面登录 MeterSphere。
-```
+```text
 请通过以下方式访问:
 
- URL: http://服务器IP:8081
- 用户名: admin
- 初始密码: metersphere
-
+URL: http://服务器IP:8081
+用户名: admin
+初始密码: metersphere
 ```
 企业用户升级后需手动设置 $\{MS_BASE\}/metersphere/install.conf 中的 MS_UI_ENABLED=true 并执行 `msctl reload` 来开启 UI 功能
 
@@ -284,7 +283,7 @@ cd metersphere-offline-installer-v2.3.0
 :::note 注意
 
 如果使用了 Nginx、HAProxy 进行反向代理配置，需要增加对 websocket 的支持。以 Nginx 为例，参考配置如下:
-```
+```nginx
 server {
     listen 80;
     server_name demo.metersphere.com;

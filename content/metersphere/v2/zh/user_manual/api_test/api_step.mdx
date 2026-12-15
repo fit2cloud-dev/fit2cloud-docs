@@ -20,13 +20,13 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 
 在前置脚本中可以直接引用JMeter 预定义对象，例如：<br />
 - `log`：用于在脚本执行过程中打印日志
-```
+```java
 //打印 `Hello World!` 到 info 日志中
 log.info("Hello World!");
 ```
 - `Label`：前置脚本所属请求的请求名称<br />
 - `SampleResult`：当前请求请求结果 SamplerResult 的指针
-```
+```java
 //设置请求结果成功或失败
 SampleResult.setSuccessful(true/false);
 //设置请求返回码
@@ -35,12 +35,12 @@ SampleResult.setResponseCode("code");
 SampleResult.setResponseMessage("message");
 ```
 - `sampler`：当前请求 sampler 的指针
-```
+```java
 //获取当前请求名称
 sampler.getName();
 ```
 - `vars`：JMeterVariables，用于操作变量
-```
+```java
 //获取变量 VAR1 的值
 vars.get("VAR1");
 //设置变量 VAR2 的值为 value
@@ -264,7 +264,7 @@ vars.remove("VAR3");
 :::note 示例
 
 请求的响应体：
-```
+```text
 id="ddc86657-d402-4c10-b458-2ba2e4604cef"&name="myorg"&description="test org"
 ```
 断言需求：判断响应体中包含 `name="任意文本"`。
@@ -342,9 +342,7 @@ XPath 断言适用于对响应内容是 XML、HTML 等格式的请求进行断�
 
 **断言配置**：
 
-```
-- XPath 表达式：//*[local-name()='company' and @id="10"]/text()="IBM"  
-```
+- XPath 表达式：`//*[local-name()='company' and @id="10"]/text()="IBM"`
 
 
 :::
@@ -457,7 +455,7 @@ MeterSphere已支持的提取参数方式包括：
 :::note 提示
 
 请求的响应体：
-```
+```text
 id="ddc86657-d402-4c10-b458-2ba2e4604cef"&name="myorg"&description="test org"
 ```
 提取需求1：响应体中 `name` 字段的值。

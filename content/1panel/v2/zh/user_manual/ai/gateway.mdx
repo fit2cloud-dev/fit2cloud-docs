@@ -99,8 +99,8 @@ API Key 只会在创建时完整展示，请妥善保存。重置 Token 后，�
 
 :::tip 客户端调用示例
     ```bash
-    curl http://<服务器 IP>:4000/v1/chat/completions \
-      -H "Authorization: Bearer <API Key>" \
+    curl http://服务器IP:4000/v1/chat/completions \
+      -H "Authorization: Bearer sk-xxxx" \
       -H "Content-Type: application/json" \
       -d '{
         "model": "deepseek-v4-flash",

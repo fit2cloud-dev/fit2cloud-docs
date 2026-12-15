@@ -11,7 +11,7 @@ description: 介绍将 OpenCode、Qwen Code、Codex、Cursor 等 AI 编程工具
 
 大多数 AI 编程工具只要支持 OpenAI 兼容接口，就可以接入 1Panel AI 网关。接入时主要填写三个参数：
 
-- **Base URL**：填写 AI 网关的外部访问地址，通常格式为 `http://&lt;服务器 IP&gt;:&lt;端口&gt;/v1`
+- **Base URL**：填写 AI 网关的外部访问地址，通常格式为 `http://<服务器 IP>:<端口>/v1`
 - **API Key**：填写 AI 网关中创建的 API Key
 - **Model**：填写 AI 网关模型映射中的请求模型名称，例如 `qwen3-coder`
 
@@ -20,8 +20,8 @@ description: 介绍将 OpenCode、Qwen Code、Codex、Cursor 等 AI 编程工具
 推荐先使用以下命令确认 AI 网关可以正常访问：
 
 ```bash
-curl http://<服务器 IP>:4000/v1/chat/completions \
-  -H "Authorization: Bearer <API Key>" \
+curl http://服务器IP:4000/v1/chat/completions \
+  -H "Authorization: Bearer sk-xxxx" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "qwen3-coder",
@@ -97,7 +97,7 @@ Qwen Code 支持 OpenAI 兼容协议，可以在 `~/.qwen/settings.json` 中通�
 
 建议将 API Key 写入 `~/.qwen/.env`，不要直接提交到项目代码中：
 
-```bash
+```dotenv
 ONEPANEL_AI_GATEWAY_API_KEY=sk-xxxx
 ```
 
@@ -140,7 +140,7 @@ openai_base_url = "http://<服务器 IP>:4000/v1"
 
 Cursor、Continue、Cline、Aider 等工具如果支持 OpenAI 兼容接口，一般也可以按以下方式配置：
 
-- 将 **OpenAI Base URL** 或 **API Base** 设置为 AI 网关外部访问地址，例如 `http://&lt;服务器 IP&gt;:4000/v1`
+- 将 **OpenAI Base URL** 或 **API Base** 设置为 AI 网关外部访问地址，例如 `http://<服务器 IP>:4000/v1`
 - 将 **API Key** 设置为 AI 网关中创建的 API Key
 - 将 **Model** 设置为 AI 网关模型映射中的请求模型名称
 
@@ -148,7 +148,7 @@ Cursor、Continue、Cline、Aider 等工具如果支持 OpenAI 兼容接口，�
 
 ```bash
 export OPENAI_API_KEY="sk-xxxx"
-export OPENAI_BASE_URL="http://<服务器 IP>:4000/v1"
+export OPENAI_BASE_URL="http://服务器IP:4000/v1"
 export OPENAI_MODEL="qwen3-coder"
 ```
 

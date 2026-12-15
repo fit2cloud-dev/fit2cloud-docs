@@ -112,7 +112,7 @@ docker load < metersphere.tar
 
 下载新版本镜像导入环境、下载最新的离线 helm-chart 包，修改 values.yaml 配置文件，均可参考 [离线安装](offline_installation.mdx)，执行更新命令即可。
 ```sh
-helm upgrade metersphere metersphere3-3.4.0.tgz -f values.yml -n ms
+helm upgrade metersphere metersphere3-3.4.0.tgz -f values.yaml -n ms
 ```
 
 
@@ -124,9 +124,10 @@ helm upgrade metersphere metersphere3-3.4.0.tgz -f values.yml -n ms
 :::note 操作步骤
 
 使用命令 kubectl get svc -n ms 可查看 metersphere 所占用的端口号。如果不使用 ingress 的访问方式，可以创建一个 nodeport。
-```text
-vi ms-nodeport.yaml
 
+编辑 `ms-nodeport.yaml`：
+
+```yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -142,7 +143,11 @@ spec:
   type: NodePort
   selector:
     app: metersphere
+```
 
+创建 Service：
+
+```bash
 kubectl create -f ms-nodeport.yaml
 ```
 访问 MeterSphere 页面: http://nodeIP:30801

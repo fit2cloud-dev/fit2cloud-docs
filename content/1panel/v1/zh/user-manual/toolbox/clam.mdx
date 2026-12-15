@@ -43,8 +43,9 @@ yum install clamav clamd clamav-update -y
 
 **3、修改 ClamAV 配置文件**
 
-```bash
-/etc/clamd.d/scan.conf 取消下面行注释
+编辑 `/etc/clamd.d/scan.conf`，取消下面行注释：
+
+```ini
 LogFile /var/log/clamd.scan
 LogFileMaxSize 2M
 PidFile /run/clamd.scan/clamd.pid
@@ -54,8 +55,9 @@ LocalSocket /run/clamd.scan/clamd.sock
 
 **4、修改病毒库刷新配置文件**
 
-```bash
-/etc/freshclam.conf 取消下面行注释
+编辑 `/etc/freshclam.conf`，取消下面行注释：
+
+```ini
 DatabaseDirectory /var/lib/clamav
 UpdateLogFile  /var/log/freshclam.log
 PidFile  /var/run/freshclam.pid

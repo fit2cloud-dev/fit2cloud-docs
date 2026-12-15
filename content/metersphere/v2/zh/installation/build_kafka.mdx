@@ -41,46 +41,46 @@ Kafka 集群提供了高可靠性、高吞吐量、水平扩展性、容错性�
 :::note 提示
 
 vi /opt/metersphere/docker-compose-kafka.yml 配置
-```
-    version: "2.1"
-  services:
-    kafka:
-      image: '${MS_IMAGE_PREFIX}/kafka:3.4.0'
-      container_name: kafka
-      ports:
-        - '${MS_KAFKA_PORT}:9092'
-        - '9093:9093'     #开放9093端口
-      healthcheck:
-        test: ["CMD", "bash", "-c", "< /dev/tcp/localhost/9093"]
-        interval: 6s
-        timeout: 10s
-        retries: 50
-      restart: always
-      environment:
-        KAFKA_ENABLE_KRAFT: 'yes'
-        KAFKA_BROKER_ID: 3        #标识 Kafka 集群中的每个 Broker（代理）的唯一ID三个服务器上配置分别为 1 2 3 
-        KAFKA_KRAFT_CLUSTER_ID: LelM2dIFQkiUFVXCECqRWA  #集群配置一个集群ID
-        ALLOW_PLAINTEXT_LISTENER: 'yes'
-        KAFKA_CFG_ADVERTISED_LISTENERS: PLAINTEXT://10.1.11.58:9092  #roker 对外暴露的地址，需要填写每个节点真实的 ip 和端口
-        KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: 1@10.1.11.53:9093,2@10.1.11.54:9093,3@10.1.11.58:9093  #所有的 controller 列表，三个配置文件都填一样。格式：1@ip1:9093，2@ip2:9093，3@ip3:9093
-        KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
-        KAFKA_CFG_CONTROLLER_LISTENER_NAMES: CONTROLLER
-        KAFKA_CFG_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
-        KAFKA_CFG_PROCESS_ROLES: broker,controller
-        KAFKA_CFG_LOG_RETENTION_HOURS: 64
-        KAFKA_CFG_MAX_REQUEST_SIZE: 52428800
-        KAFKA_CFG_MESSAGE_MAX_BYTES: 52428800
-        KAFKA_CFG_REPLICA_FETCH_MAX_BYTES: 52428800
-        KAFKA_CFG_FETCH_MESSAGE_MAX_BYTES: 52428800
-        KAFKA_CFG_PARTITION_FETCH_BYTES: 52428800
-        KAFKA_HEAP_OPTS: '-Xmx512m -Xms256m'
-        FORMAT_MESSAGES_PATTERN_DISABLE_LOOKUPS: 'true'
-      networks:
-        - ms-network
-    data-streaming:
-      depends_on:
-        kafka:
-          condition: service_healthy
+```yaml
+version: "2.1"
+services:
+  kafka:
+    image: '${MS_IMAGE_PREFIX}/kafka:3.4.0'
+    container_name: kafka
+    ports:
+      - '${MS_KAFKA_PORT}:9092'
+      - '9093:9093'     #开放9093端口
+    healthcheck:
+      test: ["CMD", "bash", "-c", "< /dev/tcp/localhost/9093"]
+      interval: 6s
+      timeout: 10s
+      retries: 50
+    restart: always
+    environment:
+      KAFKA_ENABLE_KRAFT: 'yes'
+      KAFKA_BROKER_ID: 3        #标识 Kafka 集群中的每个 Broker（代理）的唯一ID三个服务器上配置分别为 1 2 3
+      KAFKA_KRAFT_CLUSTER_ID: LelM2dIFQkiUFVXCECqRWA  #集群配置一个集群ID
+      ALLOW_PLAINTEXT_LISTENER: 'yes'
+      KAFKA_CFG_ADVERTISED_LISTENERS: PLAINTEXT://10.1.11.58:9092  #broker 对外暴露的地址，需要填写每个节点真实的 ip 和端口
+      KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: 1@10.1.11.53:9093,2@10.1.11.54:9093,3@10.1.11.58:9093  #所有的 controller 列表，三个配置文件都填一样。格式：1@ip1:9093，2@ip2:9093，3@ip3:9093
+      KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CFG_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CFG_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_CFG_PROCESS_ROLES: broker,controller
+      KAFKA_CFG_LOG_RETENTION_HOURS: 64
+      KAFKA_CFG_MAX_REQUEST_SIZE: 52428800
+      KAFKA_CFG_MESSAGE_MAX_BYTES: 52428800
+      KAFKA_CFG_REPLICA_FETCH_MAX_BYTES: 52428800
+      KAFKA_CFG_FETCH_MESSAGE_MAX_BYTES: 52428800
+      KAFKA_CFG_PARTITION_FETCH_BYTES: 52428800
+      KAFKA_HEAP_OPTS: '-Xmx512m -Xms256m'
+      FORMAT_MESSAGES_PATTERN_DISABLE_LOOKUPS: 'true'
+    networks:
+      - ms-network
+  data-streaming:
+    depends_on:
+      kafka:
+        condition: service_healthy
 ```
 以 v2.10.0 版本为例，KAFKA_ENABLE_KRAFT: 'yes'，默认允许 kraft 集群模式，我们只需要把其他节点加入到集群中即可。需要修改的配置项包括 KAFKA_CFG_ADVERTISED_LISTENERS、KAFKA_CFG_CONTROLLER_QUORUM_VOTERS、KAFKA_BROKER_ID需要添加的配置项包括 KAFKA_KRAFT_CLUSTER_ID、ports 9093端口；具体内容见上述配置文件注释说明。
 

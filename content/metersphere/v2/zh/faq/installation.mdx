@@ -40,7 +40,7 @@ MeterSphere Kubernetes 部署操作见 [MeterSphere Kubernetes 部署](https://m
 
 如果服务器已经安装了 docker-compose， MeterSphere 安装脚本检测到 docker-compose 已安装，就会跳过自动安装 docker-compose 的步骤，而已安装的版本与 MeterSphere 要求的版本不匹配就会导致这个问题。需要手动升级服务器上的 docker-compose 版本为 /opt/metersphere/docker-compose_*.yml 中指定的版本，或者把离线安装包里的 docker-compose 文件拷贝到系统目录并修改权限即可：
 
-```
+```bash
 cp docker/bin/docker-compose /usr/bin/
 chmod +x /usr/bin/docker-compose
 ```
@@ -65,7 +65,7 @@ msctl upgrade 后边跟版本号，例如：`msctl upgrade v2.10.1-lts` 。
 
 先停止正在运行的 MeterSphere 容器，然后再删除容器，最后删除应用数据目录以及 docker 环境等，具体操作见如下命令：
 
-```
+```bash
 #1、先停止正在运行的 MeterSphere 容器，然后再删除容器
 msctl uninstall
 
@@ -117,7 +117,7 @@ sql 初始化失败导致，需要连接 metersphere 数据库手动执行sql。
 * 到 github 源码上 https://github.com/metersphere/metersphere/tree/v2.3.1/system-setting/backend/src/main/resources/db/migration 下载对应文件名带 86 的 flyway sql。此处链接v2.3.1为安装的版本号，如果不是该版本，可切换到目标版本再下载sql文件.
 ![! 安装部署-500错误](</img/metersphere-v2/faq/sql1.png>)
 *  将文件上传到 MeterSphere 服务器，并将sql文件 copy 到容器中
-```
+```console
     #将备份的sql数据复制至mysql容器
     docker cp V86__v1.10.1_release.sql mysql:/
     #使用 metersphere 并执行sql
@@ -129,7 +129,7 @@ sql 初始化失败导致，需要连接 metersphere 数据库手动执行sql。
 ```
  ![! 安装部署-500错误](</img/metersphere-v2/faq/sql12.png>)
 * 全部执行成功后，修改 metersphere_version 表对应版本 86 的 success 值为1，退出mysql容器然后 msctl reload 重启服务即可。
- ```
+```sql
  update metersphere_version set success=1  where version=86;
 ```
  ![! 安装部署-500错误](</img/metersphere-v2/faq/sql3.png>)
@@ -153,7 +153,7 @@ sql 初始化失败导致，需要连接 metersphere 数据库手动执行sql。
 :::note 提示
 
 mysqldump 执行时添加 max_allowed_packet 参数：<br />
-```
+```bash
 docker exec -i mysql mysqldump -uroot -pPassword123@mysql metersphere --max_allowed_packet=2G > metersphere.sql
 ```
 
@@ -176,8 +176,8 @@ docker exec -i mysql mysqldump -uroot -pPassword123@mysql metersphere --max_allo
 :::note 提示
 
  可能是因为 my.cnf 文件权限不对导致，修改权限后重启数据库。
-```
-# chmod 655 /opt/metersphere/conf/my.cnf 
+```bash
+# chmod 655 /opt/metersphere/conf/my.cnf
 # docker restart mysql
 ```
 
@@ -191,19 +191,19 @@ docker exec -i mysql mysqldump -uroot -pPassword123@mysql metersphere --max_allo
 
  v1.20.x-lts，需要同时删除 Kafka 和 Zookeeper 的临时文件
 
-```
+```bash
 msctl uninstall
-rm -rf /opt/metersphere/data/kafka/kafka   
+rm -rf /opt/metersphere/data/kafka/kafka
 rm -rf  /opt/metersphere/data/zookeeper/zookeeper
-msctl reload   #重新创建目录和基础文件  
+msctl reload   #重新创建目录和基础文件
 ```
 
 v2.x 微服务架构， Kafka 使用版本升级，只需删除 Kafka 的临时文件
 
-```
+```bash
 msctl uninstall
-rm -rf /opt/metersphere/data/kafka/kafka   
-msctl reload   #重新创建目录和基础文件 
+rm -rf /opt/metersphere/data/kafka/kafka
+msctl reload   #重新创建目录和基础文件
 ```
 
 
@@ -215,8 +215,8 @@ msctl reload   #重新创建目录和基础文件
 :::note 提示
 
 增大堆内存：
-```
-set JAVA_OPTS=-server -Xms512m -Xmx1024m -XX:MaxNewSize=1024m -XX:MaxPermSize=1024m;
+```bat
+set JAVA_OPTS=-server -Xms512m -Xmx1024m -XX:MaxNewSize=1024m -XX:MaxMetaspaceSize=256m
 ```
 
 
@@ -304,7 +304,7 @@ vi /opt/metersphere/conf/metersphere.properties 增加配置项设置日志保�
 :::note 提示
 
 可能是因为文件权限不对导致，修改权限后删除之前的 prometheus 容器并 reload。
-```
+```bash
 chmod -R 755 /opt/metersphere/conf/prometheus
 docker stop ms-prometheus
 docker rm ms-prometheus
@@ -320,7 +320,7 @@ msctl reload
 :::note 提示
 
 可能是因为 redis.conf 文件权限不对导致，修改权限后删除之前的 redis 容器并 reload。
-```
+```bash
 chmod -R 755 /opt/metersphere/conf/redis.conf
 docker stop redis
 docker rm redis
@@ -360,7 +360,7 @@ msctl reload
 :::note 提示
 
 可能是因为 my.cnf 文件权限不对导致配置文件没有生效，修改权限后删除之前的 mysql 容器并 reload。
-```
+```bash
 chmod -R 655 /opt/metersphere/conf/my.cnf
 docker stop mysql
 docker rm mysql
@@ -416,15 +416,18 @@ msctl reload
 :::note 提示
 
 配置 ngnix 请求解除默认的 1M 限制：
-```
+```bash
 kubectl edit ingress metersphere
-apiVersion: extensions/v1beta1
-kind: Ingress
+```
+
+在 Ingress 的 `metadata.annotations` 中加入以下内容：
+
+```yaml
 metadata:
-annotations:
-meta.helm.sh/release-name: metersphere
-meta.helm.sh/release-namespace: default
-nginx.ingress.kubernetes.io/proxy-body-size: 50m
+  annotations:
+    meta.helm.sh/release-name: metersphere
+    meta.helm.sh/release-namespace: default
+    nginx.ingress.kubernetes.io/proxy-body-size: 50m
 ```
 
 
@@ -447,11 +450,13 @@ nginx.ingress.kubernetes.io/proxy-body-size: 50m
 
 需要加上 Nginx websocket 配置:
 
-```
-server{
-  ...
+```nginx
+server {
+  listen 80;
+  server_name metersphere.example.com;
+
   location / {
-    proxy_pass http://jumpserver_nginx;
+    proxy_pass http://127.0.0.1:8081;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header Host $host;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -487,9 +492,9 @@ server{
 - 清浏览器缓存，重新打开浏览器进行访问。 <br />
 - 清除 redis 数据：<br />
 
-```
+```console
 docker exec -it redis sh
-redis-cli   
+redis-cli
 auth Password123@redis
 flushall
 ```
@@ -516,8 +521,8 @@ flushall
 :::note 提示
 
 - 在 metersphere-config 的 ConfigMap 文件里，DATABASE 处新增如下两行参数。
-- 在 values.yml 文件里，DATABASE 处新增如下两行参数。
-```
+- 在 values.yaml 文件里，DATABASE 处新增如下两行参数。
+```properties
 spring.datasource.hikari.maximum-pool-size=你想要的数值
 spring.datasource.quartz.hikari.maximum-pool-size=你想要的数值
 ```
