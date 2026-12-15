@@ -69,7 +69,7 @@ Nginx 通过特定路径拦截到请求重定向至自定义的 HTML 页面，�
 
 Nginx 还需要配置一个静态网页，用于设置 LocalStorage 用。Nginx 配置参考如下：
 
-```
+```nginx
 location / {
     proxy_pass <DataEase服务器地址>
     proxy_set_header X-Real-IP $remote_addr;

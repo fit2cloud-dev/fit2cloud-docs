@@ -100,19 +100,19 @@ SQL 片段支持注释。
   【 2.10.9 及之前版本用法 】
 
 情况一：过滤组件为单选时，要用 = ：
-```
+```sql
 SELECT ORDER_ID, ORDER_DATE, PROJ_ID, ORDER_EMP FROM ORDERS WHERE ORDER_EMP = '${USER_NAME}'
 ```
 情况二：过滤组件为多选时，要用 IN （用 IN 可单选也可多选，但相反地用 = 只能单选），注意变量外需要用括号包起来：
-```
-SELECT ORDER_ID, ORDER_DATE, PROJ_ID, ORDER_EMP FROM ORDERS WHERE ORDER_EMP IN （${USER_NAME}）  
+```sql
+SELECT ORDER_ID, ORDER_DATE, PROJ_ID, ORDER_EMP FROM ORDERS WHERE ORDER_EMP IN (${USER_NAME})
 ```
 情况三：有多个过滤组件时，要用括号将它们组合在一起，否则图表无法更新：
-```
+```sql
 SELECT ORDER_ID, ORDER_DATE, PROJ_ID, ORDER_EMP FROM ORDERS WHERE (ORDER_EMP IN ${USER_NAME} AND PROJ_ID IN ${USER_PROJ_ID})
 ```
 情况四：结合两个时间过滤组件进行日期范围传参，使用 BETWEEN 或者用小于、大于：
-```
+```sql
 SELECT * FROM SALES WHERE 记录时间 BETWEEN '${BEGINTIME}' AND '${ENDTIME}';
 
 SELECT * FROM SALES WHERE 记录时间 > '${BEGINTIME}' AND 记录时间 < '${ENDTIME}'
@@ -123,11 +123,11 @@ SELECT * FROM SALES WHERE 记录时间 > '${BEGINTIME}' AND 记录时间 < '${EN
 【 2.10.10 及及之后版本变量使用方法 】
 
 兼容之前版本用法的同时，如果存在无法解析数据库自有语法问题，可以使用以下格式修改：
-```
+```sql
 select * from table where name = '${p}'
 ```
 改为：
-```
+```sql
 select * from table where $DE_PARAM{name = '$[p]'}
 ```
 
