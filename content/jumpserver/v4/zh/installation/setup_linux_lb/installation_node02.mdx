@@ -7,7 +7,7 @@ description: 介绍 JumpServer 高可用集群中 02 节点的部署流程，包
 ### 1.1 环境信息
 
 - JumpServer_Node_02 服务器信息如下: 
-```sh
+```text
 192.168.100.22
 ```
 
@@ -44,7 +44,7 @@ echo "192.168.100.11:/data /opt/jumpserver/core/data nfs defaults 0 0" >> /etc/f
 ```sh
 vi config-example.txt
 ```
-```vim hl_lines="9 10"
+```dotenv {10,11}
 
 # 修改下面选项, 其他保持默认, 请勿直接复制此处内容。配置文件中的 bootstrap_token , SECRET_KEY 必须要和集群内其他 JumpServer 节点一致, 否则数据库数据和组件注册将受到影响。
 
@@ -54,8 +54,8 @@ VOLUME_DIR=/data/jumpserver
 
 # Core 配置
 ### 启动后不能再修改，否则密码等等信息无法解密, 请勿直接复制下面的字符串
-SECRET_KEY=kWQdmdCQKjaWlHYpPhkNQDkfaRulM6YnHctsHLlSPs8287o2kW    # 与其它 JumpServer 节点一致 (*)
-BOOTSTRAP_TOKEN=KXOeyNgDeTdpeu9q                                 # 与其它 JumpServer 节点一致 (*)
+SECRET_KEY=**************************************************    # 与其它 JumpServer 节点一致 (*)
+BOOTSTRAP_TOKEN=****************                                 # 与其它 JumpServer 节点一致 (*)
 LOG_LEVEL=ERROR                                                  # 日志等级
 # SESSION_COOKIE_AGE=86400                                       # cookie 过期时间，单位秒，默认一天
 SESSION_EXPIRE_AT_BROWSER_CLOSE=True                             # 关闭浏览器 session 过期
@@ -65,14 +65,14 @@ DB_ENGINE=postgresql
 DB_HOST=192.168.100.11
 DB_PORT=5432
 DB_USER=postgres
-DB_PASSWORD=KXOeyNgDeTdpeu9q
+DB_PASSWORD=CHANGE_ME_DB
 DB_NAME=jumpserver
 
 # Redis 配置
 
 REDIS_HOST=192.168.100.11
 REDIS_PORT=6379
-REDIS_PASSWORD=KXOeyNgDeTdpeu9q
+REDIS_PASSWORD=CHANGE_ME_REDIS
 
 # KoKo Lion 配置
 SHARE_ROOM_TYPE=redis                                            # KoKo Lion 使用 redis 共享
@@ -91,7 +91,7 @@ REUSE_CONNECTION=False                                           # Koko 禁用�
 ```sh
 ./jmsctl.sh start
 ```
-```nginx
+```console
 Creating network "jms_net" with driver "bridge"
 Creating jms_core      ... done
 Creating jms_celery    ... done

@@ -19,7 +19,7 @@ description: 介绍 JumpServer 企业版 OpenID 认证配置，包括与 Keycloa
 ![KeyCloak](</img/jumpserver-v3/Keycloak_03.png>)
 
 
-```yaml
+```json
 {
     "issuer":"https://id.jumpserver.org/auth/realms/jumpserver",
     "authorization_endpoint":"https://id.jumpserver.org/auth/realms/jumpserver/protocol/openid-connect/auth",
@@ -147,7 +147,7 @@ description: 介绍 JumpServer 企业版 OpenID 认证配置，包括与 Keycloa
 ```sh
 vi /opt/jumpserver/config/config.txt
 ```
-```vim
+```dotenv
 # OPENID配置
 # version <= 1.5.8
 AUTH_OPENID=True
@@ -176,7 +176,7 @@ AUTH_OPENID_IGNORE_SSL_VERIFICATION=True
 ```sh
 vi /opt/jumpserver/config/config.txt
 ```
-```vim
+```dotenv
 # OPENID配置
 AUTH_OPENID=True
 BASE_SITE_URL=https://demo.jumpserver.org/

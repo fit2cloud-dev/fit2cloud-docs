@@ -8,7 +8,7 @@ description: 介绍 JumpServer 部署方案中 Redis 服务的安装与配置，
 
 - Redis 服务器信息如下: 
 
-```sh 
+```text
 192.168.100.11
 ```
 
@@ -28,8 +28,8 @@ sudo apt install -y redis-server
 ### 2.2 配置 Redis
 
 sudo vim /etc/redis/redis.conf
-```sh
-requirepass KXOeyNgDeTdpeu9q #设置密码（存在，去掉注释）
+```ini
+requirepass CHANGE_ME #设置密码（存在，去掉注释）
 bind 127.0.0.1 #注释掉这一行，开启远程访问
 ```
 

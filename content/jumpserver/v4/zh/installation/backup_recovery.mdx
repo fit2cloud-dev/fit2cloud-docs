@@ -36,7 +36,7 @@ description: 介绍 JumpServer 的数据备份与恢复流程，覆盖数据库�
 - 在堡垒机任意一节点（多节点任意一节点即可）执行以下命令恢复数据库信息：
 
   ```sh
-  jmsctl restore_db /data/jumpserver/backups/jumpserver-v4.10.9-ee-xxxx-xx-xx_xx:xx:xx.dump
+  ./jmsctl.sh restore_db /data/jumpserver/backups/jumpserver-v4.10.9-ee-xxxx-xx-xx_xx:xx:xx.dump
   ```
 ## 3 静态文件备份
 
@@ -51,7 +51,7 @@ description: 介绍 JumpServer 的数据备份与恢复流程，覆盖数据库�
 
 
 - 静态文件目录解释：
-```sh
+```text
 ├── core
 │   └── data
 │       ├── celery

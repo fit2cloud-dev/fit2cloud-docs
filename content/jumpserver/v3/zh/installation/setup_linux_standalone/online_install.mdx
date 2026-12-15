@@ -51,7 +51,7 @@ For more commands, you can enter <span style="color: red;">jmsctl --help</span> 
 - 如果服务器是一键安装并且旧版本就已经使用 JumpServer 开启了 HTTPS，则不需要进行任何更改。
 - 需要使用 IP 地址来访问 JumpServer 的场景，可以根据自己的 IP 类型来填写 config.txt 配置文件中 DOMAINS 字段为公网 IP 还是内网 IP。
 
-```
+```sh
   # 打开config.txt 配置文件，定义 DOMAINS 字段
   vim /opt/jumpserver/config/config.txt 
 
@@ -83,7 +83,7 @@ cd /opt/jumpserver-installer-v3.10.21
 
 ## 2 环境访问
 
-```sh
+```text
 地址: http://<JumpServer服务器IP地址>:<服务运行端口>
 用户名: admin
 密码: admin
