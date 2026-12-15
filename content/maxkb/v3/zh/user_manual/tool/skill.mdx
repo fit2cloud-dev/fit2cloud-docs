@@ -46,7 +46,7 @@ description: "把长文本拆分为最多 N 条要点摘要，用户需要压缩
 - `description`：说明技能能做什么、什么场景下使用，模型据此判断是否加载该技能。
 - 正文与脚本中使用相对路径引用同目录下的其他文件。
 
-:::warning[注意]
+:::warning 注意
 压缩包需保留顶层技能目录，不要将 `SKILL.md` 直接放在压缩包根目录。压缩包内不要包含 `__MACOSX` 目录、绝对路径或以 `..` 开头的路径，也不要混入说明文件或无关目录，以免平台扫描到无效的技能定义。
 
 :::
@@ -79,7 +79,7 @@ def load_env(path):
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  在智能体中添加 Skill</div>
 
-:::note[说明]
+:::note 说明
 Skills 通过【AI 对话】节点的技能区域调用，不能作为独立节点添加到工作流画布。如需在画布中执行 Python 逻辑，请使用<a data-portal-link href="/maxkb/user_manual/tool/custom_tool/">工具</a>或<a data-portal-link href="/maxkb/user_manual/tool/workflow_tool/">工作流</a>。
 
 :::
