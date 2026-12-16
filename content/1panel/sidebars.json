@@ -447,6 +447,11 @@
             },
             {
               "type": "doc",
+              "id": "user_manual/hosts/network-manager",
+              "label": "网络管理"
+            },
+            {
+              "type": "doc",
               "id": "user_manual/hosts/process",
               "label": "进程管理"
             },
