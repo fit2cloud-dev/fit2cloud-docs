@@ -215,6 +215,14 @@ sudo systemctl restart rsyslog
 - **本地应用**：1Panel 支持从本地目录读取应用模板。将应用配置文件按规范放到 1Panel 安装目录下的 `resource/apps/local`（默认路径 `/opt/1panel/resource/apps/local`），再到应用商店中刷新本地应用，即可安装这些应用。
 - **自定义应用仓库（专业版功能）**<span class="token entity" title="​">&#8203;</span>：专业版（X-Pack）支持自定义应用仓库和自定义镜像仓库，可接入私有仓库或自建镜像源，在无法访问公网的场景下完成应用的安装与管理，适合需要统一维护大量应用的场景。自建应用商店的具体操作可参考视频 [使用 1Panel 自建应用商店](https://www.bilibili.com/video/BV1UEvAz8Ezn/)。
 
+### 3.6 应用商店已安装的应用为何在已安装列表里找不到？
+
+**问题**：在应用商店安装了 vllm、openclaw、Hermes Agent 等应用，容器里已经有了，但应用商店的已安装列表里却看不到，是什么原因？
+
+**处理方式**：
+
+这些应用已统一移到 AI 管理下管理，不再显示在应用商店的已安装列表中：vllm 在【AI 管理】-【vllm 管理】中查看，openclaw、Hermes Agent 等智能体在【AI 管理】-【AI 智能体】中查看。
+
 ## 4 网站与数据库管理
 
 ### 4.1 PHP 高危漏洞如何升级修复？
