@@ -9,6 +9,8 @@
   width: 62px;
   height: 62px;
   padding: 0;
+  border: 0;
+  background: none;
 }
 .portal-assistant-button img {
   width: 100%;
