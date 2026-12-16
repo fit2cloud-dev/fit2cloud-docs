@@ -13,18 +13,18 @@ Docker 版本太老可能会导致安装失败，建议环境建议使用安装�
 
 默认配置进行安装时，为了安全性，pgsql 容器只对宿主机提供 5432 的访问端口，其它地址都无法访问。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/lcoal_pgsql.png"} alt="图 1  本机 pgsql 默认访问规则" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/lcoal_pgsql.png"} alt="图 1  本机 pgsql 默认访问规则" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  本机 pgsql 默认访问规则</div>
 
 
 如果需要将 pgsql 暴露给其它服务器访问，可在 /opt/maxkb/.env 中配置，然后执行`mkctl reload`，重新加载配置即可。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/expose_pgsql_config.png"} alt="图 2  pgsql 暴露端口配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/expose_pgsql_config.png"} alt="图 2  pgsql 暴露端口配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  pgsql 暴露端口配置</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/expose_pgsql.png"} alt="图 3  pgsql 暴露后访问效果" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/expose_pgsql.png"} alt="图 3  pgsql 暴露后访问效果" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  pgsql 暴露后访问效果</div>
 
@@ -60,7 +60,7 @@ docker rm maxkb
 ## 5 迁移常见问题
 ### 5.1 无法执行 PowerShell 脚本
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/error1.png"} alt="图 4  无法执行powershell脚本" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/error1.png"} alt="图 4  无法执行powershell脚本" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  无法执行powershell脚本</div>
 
@@ -78,21 +78,21 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope LocalMachine
 
 ### 5.2 执行脚本后出现乱码报错
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/error2.png"} alt="图 5  执行powershell脚本乱码" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/error2.png"} alt="图 5  执行powershell脚本乱码" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  执行powershell脚本乱码</div>
 
 
 用记事本打开文件，将文件另存为 ANSI 格式的文本。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/solution1.png"} alt="图 6  脚本文件另存为 ANSI" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/solution1.png"} alt="图 6  脚本文件另存为 ANSI" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  脚本文件另存为 ANSI</div>
 
 
 重新执行 PowerShell 即可正常执行迁移命令。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/solution2.png"} alt="图 7  重新执行 PowerShell" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/solution2.png"} alt="图 7  重新执行 PowerShell" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  重新执行 PowerShell</div>
 
@@ -100,7 +100,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope LocalMachine
 
 Docker Desktop 安装的 MaxKB 迁移后挂载路径内容为空，但 MaxKB 能正常运行。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/Path missing.png"} alt="图 8  挂载目录路径为空" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/Path missing.png"} alt="图 8  挂载目录路径为空" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  挂载目录路径为空</div>
 
@@ -112,6 +112,6 @@ V1:/var/lib/postgresql/data
 V2:/opt/maxkb
 ```
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/solution3.png"} alt="图 9  修改挂载目录配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/solution3.png"} alt="图 9  修改挂载目录配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  修改挂载目录配置</div>

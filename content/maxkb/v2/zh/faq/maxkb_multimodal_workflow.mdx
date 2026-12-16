@@ -32,7 +32,7 @@ description: 利用 MaxKB 工作流知识库构建图片、音频与视频多模
 
 （5）知识库导入：调用MaxKB知识库导入节点，将数据导入知识库，完成文件的最终处理任务。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/MaxKB知识库工作流构建多模态知识库.jpeg"} alt="图 1  MaxKB 知识库工作流构建多模态知识库" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/MaxKB知识库工作流构建多模态知识库.jpeg"} alt="图 1  MaxKB 知识库工作流构建多模态知识库" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  MaxKB 知识库工作流构建多模态知识库</div>
 
@@ -41,7 +41,7 @@ description: 利用 MaxKB 工作流知识库构建图片、音频与视频多模
 
 MaxKB 图、音、视多模态工作流知识库完整逻辑如图所示：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/workflow.png"} alt="图 2  多模态工作流知识库完整实现逻辑" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/workflow.png"} alt="图 2  多模态工作流知识库完整实现逻辑" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  多模态工作流知识库完整实现逻辑</div>
 
@@ -50,7 +50,7 @@ MaxKB 图、音、视多模态工作流知识库完整逻辑如图所示：
 
 在循环体中，通过函数获得提取图片文件的 data 参数，用图片理解节点理解图片内容，并用函数为该文件生成可直接渲染的图片路径标签。用指定回复节点将二者拼接，通过函数将提取结果与 file_id、name 整合为标准化的结构，在分段节点中按需求分段后写入知识库。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/picture_workflow.png"} alt="图 3  图片工作流内部逻辑" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/picture_workflow.png"} alt="图 3  图片工作流内部逻辑" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  图片工作流内部逻辑</div>
 
@@ -106,7 +106,7 @@ def all_content(content: str,content_name: str,content_id: str) -> str:
 
 在循环体中，通过函数获取语音文件的 data 参数，用语音转文本节点将语音转为文本，并用函数为该文件生成 Markdown 语法的路径字符串。用指定回复节点将二者进行拼接，通过函数将提取结果与元数据信息 file_id、name整合为标准化结构，在分段节点中按需求分段后写入知识库。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/voice_workflow.png"} alt="图 4  音频工作流内部逻辑" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/voice_workflow.png"} alt="图 4  音频工作流内部逻辑" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  音频工作流内部逻辑</div>
 
@@ -129,7 +129,7 @@ def voice(data):
 
 在循环体中，通过函数获取视频文件的 data 参数，用视频理解节点理解视频内容，并且用函数为该文件生成 Markdown 语法的路径字符串。用指定回复节点将二者进行拼接，通过函数将提取结果与元数据信息 file_id、name 整合为标准化结构，在分段节点中按需求分段后写入知识库。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/video_workflow.png"} alt="图 5  视频工作流内部逻辑" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/video_workflow.png"} alt="图 5  视频工作流内部逻辑" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  视频工作流内部逻辑</div>
 
@@ -160,21 +160,21 @@ def video(data):
 
 图片文件：知识库中清晰呈现图片理解生成的图片内容解读，下方附带图片预览。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/picture_result.png"} alt="图 6  图片文件导入知识库效果" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/picture_result.png"} alt="图 6  图片文件导入知识库效果" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  图片文件导入知识库效果</div>
 
 
 音频文件：知识库中呈现完整的语音转文本结果，下方附有显示可直接播放的音频控件。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/voice_result.png"} alt="图 7  音频文件导入知识库效果" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/voice_result.png"} alt="图 7  音频文件导入知识库效果" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  音频文件导入知识库效果</div>
 
 
 视频文件：知识库中包含视频简介和展示固定尺寸的视频播放窗口，支持播放、暂停、进度调节等基础操作。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/video_result.png"} alt="图 8  视频文件导入知识库效果" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/video_result.png"} alt="图 8  视频文件导入知识库效果" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  视频文件导入知识库效果</div>
 
@@ -183,6 +183,6 @@ def video(data):
 
 为进一步验证多模态知识库的实用价值，我们搭建简单的智能问答应用，并关联此多模态知识库，通过自然语言提问测试回答效果。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/qa_result.jpeg"} alt="图 9  多模态知识库问答效果展示" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/qa_result.jpeg"} alt="图 9  多模态知识库问答效果展示" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  多模态知识库问答效果展示</div>

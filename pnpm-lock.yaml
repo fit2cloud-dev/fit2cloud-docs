@@ -162,25 +162,28 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@rspress/core@2.2.0': 2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767
+
 importers:
 
   .:
     dependencies:
       '@rspress/core':
         specifier: ^2.2.0
-        version: 2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)
+        version: 2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)
       '@shikijs/transformers':
         specifier: ^4.6.1
         version: 4.6.1
       rspress-plugin-file-tree:
         specifier: ^1.0.7
-        version: 1.0.7(@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
+        version: 1.0.7(@rspress/core@2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
       rspress-plugin-google-analytics:
         specifier: ^1.0.1
-        version: 1.0.1(@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
+        version: 1.0.1(@rspress/core@2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
       rspress-plugin-mermaid:
         specifier: ^2.0.0
-        version: 2.0.0(@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
+        version: 2.0.0(@rspress/core@2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
     devDependencies:
       '@iconify-json/mingcute':
         specifier: ^1.2.10
@@ -211,7 +214,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       rstack:
         specifier: ^0.8.0
-        version: 0.8.0(@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(typescript@6.0.3)
+        version: 0.8.0(@rspress/core@2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(typescript@6.0.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -3346,7 +3349,7 @@ snapshots:
     optionalDependencies:
       '@rspack/core': 2.2.8(@swc/helpers@0.5.24)
 
-  '@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)':
+  '@rspress/core@2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)':
     dependencies:
       '@fumari/image-size': 0.1.1
       '@mdx-js/mdx': 3.1.1(supports-color@9.4.0)
@@ -5351,9 +5354,9 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  rspress-plugin-devkit@1.0.1(@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0):
+  rspress-plugin-devkit@1.0.1(@rspress/core@2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0):
     dependencies:
-      '@rspress/core': 2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)
+      '@rspress/core': 2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)
       '@types/estree-jsx': 1.0.5
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
@@ -5371,29 +5374,29 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  rspress-plugin-file-tree@1.0.7(@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0):
+  rspress-plugin-file-tree@1.0.7(@rspress/core@2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0):
     dependencies:
-      '@rspress/core': 2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)
-      rspress-plugin-devkit: 1.0.1(@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
+      '@rspress/core': 2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)
+      rspress-plugin-devkit: 1.0.1(@rspress/core@2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
     transitivePeerDependencies:
       - supports-color
 
-  rspress-plugin-google-analytics@1.0.1(@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0):
+  rspress-plugin-google-analytics@1.0.1(@rspress/core@2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0):
     dependencies:
-      '@rspress/core': 2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)
-      rspress-plugin-devkit: 1.0.1(@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
+      '@rspress/core': 2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)
+      rspress-plugin-devkit: 1.0.1(@rspress/core@2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
     transitivePeerDependencies:
       - supports-color
 
-  rspress-plugin-mermaid@2.0.0(@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0):
+  rspress-plugin-mermaid@2.0.0(@rspress/core@2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0):
     dependencies:
-      '@rspress/core': 2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)
+      '@rspress/core': 2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)
       mermaid: 12.4.1
-      rspress-plugin-devkit: 1.0.1(@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
+      rspress-plugin-devkit: 1.0.1(@rspress/core@2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
     transitivePeerDependencies:
       - supports-color
 
-  rstack@0.8.0(@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(typescript@6.0.3):
+  rstack@0.8.0(@rspress/core@2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(typescript@6.0.3):
     dependencies:
       '@rsbuild/core': 2.2.11
       '@rslib/core': 1.0.3(typescript@6.0.3)
@@ -5403,7 +5406,7 @@ snapshots:
       prettier: 3.9.8
       tinypool: 2.2.0
     optionalDependencies:
-      '@rspress/core': 2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)
+      '@rspress/core': 2.2.0(patch_hash=2d856ec25056e578bd8726eb4b322f5f78084fbbb76bfd67a006499e39077767)(@rspack/core@2.2.8(@swc/helpers@0.5.24))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0)
       '@rstackjs/cli-darwin-arm64': 0.8.0
       '@rstackjs/cli-darwin-x64': 0.8.0
       '@rstackjs/cli-linux-arm64-gnu': 0.8.0

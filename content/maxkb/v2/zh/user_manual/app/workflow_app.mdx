@@ -6,7 +6,7 @@ description: MaxKB v2 高级智能体通过可视化工作流组合 AI 模型、
 
 点击【创建】，选择【高级智能体】，输入智能体名称，可以根据需求选择模板，点击【创建】进入工作流编排页面。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/app_workflow.png"} alt="图 1  选择智能体类型" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/app_workflow.png"} alt="图 1  选择智能体类型" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  选择智能体类型</div>
 
@@ -21,7 +21,7 @@ description: MaxKB v2 高级智能体通过可视化工作流组合 AI 模型、
 
 完成工作流程设计之后，使用左下方的画布控制栏，可以对画布进行整体调整，包括画布缩放、节点收缩以及流程一键优化。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/defult_workflow.png"} alt="图 2  默认画布" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/defult_workflow.png"} alt="图 2  默认画布" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  默认画布</div>
 
@@ -38,7 +38,7 @@ description: MaxKB v2 高级智能体通过可视化工作流组合 AI 模型、
 
 节点说明：工作流的开始节点，有且唯一，不能删除和复制，问答页面输入的问题会作为该节点的输出参数 \{question\}， 后续节点如需引用可以复制输出参数或选择变量：`开始节点-&gt;用户问题`。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/start_node.png"} alt="图 3  基本信息" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/start_node.png"} alt="图 3  基本信息" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  基本信息</div>
 
@@ -48,7 +48,7 @@ description: MaxKB v2 高级智能体通过可视化工作流组合 AI 模型、
 - 触发机制：支持设置按对话轮次或按时间周期方式触发记忆生成。
 - 使用：在后续对话中，管理员可通过引用变量 \{memory\} 将当前用户的记忆内容注入系统提示词或对话上下文，使智能体无需重复询问即可持续了解用户，有效提升对话的连贯性与个性化体验。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/longtime_memory.png"} alt="图 4  长期记忆" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/longtime_memory.png"} alt="图 4  长期记忆" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  长期记忆</div>
 
@@ -65,11 +65,11 @@ description: MaxKB v2 高级智能体通过可视化工作流组合 AI 模型、
 
 上传方式：支持本地文件上传和 URL 地址上传两种上传方式。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/upload_config.png"} alt="图 5  文件上传限制设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/upload_config.png"} alt="图 5  文件上传限制设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  文件上传限制设置</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/upload_config1.png"} alt="图 6  文件上传方式设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/upload_config1.png"} alt="图 6  文件上传方式设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  文件上传方式设置</div>
 
@@ -90,7 +90,7 @@ description: MaxKB v2 高级智能体通过可视化工作流组合 AI 模型、
       若源参数是单选 / 树形单选 / 多选：匹配值直接下拉展示该参数所有配置好的选项标签、选项值；
       若源参数是文本类：支持手动输入匹配内容，支持变量引用语法 \{\{参数名\}\}
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/user_input.png"} alt="图 7  开始节点-用户输入" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/user_input.png"} alt="图 7  开始节点-用户输入" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  开始节点-用户输入</div>
 
@@ -102,7 +102,7 @@ description: MaxKB v2 高级智能体通过可视化工作流组合 AI 模型、
 - 语音输入：开启后将支持以语音的方式进行问题的输入，需要使用语音识别模型。   
 - 语音播放：开启后回答内容将以语音的方式进行播放，可以使用浏览器内置的播放，也可以使用语音合成模型进行播放。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/chat_var.png"} alt="图 8  会话变量" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/chat_var.png"} alt="图 8  会话变量" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  会话变量</div>
 
@@ -135,7 +135,7 @@ description: MaxKB v2 高级智能体通过可视化工作流组合 AI 模型、
 - 视频\{video\}:客户端上传的视频文件。
 - 其它文件\{other\}：客户端上传的其他文件。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/app_start.png"} alt="图 9  开始节点" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/app_start.png"} alt="图 9  开始节点" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  开始节点</div>
 
@@ -146,7 +146,7 @@ description: MaxKB v2 高级智能体通过可视化工作流组合 AI 模型、
 - **工具**：通过函数方式灵活处理复杂需求。
 - **智能体**：一键引入其他已发布的智能体作为子流程，直接复用其问答结果，实现快速拼装与能力复用。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/workflow.png"} alt="图 10  编排画布" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/workflow.png"} alt="图 10  编排画布" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  编排画布</div>
 
@@ -192,7 +192,7 @@ description: MaxKB v2 高级智能体通过可视化工作流组合 AI 模型、
 
 **注意**：MCP 工具的调用需要大语言模型支持函数调用，如果大语言模型不支持，则配置无效。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/ai_chat.png"} alt="图 11  AI对话" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/ai_chat.png"} alt="图 11  AI对话" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  AI对话</div>
 
@@ -203,39 +203,39 @@ description: MaxKB v2 高级智能体通过可视化工作流组合 AI 模型、
 
 AI 对话节点支持基于用户输入的主题内容，自动生成高质量、结构完整的系统提示词，辅助用户快速构建适用于当前场景的提示文本。通过合理编排提示词，管理员可在不更换模型的前提下，实现多场景、多角色的快速切换，显著降低大模型幻觉风险并提升用户体验。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/ai_chat_prompt.png"} alt="图 12  智能体设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/ai_chat_prompt.png"} alt="图 12  智能体设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  智能体设置</div>
 
 
 MCP：引用 MCP和自定义 MCP Server Config。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/ai_chat_MCP.png"} alt="图 13  AI对话MCP" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/ai_chat_MCP.png"} alt="图 13  AI对话MCP" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  AI对话MCP</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/ai_chat_config.png"} alt="图 14  AI对话自定义" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/ai_chat_config.png"} alt="图 14  AI对话自定义" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  AI对话自定义</div>
 
 
 工具：支持添加【工具】中已启用的工具。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/ai_chat_new_tool.png"} alt="图 15  AI对话工具" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/ai_chat_new_tool.png"} alt="图 15  AI对话工具" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  AI对话工具</div>
 
 
 Skills：支持添加【工具】中已启用的 Skills。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/ai_chat_skills.png"} alt="图 16  AI对话技能" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/ai_chat_skills.png"} alt="图 16  AI对话技能" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  AI对话技能</div>
 
 
 智能体：支持添加已创建的其他智能体。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/ai_chat_agent.png"} alt="图 17  AI对话智能体" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/ai_chat_agent.png"} alt="图 17  AI对话智能体" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  AI对话智能体</div>
 
@@ -255,7 +255,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 - 分类 \{category\}：根据意图分类的类型，返回分类名称。 
 - 理由 \{reason\}：判断意图分类的理由。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/intent_classification.png"} alt="图 18  意图识别" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/intent_classification.png"} alt="图 18  意图识别" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18  意图识别</div>
 
@@ -274,7 +274,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 - 结果 \{result\}：将文本转成的音频内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/text2audio.png"} alt="图 19  文本转语音" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/text2audio.png"} alt="图 19  文本转语音" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19  文本转语音</div>
 
@@ -293,7 +293,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 - 结果 \{result\}：语音转换后的文本内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/audio2text.png"} alt="图 20  语音转文本节点" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/audio2text.png"} alt="图 20  语音转文本节点" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 20  语音转文本节点</div>
 
@@ -314,7 +314,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 - AI 回答内容 \{answer\}：即图片生成模型根据文本输入生成的图片。
 - 图片 \{image\}: 生成图片的详细信息。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/vision_gen.png"} alt="图 21  图片生成" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/vision_gen.png"} alt="图 21  图片生成" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 21  图片生成</div>
 
@@ -340,7 +340,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 - AI 回答内容\{answer\}：根据上传的图片以及角色、提示词等信息图片理解模型返回的内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/picture_extract.png"} alt="图 22  图片理解" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/picture_extract.png"} alt="图 22  图片理解" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 22  图片理解</div>
 
@@ -360,7 +360,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 - 视频 \{video\}：根据文本生成的视频内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/text2video.png"} alt="图 23  文生视频节点" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/text2video.png"} alt="图 23  文生视频节点" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 23  文生视频节点</div>
 
@@ -382,7 +382,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 - 视频 \{video\}：根据图片生成的视频内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/picture2video.png"} alt="图 24  图生视频" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/picture2video.png"} alt="图 24  图生视频" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 24  图生视频</div>
 
@@ -408,7 +408,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 - AI 回答内容\{answer\}：根据上传的视频以及角色、提示词等信息视觉模型返回的内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/video_extract.png"} alt="图 25  视频理解" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/video_extract.png"} alt="图 25  视频理解" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 25  视频理解</div>
 
@@ -429,7 +429,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 - 问题优化结果 \{answer\}：通过大模型优化后的问题。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/question_opt.png"} alt="图 26  问题优化" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/question_opt.png"} alt="图 26  问题优化" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 26  问题优化</div>
 
@@ -456,7 +456,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 - 检索结果 \{data\}：字符串类型，指根据检索问题、检索参数进行检索后命中的分段内容；       
 - 满足直接回答的分段内容 \{directly_return\}：字符串类型，指根据检索问题、检索参数进行检索后命中的分段中满足直接回答的所有分段内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/dataset_search.png"} alt="图 27  知识库检索" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/dataset_search.png"} alt="图 27  知识库检索" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 27  知识库检索</div>
 
@@ -479,14 +479,14 @@ Skills：支持添加【工具】中已启用的 Skills。
 - 知识库列表 \{knowledge_list\}：数组类型，指符合标签条件的知识库列表。
 - 文档列表 \{document_list\}:数组类型，指符合标签条件的文档列表。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/doc_tag_search.png"} alt="图 28  文档标签检索节点配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/doc_tag_search.png"} alt="图 28  文档标签检索节点配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 28  文档标签检索节点配置</div>
 
 
 该节点配合【知识库检索】节点进行分段内容检索，进一步缩小检索范围，使检索结果更加准确。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/doc_tag_replay.png"} alt="图 29  文档标签检索结果输出" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/doc_tag_replay.png"} alt="图 29  文档标签检索结果输出" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 29  文档标签检索结果输出</div>
 
@@ -508,7 +508,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 - 重排结果 \{result\}：字符串类型，指根据检索参数后的重排结果。
 - 满足直接回答的分段列表 \{is_hit_handling_method_list\}: 数组类型，指根据检索参数后的检索列表。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/rerank.png"} alt="图 30  多路召回" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/rerank.png"} alt="图 30  多路召回" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 30  多路召回</div>
 
@@ -523,7 +523,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 - 分支名称\{branch_name\}：每个判断分支的名称。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/condition_statement.png"} alt="图 31  判断器" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/condition_statement.png"} alt="图 31  判断器" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 31  判断器</div>
 
@@ -543,14 +543,14 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 表单全部内容将作为固定的输出，对于各个表单项也都进行参数化输出。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/form.png"} alt="图 32  表单收集" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/form.png"} alt="图 32  表单收集" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 32  表单收集</div>
 
 
 表单添加参数的组件类型支持文本框、多行文本框、JSON 文本框、密码框、单选框、多选框、选项卡、单行选项卡、单行多选卡、滑块、开关、日期、文件上传、模型、知识库和树形选择器。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/form_fileup.png"} alt="图 33  文件上传" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/form_fileup.png"} alt="图 33  文件上传" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 33  文件上传</div>
 
@@ -559,21 +559,21 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 * 组件类型为【单选框、多选框、选项卡、单行选项卡、单行多选卡、JSON文本框】时，赋值方式中可选择自定义或引用变量，默认为：自定义。引用变量的格式可参考【引用变量】旁的提示信息。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/form_parameters_format.png"} alt="图 34  参数格式" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/form_parameters_format.png"} alt="图 34  参数格式" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 34  参数格式</div>
 
 
 * 【文本框、多行文本框、密码框】组件的默认值支持参数输入。参数格式参考：\{\{开始.question\}\}
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/input_parameter.png"} alt="图 35  参数输入设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/input_parameter.png"} alt="图 35  参数输入设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 35  参数输入设置</div>
 
 
 * 【显隐设置】可通过本表单位置靠前的输入参数、全局 / 会话变量、前置节点输出变量的值，动态控制当前参数显示或隐藏。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/show_hide.png"} alt="图 36  显隐设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/show_hide.png"} alt="图 36  显隐设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 36  显隐设置</div>
 
@@ -586,7 +586,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 * 内容\{answer\}： 指定回复输出的内容。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/direct_reply.png"} alt="图 37  指定回复" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/direct_reply.png"} alt="图 37  指定回复" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 37  指定回复</div>
 
@@ -603,29 +603,29 @@ Skills：支持添加【工具】中已启用的 Skills。
     * 循环次数：设置循环次数，如果小于 1，则设置为 1。
 * 无限循环：无固定终止条件，任务将持续重复执行，直至满足停止条件时终止，默认最大循环 500 次，适用于“需长期运行，并等待特定事件触发”的使用场景。
     
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/loop_array.png"} alt="图 38  循环数组" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/loop_array.png"} alt="图 38  循环数组" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 38  循环数组</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/loop_count.png"} alt="图 39  循环次数" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/loop_count.png"} alt="图 39  循环次数" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 39  循环次数</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/loop_infinite.png"} alt="图 40  无线循环" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/loop_infinite.png"} alt="图 40  无线循环" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 40  无线循环</div>
 
 
 输出参数：在循环体中【循环开始】设置的循环变量，可以作为循环节点的输出参数，供各工作流节点调用。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/loop_output.png"} alt="图 41  输出参数" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/loop_output.png"} alt="图 41  输出参数" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 41  输出参数</div>
 
 
 循环体：循环体画布用于编排循环的逻辑，每次循环时，工作流会执行循环体画布中的工作流。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/loop.png"} alt="图 42  循环" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/loop.png"} alt="图 42  循环" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 42  循环</div>
 
@@ -645,7 +645,7 @@ Skills：支持添加【工具】中已启用的 Skills。
     
         例如：数组 array=[23,26,37,88,90]，array[0]的 index 是 0，item 为 23； array[4]的 index 是 4，item 为 90。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/loop_begins.png"} alt="图 43  循环开始" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/loop_begins.png"} alt="图 43  循环开始" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 43  循环开始</div>
 
@@ -656,7 +656,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 **注意**：Continue 不能作为结束节点。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/continue.png"} alt="图 44  循环continue" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/continue.png"} alt="图 44  循环continue" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 44  循环continue</div>
 
@@ -665,7 +665,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 添加条件：添加终止当前循环的条件，当满足条件时，终止当前循环，跳出循环体，继续工作流。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/break.png"} alt="图 45  循环break" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/break.png"} alt="图 45  循环break" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 45  循环break</div>
 
@@ -686,7 +686,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 赋值：给变量赋值的相关内容，可引用变量、自定义和赋值为空。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/reset_var.png"} alt="图 46  变量赋值" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/reset_var.png"} alt="图 46  变量赋值" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 46  变量赋值</div>
 
@@ -707,14 +707,14 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 * 显示名称\{变量\}：聚合后的参数名称，随聚合变量更新。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/aggregate_var.png"} alt="图 47  变量聚合节点设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/aggregate_var.png"} alt="图 47  变量聚合节点设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 47  变量聚合节点设置</div>
 
 
 变量聚合的主要功能是将多个变量整合为一个参数进行输出，能减少流程中变量传递的复杂度。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/aggregate_var1.png"} alt="图 48  引用聚合变量" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/aggregate_var1.png"} alt="图 48  引用聚合变量" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 48  引用聚合变量</div>
 
@@ -733,11 +733,11 @@ Skills：支持添加【工具】中已启用的 Skills。
 * 结果\{result\}：输出所有拆分变量的内容。
 * 显示名称\{拆分变量\}：单个拆分变量的内容，随拆分变量更新。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/split_var.png"} alt="图 49  变量拆分节点设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/split_var.png"} alt="图 49  变量拆分节点设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 49  变量拆分节点设置</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/split_var1.png"} alt="图 50  引用拆分变量" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/split_var1.png"} alt="图 50  引用拆分变量" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 50  引用拆分变量</div>
 
@@ -757,14 +757,14 @@ Skills：支持添加【工具】中已启用的 Skills。
 * 结果\{result\}：输出所有提取参数的内容。
 * 提取参数\{参数名\}：单个提取参数的内容，随提取参数更新。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/parameter_extraction.png"} alt="图 51  参数提取配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/parameter_extraction.png"} alt="图 51  参数提取配置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 51  参数提取配置</div>
 
 
 参数提取主要利用 AI 模型，从非结构化文本或半结构化文本中提取结构化参数。使用场景如处理合同文档时，可使用该自动提取 “签订日期”、“合同金额”、”服务内容“ 等关键参数。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/parameter_extraction1.png"} alt="图 52  参数提取使用示例" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/parameter_extraction1.png"} alt="图 52  参数提取使用示例" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 52  参数提取使用示例</div>
 
@@ -786,7 +786,7 @@ Skills：支持添加【工具】中已启用的 Skills。
 
 - 结果 \{result\}：MCP 工具执行返回结果。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/mcp.png"} alt="图 53  MCP 节点" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/mcp.png"} alt="图 53  MCP 节点" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 53  MCP 节点</div>
 
@@ -814,7 +814,7 @@ MCP Server Config 格式参考如下
 
 - 文档输出 \{content\}：对用户上传文件进行的总结输出。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/doc_extract.png"} alt="图 54  文档内容提取" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/doc_extract.png"} alt="图 54  文档内容提取" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 54  文档内容提取</div>
 
@@ -823,7 +823,7 @@ MCP Server Config 格式参考如下
 
 在高级编排流程中，编写 Python 代码和添加参数创建工具数作为流程中的一个处理节点，以灵活处理复杂需求，自定义工具与创建工具内容一致，详细说明见：[工具](../tool/index.mdx#2-创建工具)。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/app_function.png"} alt="图 55  自定义工具添加函数" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/app_function.png"} alt="图 55  自定义工具添加函数" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 55  自定义工具添加函数</div>
 
@@ -836,7 +836,7 @@ MCP Server Config 格式参考如下
 
 参数输出：即工具的返回结果。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/app_function2.png"} alt="图 56  工作流添加工具节点" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/app_function2.png"} alt="图 56  工作流添加工具节点" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 56  工作流添加工具节点</div>
 
@@ -854,7 +854,7 @@ MCP Server Config 格式参考如下
 
 - 结果：即子智能体的返回结果。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/app_subapp.png"} alt="图 57  工作流添加子智能体节点" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/app_subapp.png"} alt="图 57  工作流添加子智能体节点" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 57  工作流添加子智能体节点</div>
 
@@ -868,7 +868,7 @@ MaxKB 工作流中支持多出多进，在这个情况下，汇集节点可以�
 - 所有：需要等所有前置连线节点全部执行完成后，才可执行当前节点。
 - 任一：任一前置连线节点执行完成后，即可执行当前节点。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/node_condition.png"} alt="图 58  执行条件" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/node_condition.png"} alt="图 58  执行条件" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 58  执行条件</div>
 
@@ -879,7 +879,7 @@ MaxKB 工作流中支持多出多进，在这个情况下，汇集节点可以�
 
 - 被禁用的节点及后置节点将不会被执行，恢复启用后则正常执行。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/on_off.png"} alt="图 59  禁用/启用" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/on_off.png"} alt="图 59  禁用/启用" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 59  禁用/启用</div>
 
@@ -888,14 +888,14 @@ MaxKB 工作流中支持多出多进，在这个情况下，汇集节点可以�
 
 完成所有的编排设计后，可点击【调试】后，先校验流程是否合规，校验通过后可在当前页面进行对话测试。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/workflow_view.png"} alt="图 60  调试预览" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/workflow_view.png"} alt="图 60  调试预览" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 60  调试预览</div>
 
 
 在调试对话框中进行提问，AI 回答完成后，会显示【执行详情】，点击【执行详情】后，在弹出执行详情对话框中可以查看每个流程节点的执行状态、耗时以及其它执行信息。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/exec_detail.png"} alt="图 61  执行详情" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/exec_detail.png"} alt="图 61  执行详情" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 61  执行详情</div>
 
@@ -904,14 +904,14 @@ MaxKB 工作流中支持多出多进，在这个情况下，汇集节点可以�
 
 智能体高级编排中，支持查看发布历史版本的工作流、时间和用户。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/public_history.png"} alt="图 62  发布历史列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/public_history.png"} alt="图 62  发布历史列表" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 62  发布历史列表</div>
 
 
 智能体支持编辑历史发布版本的名称，默认发布名称为发布的时间，同时支持恢复历史版本的工作流。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/public_history_edit.png"} alt="图 63  编辑发布版本名称" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/public_history_edit.png"} alt="图 63  编辑发布版本名称" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 63  编辑发布版本名称</div>
 
@@ -920,7 +920,7 @@ MaxKB 工作流中支持多出多进，在这个情况下，汇集节点可以�
 
 高级编排流程默认手动保存，也可设置自动保存，开启自动保存后将每隔 1 分钟保存到本地，并在发布成功后将配置同步到后台数据库。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/auto_save.png"} alt="图 64  自动保存" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/app/auto_save.png"} alt="图 64  自动保存" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 64  自动保存</div>
 

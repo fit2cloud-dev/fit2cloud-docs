@@ -42,7 +42,7 @@ update  "public"."user" set password='d880e722c47a34d8e9fce789fc62389d' where us
 
 网关配置中未对 PUT 方法进行放行，从而导致权限验证失败。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/报错没有权限.png"} alt="图 1  编辑用户时无权限访问报错" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/报错没有权限.png"} alt="图 1  编辑用户时无权限访问报错" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  编辑用户时无权限访问报错</div>
 
@@ -50,7 +50,7 @@ update  "public"."user" set password='d880e722c47a34d8e9fce789fc62389d' where us
 
 ### 2.1 对接 Ollama 时提示 API 域名无效
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/API域名无效.png"} alt="图 2  对接 Ollama 提示 API 域名无效" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/API域名无效.png"} alt="图 2  对接 Ollama 提示 API 域名无效" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  对接 Ollama 提示 API 域名无效</div>
 
@@ -65,7 +65,7 @@ update  "public"."user" set password='d880e722c47a34d8e9fce789fc62389d' where us
 **获取 Ollama 服务的 IP 地址**：   
 在 Ollama 所在服务器上执行: ip addr , 获取到服务器的 IP 地址。 查询 Ollama 服务器 IP 地址为 172.26.186.35，则 API 域名为：http://172.26.186.53:11434
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/获取ipaddr.png"} alt="图 3  获取服务器 IP 地址" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/获取ipaddr.png"} alt="图 3  获取服务器 IP 地址" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  获取服务器 IP 地址</div>
 
@@ -73,7 +73,7 @@ update  "public"."user" set password='d880e722c47a34d8e9fce789fc62389d' where us
 **确保服务可访问：**   
 MaxKB 容器需要可正常访问 Ollama 服务。在 MaxKB 容器中访问 Ollama 的 API 域名，确保返回 【Ollama is running】的状态。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/ollama可访问.png"} alt="图 4  验证 MaxKB 容器可访问 Ollama" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/ollama可访问.png"} alt="图 4  验证 MaxKB 容器可访问 Ollama" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  验证 MaxKB 容器可访问 Ollama</div>
 
@@ -87,20 +87,20 @@ MaxKB 容器需要可正常访问 Ollama 服务。在 MaxKB 容器中访问 Olla
 
 ### 2.2 对接图片生成模型时验证失败
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/图片生成模型验证失败.png"} alt="图 5  对接图片生成模型验证失败" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/图片生成模型验证失败.png"} alt="图 5  对接图片生成模型验证失败" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  对接图片生成模型验证失败</div>
 
 
 原因是参数组件类型错误。具体表现为“guidance_scale”组件类型设置错误。解决方法是将“guidance_scale”组件类型更改为滑块，并将步长设置为 1。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/设置步长为1.png"} alt="图 6  设置参数步长为 1" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/设置步长为1.png"} alt="图 6  设置参数步长为 1" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  设置参数步长为 1</div>
 
 ### 2.3 对接 XInference 语音合成模型验证失败
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/FAQ/对接XInferenc语音模型失败.png"} alt="图 7  对接 XInference 语音模型失败" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb-v2/FAQ/对接XInferenc语音模型失败.png"} alt="图 7  对接 XInference 语音模型失败" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  对接 XInference 语音模型失败</div>
 
