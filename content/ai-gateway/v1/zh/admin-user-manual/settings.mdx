@@ -1,12 +1,12 @@
 ---
 title: 网关设置
-description: 介绍 1Panel AI 网关（Gateway）网关设置页的基础设置、性能设置、向量服务、智能路由、内容合规与 Elasticsearch 六个标签。
+description: 介绍 1Panel AI 网关（Gateway）网关设置页的基础设置、性能设置、可视化配置、向量服务、智能路由、内容合规与 Elasticsearch 等配置项。
 slug: /user_manual/ai_gateway/settings
 ---
 
 ## 1 概述
 
-网关设置页用于配置网关的运行参数，页面上方以标签页形式划分为 **基础设置**、**性能设置**、**向量服务**、**智能路由**、**内容合规**、**Elasticsearch** 六个标签，单击对应标签即可切换。**网关设置**页面将这些全局配置集中在一个入口，是网关的"总控台"。平台级的企业账号登录配置（企业认证）位于「**系统设置**」页面，参见[系统设置](./system_settings)。
+网关设置页用于配置网关的运行参数，页面上方以标签页形式划分为 **基础设置**、**性能设置**、**可视化配置**、**向量服务**、**智能路由**、**内容合规**、**内容脱敏**、**审计存储** 八个标签，单击对应标签即可切换。各标签的总开关与基础参数在本页配置；内容合规的敏感词、审核样本、策略组、审核日志，以及内容脱敏的脱敏规则、脱敏统计等详细管理操作，在对应的独立功能模块中完成。平台级的企业账号登录配置（企业认证）位于「**系统设置**」页面，参见[系统设置](./system_settings)。
 
 ## 2 基础设置
 
@@ -17,9 +17,11 @@ slug: /user_manual/ai_gateway/settings
 - **可信代理 IP／网段**（v1.5.0 起）：当网关部署在反向代理或负载均衡之后时，填写网关实际看到的代理 IP 或网段。填写后，网关将从这些可信代理传递的 `X-Forwarded-For` 或 `X-Real-IP` 头中识别客户端真实来源 IP（用于调用日志的来源 IP 记录等场景）；留空时使用连接地址。代理需正确传递上述请求头，Docker 部署时代理地址不一定是 `127.0.0.1`。页面下方会显示本次管理页面访问链路的识别结果，便于核对配置是否生效。
 - **协议转换**：控制是否开启协议转换能力。开启后，当无可用原生账号时，可将请求转换为已支持的 Chat Completions、Responses 或 Anthropic Messages 等协议直接调用上游；原生协议始终优先。
 
+- **上游失败重试**（v1.8.2 起）：开启后，当没有其它可用候选时最多重试 1 次，适用于连接失败、上游超时及 408/429/5xx 等瞬时错误（含向量与模型审核）。流式响应已开始输出，或遇配额耗尽、参数错误等场景不会重试。
+
 - **上游代理**：为网关访问上游模型服务配置 HTTP/HTTPS 代理，包含**代理地址**、**用户名**与**密码**（后两项可选）。适用于需要通过代理服务器才能访问上游服务的网络环境。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/image1-Basic-Settings.png"} alt="基础设置"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v2_basic_settings.png"} alt="基础设置"/>
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  基础设置</div>
 
@@ -53,7 +55,20 @@ slug: /user_manual/ai_gateway/settings
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  性能设置</div>
 
-## 4 向量服务
+
+## 4 可视化配置
+
+可视化配置以流程图的形式，把一次请求从进入网关到返回客户端所经过的各个处理节点串联展示，便于直观了解请求链路以及各能力的当前生效状态。页面顶部可在**自动模型**与**指定模型**之间切换视图，并展示当前生效的配置（内置配置或自定义配置），右上角提供「测试请求」「线路模板」「预览并应用」等操作入口。
+
+流程按请求方向依次经过**客户端请求**（API Key 鉴权、模型来源）、**网关性能**（并发上限）、**输入脱敏**、**输入审查**、**智能路由**（按简单/复杂请求分流到对应模型组）、**上游调度与转发**（健康账号数量与转发方式）、**输出审查**、**客户端响应**，最后由**审计与存储**完成日志记录。每个节点上直接标注开关状态或关键参数，例如输入脱敏与输入审查是否已开启、上游健康账号数量、输出审查是否关闭、日志保留天数等，鼠标悬停节点或连线可查看对应说明。
+
+可视化配置是对既有设置的集中展示与预览，具体参数仍需回到基础设置、性能设置以及智能路由、内容合规、内容脱敏等对应模块中修改。修改后可在该页预览确认整体链路，再决定是否应用。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v2_visual_config.png"} alt="可视化配置流程图"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  可视化配置流程图</div>
+
+## 5 向量服务
 
 智能路由、内容合规等能力依赖**语义匹配**，而语义匹配需要先将文本转换为向量。向量服务用于配置向量化所使用的账号与模型，供智能路由和内容合规**共用**，为这些依赖向量计算的能力提供统一的基础支撑。
 
@@ -68,13 +83,13 @@ slug: /user_manual/ai_gateway/settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/image3-Vector-Service.png"} alt="向量服务"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  向量服务</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  向量服务</div>
 
-## 5 智能路由
+## 6 智能路由
 
 智能路由负责按请求内容选择对应模型组处理，其开关、路由模式与判定参数需要在此统一配置，是智能路由功能能否生效的前提。可在页面中启用或停用智能路由，并在**本地/向量**与**模型决策**之间切换，配置各模式的判定参数。模式的原理对比与完整配置流程参见[智能路由](./smart_route)。
 
-### 5.1 通用配置
+### 6.1 通用配置
 
 - **状态**：智能路由（路由策略）的总开关，启用后能力生效。
 
@@ -84,9 +99,9 @@ slug: /user_manual/ai_gateway/settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/image4-Smart-Routing-Settings.png"} alt="智能路由设置页"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  智能路由设置页（路由策略、本地/向量模式与模型决策整页配置）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  智能路由设置页（路由策略、本地/向量模式与模型决策整页配置）</div>
 
-### 5.2 本地/向量模式参数
+### 6.2 本地/向量模式参数
 
 选择「本地/向量」模式后，配置本地规则与向量相似度判定所需的参数：
 
@@ -102,7 +117,7 @@ slug: /user_manual/ai_gateway/settings
 
 以上参数与「智能路由」模块配合：样本在模块中维护，判定规则在此配置。请确保模型组已正确设置，并根据实测效果调整阈值与置信差阈值，以获得理想的路由结果。
 
-### 5.3 模型决策模式参数
+### 6.3 模型决策模式参数
 
 选择「模型决策」模式后，「模型决策」块显示语义决策所需的凭据与目标配置：
 
@@ -126,25 +141,50 @@ slug: /user_manual/ai_gateway/settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/image4b-Smart-Routing-Decision.png"} alt="模型决策模式配置"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  模型决策模式配置（服务地址、兜底模型组与路由目标）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  模型决策模式配置（服务地址、兜底模型组与路由目标）</div>
 
-## 6 内容合规
+## 7 内容合规
 
-内容合规负责对请求内容进行审核与处置，其总开关与语义检测的判定阈值需要在此统一配置，是内容合规功能生效的前提。
+内容合规负责对请求内容进行审核与处置，其总开关、语义检测阈值、检测方式以及模型审核引擎均在此统一配置，是内容合规功能生效的前提。敏感词、审核样本、策略组与审核日志等具体管理操作，参见[内容合规](./content_compliance)模块。
 
 主要配置项包括：
 
 - **状态**：内容合规的总开关，启用后对请求内容进行审核。
 
-- **语义阈值**：语义检测判定所需的相似度阈值。当请求内容与审核样本的相似度达到该值时，将按照所属策略规则的动作处理。
+- **语义阈值**：语义检测判定所需的相似度阈值，即请求内容与审核样本的相似度达到该值时，按样本所属策略组的动作处理。
+
+- **检测方式**（必填，至少选择一种）：决定采用哪些手段进行内容审核，总开关开启时至少勾选一种。
+  - **关键词审核**：基于敏感词的精确匹配进行命中判定。
+  - **向量审核**：将请求内容与审核样本向量化后，按语义相似度比对判定。
+  - **模型审核**：调用审核模型对请求与回复内容进行语义审核，具体参数在下方「模型审核」区域配置。
 
 阈值设置与「内容合规」模块的审核行为相关：阈值越高，语义上越相近才判定命中；阈值越低，越易命中。请结合实际需求与误报、漏报情况合理调整。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/image5-Content-Compliance-Settings.png"} alt="内容合规设置"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v2_content_compliance.png"} alt="内容合规设置"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  内容合规设置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  内容合规设置</div>
 
-## 7 Elasticsearch
+### 7.1 模型审核
+
+模型审核用于配置基于大模型的审核能力。当「检测方式」中勾选了「模型审核」时，需在此配置审核引擎、审核模型及其调用方式；检测到"不安全"或"有争议"的内容时，将按所选策略组拦截请求或仅记录审计。该区域支持多组配置，可分别用于输入与输出方向的审核。
+
+- **审核引擎**（必填）：审核所使用的引擎，如 Qwen3Guard Gen。
+- **模型**（必填）：审核引擎对应的审核模型，如 Qwen3Guard-Gen-0.6B。
+- **审核范围**（必填）：勾选参与审核的方向，可同时启用「输入审核」与「输出审核」，两者分别生效。审核范围涵盖 Chat Completions、Responses、Anthropic Messages 的当前用户文本和回答文本。
+- **上游账号**（必填）：调用审核模型所使用的上游账号，如本地审核模型。
+- **策略组**（必填）：审核命中后所采用的策略组，决定拦截请求或仅记录审计。
+
+:::caution 流式响应与仅审计模式
+使用拦截策略时，模型会先完整审核回答，通过后再发送，流式回答也会延迟输出；策略组动作为"仅审计"时，系统不等待审核结果即返回响应。请根据业务对实时性与安全性的要求选择策略组动作。
+
+:::
+
+:::note 测试连接与维护
+配置完成后可点击「测试连接」验证审核模型是否可用；不再需要的审核配置可通过「删除」移除。顶部下拉框可快速切换当前配置作用于输入审核还是输出审核。
+
+:::
+
+## 8 审计存储（Elasticsearch）
 
 网关产生的调用日志、审计日志等数据量较大且需要检索能力。通过对接 Elasticsearch，可将日志数据写入其中，便于高效存储、检索与分析。
 
@@ -158,7 +198,7 @@ slug: /user_manual/ai_gateway/settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/image7-Elasticsearch-App-Store.png"} alt="在 1Panel 应用商店安装 Elasticsearch"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  在 1Panel 应用商店安装 Elasticsearch</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  在 1Panel 应用商店安装 Elasticsearch</div>
 
 主要配置项包括：
 
@@ -177,9 +217,9 @@ slug: /user_manual/ai_gateway/settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/image6-Elasticsearch-Settings.png"} alt="Elasticsearch 设置"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  Elasticsearch 设置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  Elasticsearch 设置</div>
 
-## 8 注意事项
+## 9 注意事项
 
 - **按需合理配置**：性能与各类阈值请结合自身负载与业务需求设置，过松或过紧都可能影响使用。
 
