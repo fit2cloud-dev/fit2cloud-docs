@@ -273,6 +273,8 @@ export async function createSiteConfig(id = "portal"): Promise<UserConfig> {
         : {
             // 与门户保持一致：全站使用浅色模式，不提供暗色切换。
             darkMode: "force-light",
+            // 复制 Markdown 按钮放到右侧大纲栏底部，不占用标题下方的正文空间。
+            llmsUI: { placement: "outline" },
             enableScrollToTop: true,
             ...(id === "halo"
               ? {
