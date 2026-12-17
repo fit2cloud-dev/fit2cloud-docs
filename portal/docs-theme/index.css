@@ -10,6 +10,21 @@
   box-shadow: none;
 }
 
+/* 侧栏 NEW / HOT / 推荐徽章：Rspress 内置 tag 默认是蓝色，
+   这里恢复旧 Docusaurus 的橙色渐变样式。 */
+.rp-sidebar-item .rp-badge {
+  height: 18px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: #fff;
+  letter-spacing: 0.4px;
+  background: linear-gradient(120deg, #ffc266 0%, #ff871d 50%, #ff5c00 100%);
+  box-shadow: 0 1px 2px rgb(255 92 0 / 25%);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+}
+
 .rp-header-anchor[data-version-anchor]::before {
   content: "#";
 }
