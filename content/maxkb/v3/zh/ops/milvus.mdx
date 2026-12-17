@@ -1,0 +1,82 @@
+---
+title: 外置 Milvus 向量库
+description: 介绍 MaxKB V3 使用外置 Milvus 向量库的适用版本、配置参数、典型场景与验证方法。
+---
+
+## 1 功能简介
+
+MaxKB V3 默认使用 PostgreSQL 的 pgvector 扩展存储向量数据。自 3.0.0 起，MaxKB 支持将向量库切换为外置 Milvus。当前外置向量库仅支持 Milvus，配置时需将 `MAXKB_VECTOR_STORE_NAME` 固定为 `milvus`。
+
+本文只说明外置 Milvus 的专属配置。配置文件位置、修改后生效方式等通用说明见 [配置文件说明](./config_files.mdx)。
+
+## 2 适用场景
+
+默认 pgvector 存在 2000 维上限，难以覆盖部分高维向量和以图搜图、视频搜视频等多模态检索场景。Milvus 支持最高 32768 维向量，原生支持图像、视频、文本等转换得到的统一向量检索，并为大规模数据与高并发检索设计。需要更高向量维度、多模态检索、更高检索性能，或有国产化替代要求时，可选用外置 Milvus。
+
+## 3 参数说明
+
+下表参数来自 MaxKB 参数说明。所有参数均为环境变量；离线安装写在 `install.conf`、`/opt/maxkb/conf/maxkb.env` 或 `/opt/maxkb/.env` 中，在线安装通过 `-e` 或 `--env-file` 传入。
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  Milvus 向量库参数</div>
+
+<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'fixed', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
+<thead>
+<tr><th style={{width:'34%', padding:'8px', textAlign:'left'}}>参数名称</th><th style={{width:'22%', padding:'8px', textAlign:'left'}}>示例值</th><th style={{width:'44%', padding:'8px', textAlign:'left'}}>说明</th></tr>
+</thead>
+<tbody>
+<tr><td style={{padding:'8px'}}><code>MAXKB_VECTOR_STORE_NAME</code></td><td style={{padding:'8px'}}><code>milvus</code></td><td style={{padding:'8px'}}>指定外置向量库，当前只支持 Milvus，该值固定为 <code>milvus</code>；自 3.0.0 起支持</td></tr>
+<tr><td style={{padding:'8px'}}><code>MAXKB_MILVUS_URI</code></td><td style={{padding:'8px'}}><code>http://&lt;MILVUS_HOST&gt;:&lt;PORT&gt;</code></td><td style={{padding:'8px'}}>Milvus 的 REST API 地址</td></tr>
+<tr><td style={{padding:'8px'}}><code>MAXKB_MILVUS_TOKEN</code></td><td style={{padding:'8px'}}><code>&lt;TOKEN&gt;</code></td><td style={{padding:'8px'}}>Milvus 认证 token；Milvus 开启认证时填写，未开启认证时留空</td></tr>
+</tbody>
+</table>
+
+:::warning 地址类型
+`MAXKB_MILVUS_URI` 填写 Milvus 的 REST API 地址，不要填写仅用于 gRPC 的服务地址。
+
+:::
+
+## 4 配置方法
+
+### 4.1 离线安装
+
+安装前可在安装包内的 `install.conf` 中配置；安装完成后，修改宿主机上的 `/opt/maxkb/conf/maxkb.env`，若安装目录还存在 `/opt/maxkb/.env`，按实际参数分布同步修改。修改并保存后执行 `mkctl reload`，具体生效方式参见 [配置文件说明](./config_files.mdx#31-离线安装)。
+
+```sh
+# /opt/maxkb/conf/maxkb.env
+MAXKB_VECTOR_STORE_NAME=milvus
+MAXKB_MILVUS_URI=http://<MILVUS_HOST>:<PORT>
+MAXKB_MILVUS_TOKEN=<TOKEN>
+```
+
+Milvus 未开启认证时，将 `MAXKB_MILVUS_TOKEN` 留空即可：
+
+```sh
+MAXKB_MILVUS_TOKEN=
+```
+
+### 4.2 在线安装
+
+在线安装通过 `-e` 传入参数。容器创建后不能直接修改环境变量，需按实际挂载路径重建容器；重建前先用 `docker inspect maxkb` 确认数据目录挂载，避免挂载到空目录。
+
+```sh
+docker run -d --name=maxkb --restart=always \
+  -p 8080:8080 \
+  -v ~/.maxkb:/opt/maxkb \
+  -e MAXKB_VECTOR_STORE_NAME=milvus \
+  -e MAXKB_MILVUS_URI=http://<MILVUS_HOST>:<PORT> \
+  -e MAXKB_MILVUS_TOKEN=<TOKEN> \
+  registry.fit2cloud.com/maxkb/maxkb
+```
+
+未开启认证时，去掉 `-e MAXKB_MILVUS_TOKEN=...` 这一行即可。
+
+:::warning 切换前确认
+不使用外置 Milvus 时，无需配置上述三个参数。切换向量库会改变向量数据的存放位置，请在部署或迁移前确认已有知识库的向量数据是否需要重新同步，并提前做好备份。
+
+:::
+
+## 5 配置验证
+
+1. 重载或重建容器后，确认 MaxKB 服务正常启动。
+2. 进入已有知识库的 [召回测试](../user_manual/dataset/hit-testing.mdx)，验证检索结果是否符合预期。
+3. 若 Milvus 开启认证，确认 `MAXKB_MILVUS_TOKEN` 与 Milvus 端配置的 token 一致；认证失败时，可结合 [查看系统日志](./system_logs.mdx) 定位问题。
