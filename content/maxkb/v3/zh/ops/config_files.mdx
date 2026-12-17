@@ -158,12 +158,17 @@ docker restart maxkb
 <tr><td style={{padding:'8px'}}>MAXKB_S3_BUCKET</td><td style={{padding:'8px'}}>maxkb</td><td style={{padding:'8px'}}>对象存储桶名称</td></tr>
 <tr><td style={{padding:'8px'}}>MAXKB_S3_ACCESS_KEY</td><td style={{padding:'8px'}}>seaweedfsadmin</td><td style={{padding:'8px'}}>对象存储访问密钥</td></tr>
 <tr><td style={{padding:'8px'}}>MAXKB_S3_SECRET_KEY</td><td style={{padding:'8px'}}>seaweedfsadmin</td><td style={{padding:'8px'}}>对象存储密钥</td></tr>
-<tr><td style={{padding:'8px'}}>MAXKB_VECTOR_STORE_NAME</td><td style={{padding:'8px'}}></td><td style={{padding:'8px'}}>向量库类型；留空时按是否配置 <code>MAXKB_MILVUS_URI</code> 自动判断</td></tr>
-<tr><td style={{padding:'8px'}}>MAXKB_MILVUS_URI</td><td style={{padding:'8px'}}></td><td style={{padding:'8px'}}>Milvus 连接地址，配置后启用 Milvus</td></tr>
-<tr><td style={{padding:'8px'}}>MAXKB_MILVUS_TOKEN</td><td style={{padding:'8px'}}></td><td style={{padding:'8px'}}>Milvus 鉴权令牌</td></tr>
+<tr><td style={{padding:'8px'}}>MAXKB_VECTOR_STORE_NAME</td><td style={{padding:'8px'}}></td><td style={{padding:'8px'}}>指定外置向量库，当前只支持 Milvus，启用时固定为 <code>milvus</code>；适用于 3.0.0 及以上版本</td></tr>
+<tr><td style={{padding:'8px'}}>MAXKB_MILVUS_URI</td><td style={{padding:'8px'}}></td><td style={{padding:'8px'}}>Milvus 的 REST API 地址</td></tr>
+<tr><td style={{padding:'8px'}}>MAXKB_MILVUS_TOKEN</td><td style={{padding:'8px'}}></td><td style={{padding:'8px'}}>Milvus 认证 token；开启认证时填写，未开启认证时留空</td></tr>
 <tr><td style={{padding:'8px'}}>POSTGRES_MAX_CONNECTIONS</td><td style={{padding:'8px'}}>1000</td><td style={{padding:'8px'}}>内置 PostgreSQL 最大连接数，变量名不带 <code>MAXKB_</code> 前缀</td></tr>
 </tbody>
 </table>
+
+:::note 外置 Milvus 向量库
+自 3.0.0 起可通过上述参数使用外置 Milvus，当前外置向量库仅支持 Milvus。参数填写与验证方法见 [外置 Milvus 向量库](./milvus.mdx)。
+
+:::
 
 :::note 内置依赖说明
 内置 PostgreSQL、Redis、SeaweedFS 仅在容器内运行，默认不对外暴露端口。使用外置服务时，将上表对应地址改为外部地址即可。使用配置文件模式时，`DB_PASSWORD`、`REDIS_PASSWORD` 须与内置服务实际密码（`POSTGRES_PASSWORD`、`REDIS_PASSWORD`）保持一致，否则应用无法连接内置服务。

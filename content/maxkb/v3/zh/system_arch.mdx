@@ -1,6 +1,6 @@
 ---
 title: 系统架构
-description: MaxKB 系统整体架构说明，介绍产品实现原理，以及前端 Vue.js、LogicFlow、后端 Django、LangChain 和 PostgreSQL pgvector 等主要技术栈。
+description: MaxKB 系统整体架构说明，介绍产品实现原理，以及前端 Vue.js、LogicFlow、后端 Django、LangChain、PostgreSQL pgvector 和可外置 Milvus 等主要技术栈。
 ---
 
 ## 1 整体架构
@@ -14,8 +14,12 @@ description: MaxKB 系统整体架构说明，介绍产品实现原理，以及�
 
 - 前端：[Vue.js](https://cn.vuejs.org/)、[LogicFlow](https://github.com/didi/LogicFlow)
 - 后端：[Python / Django](https://www.djangoproject.com/)、[langchain](https://www.langchain.com/)  
-- 向量数据库：[PostgreSQL / pgvector](https://www.postgresql.org/)、Redis
+- 向量数据库：[PostgreSQL / pgvector](https://www.postgresql.org/)、[Milvus](https://milvus.io/)（自 3.0.0 起可外置，见 [外置 Milvus 向量库](./ops/milvus.mdx)）、Redis
 - 大模型：DeepSeek、通义千问、Kimi、百度千帆、讯飞星火、智谱AI、OpenAI、Azure OpenAI、Anthropic、Gemini、Ollama等。
+
+## 3 向量库选择
+
+MaxKB V3 默认使用 PostgreSQL 的 pgvector 扩展。pgvector 默认存在 2000 维上限，对高维向量和多模态检索场景支持有限。需要更高向量维度、多模态检索或大规模并发检索时，可自 3.0.0 起改用外置 Milvus；当前外置向量库仅支持 Milvus，配置方法见 [外置 Milvus 向量库](./ops/milvus.mdx)。
 
 
 
