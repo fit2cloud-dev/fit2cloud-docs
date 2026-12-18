@@ -8,7 +8,7 @@ slug: /user_manual/ai_gateway/call_logs
 
 系统对外提供模型调用能力后，会产生大量调用请求。若无记录，将难以回答"谁在什么时候调用了哪个模型、消耗了多少、成功了没有"等问题。**调用日志**全面记录每一次模型调用的明细，是排查问题、核对用量、分析成本的重要依据。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/call_logs/image1-Call-Logs.png"} alt="调用日志列表"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/call_logs/v3_call_logs_speed.png"} alt="调用日志列表"/>
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  调用日志列表</div>
 
@@ -28,12 +28,18 @@ slug: /user_manual/ai_gateway/call_logs
 <tr><td style={{padding:'8px'}}>上游模型</td><td style={{padding:'8px'}}>实际转发到上游的模型名称。</td></tr>
 <tr><td style={{padding:'8px'}}>用户 / 用户组</td><td style={{padding:'8px'}}>发起本次调用的用户及其所属用户组。</td></tr>
 <tr><td style={{padding:'8px'}}>API Key</td><td style={{padding:'8px'}}>本次调用使用的 API Key 名称。</td></tr>
+<tr><td style={{padding:'8px'}}>客户端</td><td style={{padding:'8px'}}>发起调用的客户端标识，v1.8.3 起可识别 MaxKB。</td></tr>
+<tr><td style={{padding:'8px'}}>客户端</td><td style={{padding:'8px'}}>发起调用的客户端标识，v1.8.3 起可识别 MaxKB。</td></tr>
+<tr><td style={{padding:'8px'}}>客户端</td><td style={{padding:'8px'}}>发起调用的客户端标识，v1.8.3 起可识别 MaxKB。</td></tr>
 <tr><td style={{padding:'8px'}}>来源 IP</td><td style={{padding:'8px'}}>发起调用的客户端来源 IP（v1.4.0 起提供）。</td></tr>
 <tr><td style={{padding:'8px'}}>输入 Token / 输出 Token / 总 Token / 缓存 Token</td><td style={{padding:'8px'}}>本次调用各阶段的 Token 用量。</td></tr>
 <tr><td style={{padding:'8px'}}>结果</td><td style={{padding:'8px'}}>调用结果，如「成功」「客户端错误」「上游错误」。</td></tr>
 <tr><td style={{padding:'8px'}}>状态码</td><td style={{padding:'8px'}}>本次调用的响应状态码，如 200、403。</td></tr>
 <tr><td style={{padding:'8px'}}>总耗时</td><td style={{padding:'8px'}}>本次调用的整体耗时。</td></tr>
 <tr><td style={{padding:'8px'}}>上游累计耗时</td><td style={{padding:'8px'}}>上游各次尝试的累计耗时。</td></tr>
+<tr><td style={{padding:'8px'}}>生成速度</td><td style={{padding:'8px'}}>本次调用的 Token 生成速度，单位为 tok/s（v1.8.3 起提供）。</td></tr>
+<tr><td style={{padding:'8px'}}>生成速度</td><td style={{padding:'8px'}}>本次调用的 Token 生成速度，单位为 tok/s（v1.8.3 起提供）。</td></tr>
+<tr><td style={{padding:'8px'}}>生成速度</td><td style={{padding:'8px'}}>本次调用的 Token 生成速度，单位为 tok/s（v1.8.3 起提供）。</td></tr>
 <tr><td style={{padding:'8px'}}>调用时间</td><td style={{padding:'8px'}}>本次调用发生的时间。</td></tr>
 <tr><td style={{padding:'8px'}}>操作</td><td style={{padding:'8px'}}>单击 <strong>查看</strong> 打开调用详情。</td></tr>
 </tbody>
@@ -59,7 +65,7 @@ slug: /user_manual/ai_gateway/call_logs
 
 - **其他筛选**：通过「其他筛选」下拉框可按 API 类型（如 `openai-completions`、`anthropic-messages`、`rerank`）、状态码（或结果）等条件进一步过滤记录。
 
-- **按关键词搜索**：在搜索框中输入 **Request ID、模型**等关键词，可快速定位对应记录。
+- **按关键词搜索**：在右上角搜索框中可按 IP、Request ID、模型、上游模型或错误码检索；v1.8.2 起支持输入 Request ID 片段，无需输入完整 ID。
 
 通过组合使用上述筛查条件，可快速缩小范围、定位到目标请求，完成追溯排查或用量核查。
 
@@ -76,6 +82,8 @@ slug: /user_manual/ai_gateway/call_logs
 - **Token 用量**：总 Token、输入 Token、输出 Token、缓存 Token 及用量来源。
 - **状态**：结果、响应状态码、总耗时、首字节耗时、排队耗时、上游累计耗时与错误码。
 - **调用链路**：本次调用向上游发起的各次尝试及其状态。
+
+详情弹窗提供「详情」「请求正文」「响应体」三个标签，便于对照查看请求与响应；调用返回 503 时也会记录请求模型。自 v1.8.3 起，列表与详情展示「生成速度」（tok/s），便于核对响应效率。
 
 当请求出现失败或异常时，可结合详情中的**错误码**与**调用链路**定位原因，例如调用参数错误、上游连接异常或模型未授权（如 `model_not_allowed`），从而有针对性地排查与处理。
 

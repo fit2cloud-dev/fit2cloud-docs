@@ -7,9 +7,9 @@ description: 介绍 1Panel AI 网关账号池，包括添加上游账号、供�
 
 账号池是系统集中管理模型账号的入口。系统在调用大模型能力时，需要依赖各模型服务商提供的账号与凭证（如 DeepSeek、智谱、通义等大语言模型，以及阿里云、腾讯云等向量模型服务）。账号池将这些账号统一收纳到同一页面进行管理，避免账号分散、遗漏或重复配置。通过账号池，管理员可以集中查看所有已接入的模型账号，并完成账号的新增、编辑与删除等维护操作，为后续的并发控制、健康监测等能力提供统一的账号基础。
 
-<img src={"/ai-gateway/img/account_pool/image1_account_pool_list.png"} alt="账号池列表" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+<img src={"/ai-gateway/img/account_pool/v3_account_health.png"} alt="账号池列表" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 1  账号池列表</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 1  账号池列表与健康概览</p>
 
 在账号池页面，你可以完成新增账号、编辑账号、启用 / 禁用账号、删除账号以及按供应商 / 状态 / 类型等维度筛选查看等操作。
 
@@ -89,13 +89,15 @@ description: 介绍 1Panel AI 网关账号池，包括添加上游账号、供�
 在账号池列表的操作列，可对每个账号执行以下操作：
 
 - **启用 / 禁用**：通过列表中的开关控制账号是否参与调度。
-- **测试**：v1.0.2 起，单击 **测试** 打开测试模型弹窗，选择一个模型后单击 **开始**，系统会使用该账号已保存的配置发起一次真实调用，用于快速验证账号凭据与连通性；也可单击 **测试所有模型** 批量验证。测试为真实调用，可能产生用量和费用。
+- **测试**：v1.0.2 起，单击 **测试** 打开测试弹窗。弹窗提供「模型测试」与「健康检查」两个标签；在「模型测试」中可选择上游协议、模型和 API Key，并可单击 **测试所有模型** 批量验证。测试为真实调用，可能产生用量和费用。v1.8.2 起，上游模型支持按协议测试。
+
+自 v1.8.3 起，账号池列表顶部展示**账号健康**、**Key 健康**与**模型健康**统计，并提供「健康日志」标签；测试弹窗中的「健康检查」用于查看或触发健康状态校验。
 - **编辑**：修改名称、凭据、地址、协议路由、模型映射、验证模型、优先级、最大并发和备注。v1.5.0 起，添加上游账号时支持跳过验证，便于在无法立即连通上游的场景下先完成账号创建。
 - **错误记录**：v1.5.0 起，单击 **错误记录** 可查看该上游账号近期的调用错误历史，包括调用时间、请求模型、错误信息与 Request ID，支持按时间维度筛选，便于定位账号级别的故障。
 - **删除**：单击删除并确认后，账号及其模型映射将被移除。若账号正被向量服务等功能引用，则不能直接删除。
 - **筛选**：可按供应商、协议类型、具体协议、状态和关键字筛选，并选择显示模型、优先级、最大并发等列。
 
-<img src={"/ai-gateway/img/account_pool/image41_account_test_dialog.png"} alt="账号测试弹窗" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+<img src={"/ai-gateway/img/account_pool/v3_account_test.png"} alt="账号测试弹窗" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
 <div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 8  账号测试弹窗</div>
 
@@ -105,13 +107,13 @@ description: 介绍 1Panel AI 网关账号池，包括添加上游账号、供�
 
 <img src={"/ai-gateway/img/account_pool/v2_account_proxy.png"} alt=" 使用网关代理" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 42 使用网关代理</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 9 使用网关代理</p>
 
 此外，也可以通过网关基础设置中的「上游代理」为上游请求统一配置 HTTP/HTTPS 代理，适合所有上游走同一代理出口的部署场景。填写代理地址及用户名、密码后保存即可生效。
 
 <img src={"/ai-gateway/img/account_pool/v2_upstream_proxy_env.png"} alt=" 上游代理配置" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 43 网关上游代理配置</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 10 网关上游代理配置</p>
 
 
 ## 3 对接账号
@@ -135,7 +137,7 @@ description: 介绍 1Panel AI 网关账号池，包括添加上游账号、供�
 
 <img src={"/ai-gateway/img/account_pool/image8_local_vllm_configuration_example.png"} alt="本地 vLLM 配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 9 本地 vLLM 配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 11 本地 vLLM 配置样例</p>
 
 ### 3.2 对接本地 Ollama
 
@@ -156,7 +158,7 @@ description: 介绍 1Panel AI 网关账号池，包括添加上游账号、供�
 
 <img src={"/ai-gateway/img/account_pool/image9_local_ollama_configuration_example.png"} alt="本地 Ollama 配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 10 本地 Ollama 配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 12 本地 Ollama 配置样例</p>
 
 ### 3.3 对接DeepSeek
 
@@ -175,7 +177,7 @@ description: 介绍 1Panel AI 网关账号池，包括添加上游账号、供�
 
 <img src={"/ai-gateway/img/account_pool/image10_obtain_deepseek_api_key.png"} alt="获取 DeepSeek API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 11  获取 DeepSeek API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 13  获取 DeepSeek API Key</p>
 
 **步骤2 配置样例**
 
@@ -183,7 +185,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image11_DeepSeek_configuration_example.png"} alt="DeepSeek 配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 12  DeepSeek 配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 14  DeepSeek 配置样例</p>
 
 ### 3.4 对接腾讯云
 
@@ -204,7 +206,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image12_obtain_tencent_cloud_api_key.png"} alt="获取腾讯云 API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 13  获取腾讯云 API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 15  获取腾讯云 API Key</p>
 
 **步骤2 配置样例**
 
@@ -212,7 +214,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image13_tencent_cloud_text_to_image_model_configuration_example.png"} alt="腾讯云 - 文生图模型配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 14  腾讯云 - 文生图模型配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 16  腾讯云 - 文生图模型配置样例</p>
 
 ### 3.5 对接阿里云百炼
 
@@ -233,7 +235,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image14_obtain_aliyun_api_key.png"} alt="获取阿里云 API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 15  获取阿里云 API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 17  获取阿里云 API Key</p>
 
 **步骤2 配置样例**
 
@@ -241,7 +243,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image15_aliyun_text_to_image_model_configuration_example.png"} alt="阿里云 - 文生图模型配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 16 阿里云 - 文生图模型配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 18 阿里云 - 文生图模型配置样例</p>
 
 ### 3.6  对接百度智能云千帆
 
@@ -260,7 +262,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image16_obtain_baidu_qianfan_api_key.png"} alt="获取百度千帆 API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 17 获取百度千帆 API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 19 获取百度千帆 API Key</p>
 
 **步骤2 配置样例**
 
@@ -268,7 +270,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image17_baidu_qianfan_configuration_example.png"} alt="百度千帆配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 18 百度千帆配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 20 百度千帆配置样例</p>
 
 ### 3.7  对接硅基流动
 
@@ -286,7 +288,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image18_obtain_siliconflow_api_key.png"} alt="获取硅基流动 API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 19 获取硅基流动 API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 21 获取硅基流动 API Key</p>
 
 **步骤2 配置样例**
 
@@ -294,7 +296,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image19_siliconflow_configuration_example.png"} alt="硅基流动配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 20 硅基流动配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 22 硅基流动配置样例</p>
 
 ### 3.8 对接火山引擎方舟
 
@@ -313,7 +315,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image20_obtain_volcengine_ark_api_key.png"} alt="获取火山引擎方舟 API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 21 获取火山引擎方舟 API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 23 获取火山引擎方舟 API Key</p>
 
 **步骤2 配置样例**
 
@@ -321,7 +323,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image21_volcengine_ark_configuration_example.png"} alt="火山引擎方舟配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 22 火山引擎方舟配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 24 火山引擎方舟配置样例</p>
 
 ### 3.9 对接智谱 Z.ai
 
@@ -339,7 +341,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image22_obtain_zhipu_ai_api_key.png"} alt="获取智谱 API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 23 获取智谱 API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 25 获取智谱 API Key</p>
 
 **步骤2 配置样例**
 
@@ -347,7 +349,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image23_zhipu_ai_configuration_example.png"} alt="智谱配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 24 智谱配置样例配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 26 智谱配置样例配置样例</p>
 
 ### 3.10 对接MiniMax
 
@@ -365,7 +367,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image24_obtain_minimax_api_key.png"} alt="获取 MiniMax API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 25 获取 MiniMax API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 27 获取 MiniMax API Key</p>
 
 **步骤2 配置样例**
 
@@ -373,7 +375,7 @@ MiniMax 文本模型配置方式如下图所示。文生图模型可参照同样
 
 <img src={"/ai-gateway/img/account_pool/image25_minimax_configuration_example.png"} alt=" MiniMax 配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 26 MiniMax 配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 28 MiniMax 配置样例</p>
 
 ### 3.11 对接小米
 
@@ -392,7 +394,7 @@ MiniMax 文本模型配置方式如下图所示。文生图模型可参照同样
 
 <img src={"/ai-gateway/img/account_pool/image26_obtain_xiaomi_mimo_api_key.png"} alt="获取小米 API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 27 获取小米 API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 29 获取小米 API Key</p>
 
 **步骤2 配置样例**
 
@@ -400,7 +402,7 @@ Kimi 中国区 Token Plan 的账号配置方式如下图所示，其余账号类
 
 <img src={"/ai-gateway/img/account_pool/image27_xiaomi_mimo_configuration_example.png"} alt=" 小米配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 28 小米配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 30 小米配置样例</p>
 
 ### 3.12 对接 Kimi
 
@@ -418,7 +420,7 @@ Kimi 中国区 Token Plan 的账号配置方式如下图所示，其余账号类
 
 <img src={"/ai-gateway/img/account_pool/image28_obtain_kimi_api_key.png"} alt="获取 Kimi API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 29 获取 Kimi API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 31 获取 Kimi API Key</p>
 
 **步骤2 配置样例**
 
@@ -426,7 +428,7 @@ Kimi 中国区 Token Plan 的账号配置方式如下图所示，其余账号类
 
 <img src={"/ai-gateway/img/account_pool/image29_kimi_configuration_example.png"} alt=" Kimi 配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 30 Kimi 配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 32 Kimi 配置样例</p>
 
 ### 3.12 对接 OpenCode
 
@@ -439,12 +441,12 @@ Kimi 中国区 Token Plan 的账号配置方式如下图所示，其余账号类
 - **名称**：设置账号显示名称，如 `OpenCode 文本模型`
 - **API Key**：填写 OpenCode 平台创建的访问密钥。
 - **支持协议**：显示系统支持的协议格式，如 `openai-completions`、`openai-responses`、`anthropic-messages`。
-- **模型映射**：选择供应商后自动列出可用模型，如 `zen-default → zen-default`；可点击 **发现模型** 拉取已接入的模型列表快速补全。
+- **模型映射**：选择供应商后自动列出可用模型，如 `zen-default → zen-default`；可点击 **发现模型** 拉取已接入的模型列表快速补全。自 v1.8.3 起，OpenCode Go 与 Zen 账号也支持向量模型及决策模型，可用于向量化和模型决策场景。
 - **测试模型**：选择一个模型用于保存时验证，如 `zen-default`。
 
 <img src={"/ai-gateway/img/account_pool/image30_obtain_opencode_api_key.png"} alt="获取 OpenCode API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 31 获取 OpenCode API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 33 获取 OpenCode API Key</p>
 
 **步骤2 配置样例**
 
@@ -452,7 +454,7 @@ OpenCode 的 Zen（按量付费）账号配置方式如下图所示，其余账�
 
 <img src={"/ai-gateway/img/account_pool/image31_opencode_configuration_example.png"} alt=" OpenCode 配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 32 OpenCode 配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 34 OpenCode 配置样例</p>
 
 ### 3.13 对接 OpenAI
 
@@ -470,7 +472,7 @@ OpenCode 的 Zen（按量付费）账号配置方式如下图所示，其余账�
 
 <img src={"/ai-gateway/img/account_pool/image32_obtain_openai_api_key.png"} alt="获取 OpenAI API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 33 获取 OpenAI API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 35 获取 OpenAI API Key</p>
 
 **步骤2 配置样例**
 
@@ -478,7 +480,7 @@ Kimi 中国区 Token Plan 的账号配置方式如下图所示，其余账号类
 
 <img src={"/ai-gateway/img/account_pool/image33_openai_configuration_example.png"} alt=" OpenAI配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 34 OpenAI 配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 36 OpenAI 配置样例</p>
 
 ### 3.14 对接 OpenRouter
 
@@ -496,7 +498,7 @@ Kimi 中国区 Token Plan 的账号配置方式如下图所示，其余账号类
 
 <img src={"/ai-gateway/img/account_pool/image34_obtain_openrouter_api_key.png"} alt="获取 OpenRouter API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 35 获取 OpenRouter API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 37 获取 OpenRouter API Key</p>
 
 **步骤2 配置样例**
 
@@ -504,7 +506,7 @@ OpenRouter 文本模型配置方式如下图所示。文本模型、文生图模
 
 <img src={"/ai-gateway/img/account_pool/image35_openrouter__configuration_example.png"} alt=" OpenRouter配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 36 OpenRouter 配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 38 OpenRouter 配置样例</p>
 
 ### 3.15 对接 Anthropic
 
@@ -521,7 +523,7 @@ OpenRouter 文本模型配置方式如下图所示。文本模型、文生图模
 
 <img src={"/ai-gateway/img/account_pool/image36_obtain_anthropic_api_key.png"} alt="获取 Anthropic API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 37 获取 Anthropic API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 39 获取 Anthropic API Key</p>
 
 **步骤2 配置样例**
 
@@ -529,7 +531,7 @@ Anthropic的账号配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image37_anthropic_configuration_example.png"} alt=" Anthropic配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 38 Anthropic 配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 40 Anthropic 配置样例</p>
 
 ### 3.16 对接 Gemini
 
@@ -540,13 +542,13 @@ Anthropic的账号配置方式如下图所示。
 - **供应商**：选择 ` Gemini`。
 - **名称**：设置账号显示名称，如 `Gemini`
 - **API Key**：填写 Gemini API 平台创建的访问密钥。
-- **支持协议**：显示系统支持的协议格式，如 `gemini-generate-content`、`openai-completions`。
+- **支持协议**：显示系统支持的协议格式，如 `gemini-generate-content`、`openai-completions`。自 v1.8.3 起，Gemini 还支持图片生成与编辑以及向量模型，可在对应模型类型中选择使用。
 - **模型映射**：选择供应商后自动列出可用模型，如 `gemini-3.7-flash → gemini-3.7-flash`。
 - **测试模型**：选择一个模型用于保存时验证，如 `gemini-3.7-flash`。
 
 <img src={"/ai-gateway/img/account_pool/image38_obtain_gemini_api_key.png"} alt="获取 Gemini API Key" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 39 获取 Gemini API Key</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 41 获取 Gemini API Key</p>
 
 **步骤2 配置样例**
 
@@ -554,7 +556,7 @@ Gemini账号配置方式如下图所示。
 
 <img src={"/ai-gateway/img/account_pool/image39_gemini_configuration_example.png"} alt=" Gemini配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 40 Gemini 配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 42 Gemini 配置样例</p>
 
 ### 3.17 对接自定义供应商
 
@@ -575,7 +577,7 @@ Kimi 中国区 Token Plan 的账号配置方式如下图所示，其余账号类
 
 <img src={"/ai-gateway/img/account_pool/image40_custom_configuration_example.png"} alt=" 自定义配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 41 自定义配置样例</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 43 自定义配置样例</p>
 
 ## 4 注意事项
 

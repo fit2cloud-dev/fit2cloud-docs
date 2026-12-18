@@ -127,8 +127,21 @@ description: 介绍 1Panel AI 网关模型广场的模型筛选与搜索、接�
 <tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1/messages</code></td><td style={{padding:'8px'}}>Anthropic Messages</td><td style={{padding:'8px'}}>调 Anthropic 系模型（Claude）专用</td></tr>
 <tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1/images/generations</code></td><td style={{padding:'8px'}}>文生图</td><td style={{padding:'8px'}}>根据文字描述生成图片</td></tr>
 <tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1/embeddings</code></td><td style={{padding:'8px'}}>向量嵌入</td><td style={{padding:'8px'}}>把文字转成向量（用于 RAG、相似度）</td></tr>
+<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/images/edits</code></td><td style={{padding:'8px'}}>图片编辑</td><td style={{padding:'8px'}}>基于已有图片进行编辑（v1.8.3 起支持）</td></tr>
+<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/audio/transcriptions</code></td><td style={{padding:'8px'}}>语音识别</td><td style={{padding:'8px'}}>把音频转成文字</td></tr>
+<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/audio/speech</code></td><td style={{padding:'8px'}}>语音合成</td><td style={{padding:'8px'}}>把文字合成为语音</td></tr>
+<tr><td style={{padding:'8px'}}>GET</td><td style={{padding:'8px'}}><code>wss://&lt;网关地址&gt;/v1/realtime?model=&lt;model&gt;</code></td><td style={{padding:'8px'}}>实时语音（WebSocket）</td><td style={{padding:'8px'}}>低延迟实时语音交互（v1.8.3 起支持）</td></tr>
+<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/rerank</code></td><td style={{padding:'8px'}}>重排序</td><td style={{padding:'8px'}}>对检索结果重新排序</td></tr>
+<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/systemone</code></td><td style={{padding:'8px'}}>决策</td><td style={{padding:'8px'}}>System One 决策接口</td></tr>
+<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/decisions</code></td><td style={{padding:'8px'}}>决策</td><td style={{padding:'8px'}}>网关决策接口</td></tr>
 </tbody>
 </table>
+
+自 v1.8.3 起，网关支持 OpenAI Realtime WebSocket API，面向实时语音等低延迟交互场景；同时支持 Gemini 图片生成与编辑、Gemini 向量模型。OpenCode Go 与 Zen 账号也支持向量模型及决策模型。接口说明弹窗中的实时语音接口使用 `wss://<网关地址>/v1/realtime?model=<model>`，具体可用接口仍以模型详情页展示为准。
+
+<img src={"/ai-gateway/img/model-square/v3_api_doc_realtime.png"} alt="接口说明中的实时语音接口" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+
+<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 5  接口说明中的实时语音接口</div>
 
 ### 3.5.4 认证方式
 
