@@ -279,7 +279,7 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 
 获取 Master URL，输入 kubectl describe svc kubernetes 可获得 Endpoints 地址<br />
 获取 Token，需要有 k8s 集群环境，之后创建好 SA 和 token，命令如下
-```
+```bash
 # 1 创建 namespaces
 kubectl create namespace metersphere
 # 2 创建 SA
@@ -298,7 +298,7 @@ kubectl describe secrets -n metersphere ms-token-xxxx
 :::note 提示
 
 Namespace 可以进行自定义，在 k8s 集群上创建自定义的 Namespace
-```
+```bash
 kubectl create ns ms-pool
 ```
 
@@ -309,7 +309,7 @@ kubectl create ns ms-pool
 :::note 提示
 
 下载 deployment.yaml 上传到 k8s 集群服务器上，输入命令使其生效后，输入命令查询自定义 Namespace 下的 ms-node-controller 是否正常起来
-```
+```bash
 # 使 deployment.yaml 生效
 kubectl apply -f deployment.yaml -n ms-pool
 # 查询 ms-node-controller 服务

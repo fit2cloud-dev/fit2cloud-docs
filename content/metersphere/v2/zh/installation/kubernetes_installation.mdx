@@ -12,7 +12,7 @@ kubectl create ns ms
 helm repo add bitnami https://charts.bitnami.com/bitnami
 helm repo add metersphere https://metersphere.github.io/helm-chart/
 # 从 chart 仓库中更新本地可用chart的信息
-helm repo update  
+helm repo update
 helm install metersphere metersphere/metersphere -n ms
 ```
 
@@ -35,8 +35,8 @@ helm-chart 安装包下载链接: https://github.com/metersphere/helm-chart/rele
 ```sh
 helm install metersphere metersphere-2.3.0.tgz -n ms
 
-# 根据需要修改 values.yml 文件配置后安装
-helm install metersphere metersphere-2.3.0.tgz -f metersphere/values.yml -n ms
+# 根据需要修改 values.yaml 文件配置后安装
+helm install metersphere metersphere-2.3.0.tgz -f metersphere/values.yaml -n ms
 ```
 
 
@@ -72,8 +72,8 @@ helm-chart 安装包下载链接: https://github.com/metersphere/helm-chart/rele
 ```sh
 helm upgrade metersphere metersphere-2.3.0.tgz -n ms
 
-# 根据需要修改 values.yml 文件配置后升级
-helm upgrade metersphere metersphere-2.3.0.tgz -f metersphere/values.yml -n ms
+# 根据需要修改 values.yaml 文件配置后升级
+helm upgrade metersphere metersphere-2.3.0.tgz -f metersphere/values.yaml -n ms
 ```
 
 
@@ -84,20 +84,20 @@ helm upgrade metersphere metersphere-2.3.0.tgz -f metersphere/values.yml -n ms
 
 :::note 提示
 
-以下 values.yaml 内容对应版本为 v2.3.0，最新的 values.yaml 可到 github 上 metersphere helm-chart 仓库中查找对应版本的 values.yaml，例如：v2.9.1 版本 value.yaml 文件为 https://github.com/metersphere/helm-chart/blob/metersphere-2.9.1/charts/metersphere/values.yaml
+以下 values.yaml 内容对应版本为 v2.3.0，最新的 values.yaml 可到 github 上 metersphere helm-chart 仓库中查找对应版本的 values.yaml，例如：v2.9.1 版本 values.yaml 文件为 https://github.com/metersphere/helm-chart/blob/metersphere-2.9.1/charts/metersphere/values.yaml
 
 
 :::
 
 
-```sh
+```yaml
 ingress: # 不使用 ingress 可以关闭
   enabled: true
   host: ms-dev.apps.metersphere.com
   annotations: {}
     ## example for ingress annotions.
     # kubernetes.io/ingress.class: nginx
-    # kubernetes.io/tls-acme: "true"      
+    # kubernetes.io/tls-acme: "true"
   https:
     enabled: false
     secretName: ""
@@ -182,7 +182,7 @@ eureka: # 服务注册中心,可以修改为false,启动时不再安装
   port: 8761
   replicas: 1
 
-dataStreaming: 
+dataStreaming:
   enabled: true
   image: data-streaming
   replicas: 1
@@ -316,11 +316,10 @@ zookeeper:
 
 :::note 提示
 
-```sh
-vim values.yaml
-将 values.yaml 中 zookeeper.enabled 和 kafka.enabled 改为 false
-common.kafka.host、common.kafka.port 改为外部 kafka 的地址和端口
-```
+编辑 `values.yaml`：
+
+- 将 `zookeeper.enabled` 和 `kafka.enabled` 改为 `false`。
+- 将 `common.kafka.host`、`common.kafka.port` 改为外部 Kafka 的地址和端口。
 
 
 :::
@@ -330,11 +329,10 @@ common.kafka.host、common.kafka.port 改为外部 kafka 的地址和端口
 
 :::note 提示
 
-```sh
-vim values.yaml
-将 values.yaml 中 mysql.enabled 改为 false
-common.host.host、common.host.port、common.host.username、common.host.password 改为外部 mysql 的地址、端口及用户名、密码
-```
+编辑 `values.yaml`：
+
+- 将 `mysql.enabled` 改为 `false`。
+- 将 `common.host.host`、`common.host.port`、`common.host.username`、`common.host.password` 改为外部 MySQL 的地址、端口及用户名、密码。
 
 
 :::
@@ -344,21 +342,20 @@ common.host.host、common.host.port、common.host.username、common.host.passwor
 
 :::note 提示
 
-```sh
-vim values.yaml
-将 values.yaml 中 redis.enabled 改为 false
-common.redis.host、common.redis.port、common.redis.password 改为外部 redis 的地址、端口和密码
-```
+编辑 `values.yaml`：
+
+- 将 `redis.enabled` 改为 `false`。
+- 将 `common.redis.host`、`common.redis.port`、`common.redis.password` 改为外部 Redis 的地址、端口和密码。
 
 
 :::
 
 
-### 5.4 使用修改后的 value.yaml 部署
+### 5.4 使用修改后的 values.yaml 部署
 
 :::note 提示
 
-```sh
+```bash
 helm -n ms install metersphere ./metersphere-2.3.0.tgz -f values.yaml
 ```
 
@@ -372,9 +369,9 @@ helm -n ms install metersphere ./metersphere-2.3.0.tgz -f values.yaml
 
 使用命令 kubectl get svc -n ms 可查看 metersphere-gateway 所占用的端口号。如果不使用 ingress 的访问方式，可以创建一个 nodeport。
 
-```sh
-vi ms-gateway-nodeport.yaml
+编辑 `ms-gateway-nodeport.yaml`：
 
+```yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -390,8 +387,12 @@ spec:
   type: NodePort
   selector:
     app: metersphere-gateway
+```
 
-kubectl create -f ms-gateway-nodeport.yaml 
+创建 Service：
+
+```bash
+kubectl create -f ms-gateway-nodeport.yaml
 ```
 
 访问 MeterSphere 页面: http://nodeIP:30801

@@ -46,11 +46,14 @@ v3 插件进行全面升级改造，包括对基础JMeter组件的最低版本�
     <version>3.x</version>
     <scope>provided</scope>
 </dependency>
+```
 
-<!-- 打包时将这些参数写入 MANIFEST.MF 供 ‘pf4j’ 识别,关键属性设置 -->
+打包时还需将以下属性写入 `MANIFEST.MF` 供 `pf4j` 识别，`plugin.id` 填写自身组件名称，`plugin.class` 填写 `AbstractApiPlugin` 子类名称：
+
+```xml
 <properties>
-    <plugin.id>sampler-name </plugin.id> // 自身组件名称
-    <plugin.class>io.metersphere.plugin.xxx</plugin.class> // AbstractApiPlugin 子类名称
+    <plugin.id>sampler-name</plugin.id>
+    <plugin.class>io.metersphere.plugin.xxx</plugin.class>
 </properties>
 ```
 

@@ -4,7 +4,7 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 ---
 
 ## 1 项目结构
-```
+```text
 .
 ├── Jenkinsfile                                     # 构建JAR包使用的 jenkinsfile
 ├── LICENSE
@@ -12,20 +12,20 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 ├── README.md                                       # 项目中文介绍
 ├── README-EN.md                                    # 项目英文介绍
 ├── SECURITY.md                                     # 安全说明
-├── CODE_OF_CONDUCT.md                        
-├── CONTRIBUTING.md 
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
 ├── build.md                                        # 构建过程
-├──framework                                          
+├── framework
 │   ├── eureka                                       # 服务注册中心
 │   ├── gateway                                      # API 网关
 │   ├── sdk-parent                                   # SDK
-│   ├── .gitignore                                    
-│   └── pom                                          # 主框架的 pom 文件           
-├──test-track                                        # 测试跟踪模块
+│   ├── .gitignore
+│   └── pom                                          # 主框架的 pom 文件
+├── test-track                                       # 测试跟踪模块
 │   ├── backend                                      # 后端代码目录
 │   ├── frontend                                     # 前端代码目录
 │   ├── Dockerfile                                   # 构建容器镜像使用的 dockerfile
-│   └── pom                                          # 测试跟踪模块使用的 pom 文件   
+│   └── pom                                          # 测试跟踪模块使用的 pom 文件
 ├── api-test                                         # 接口测试模块
 │   ├── backend                                      # 后端代码目录
 │   ├── frontend                                     # 前端代码目录
@@ -40,12 +40,12 @@ description: "MeterSphere 一站式开源持续测试平台官方文档。MeterS
 │   ├── backend                                      # 后端代码目录
 │   ├── frontend                                     # 前端代码目录
 │   ├── Dockerfile                                   # 构建容器镜像使用的 dockerfile
-│   └── pom                                          # 报表统计模块使用的 pom 文件  
+│   └── pom                                          # 报表统计模块使用的 pom 文件
 ├── project-management                               # 项目管理模块
 │   ├── backend                                      # 后端代码目录
 │   ├── frontend                                     # 前端代码目录
 │   ├── Dockerfile                                   # 构建容器镜像使用的 dockerfile
-│   └── pom                                          # 项目管理模块使用的 pom 文件 
+│   └── pom                                          # 项目管理模块使用的 pom 文件
 ├── system-setting                                   # 系统设置模块
 │   ├── backend                                      # 后端代码目录
 │   ├── frontend                                     # 前端代码目录
@@ -78,7 +78,7 @@ MeterSphere 后端使用了 Java 语言的 Spring Cloud 框架，并使用 Maven
 （1）数据库初始化<br />
 MeterSphere 使用 MySQL 数据库 v8 版本。同时 MeterSphere 对数据库部分配置项有要求，请参考下附的数据库配置，修改开发环境中的数据库配置文件。<br />
 
-```
+```ini
 [mysqld]
 datadir=/var/lib/mysql
 
@@ -131,7 +131,7 @@ CREATE DATABASE metersphere_dev /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE u
 （2）MeterSphere 配置文件<br />
 MeterSphere 会默认加载该路径下的配置文件 /opt/metersphere/conf/metersphere.properties，请参考下列配置创建对应目录及配置文件。
 
-```
+```properties
 # eureka 配置
 eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
 
@@ -177,7 +177,7 @@ minio.secretKey=Password123@minio
 ## CAS SERVER URL
 #cas.server.url=http://xxx/cas
 ## METERSPHERE SERVER URL
-#cas.client.url=http://IP:8081                          
+#cas.client.url=http://IP:8081
 ```
 
 
@@ -189,7 +189,7 @@ minio.secretKey=Password123@minio
 （3）Redis 配置文件<br />
 MeterSphere 会默认加载该路径下的配置文件 /opt/metersphere/conf/redisson.yml，请参考下列配置创建对应目录及配置文件。
 
-```
+```yaml
 # Redis 配置
 singleServerConfig:
 password: Password123@redis
@@ -206,15 +206,15 @@ database: 1
 （4）项目打包<br />
 
 在项目根目录下执行以下命令 <br />
-```
-1. 依赖打包
+```bash
+# 1. 依赖打包
 # parent pom 安装到本地仓库, sdk 也进行安装
 ./mvnw install -N
 ./mvnw clean install -pl framework,framework/sdk-parent,framework/sdk-parent/domain,framework/sdk-parent/sdk,framework/sdk-parent/xpack-interface,framework/sdk-parent/jmeter
 
 #  如果是企业版本 需要加上  framework/sdk-parent/xpack-interface
 
-2. 整体打包
+# 2. 整体打包
 ./mvnw clean package
 ```
 

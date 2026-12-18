@@ -32,10 +32,10 @@ description: 介绍 MeterSphere 离线安装与升级流程，涵盖环境要求
 
 以 root 用户 ssh 登录到目标机器， 并执行如下命令。
 
-```sh
+```bash
 cd /tmp
 # 解压安装包
-tar zxvf metersphere-offline-installer-v3.x.y.tar.gz 
+tar zxvf metersphere-offline-installer-v3.x.y.tar.gz
 ```
 
 
@@ -141,7 +141,6 @@ MS_TOTP_SECRET=Password123@totp
 
 MeterSphere 采用 MySQL 8.0 存储系统数据，并对数据库部分配置项有指定要求，如果采用外置数据库，请参考如下数据库配置进行修改。
 ```ini
-
 [mysqld]
 datadir=/var/lib/mysql
 
@@ -178,7 +177,6 @@ default-character-set=utf8mb4
 
 [mysql.server]
 default-character-set=utf8mb4
-
 ```
 
 参考建库语句创建 MeterSphere 使用的数据库，MeterSphere 服务启动时会初始化表结构和数据。
@@ -214,11 +212,11 @@ cd metersphere-offline-installer-v3.x.y
 :::note 提示
 
  待所有组件运行状态都是 healthy 状态时，即可通过浏览器访问并登录 MeterSphere。
- ```text
- URL: http://服务器IP:8081
- 用户名: admin
- 初始密码: metersphere
- ```
+```text
+URL: http://服务器IP:8081
+用户名: admin
+初始密码: metersphere
+```
 
 
 :::
@@ -234,12 +232,10 @@ cd metersphere-offline-installer-v3.x.y
 /opt/metersphere/
 ├── compose_files                               #-- 根据不同的安装模式，保存需要使用到的 compose 文件信息
 ├── conf                                        #-- MeterSphere 各组件及数据库等中间件的配置文件
-├── data                                        #-- MeterSphere 各组件及数据库等中间件的数据持久化目录 
-├── logs                                        #-- MeterSphere 各组件的日志文件持久化目录
-└── version                                     #-- 安装包对应的 MeterSphere 版本信息
-├── docker-compose-base.yml                     #-- MeterSphere 基础 Docker Compose 文件，定义了网络等基础信息 
+├── data                                        #-- MeterSphere 各组件及数据库等中间件的数据持久化目录
+├── docker-compose-base.yml                     #-- MeterSphere 基础 Docker Compose 文件，定义了网络等基础信息
 ├── docker-compose-metersphere.yml              #-- MeterSphere 的 各功能模块 主服务
-├── docker-compose-result-hub.yml               #-- MeterSphere 报告统计模块的 Docker Compose 文件     
+├── docker-compose-result-hub.yml               #-- MeterSphere 报告统计模块的 Docker Compose 文件
 ├── docker-compose-kafka.yml                    #-- MeterSphere 自带的 Kafka 所需的 Docker Compose 文件
 ├── docker-compose-mysql.yml                    #-- MeterSphere 自带的 MySQL 所需的 Docker Compose 文件
 ├── docker-compose-task-runner.yml              #-- MeterSphere Task-Runner 组件所需的 Docker Compose文件
@@ -247,8 +243,8 @@ cd metersphere-offline-installer-v3.x.y
 ├── docker-compose-minio.yml                    #-- MeterSphere 自带的分布式对象存储服务
 ├── install.conf -> /opt/metersphere/.env       #-- MeterSphere 的配置文件 /opt/metersphere/.env 的软链接
 ├── install.conf.example                        #-- MeterSphere 安装部署初始配置文件
-
-
+├── logs                                        #-- MeterSphere 各组件的日志文件持久化目录
+└── version                                     #-- 安装包对应的 MeterSphere 版本信息
 ```
 
 
@@ -309,18 +305,18 @@ server {
 【特别注意事项】：由于v3版本产品定位发生了变化，不支持从 v1.x 和 v2.x 版本升级到 v3.x。本文档离线升级操作仅适用于v3.x系列升级。<br />
 升级前务必检查磁盘容量是否充足，并关闭正在运行的定时任务，避免在升级过程因执行定时任务造成数据损坏。然后再对数据库进行备份，详细操作请参考 [MeterSphere 数据备份](./backup_data.mdx)。
 
- ```text
- # 进入数据库
- docker exec -it mysql sh
- mysql -uroot -pPassword123@mysql
+```console
+# 进入数据库
+docker exec -it mysql sh
+mysql -uroot -pPassword123@mysql
 
- # 关闭定时任务
- use metersphere;
- update schedule set enable=0;
+# 关闭定时任务
+use metersphere;
+update schedule set enable=0;
 
- # 退出
- exit;
- ```
+# 退出
+exit;
+```
 
 
 :::
@@ -328,12 +324,11 @@ server {
 
 :::note 离线升级步骤
 
-```text
+下载离线安装包并上传到服务器：https://community.fit2cloud.com/#/products/metersphere/downloads
+
+```bash
 # 完成数据备份并停止服务
 msctl stop
-
-# 下载离线安装包并上传到服务器
-安装包下载链接: https://community.fit2cloud.com/#/products/metersphere/downloads
 
 # 解压安装包
 tar -zxvf metersphere-offline-installer-v3.x.y.tar.gz
@@ -346,7 +341,6 @@ cd metersphere-offline-installer-v3.x.y
 
 # 查看 MeterSphere 状态，各个组件都是 healthy 状态升级完成。
 msctl status
-
 ```
 
 
@@ -357,18 +351,18 @@ msctl status
 
  升级完成后，批量启用定时任务。
 
- ```text
- # 进入数据库
- docker exec -it mysql sh
- mysql -uroot -pPassword123@mysql
+```console
+# 进入数据库
+docker exec -it mysql sh
+mysql -uroot -pPassword123@mysql
 
- # 开启定时任务
- use metersphere;
- update schedule set enable=1;
+# 开启定时任务
+use metersphere;
+update schedule set enable=1;
 
- # 退出
- exit;
- ```
+# 退出
+exit;
+```
 
 
 :::

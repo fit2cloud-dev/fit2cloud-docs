@@ -129,8 +129,10 @@ apps/<app-key>/
 生成后可以执行基础校验：
 
 ```bash
-python3 scripts/validate_app_package.py apps/<app-key>
+python3 scripts/validate_app_package.py apps/APP_KEY
 ```
+
+将 `APP_KEY` 替换为实际的应用目录名。
 
 **校验范围**：校验脚本只检查应用包目录和基础字段，不能替代 `docker compose config`、镜像可用性检查以及真实安装、启动、停止、重启和卸载测试。
 

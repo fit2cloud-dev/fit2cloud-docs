@@ -378,7 +378,7 @@ MeterSphere 已支持 IDEA API同步插件，详细使用方法见[metersphere-i
 
 **方法1：** 在后置脚本中选择BeanShell语言处理编码，然后写入prev.setDataEncoding("UTF-8");
 **方法2：** 在后置脚本中选择BeanShell，然后写入如下代码：
-```
+```java
 String response_value=new String(prev.getResponseData(),"UTF-8");
 char aChar;
 int num= response_value.length();
@@ -704,7 +704,7 @@ prev.getResponseDataAsString()
 
 需要先在前置脚本中，对中文、特殊字符等先进行编码并存储为变量，然后在传参处引用对应的变量即可，对应的前置脚本样例如下：
 
-```
+```java
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 
