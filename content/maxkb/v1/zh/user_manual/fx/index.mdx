@@ -47,12 +47,8 @@ MaxKB 支持内置函数库，目前包括数据库查询以及页面搜索两�
 
 如果函数实现需要安装第三方依赖包，可在 MaxKB 容器中使用 pip 命令进行安装。
 
-```
-# 进入 MaxKB 容器中
-docker exec -it maxkb bash
-
-# pip安装第三方依赖，如 pymysql，执行下面命令
-pip install pymysql 
+```sh
+docker exec maxkb pip install pymysql
 ```
 
 :::
@@ -126,6 +122,7 @@ Python 代码编写完成后，点击【调试】进行代码功能的验证。�
 
 
 ![删除函数](</img/maxkb-v1/fx/del_fx.png>)
+
 :::note 提示
 
 **注意：** 函数删除后，如果应用引用了该函数，那么在编排页面将显示`该函数不可用`的提示信息，并且在问答时也会报错。

@@ -39,9 +39,8 @@ DataEase 版本为 v2.10.13 及以上版本。
 - 目标凭证名称: x-de-token
 - 目标凭证位置: header
 - 目标凭证: 
-```javascript
+```js
 JSON.parse(`${source_val}`)['v'].replace(/^['\"]|['\"]$/g, '')
-
 ```
 
 
@@ -88,16 +87,16 @@ SQLBot 调用 DataEase 获取数据源的接口返回的信息开启 AES-Key 加
 
 进入到 DataEase 的安装目录下，找到 DataEase 的配置文件，默认路径为 /opt/dataease2.0/conf/application.yml。在配置文件中添加 sqlbot 相关配置， 配置文件修改后大致如下：
 
-```yml
+```yaml
 dataease:
     sqlbot:
-        encrypt:true                                 # 是否对敏感字段（host、user、password、database、schema）启用 AES-CBC-PKCS5Padding 加密
+        encrypt: true                                # 是否对敏感字段（host、user、password、database、schema）启用 AES-CBC-PKCS5Padding 加密
         aes-key: X5iK8pL2oR9tY3vB6nM1cZ7xW4sV8hG2    # 32 位 AES 密钥，encrypt=true 时生效，可自定义
         log: true                                    # 是否打印 SQLBot 接口（/de2api/sqlbot/datasource）调用日志 info 级别
 ```
 
 若包含 Excel 数据源或 API 数据源，还需要修改 DataEase 的配置文件。在配置文件中添加 "ds-host" 配置，取值为 DataEase 服务器的 ip。配置文件修改后大致如下：
-```yml
+```yaml
 server:
     tomcat:
         connection-timeout: 70000
@@ -133,28 +132,31 @@ task:
             path: /opt/dataease2.0/logs/sync-task/task-handler-log
 ```
 若使用的是 DataEase 内置的 MySQL，还需要将内置 MySQL 的运行端口暴露出来。修改 /opt/dataease2.0/docker-compose-mysql.yml，内容大致如下：
-```yml
+```yaml
 version: '3'
 services:
 
-mysql-de:
+  mysql-de:
     image: registry.cn-qingdao.aliyuncs.com/dataease/mysql:8.4.5
     container_name: ${DE_MYSQL_HOST}
     healthcheck:
-        test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost", "-u${DE_MYSQL_USER}", "-p${DE_MYSQL_PASSWORD}", "--protocol","tcp"]
-        interval: 5s
-        timeout: 3s
-        retries: 10
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost", "-u${DE_MYSQL_USER}", "-p${DE_MYSQL_PASSWORD}", "--protocol","tcp"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
     env_file:
-        - ${DE_BASE}/dataease2.0/conf/mysql.env
+      - ${DE_BASE}/dataease2.0/conf/mysql.env
     ports:
-        - 3306:3306
+      - 3306:3306
     volumes:
-        - ${DE_BASE}/dataease2.0/conf/my.cnf:/etc/mysql/conf.d/my.cnf
-        - ${DE_BASE}/dataease2.0/bin/mysql:/docker-entrypoint-initdb.d/
-        - ${DE_BASE}/dataease2.0/data/mysql:/var/lib/mysql
+      - ${DE_BASE}/dataease2.0/conf/my.cnf:/etc/mysql/conf.d/my.cnf
+      - ${DE_BASE}/dataease2.0/bin/mysql:/docker-entrypoint-initdb.d/
+      - ${DE_BASE}/dataease2.0/data/mysql:/var/lib/mysql
     networks:
-        - dataease-network
+      - dataease-network
+
+networks:
+  dataease-network:
 ```
 
 修改完成后，执行 service dataease restart，重启 DataEase 服务即可。

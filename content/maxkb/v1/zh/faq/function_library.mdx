@@ -10,13 +10,9 @@ description: 排查 MaxKB 函数库运行提示缺少依赖和连接 SQL Server 
 :::note 提示
 
 函数库运行时提示缺少依赖，是因为某些函数库在运行时需要调用其他第三方库来完成特定功能。如果这些第三方库未安装，函数库就无法正常运行，从而提示缺少依赖。  
-进入 MaxKB 容器 ：
-```
-docker exec -it maxkb bash 
-```
-使用 pip 安装第三方依赖，如 pymysql ： 
-```    
-pip install pymysql
+在宿主机执行以下命令，在 MaxKB 容器中安装第三方依赖（以 pymysql 为例）：
+```sh
+docker exec maxkb pip install pymysql
 ```
 
 :::

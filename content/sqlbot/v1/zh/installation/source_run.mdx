@@ -381,8 +381,13 @@ docker buildx build --platform linux/amd64 -t dataease/sqlbot:v1.10.2 --load .
 
 用 `docker images` 查看镜像是否已在本地：
 
-```text
+```sh
 docker images
+```
+
+输出类似如下：
+
+```text
 REPOSITORY        TAG       IMAGE ID       CREATED         SIZE
 dataease/sqlbot   v1.10.2   b17016e32150   4 minutes ago   6.78GB
 ```

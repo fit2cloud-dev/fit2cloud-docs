@@ -96,7 +96,7 @@ docker inspect maxkb
 （3）删除正在运行的、旧版本的 MaxKB 容器
 
 ```sh
-docker rm -f maxkb 
+docker rm -f maxkb
 ```
 
 （4）启动并运行新版本的 MaxKB 容器
@@ -104,7 +104,7 @@ docker rm -f maxkb
 **注意：** 务必确认数据持久化目录（即命令行中 -v后的目录）要跟第 (2) 步查看目录保持一致，否则启动后整个系统的数据为空。
 
 ```sh
- docker run -d --name=maxkb --restart=always -p 8080:8080 -v ~/.maxkb:/opt/maxkb registry.fit2cloud.com/maxkb/maxkb
+docker run -d --name=maxkb --restart=always -p 8080:8080 -v ~/.maxkb:/opt/maxkb registry.fit2cloud.com/maxkb/maxkb
 ```
 
 

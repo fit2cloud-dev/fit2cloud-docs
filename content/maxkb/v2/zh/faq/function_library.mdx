@@ -11,13 +11,9 @@ description: 排查 MaxKB 工具运行提示缺少依赖、连接 SQL Server 数
 
 
 函数库运行时提示缺少依赖，是因为某些函数库在运行时需要调用其他第三方库来完成特定功能。如果这些第三方库未安装，函数库就无法正常运行，从而提示缺少依赖。  
-进入 MaxKB 容器 ：
-```
-docker exec -it maxkb bash 
-```
-使用 pip 安装第三方依赖，如 pymysql ： 
-```    
-pip install pymysql
+在宿主机执行以下命令，在 MaxKB 容器中安装第三方依赖（以 pymysql 为例）：
+```sh
+docker exec maxkb pip install pymysql
 ```
 
 ## 2 函数库连接 SQL Server 数据库报错
@@ -43,9 +39,7 @@ pip install pymysql
 ## 3 执行提示 "Exception:keyword 'eval(' is banned in the tool."
 
 
-```
 此限制在 v2.4.0 及之后版本已修改，不再限制 Python 代码内容，改成限制运行进程的边界。
-```
 
 为了加强的安全性，防止恶意执行脚步，MaxKB V2 版本在工具的脚本中禁止了 subprocess、system、eval 等语句。
     

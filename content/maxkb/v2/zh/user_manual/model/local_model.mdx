@@ -9,13 +9,13 @@ description: 在 MaxKB v2 中对接本地大模型，说明下载向量或重排
 **前提条件：** 将模型下载到服务器，并且挂在到 MaxKB 容器中,以向量模型为例详细说明如下。
 
 - 将向量模型下载到本地服务器。
-```
+```text
 # 推荐模型下载网址
 https://huggingface.co/models?other=text-embedding
 # 下载后存放在/opt/maxkb/model/local_embedding目录下
 ```
 - 使用-v 将宿主机模型路径挂载到 MaxKB 容器内部。
-```
+```text
 -v /opt/maxkb/model/local_embedding:/opt/maxkb/model/local_embedding
 # 说明： v 模型所在目录:MaxKB 容器内目录
 ```

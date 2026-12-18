@@ -121,7 +121,7 @@ SQLBot是一款基于大语言模型和RAG（Retrieval Augmented Generation，�
             name = '东区'
 
         UNION ALL
-        
+
         -- 递归成员: 找出所有下级部门
         SELECT
             id
@@ -146,11 +146,11 @@ SQLBot是一款基于大语言模型和RAG（Retrieval Augmented Generation，�
 
         -- **部门范围过滤：**
         AND t4.department_id IN (SELECT id FROM DepartmentHierarchy)
-        
+
         -- **行业过滤 (自定义属性，使用模糊匹配)：**
         AND t3.field_id = '1751888184000005' -- 行业字段 ID
         AND t3.field_value LIKE '%制造%'    -- 筛选行业值中包含 '制造' 关键词的客户
-        
+
         -- **时间范围过滤：当前年份的第三季度 (7月1日到9月30日)**
         AND FROM_UNIXTIME(t1.expected_end_time / 1000) >= STR_TO_DATE(CONCAT(YEAR(CURDATE()), '-07-01 00:00:00'), '%Y-%m-%d %H:%i:%s')
         AND FROM_UNIXTIME(t1.expected_end_time / 1000) <= STR_TO_DATE(CONCAT(YEAR(CURDATE()), '-09-30 23:59:59'), '%Y-%m-%d %H:%i:%s');

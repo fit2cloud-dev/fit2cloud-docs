@@ -12,11 +12,7 @@ description: MaxKB v3 自定义工具，说明使用 Python 代码实现接口�
 如果工具实现需要安装第三方依赖包，可在 MaxKB 容器中使用 pip 命令进行安装。
 
 ```sh
-# 进入 MaxKB 容器中
-docker exec -it maxkb bash
-
-# pip 安装第三方依赖，如 pymysql，执行下面命令
-pip install pymysql
+docker exec maxkb pip install pymysql
 ```
 
 ## 3 调试工具

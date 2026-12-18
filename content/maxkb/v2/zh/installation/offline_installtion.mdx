@@ -43,7 +43,7 @@ description: MaxKB v2 生产环境离线安装指南，涵盖服务器与端口�
 
 
 以 root 用户通过 ssh 协议登录到部署服务器, 对安装包进行解压：
-```
+```sh
 tar -zxvf maxkb-v2.0.0-x86_64-offline-installer.tar.gz
 ```
 
@@ -52,7 +52,7 @@ tar -zxvf maxkb-v2.0.0-x86_64-offline-installer.tar.gz
 
 MaxKB 安装目录、服务运行端口、数据库配置等信息可在安装包解压后中的 install.conf 文件进行配置。
 
-```
+```dotenv
 # 基础配置
 ## 安装目录
 MAXKB_BASE=/opt
@@ -104,8 +104,8 @@ MAXKB_VERSION=v2.0.0
 ### 3.3 执行安装脚本
 
 
-```
-# 进入安装包解压缩后目录  
+```sh
+# 进入安装包解压缩后目录
 cd maxkb-v2.0.0-x86_64-offline-installer
 
 # 执行安装命令
@@ -121,7 +121,7 @@ bash install.sh
 
 待所有容器状态显示为`healthy`后，即可通过浏览器访问地址 `http://目标服务器 IP 地址:8080`，并使用默认的管理员用户和密码登录 MaxKB。
 
-```
+```text
 用户名：admin
 默认密码：MaxKB@123..
 ```
@@ -137,7 +137,7 @@ bash install.sh
 
 离线升级与安装操作过程基本一样，即下载新版本安装包上传并解压后，再次执行安装命令进行升级。
 
-```
+```sh
 # 进入新版本目录
 cd maxkb-v2.x.y-offline
 

@@ -63,7 +63,7 @@ docker run -d \
 
 若服务器 5432 端口已被占用，可以将冒号前的端口修改为其他可用端口，保持冒号后 PG 的内部端口 5432 不变即可。修改完 docker-compose.yml 文件后，请重新启动 SQLBot 服务。
 
-```yml
+```yaml
 services:
   sqlbot:
     image: registry.cn-qingdao.aliyuncs.com/dataease/sqlbot
