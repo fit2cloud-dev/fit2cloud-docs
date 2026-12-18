@@ -6,15 +6,16 @@ slug: /user_manual/ai_gateway/system_settings
 
 ## 1 概述
 
-系统设置用于管理网关的平台级配置，页面以标签页划分为**基础设置**、**开放 API** 与**企业认证**三个标签：
+系统设置用于管理网关的平台级配置，页面以标签页划分为**基础设置**、**品牌设置**、**开放 API** 与**企业认证**四个标签：
 
 - **基础设置**：配置登录会话、多因素认证（MFA）与任务数据保留策略等全局选项。
+- **品牌设置**（v1.8.3 起，企业版）：配置网关显示名称、主 Logo、小图标与登录页插图。
 - **开放 API**（v1.3.0 起）：管理 API 凭证，让外部系统以凭证拥有者的管理员身份维护网关资源，并记录管理 API 的操作审计。
 - **企业认证**（v1.1.0 起）：接入**钉钉、飞书、企业微信、LDAP 与 OIDC** 五种企业登录方式。启用后，登录页下方会出现「企业账号登录」区块，成员单击对应按钮即可使用企业身份登录网关。
 
 ## 2 基础设置
 
-基础设置用于配置网关的全局登录与数据保留策略，包括会话空闲超时、多因素认证（MFA）以及任务数据的保留时长。
+基础设置用于配置网关的全局登录与数据保留策略，包括会话空闲超时、多因素认证（MFA）以及任务数据的保留时长。自 v1.8.3 起，企业版还提供独立的「品牌设置」标签，可配置显示名称、Logo 与登录页插图。
 
 ### 2.1 会话设置
 
@@ -33,6 +34,14 @@ slug: /user_manual/ai_gateway/system_settings
 - **导出文件保留天数**：日志导出等任务所生成文件的保留时长。
 
 记录期限须覆盖文件期限。新设置作用于后续完成的任务，不缩短已有到期时间。任务中心的使用参见[任务中心](./tasks)。
+
+### 2.4 品牌设置（v1.8.3 起，企业版）
+
+品牌设置位于系统设置页的独立标签，可配置网关**显示名称**、**主 Logo**、**小图标**与**登录页插图**。主 Logo 建议使用 185 × 55 px 的 PNG，最大 2 MB；小图标建议使用 82 × 82 px 的 PNG，最大 512 KB；登录页插图建议使用 500 × 416 px 的 PNG，最大 10 MB。界面提示该功能为企业版能力，升级后可修改相关素材。
+
+<img src={"/ai-gateway/img/system_settings/v3_brand_settings.png"} alt="品牌设置" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+
+<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 1  品牌设置</div>
 
 ## 3 开放 API
 
@@ -58,7 +67,7 @@ slug: /user_manual/ai_gateway/system_settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image2-Open-API-Create.png"} alt="创建开放 API 凭证"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  创建开放 API 凭证抽屉</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  创建开放 API 凭证抽屉</div>
 
 ### 3.2 凭证列表
 
@@ -82,7 +91,7 @@ slug: /user_manual/ai_gateway/system_settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image1-Open-API.png"} alt="开放 API 凭证列表与操作审计"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  开放 API：凭证列表与操作审计</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  开放 API：凭证列表与操作审计</div>
 
 ### 3.3 操作审计
 
@@ -98,7 +107,7 @@ slug: /user_manual/ai_gateway/system_settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image1-enterprise-auth.png"} alt="企业认证"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  企业认证</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  企业认证</div>
 
 ### CAS 认证
 
@@ -106,7 +115,15 @@ slug: /user_manual/ai_gateway/system_settings
 
 <img src={"/ai-gateway/img/system_settings/v2_cas_config.png"} alt=" CAS 配置" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 4  CAS 配置</div>
+<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 5  CAS 配置</div>
+
+### 4.1 网关用户名映射（v1.8.3 起）
+
+钉钉、飞书与企业微信认证配置抽屉提供**网关用户名映射**字段，默认值为「姓名（默认）」。该字段仅用于首次登录时自动设置网关用户名；若映射字段为空、不符合用户名规则或出现重名，系统将退回手动设置页面。飞书还需要开通「获取用户受雇信息」或「获取用户 user ID」权限，才能映射工号或 User ID。
+
+<img src={"/ai-gateway/img/system_settings/v3_enterprise_username_mapping.png"} alt="网关用户名映射" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+
+<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 6  网关用户名映射</div>
 
 ## 5 钉钉与飞书
 
@@ -119,13 +136,13 @@ slug: /user_manual/ai_gateway/system_settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image11-dingtalk-create-app.png"} alt="钉钉创建企业内部应用"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  钉钉开放平台创建企业内部应用</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  钉钉开放平台创建企业内部应用</div>
 
 3. 进入应用详情的「凭证与基础信息」页，获取应用的 **Client ID**（AppKey）与 **Client Secret**（AppSecret）；**企业 ID** 可在钉钉管理后台的「企业信息」页查看。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image12-dingtalk-credential.png"} alt="钉钉应用凭证"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  应用凭证页查看 AgentId、AppKey 与 AppSecret</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  应用凭证页查看 AgentId、AppKey 与 AppSecret</div>
 
 4. 在「安全设置」中配置服务器出口 IP 与回调地址：将网关配置抽屉中显示的**授权回调地址**填入（详见[第 9 节](#9-通用配置说明)）。
 5. 完成配置后**发布应用**，钉钉的配置需在应用发布成功后才生效。
@@ -139,7 +156,7 @@ slug: /user_manual/ai_gateway/system_settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image2-dingtalk-drawer.png"} alt="钉钉配置"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  网关侧钉钉配置抽屉</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  网关侧钉钉配置抽屉</div>
 
 ### 飞书
 
@@ -149,14 +166,14 @@ slug: /user_manual/ai_gateway/system_settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image13-feishu-create-app.png"} alt="飞书创建企业自建应用"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  飞书开放平台创建企业自建应用</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  飞书开放平台创建企业自建应用</div>
 
 2. 在「凭证与基础信息」页获取应用的 **App ID**（应用 ID）与 **App Secret**（应用密钥），以及企业的 **Tenant ID**（企业 ID）。
 3. 在「安全设置 → 重定向 URL」中添加回调地址：将网关配置抽屉中显示的**授权回调地址**填入；如企业开启了 IP 白名单，需同时添加网关服务器出口 IP。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image14-feishu-redirect-url.png"} alt="飞书安全设置重定向URL"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  「安全设置」中配置重定向 URL 与 IP 白名单</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  「安全设置」中配置重定向 URL 与 IP 白名单</div>
 
 4. 按需开通应用权限，创建版本并**发布应用**。
 
@@ -169,7 +186,7 @@ slug: /user_manual/ai_gateway/system_settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image3-feishu-drawer.png"} alt="飞书配置"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  网关侧飞书配置抽屉</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  网关侧飞书配置抽屉</div>
 
 ## 6 企业微信
 
@@ -181,25 +198,25 @@ slug: /user_manual/ai_gateway/system_settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image10-wecom-corp-id.png"} alt="查看企业 ID"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  在「我的企业 → 企业信息」页查看企业 ID（CorpID）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  在「我的企业 → 企业信息」页查看企业 ID（CorpID）</div>
 
 3. 在「应用管理」页的「自建应用」区块单击**创建应用**，进入应用创建页。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image7-wecom-console.png"} alt="企业微信应用管理"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  企业微信管理后台「应用管理」页，单击「创建应用」</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  企业微信管理后台「应用管理」页，单击「创建应用」</div>
 
 4. 填写**应用名称**（如 `AI 网关`）、上传**应用 Logo**、设置**可见范围**（决定哪些成员可使用该应用登录网关），单击**创建应用**。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image8-wecom-create-app.png"} alt="创建自建应用"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  创建自建应用，填写应用名称、Logo 与可见范围</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  创建自建应用，填写应用名称、Logo 与可见范围</div>
 
 5. 创建成功后进入应用详情页，获取 **AgentId** 并单击 **Secret** 旁的「查看」获取应用密钥（Secret），分别填入网关的应用 AgentID 与应用密钥字段。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image9-wecom-app-detail.png"} alt="查看 AgentId 与 Secret"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  应用详情页查看 AgentId 与 Secret</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  应用详情页查看 AgentId 与 Secret</div>
 
 6. 在该应用的「网页授权及 JS-SDK」中配置**可信域名**（填写网关的访问域名）。配置可信域名前需完成**域名归属认证**：下载企业微信提供的 `WW_verify_xxxxx.txt` 校验文件，将其放置在网关域名的根目录下（或按实际部署方式通过 Nginx 等返回该文件内容），确保可通过 `https://你的域名/WW_verify_xxxxx.txt` 访问。
 
@@ -218,9 +235,10 @@ slug: /user_manual/ai_gateway/system_settings
 - **应用密钥 / Client Secret**：自建应用的应用密钥（Secret）。
 - **授权回调地址**：网关生成的回调地址，对应自建应用的网页授权可信域名配置（格式见[第 9 节](#9-通用配置说明)）。
 
+
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image4-wecom-drawer.png"} alt="企业微信配置"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  企业微信配置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  企业微信配置</div>
 
 ## 7 LDAP
 
@@ -237,7 +255,7 @@ LDAP 用于对接企业已有的目录服务（如 OpenLDAP、Active Directory�
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image5-ldap-drawer.png"} alt="LDAP 配置"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  LDAP 配置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18  LDAP 配置</div>
 
 ## 8 OIDC
 
@@ -251,7 +269,7 @@ OIDC 用于对接支持 OpenID Connect 协议的身份认证服务（如 Keycloa
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/system_settings/image6-oidc-drawer.png"} alt="OIDC 配置"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  OIDC 配置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19  OIDC 配置</div>
 
 ## 9 通用配置说明
 

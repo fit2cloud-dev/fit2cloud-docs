@@ -45,7 +45,7 @@ description: 介绍 1Panel AI 网关用户组的创建、配置与规则，包�
 
 **授权模型组** 用于限定该用户组可访问的模型范围。单击下拉框展开已创建的模型组列表，可选择 1 ~ 100 个模型组；多选时表现为下拉中的多个选项同时打勾。
 
-未选择任何模型组时，该用户组可以访问全部模型；选择后只允许调用所选模型组内的模型。
+未选择任何模型组时，该用户组可以访问全部模型；选择后只允许调用所选模型组内的模型。v1.8.2 起，用户组抽屉提供「允许使用智能路由（auto）」开关；旧用户组按原有模型权限使用 auto，调整模型组后需开启该开关才可使用 auto。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/user_group/image4_model_group.png"} alt="授权模型组多选下拉"/>
 
@@ -64,9 +64,9 @@ description: 介绍 1Panel AI 网关用户组的创建、配置与规则，包�
 
 - **编辑**：在对应行的操作入口点击编辑，可修改用户组的名称、并发限制、Token Plan、授权模型组、状态及备注等配置。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/user_group/image5_edit_user_group.png"} alt="编辑用户组 - 已填值"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/user_group/v3_user_group_auto.png"} alt="编辑用户组 - 已填值"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  编辑用户组 - 已填值</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  用户组编辑抽屉（含 auto 开关）</div>
 
 - **启用 / 禁用**：通过状态开关可随时停用或重新启用用户组。停用后，组内用户将无法使用该系统资源；重新启用即可恢复正常。
 
