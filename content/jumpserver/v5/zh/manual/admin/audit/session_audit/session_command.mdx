@@ -1,20 +1,20 @@
 ---
-title: 会话命令
-description: 介绍 JumpServer 审计台中会话命令的查看、列设置和导出。
+title: 命令记录
+description: 介绍 JumpServer 审计台中命令记录的查看、列表设置和导出。
 ---
 
 ## 1 功能简介
 
-会话命令用于查看用户连接资产后执行的命令。路径：登录后将控制台切换到 **审计台**，选择 **会话审计 > 会话命令**。页签包括 **终端命令** 与 **Agent 操作**；Agent 操作记录 AI 客户端通过 MCP 发起的命令、SQL 与文件操作，详见 [Agent 审计](./agent_audit.mdx)。
+命令记录用于查看用户连接资产后执行的终端命令，以及 AI 客户端通过 MCP 发起的 Agent 操作。路径：登录后将控制台切换到 **审计台**，选择 **会话审计 > 命令记录**。页签包括 **终端命令** 与 **Agent 操作**；Agent 操作记录 AI 客户端通过 MCP 发起的命令、SQL 与文件操作，详见 [Agent 审计](./agent_audit.mdx)。
 
-左侧为 **命令存储** 树，当前环境为 **default(server)**。列表列字段包括命令、风险等级、用户、资产、账号、会话及日期时间。右上角提供搜索、日期筛选、列设置、导出和刷新。
+左侧提供 **命令存储** 树，用于切换要查看的命令存储；收起左侧树可获得更宽的表格视图。列表默认列包括命令、风险等级、用户、资产、账号、会话及日期时间。右上角提供搜索、日期筛选、列表设置、导出和刷新。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/jumpserver/img/jumpserver/v5_admin_cmd_01.png"} alt="图 1  会话命令" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/jumpserver/img/jumpserver/v5_admin_cmd_01.png"} alt="图 1  命令记录" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  会话命令</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  命令记录</div>
 
-:::note 先有命令才有记录
-当前环境会话命令为空。有记录后，**会话** 列可跳转到对应会话，详见 [会话记录](./session_record.mdx)。
+:::note 查看命令输出
+单击行首的展开按钮可查看 `$ command` 与命令输出；**会话** 列可跳转到对应会话，详见 [会话记录](./session_record.mdx)。
 
 :::
 
@@ -24,16 +24,16 @@ description: 介绍 JumpServer 审计台中会话命令的查看、列设置和�
 - 已使用具备审计权限的账号登录 JumpServer（如系统管理员或审计员）。
 - 资产会话须已产生命令记录。命令存储说明请参见 [存储设置](../../system_settings/storage.mdx)。
 
-## 3 列设置与导出
+## 3 列表设置与导出
 
-单击右上角列设置，打开 **列表偏好**，勾选要显示的列后单击 **确认**。可 **恢复默认**。可选列包括 ID、命令、风险等级、用户、资产、账号、会话、日期时间。
+单击右上角 **列表设置**，打开列表设置面板。终端命令默认显示命令、风险等级、用户、资产、账号、会话和日期时间，还可勾选 **ID**（共 8 列）；支持拖拽调整列顺序、置顶或全选，修改后即时生效，当配置与默认列不同时显示 **恢复默认**。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/jumpserver/img/jumpserver/v5_admin_cmd_02.png"} alt="图 2  列表偏好" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/jumpserver/img/jumpserver/v5_admin_cmd_02.png"} alt="图 2  列表设置" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  列表偏好</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  列表设置</div>
 
 单击导出。文件类型为 **CSV** 或 **Excel**。导出范围为 **导出所有**、**仅导出选择项** 或 **仅导出搜索结果**。单击 **确认**。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/jumpserver/img/jumpserver/v5_admin_cmd_03.png"} alt="图 3  导出会话命令" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/jumpserver/img/jumpserver/v5_admin_cmd_03.png"} alt="图 3  导出命令记录" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  导出会话命令</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  导出命令记录</div>

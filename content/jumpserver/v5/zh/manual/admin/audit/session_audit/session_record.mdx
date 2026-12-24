@@ -1,20 +1,20 @@
 ---
 title: 会话记录
-description: 介绍 JumpServer 审计台中在线会话与历史会话的查看、终止、列设置和导出。
+description: 介绍 JumpServer 审计台中在线会话与历史会话的查看、终止、列表设置和导出。
 ---
 
 ## 1 功能简介
 
 会话记录用于查看用户连接资产的在线会话和历史会话。路径：登录后将控制台切换到 **审计台**，选择 **会话审计 > 会话记录**。
 
-页签包括 **在线会话**、**历史会话**；具备 Agent 审计权限时还提供 **Agent 会话** 页签，用于查看 AI 客户端通过 MCP 发起的会话，详见 [Agent 审计](./agent_audit.mdx)。默认列表列字段包括序号、用户、目标、账号、协议、开始日期及操作。右上角提供搜索、日期筛选、列设置和刷新。
+页签包括 **在线会话**、**历史会话**；具备 Agent 审计权限时还提供 **Agent 会话** 页签，用于查看 AI 客户端通过 MCP 发起的会话，详见 [Agent 审计](./agent_audit.mdx)。默认列表列字段包括序号、用户、目标、账号、协议、类型、登录来源、开始日期及操作。右上角提供搜索、日期筛选、列表设置、导出和刷新。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/jumpserver/img/jumpserver/v5_admin_session_01.png"} alt="图 1  在线会话" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  在线会话</div>
 
-:::note 先有连接才有记录
-当前环境在线会话与历史会话均为空。有会话后可单击 **序号** 打开详情，行内操作以界面为准。
+:::note 查看会话详情
+单击 **序号** 可打开会话详情；在线会话可在行内直接终止，历史会话可在行内回放或下载录像。
 
 :::
 
@@ -46,11 +46,11 @@ description: 介绍 JumpServer 审计台中在线会话与历史会话的查看�
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  历史会话</div>
 
-单击右上角列设置，打开 **列表偏好**，勾选要显示的列后单击 **确认**。可 **恢复默认**。除默认列外，还可勾选远端地址、时长、回放、登录来源等。
+单击右上角 **列表设置**，打开列表设置面板，可勾选要显示的列、拖拽调整列顺序、置顶或全选；修改后即时生效。当配置与默认列不同时显示 **恢复默认**，超过 8 列时支持搜索列名。除默认列外，还可勾选远端地址、时长、回放等。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/jumpserver/img/jumpserver/v5_admin_session_04.png"} alt="图 4  列表偏好" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/jumpserver/img/jumpserver/v5_admin_session_04.png"} alt="图 4  列表设置" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  列表偏好</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  列表设置</div>
 
 单击导出。文件类型为 **CSV** 或 **Excel**。导出范围为 **导出所有**、**仅导出选择项** 或 **仅导出搜索结果**。单击 **确认**。
 

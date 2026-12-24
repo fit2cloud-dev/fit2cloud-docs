@@ -68,7 +68,7 @@
   "v5/manual/admin/audit/session_audit/log_audit/password_change_logs": "改密日志",
   "v5/manual/admin/audit/session_audit/online_user": "在线用户",
   "v5/manual/admin/audit/session_audit/reports": "报表",
-  "v5/manual/admin/audit/session_audit/session_command": "会话命令",
+  "v5/manual/admin/audit/session_audit/session_command": "命令记录",
   "v5/manual/admin/audit/session_audit/session_record": "会话记录",
   "v5/manual/admin/audit/session_audit/ticket_audit": "工单审计",
   "v5/manual/admin/console/access_control/acls": "访问控制",
