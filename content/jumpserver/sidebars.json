@@ -846,8 +846,8 @@
                 {
                   "type": "doc",
                   "id": "manual/admin/audit/session_audit/session_command",
-                  "label": "命令记录",
-                  "key": "doc:使用手册/审计员手册/审计台/会话审计/命令记录"
+                  "label": "会话命令",
+                  "key": "doc:使用手册/审计员手册/审计台/会话审计/会话命令"
                 },
                 {
                   "type": "doc",

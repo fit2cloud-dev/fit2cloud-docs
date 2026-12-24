@@ -36,11 +36,23 @@ Agent 会话状态包括 **等待审批**、**已就绪**、**已拒绝** 与 **
 
 操作类型包括 **连接资产**、**执行命令**、**下载文件**、**列出文件**、**创建目录**、**读取文件**、**删除文件**、**重命名文件**、**查看文件信息**、**上传文件**、**写入文件** 与 **打开终端**。
 
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/jumpserver/img/jumpserver/v5_admin_agent_audit_01.png"} alt="图 1  Agent 操作列表" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  Agent 操作列表</div>
+
 - 单击操作可打开详情，查看 **基本设置** 与 **输出** 页签。
 - **基本设置** 页签展示 ID、状态、操作、用户、创建时间、资产名称、地址、账号、协议、客户端 ID、Agent 会话、关联终端会话，以及操作开始后出现的开始日期与结束日期；右侧展示 **操作请求** 与 **结果**。
 - 操作处于审批等待时，右侧会提供 **查看审批** 链接，由审批人打开处理；有权限且操作关联会话时，页头会提供 **本会话操作** 按钮。
 - **输出** 页签按输出流名称展示输出内容（例如 `stdout`、`stderr`），下方为 **执行事件** 折叠区，可查看事件负载并加载更多事件；未结束的操作可刷新查看最新状态。
 - 操作状态包括 **已接收**、**等待审批**、**等待输入**、**排队中**、**分发中**、**运行中**、**成功**、**失败**、**已拒绝**、**已取消**、**已过期** 与 **未知**；其中 **未知** 表示无法确认操作在资产上是否生效，需先核对资产状态再决定是否重试。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/jumpserver/img/jumpserver/v5_admin_agent_audit_detail_basic.png"} alt="图 2  Agent 操作基本设置" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  Agent 操作基本设置</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/jumpserver/img/jumpserver/v5_admin_agent_audit_detail_output.png"} alt="图 3  Agent 操作输出" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  Agent 操作输出</div>
 
 ## 4 Agent 文件传输
 
