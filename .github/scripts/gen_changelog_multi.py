@@ -19,7 +19,7 @@ fit2cloud 多产品更新日志自动生成脚本（Rspress / fit2cloud-docs）
     python .github/scripts/gen_changelog_multi.py maxkb   v2.10.6-lts --force   # 忽略「已存在」
 
 产品 -> 目标文件（按主版本号路由；未列出的大版本走 default_target）:
-    maxkb      -> content/maxkb/v2/zh/changelog.mdx      (v1.x -> content/maxkb/v1/zh/changelog.mdx)
+    maxkb      -> content/maxkb/v3/zh/changelog.mdx      (v2.x -> content/maxkb/v2/zh/changelog.mdx, v1.x -> content/maxkb/v1/zh/changelog.mdx)
     dataease   -> content/dataease/v3/zh/changelog.mdx   (v2.x -> content/dataease/v2/zh/changelog.mdx)
     1panel     -> content/1panel/v2/zh/changelog.mdx     (v1.x -> content/1panel/v1/zh/changelog.mdx)
     sqlbot     -> content/sqlbot/v1/zh/changelog.mdx
@@ -75,8 +75,11 @@ STATUS_SKIPPED = 'STATUS=skipped'
 PRODUCTS = {
     'maxkb': {
         'api': 'maxkb',
-        'targets': {'1': 'content/maxkb/v1/zh/changelog.mdx'},
-        'default_target': 'content/maxkb/v2/zh/changelog.mdx',
+        'targets': {
+            '1': 'content/maxkb/v1/zh/changelog.mdx',
+            '2': 'content/maxkb/v2/zh/changelog.mdx',
+        },
+        'default_target': 'content/maxkb/v3/zh/changelog.mdx',
         'source': 'br',
         'date_style': 'spaced',
         'title_date_blank': False,
