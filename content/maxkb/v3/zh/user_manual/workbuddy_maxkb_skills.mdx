@@ -1,150 +1,112 @@
 ---
-title: WorkBuddy + MaxKB 技能
-description: WorkBuddy 通过 MaxKB 技能将平台操作转换为自然语言指令，说明技能安装、调用方式，以及上传知识库文件、生成报表、创建智能体和向智能体提问等场景。
+title: WorkBuddy 接入 MaxKB MCP
+description: 在 WorkBuddy 中通过门户 MCP 与对话用户 API Key 接入 MaxKB，调用智能体对话与知识库检索能力。
 ---
 
-## 一、介绍
+## 一、概述
 
-WorkBuddy 是 AI 智能体开发平台，通过「MaxKB 技能」（maxkb-platform-pro），可将 MaxKB 平台的常见操作收敛为自然语言指令。用户在 WorkBuddy 对话框中以一句话描述需求，技能自动识别意图并调用 MaxKB 接口完成操作，无需记忆命令或 API 细节。
+MaxKB V3 把对外接入拆成两个门户级 MCP 服务，统一使用对话用户 API Key（`chat-` 开头）鉴权。配置完成后，WorkBuddy 可以直接调用 MaxKB 的智能体对话与知识库检索能力，无需在 WorkBuddy 中导入额外的技能包，也无需记忆 MaxKB 的 API 细节。
 
-本技能将 MaxKB 常见运维操作收敛为四大能力：
+该方式的特点是：
 
+- **配置简单**：只需在 MaxKB 门户复制一段 MCP 服务配置，粘贴到 WorkBuddy 即可；
+- **权限清晰**：API Key 与对话用户同权，WorkBuddy 只能访问该用户已获授权的智能体和知识库；
+- **随时可撤销**：在 MaxKB 门户重新生成 API Key 后，旧 Key 立即失效，WorkBuddy 侧需同步更新配置。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  技能四大能力说明</div>
+## 二、在 MaxKB 门户获取 API Key 与 MCP 配置
 
-| 能力 | 说明 |
-|------|------|
-| ① 知识库导入 | 将文档写入 MaxKB 知识库（支持 DOCX 智能分段） |
-| ② 创建智能体 | 创建普通（SIMPLE）或工作流（WORK_FLOW）智能体 |
-| ③ 智能查询 / 执行 | 调用智能体对话、执行任务（如群消息通知） |
-| ④ 智能出报表 | 采集统计数据并生成 Excel / HTML 可视化看板 |
+### 2.1 前提条件
 
-:::warning 适用范围提示
+- 已部署 MaxKB V3，且门户访问设置中已开启【智能体对话 API】【智能体 MCP 服务】【知识库 MCP 服务】相关开关；
+- 已注册对话用户账号，且该账号已被授权访问目标智能体与知识库。
 
-本技能依赖 MaxKB 平台 API，**仅适用于 MaxKB 商业版部署，不适用 MaxKB 社区版**。
+### 2.2 获取 API Key 与门户级 MCP 配置
 
-MaxKB 社区版未开放知识库 API，仅开放三类智能体相关 API：
+使用对话用户登录智能体门户，点击左下角的账户菜单，选择【API Key】。每个对话用户只有一个 API Key，与其账号同权；弹窗中的「我的 API Key」显示为掩码，点右侧复制按钮可取完整 Key。
 
-- ① 获取智能体会话 ID；
-- ② 查询智能体详情；
-- ③ 与智能体对话（发送消息并获取回答）。
+下方的「MCP 服务配置」有两个页签，分别对应两个门户级 MCP 地址：
 
-社区版不支持创建智能体、知识库导入、后台统计等能力，因此大部分指令无法在社区版上正常使用。
+- 【智能体对话】：对应 `maxkb_agent`，用于让 WorkBuddy 调用智能体发起问答；
+- 【知识库检索】：对应 `maxkb_knowledge`，用于让 WorkBuddy 检索知识库、获取召回内容。
 
-:::
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src={"/maxkb/img/maxkb/portal/workbuddy_mcp_apikey.png"} alt="图 1  门户 API Key 弹窗：智能体对话页签的 MCP 服务配置" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  门户 API Key 弹窗：智能体对话页签的 MCP 服务配置</div>
 
-## 二、安装 Skill
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src={"/maxkb/img/maxkb/portal/workbuddy_mcp_apikey_kb.png"} alt="图 2  门户 API Key 弹窗：知识库检索页签的 MCP 服务配置" />
 
-### 2.1 前置条件
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  门户 API Key 弹窗：知识库检索页签的 MCP 服务配置</div>
 
+弹窗里的地址是模板，`Authorization` 还是 `<CHAT_USER_API_KEY>` 占位符，接入前把占位符替换成自己的 Key。
 
-安装并执行本指南任一项操作前，应确认下列条件均已满足：
+### 2.3 单个智能体的 MCP 配置
 
-- WorkBuddy 客户端已安装并成功登录；
-- 本机可正常访问内网 MaxKB 地址；
-- 操作人员持有 MaxKB 平台账号（用于在后台核对结果）。
-- MaxKB 连接信息（地址与 API Key）通常由管理员预先配置到技能中。如未配置，首次使用时 WorkBuddy 会提示提供。
+在 MaxKB 后台「智能体 → 全部智能体」中找到目标智能体，鼠标悬停打开卡片右下角的「…」菜单，选择【MCP 服务配置】。
 
-### 2.2 下载与安装
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/portal/workbuddy_mcp_agent_card_menu.png"} alt="图 3  智能体卡片菜单：MCP 服务配置" />
 
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  智能体卡片菜单：MCP 服务配置</div>
 
-本技能以 ZIP 安装包形式提供：[maxkb-platform-pro-skills](https://maxkb-apps-1323865188.cos.ap-shanghai.myqcloud.com/maxkb-platform-pro.zip)
+弹窗里给出这个智能体的专属入口，地址中的 UUID 即 `application_id`，调用 `call_agent` 时需要用到它。
 
-下载完成后，在 WorkBuddy 中按以下步骤安装：
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src={"/maxkb/img/maxkb/portal/workbuddy_mcp_agent_mcp.png"} alt="图 4  智能体 MCP 服务配置弹窗" />
 
-1. 打开 WorkBuddy，点击左侧「专家 · 技能 · 连接器」入口；
-2. 在顶部标签中切换到「技能」页签；
-3. 点击右上角「导入技能」按钮；
-4. 在弹出的对话框中，将技能 ZIP 文件拖入（或点击「选择 ZIP 文件」按钮选择文件）；
-5. 等待安装完成，在「我安装的」列表中确认技能已出现。
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  智能体 MCP 服务配置弹窗：地址里的 UUID 即 application_id，Authorization 需替换成自己的对话用户 Key</div>
 
-**预期结果**：「我安装的」技能列表中可见 maxkb-platform-pro，技能描述显示「WorkBuddy 与 MaxKB v2 对接的统一操作入口」。
+### 2.4 知识库开启外部检索服务
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/Skills/workbuddy_import_skill.png"} alt="图 1  导入技能" />
+知识库必须先开启外部检索服务，全局入口的 `list_knowledge` 才会列出它。进入「知识库 → 目标知识库 → 授权与集成 → 外部检索服务」，打开「API 服务」开关，页面同时给出 REST 调用示例和该知识库的 MCP 服务配置。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  导入技能</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/portal/workbuddy_mcp_kb_external_retrieval.png"} alt="图 5  知识库外部检索服务页面" />
 
-## 三、使用 Skill
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  知识库外部检索服务页面：开启开关后展示 API 调用示例与 MCP 服务配置</div>
 
-### 3.1 调用方式
+「授权与集成 → 对话用户授权」控制哪些对话用户能检索这个知识库；如果知识库设置里开启了对话用户授权，未授权的对话用户即使拿到 Key 也检索不到。
 
+## 三、在 WorkBuddy 中配置 MCP
 
-安装完成后，在对话窗口中通过 + 技能即可调用。
+在 `~/.workbuddy/mcp.json` 的 `mcpServers` 下增加两条 MCP 服务配置：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/Skills/workbuddy_invoke_skill.png"} alt="图 2  调用技能" />
+```json
+{
+  "mcpServers": {
+    "maxkb-kb": {
+      "type": "streamable-http",
+      "url": "http://<MaxKB地址>/chat/api/v3/knowledge_mcp",
+      "headers": { "Authorization": "Bearer chat-xxxxxxxx" }
+    },
+    "maxkb-agent": {
+      "type": "streamable-http",
+      "url": "http://<MaxKB地址>/chat/api/v3/mcp",
+      "headers": { "Authorization": "Bearer chat-xxxxxxxx" }
+    }
+  }
+}
+```
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  调用技能</div>
+保存后，在 WorkBuddy 的连接器管理页对这两条服务分别点【信任】。生效后，MCP 面板中 `maxkb-kb` 显示 2/2 个工具（`list_knowledge`、`search_knowledge`），`maxkb-agent` 显示 3/3 个（`list_agents`、`call_agent`、`upload_file`）。
 
-## 四、典型场景
+其中：
 
+- `url` 填写 MaxKB 门户提供的 MCP 服务地址，需使用完整地址；
+- `Authorization` 使用门户配置框中复制的内容，包含对话用户 API Key；
+- `type` 固定为 `streamable-http`，门户 MCP 服务仅支持 SSE 与 Streamable HTTP。
 
-以下列出 4 个典型场景，作为指令编写参考。实际操作时按需求调整指令即可，以下为示例而非固定模板。
+保存后，WorkBuddy 会连接 MaxKB MCP 服务并获取可用工具列表。连接失败时，请依次检查门户地址是否可达、API Key 是否有效、门户访问设置中的 MCP 服务开关是否已开启。
 
-### 4.1 把文件上传到知识库
+## 四、在 WorkBuddy 中调用
 
-**指令示例：**
+配置完成后，可直接在 WorkBuddy 对话中描述需求，由 WorkBuddy 自动调用 MaxKB 的 MCP 工具。常见用法包括：
 
-&gt; 上传一个文件到知识库，用新建的名字为 workbuddy 测试 的知识库 @MaxKB文档研发工作流参考.docx
+- **智能体问答**：要求 WorkBuddy 调用指定智能体回答某个问题，例如查询产品手册、售后流程等；
+- **知识库检索**：要求 WorkBuddy 检索指定知识库，获取相关文档片段与来源；
+- **多轮问答**：在同一会话中结合上下文连续提问，由 MaxKB 维护对话上下文。
 
-    执行效果：自动新建知识库 → 上传文档 → 智能分段 → 写入知识库。
+由于 API Key 与对话用户同权，若 WorkBuddy 无法访问某个智能体或知识库，请检查该对话用户是否已获得相应授权。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/Skills/workbuddy_kb_upload.png"} alt="图 3  WorkBuddy 侧：上传完成，显示新建知识库信息" />
+## 五、注意事项
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  WorkBuddy 侧：上传完成，显示新建知识库信息</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/Skills/workbuddy_kb_doc.png"} alt="图 4  MaxKB 后台：确认文档已入库" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  MaxKB 后台：确认文档已入库</div>
-
-### 4.2 生成使用报表
-
-    执行效果：从 MaxKB 后台采集统计 → 生成 HTML 看板 + Excel 明细 → 在 WorkBuddy 中呈现。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/Skills/workbuddy_show.png"} alt="图 5  MaxKB 报表显示" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  MaxKB 报表显示</div>
-
-### 4.3 创建智能体
-
-    执行效果：创建 WORK_FLOW 工作流智能体 → 绑定知识库 → 发布上线。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/Skills/workbuddy_create_agent.png"} alt="图 6  创建高级（工作流）智能体（WorkBuddy 侧）" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  创建高级（工作流）智能体（WorkBuddy 侧）</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/Skills/workbuddy_workflow_editor.png"} alt="图 7  MaxKB 后台：新建智能体的工作流画布" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  MaxKB 后台：新建智能体的工作流画布</div>
-
-### 4.4 向智能体提问
-
-    执行效果：智能体检索知识库 → AI 生成回答 → 回答标注引用来源。
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/Skills/workbuddy_maxkb_chat1.png"} alt="图 8  MaxKB 后台：向智能体提问并查看回答" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  MaxKB 后台：向智能体提问并查看回答</div>
-
-## 五、总结
-
-
-本技能将 MaxKB 平台的常见运维操作收敛为自然语言指令，用户无需记忆命令或 API 细节，只需在 WorkBuddy 对话框中描述需求即可。以下是常用指令速查表：
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 2  常用指令速查</div>
-
-| 需求 | 推荐指令（示例） |
-|------|----------------|
-| 上传文档到知识库 | `@maxkb-platform-pro 上传 XX.docx 到 XX 知识库` |
-| 新建知识库 | `@maxkb-platform-pro 新建一个名称为 XX 的知识库` |
-| 执行某智能体任务 | `@maxkb-platform-pro 执行 XX 智能体` |
-| 生成使用报表 | `@maxkb-platform-pro 展示 XX 类智能体的使用报表` |
-| 创建可查文档的智能体 | `@maxkb-platform-pro 创建一个高级智能体，用于查询 XX 文档` |
-| 向智能体提问 | `@maxkb-platform-pro XX 要求是什么` |
-
-
-在指令中应使用自然、明确的语言描述「要做什么」（含目标对象与期望结果），由 WorkBuddy 将其转化为对 MaxKB 的具体操作。指令越明确，执行结果越准确。
-
-
-
-
-
+- 对话用户重新生成 API Key 后，需同步更新 WorkBuddy 中的 MCP 配置，否则调用会鉴权失败；
+- 若启用了工作空间隔离，对话用户只能访问所属工作空间内已授权的智能体与知识库；
+- 知识库必须先开启外部检索服务，智能体必须已发布且已上架门户，才会出现在 `list_knowledge` / `list_agents` 的结果中；
+- 更多门户 API Key 与 MCP 服务的配置项说明，参见 <a data-portal-link href="/maxkb/user_manual/X-Pack/portal_use/">门户使用 - API Key 与 MCP 服务</a>。

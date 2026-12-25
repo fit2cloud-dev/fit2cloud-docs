@@ -416,6 +416,12 @@
               "type": "doc",
               "id": "user_manual/containers/setting",
               "label": "配置"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/enterprise/vm",
+              "label": "虚拟机",
+              "key": "doc:user_manual/enterprise/vm @ 功能手册 / 容器"
             }
           ],
           "key": "cat:功能手册 / 容器"
@@ -602,11 +608,6 @@
               "type": "doc",
               "id": "user_manual/enterprise/user-management",
               "label": "用户管理"
-            },
-            {
-              "type": "doc",
-              "id": "user_manual/enterprise/vm",
-              "label": "虚拟机"
             },
             {
               "type": "doc",

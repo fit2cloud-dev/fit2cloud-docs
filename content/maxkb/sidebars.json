@@ -893,8 +893,8 @@
         {
           "type": "doc",
           "id": "user_manual/workbuddy_maxkb_skills",
-          "label": "WorkBuddy + MaxKB 技能",
-          "key": "doc:实践教程/WorkBuddy + MaxKB 技能"
+          "label": "WorkBuddy 接入 MaxKB MCP",
+          "key": "doc:实践教程/WorkBuddy 接入 MaxKB MCP"
         }
       ],
       "key": "cat:实践教程"
