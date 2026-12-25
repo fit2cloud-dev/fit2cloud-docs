@@ -9,7 +9,7 @@ MCP（Model Context Protocol，模型上下文协议）接入用于让支持远�
 
 路径：登录后选择 **系统设置 > AI 助手 > Agent / MCP**。
 
-AI 客户端通过 **Streamable HTTP** 连接 MCP 访问地址，并使用 OAuth 完成浏览器登录与授权。连接配置、客户端授权与撤销由用户在 [个人设置 > Agent / MCP](../../common/mcp.mdx) 中完成，本文介绍管理员侧的服务配置。
+AI 客户端通过 **Streamable HTTP** 连接 MCP 访问地址，并使用 OAuth 完成浏览器登录与授权。连接配置、客户端授权与撤销由用户在 [个人设置 > Agent / MCP](../../../common/mcp.mdx) 中完成，本文介绍管理员侧的服务配置。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/jumpserver/img/jumpserver/v5_admin_mcp_01.png"} alt="图 1  管理员 MCP 配置" />
 
@@ -59,7 +59,7 @@ AI 客户端通过 **Streamable HTTP** 连接 MCP 访问地址，并使用 OAuth
 - 同一个客户端 ID 同一时间只允许一名用户持有有效授权；多人使用时建议各自通过客户端自动注册，不要共享同一客户端 ID。
 - 文件读写与传输按现有权限执行，单个文件上传最大 100 MiB。
 - 交互式操作、需要保留事务或连接状态的操作，以及需要人工判断的场景，可通过人工接管在 Web 终端中完成。MCP 连接不支持人脸验证与人脸在线监控，命中相关访问控制时会拒绝执行，需改用普通 Web 终端。
-- 所有 MCP 操作都会记录在 [Agent 审计](../audit/session_audit/agent_audit.mdx) 中。
+- 所有 MCP 操作都会记录在 [Agent 审计](../../audit/session_audit/agent_audit.mdx) 中。
 
 ## 5 部署与运维注意事项
 

@@ -22,6 +22,10 @@ const redirects = {
     "/ai-gateway/admin-user-manual/settings",
   "/ai-gateway/admin/ai_gateway/usage_statistics":
     "/ai-gateway/admin-user-manual/usage-statistics",
+  "/jumpserver/manual/admin/system_settings/ai_assistant":
+    "/jumpserver/manual/admin/system_settings/ai_assistant/config",
+  "/jumpserver/manual/admin/system_settings/mcp":
+    "/jumpserver/manual/admin/system_settings/ai_assistant/mcp",
 };
 
 export async function generateRedirects(project) {
