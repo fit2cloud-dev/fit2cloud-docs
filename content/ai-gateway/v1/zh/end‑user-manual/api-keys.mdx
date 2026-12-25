@@ -99,7 +99,15 @@ description: 介绍 1Panel AI 网关用户中心 API Keys 的用途与入口，�
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  关闭开关后 API Key 被禁用</div>
 
-### 3.5 删除 API Key
+### 3.5 API Key 轮换
+
+自 v1.8.3 起，用户 API Key 支持轮换。在 API Keys 列表单击目标 Key 的「编辑」，抽屉中 API Key 行右侧提供「轮换」按钮；需要更新密钥时可优先使用该能力，轮换后请及时更新业务应用中的 Key，避免调用中断。
+
+<img src={"/ai-gateway/img/api-keys/v3_api_key_rotate.png"} alt="API Key 轮换" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+
+<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 5  API Key 轮换</div>
+
+### 3.6 删除 API Key
 
 当你不再需要某把 Key 时，可以删除它（例如服务下线、人员离职、Key 误发等场景）。
 
@@ -109,7 +117,7 @@ description: 介绍 1Panel AI 网关用户中心 API Keys 的用途与入口，�
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/api-keys/image5-delete-api-key.png"} alt="删除 API Key"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  删除 API Key 二次确认对话框</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  删除 API Key 二次确认对话框</div>
 
 :::warning 删除不可恢复
 

@@ -17,7 +17,7 @@ description: 介绍 1Panel AI 网关内容脱敏功能，包括脱敏规则、�
 
 脱敏规则定义"匹配什么内容、替换成什么"。系统按规则的匹配方式识别内容，命中后使用规则中配置的替换占位符替代原文。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/content_masking/image1_rules_list.png"} alt="脱敏规则列表"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/content_masking/v3_masking_restore.png"} alt="脱敏规则列表"/>
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  脱敏规则列表</div>
 
@@ -51,6 +51,8 @@ description: 介绍 1Panel AI 网关内容脱敏功能，包括脱敏规则、�
 - **编辑**：修改规则名称、匹配方式、匹配内容、替换占位符与状态。
 - **删除**：移除不再需要的规则。删除后该内容将不再被脱敏，请确认后操作。
 
+规则列表中的**回复时还原**列用于标识该规则是否启用回复还原；新建或编辑规则时也可通过同名开关设置，但还需在脱敏设置中开启「在回复中还原」后才会生效。
+
 ### 2.3 输入内容脱敏与回复还原
 
 脱敏规则不仅作用于日志展示，还可以对**输入内容**进行脱敏：请求进入网关时，命中规则的内容被替换为占位符后再转发给上游模型，避免敏感信息离开网关。对应的，模型**回复**中若包含占位符，可配置为按规则还原成原始内容后再返回给客户端，从而在保护敏感数据的同时保持对话语义完整。
@@ -59,19 +61,19 @@ description: 介绍 1Panel AI 网关内容脱敏功能，包括脱敏规则、�
 
 <img src={"/ai-gateway/img/content_masking/v2_masking_settings.png"} alt=" 输入脱敏与回复还原" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 5  输入脱敏与在回复中还原</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 3  输入脱敏与在回复中还原</p>
 
-启用输入脱敏时应确认上游模型确实不需要原始敏感值参与推理；回复还原则需确保客户端具备查看原文的权限。
+启用输入脱敏时应确认上游模型确实不需要原始敏感值参与推理；回复还原则需确保客户端具备查看原文的权限。自 v1.8.3 起，自定义脱敏规则也支持回复还原，工具调用参数支持脱敏还原，适用于工具链中传递敏感参数的场景。
 
 ## 3 脱敏日志
 
 脱敏过程由系统自动完成。日志用于记录每一次脱敏事件的处理结果与耗时，便于确认规则是否按预期生效，以及追查具体的替换情况。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/content_masking/image3_logs_list.png"} alt="脱敏日志列表"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/content_masking/v3_masking_restore_count.png"} alt="脱敏日志列表"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  脱敏日志列表</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  脱敏日志列表</div>
 
-列表字段包括：**脱敏完成时间**、**Request ID**、**请求模型**、**客户端协议**、**流式类型**、**状态**、**替换处数**、**脱敏耗时**，以及查看等操作入口。其中「状态」列展示该次脱敏的处理结果（如"已替换脱敏信息"），「替换处数」为该请求中被替换的内容处数，「脱敏耗时」为处理用时。点击某条记录的「查看」可进一步查看该次脱敏的详情。
+列表字段包括：**脱敏完成时间**、**Request ID**、**请求模型**、**客户端协议**、**流式类型**、**状态**、**替换数**、**还原数**、**脱敏耗时**，以及查看等操作入口。其中「状态」列展示该次脱敏的处理结果（如"已替换脱敏信息"），「替换数」为该请求中被替换的内容处数，「还原数」为实际还原的内容处数，「脱敏耗时」为处理用时。自 v1.8.3 起，脱敏日志列表新增「还原数」列，便于核对回复还原的实际使用情况。点击某条记录的「查看」可进一步查看该次脱敏的详情。
 
 ### 3.1 日志筛查
 
@@ -91,7 +93,7 @@ description: 介绍 1Panel AI 网关内容脱敏功能，包括脱敏规则、�
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/content_masking/image4_stats.png"} alt="脱敏统计"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  脱敏统计</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  脱敏统计</div>
 
 页面顶部提供与日志一致的筛选条件（时间、状态、敏感信息类型、请求模型），筛选后展示以下指标：
 
@@ -99,6 +101,7 @@ description: 介绍 1Panel AI 网关内容脱敏功能，包括脱敏规则、�
 - **已替换请求**：其中发生了内容替换的请求数。
 - **替换量**：累计被替换的内容处数。
 - **失败请求**：脱敏处理失败的请求数。
+
 - **已取消请求**：脱敏过程中被取消的请求数。
 
 指标下方提供两类分析视图：

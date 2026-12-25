@@ -10,8 +10,42 @@
   box-shadow: none;
 }
 
+/* 侧栏 NEW / HOT / 推荐徽章：Rspress 内置 tag 默认是蓝色，
+   这里恢复旧 Docusaurus 的橙色渐变样式。 */
+.rp-sidebar-item .rp-badge {
+  height: 18px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: #fff;
+  letter-spacing: 0.4px;
+  background: linear-gradient(120deg, #ffc266 0%, #ff871d 50%, #ff5c00 100%);
+  box-shadow: 0 1px 2px rgb(255 92 0 / 25%);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+}
+
 .rp-header-anchor[data-version-anchor]::before {
   content: "#";
+}
+
+/* 分隔线只放在 H1 主标题下方，其他标题（含第一个二级标题）不加线。 */
+/* 1) 去掉 Rspress 默认给正文第一个二级标题自动加的分隔线。 */
+.rp-doc
+  :not(:where(.rp-not-doc, .rp-not-doc *)):where(h2:first-of-type):before {
+  content: none !important;
+  display: none !important;
+}
+/* 2) 只在 H1 主标题下方画一条分隔线，并压缩线与首个内容之间的空白。
+   Rspress 默认 H1 margin-bottom 2rem + H2 margin-top 3rem，折叠后线下空约 3rem。 */
+.rp-doc :not(:where(.rp-not-doc, .rp-not-doc *)):where(h1) {
+  border-bottom: 1px solid var(--rp-c-divider-light);
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.5rem !important;
+}
+/* 3) 第一个二级标题紧跟 H1 分隔线，不再留大段空白。 */
+.rp-doc :not(:where(.rp-not-doc, .rp-not-doc *)):where(h2:first-of-type) {
+  margin-top: 0.5rem !important;
 }
 
 /* 文档页搜索按钮对齐老 Docusaurus 分支的 pill 样式

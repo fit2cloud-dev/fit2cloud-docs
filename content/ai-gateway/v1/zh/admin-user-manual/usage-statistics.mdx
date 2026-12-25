@@ -8,7 +8,7 @@ slug: /admin/ai_gateway/usage_statistics
 
 用量统计页汇总展示网关在指定时间范围内的模型调用总量与分布，帮助管理员掌握各供应商、模型、用户的使用情况。页面由筛选区、总览卡片和分布表格组成。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/usage_statistics/image1-Usage-Statistics.png"} alt="用量统计页"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/usage_statistics/v3_usage_unlinked.png"} alt="用量统计页"/>
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  用量统计页</div>
 
@@ -23,6 +23,7 @@ slug: /admin/ai_gateway/usage_statistics
 - **按供应商筛选**：仅统计指定供应商或账号的用量。
 
 - **按 API 类型筛选**：仅统计指定类型的调用用量。
+- **显示未关联供应商**：默认不显示未关联供应商，开启开关后可在分布表中查看未关联项。
 
 - **按时间维度筛选**：选择统计的时间范围，如近 7 天、近 30 天。
 
@@ -65,6 +66,8 @@ slug: /admin/ai_gateway/usage_statistics
 如同一分析需要从多个角度切入，可据此交叉查看，从而全面了解用量结构。例如先通过"按用户分布"发现高消耗用户，再结合"按模型分布"判断其消耗主要落在哪些模型上。
 
 自 v1.5.0 起，各分布表右上角提供 **导出** 按钮，可将对应维度的统计数据导出为文件，便于离线分析、成本对账或留存归档。导出前建议先确认页面已设置的用户、供应商、API 类型与时间维度筛选范围。
+
+自 v1.8.3 起，用量统计提供「显示未关联供应商」开关，默认不显示未关联项，开启后再展示，便于聚焦当前仍在使用的上游。
 用量统计支持按**客户端**维度拆分查看，可按不同客户端应用分别统计请求量、Token 消耗等指标，便于识别用量主要来源、做分部门或分应用的成本核算。页面下方的「客户端分布」表格按客户端聚合展示请求量与请求占比，如下图所示。
 
 <img src={"/ai-gateway/img/usage_statistics/v2_client_distribution.png"} alt=" 客户端分布" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>

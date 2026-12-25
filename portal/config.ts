@@ -49,9 +49,21 @@ export function projectSidebar(id: string) {
           titles[`${version}/${item.id}`] ||
           item.id?.split("/").at(-1) ||
           "";
+        const badge = item.className?.match(
+          /sidebar-item-badge-(rec|new|hot)$/,
+        )?.[1];
+        const tag =
+          badge === "rec"
+            ? "推 荐"
+            : badge === "new"
+              ? "NEW"
+              : badge === "hot"
+                ? "HOT"
+                : undefined;
         if (item.type === "category")
           return {
             text,
+            ...(tag ? { tag } : {}),
             ...(item.link?.id ? { link: link(item.link.id) } : {}),
             items: (item.items || []).map((i) => convert(i, depth + 1)),
             collapsed: depth > 0,
@@ -59,7 +71,7 @@ export function projectSidebar(id: string) {
         return {
           text,
           link: item.href || link(item.id || ""),
-          ...(item.className?.endsWith("-rec") ? { tag: "推 荐" } : {}),
+          ...(tag ? { tag } : {}),
         };
       };
       result[prefix] = (items as SourceItem[]).map((i) => convert(i));
@@ -273,6 +285,8 @@ export async function createSiteConfig(id = "portal"): Promise<UserConfig> {
         : {
             // 与门户保持一致：全站使用浅色模式，不提供暗色切换。
             darkMode: "force-light",
+            // 复制 Markdown 按钮放到右侧大纲栏底部，不占用标题下方的正文空间。
+            llmsUI: { placement: "outline" },
             enableScrollToTop: true,
             ...(id === "halo"
               ? {

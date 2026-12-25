@@ -785,6 +785,13 @@
         },
         {
           "type": "doc",
+          "id": "ops/milvus",
+          "label": "外置 Milvus 向量库",
+          "className": "sidebar-item-badge-new",
+          "key": "doc:运维指南/外置 Milvus 向量库"
+        },
+        {
+          "type": "doc",
           "id": "ops/system_logs",
           "label": "查看系统日志",
           "key": "doc:运维指南/查看系统日志"

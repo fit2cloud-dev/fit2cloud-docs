@@ -15,13 +15,15 @@ slug: /user_manual/ai_gateway/settings
 - **接入地址**：设置用户接入网关所使用的 OpenAI Base URL。用户通过该地址接入网关，支持 HTTP 与 HTTPS，地址需以 `/v1` 结尾，此地址是调用方发起请求的入口，需填写正确以确保可正常接入。
 - **日志保留天数**：设置调用数据的保留时长（可设置 1 至 365 天）。调用元数据将在到期后被分批清理，合理设置可兼顾追溯需要与存储空间。
 - **可信代理 IP／网段**（v1.5.0 起）：当网关部署在反向代理或负载均衡之后时，填写网关实际看到的代理 IP 或网段。填写后，网关将从这些可信代理传递的 `X-Forwarded-For` 或 `X-Real-IP` 头中识别客户端真实来源 IP（用于调用日志的来源 IP 记录等场景）；留空时使用连接地址。代理需正确传递上述请求头，Docker 部署时代理地址不一定是 `127.0.0.1`。页面下方会显示本次管理页面访问链路的识别结果，便于核对配置是否生效。
+- **来源 IP 请求头**：选择从哪个请求头识别客户端来源 IP，页面提供「自动（X-Forwarded-For 优先）」等选项。
+- **模型调用 IP 白名单**（v1.8.3 起）：限制允许调用模型接口的来源 IP 或 CIDR，每行填写一个条目；留空表示不限制。
 - **协议转换**：控制是否开启协议转换能力。开启后，当无可用原生账号时，可将请求转换为已支持的 Chat Completions、Responses 或 Anthropic Messages 等协议直接调用上游；原生协议始终优先。
 
-- **上游失败重试**（v1.8.2 起）：开启后，当没有其它可用候选时最多重试 1 次，适用于连接失败、上游超时及 408/429/5xx 等瞬时错误（含向量与模型审核）。流式响应已开始输出，或遇配额耗尽、参数错误等场景不会重试。
+- **上游失败重试**（v1.8.2 起）：开启后，当没有其它可用候选时最多重试 1 次，适用于连接失败、上游超时及 408/429/5xx 等瞬时错误（含向量与模型审核）。流式响应已开始输出，或遇配额耗尽、参数错误等场景不会重试。自 v1.8.2 起，重试前增加退避等待，避免瞬时故障下连续重试加重上游压力。
 
 - **上游代理**：为网关访问上游模型服务配置 HTTP/HTTPS 代理，包含**代理地址**、**用户名**与**密码**（后两项可选）。适用于需要通过代理服务器才能访问上游服务的网络环境。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v2_basic_settings.png"} alt="基础设置"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v3_basic_settings.png"} alt="基础设置"/>
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  基础设置</div>
 
@@ -43,6 +45,8 @@ slug: /user_manual/ai_gateway/settings
 
 - **队列等待超时**：请求在队列中等待的最长时间，超过后请求将超时失败。
 
+自 v1.8.3 起，网关等待队列上限提升至 10000；网关过载时返回 `Retry-After` 响应头，便于客户端按提示稍后重试。
+
 - **非流式请求超时**：非流式请求从发出到完成的超时限制。
 
 - **流式空闲超时**：流式请求在某段时间内无数据返回时的空闲超时，用于避免连接长期占用。
@@ -51,7 +55,7 @@ slug: /user_manual/ai_gateway/settings
 
 请在了解自身负载情况的基础上合理设置性能参数。设置过松可能导致资源占用过高，设置过紧则可能影响正常请求的处理。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/image2-Performance-Settings.png"} alt="性能设置"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v3_performance_settings.png"} alt="性能设置"/>
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  性能设置</div>
 
@@ -220,6 +224,8 @@ slug: /user_manual/ai_gateway/settings
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  Elasticsearch 设置</div>
 
 ## 9 注意事项
+
+自 v1.8.3 起，页面加载与刷新体验、表格和表单组件样式以及 Chrome 109 兼容性均有优化；表格分页支持按页码跳转，长列表定位更加方便。
 
 - **按需合理配置**：性能与各类阈值请结合自身负载与业务需求设置，过松或过紧都可能影响使用。
 
