@@ -1,132 +1,252 @@
 ---
 title: MaxKB Skills
-description: MaxKB Skills 面向 OpenClaw 等 AI 助理提供企业知识库调用能力，说明技能安装、账号配置、典型使用场景，以及在 MaxKB 中复用企业知识的操作方式。
+description: MaxKB Skills 是 MaxKB 官方开源的技能仓库，面向 WorkBuddy、OpenClaw 等 AI 助理提供智能体对话与知识库维护能力，自动识别 MaxKB v2 和 v3，支持导入文档与图片、维护段落、刷新向量和检索验证。
 ---
 
+## 一、什么是 MaxKB Skills
 
-2026年，伴随着 OpenClaw 的快速窜红，AI助理完成了从“对话式问答”到“生产力实干”的跨越。企业用户逐渐意识到，单纯拥有一个静态的软件系统还远远不够，能够被 AI 助理随时调用的 Skills 技能将在企业数智化转型的进程中发挥重要作用。2026年3月，MaxKB 开源项目组正式发布 MaxKB Skills 技能。
+MaxKB Skills 是 MaxKB 官方开源的 AI 技能仓库，已发布在 [1Panel-dev/MaxKB-skills](https://github.com/1Panel-dev/MaxKB-skills)。它将 MaxKB 平台的常用能力封装为可被 AI 助理直接调用的技能，让 WorkBuddy、OpenClaw 等宿主通过自然语言完成智能体查询、对话以及知识库内容的导入与维护，无需记忆命令或 API 细节。
 
-MaxKB Skills 能够赋予 OpenClaw 强大的企业知识库调用能力。通常情况下，AI 助理的知识查询受限于通用知识库，无法触达企业内部私有资产。借助 MaxKB Skills，用户可以将企业内部文档、技术手册、业务流程等封装为 AI 可直接调用的知识检索技能，让 OpenClaw 能够精准调用这些懂业务的“外挂大脑”，员工通过自然语言查询即可快速获取企业的专有知识。
+最新版本为 [v2.0.0](https://github.com/1Panel-dev/MaxKB-skills/releases/tag/v2.0.0)，将智能体对话和知识库维护拆分为两个可单独安装的技能，**两个技能都会自动识别 MaxKB v2 和 v3**，因此 V2 和 V3 环境都可以直接使用最新版。两个技能均使用 Python 标准库，无需运行 MCP 服务。也可以在 WorkBuddy 的 SkillHub 中直接搜索并安装，见下文「2.2 安装技能」。
 
-## 一、MaxKB Skills 的功能
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  MaxKB Skills 技能列表</div>
 
+| 技能 | 适合的任务 | 运行环境 |
+|------|------------|----------|
+| `maxkb-agents` | 自动识别 v2 和 v3，列出已发布的智能体，按名称对话，或让宿主选出合适的智能体 | Python 3.7+，MaxKB 管理 API 和匿名对话接口 |
+| `maxkb-knowledge-maintenance` | 自动识别 v2 和 v3，导入文档、维护知识库与段落、重试向量任务、验证检索；v3 还支持独立图片导入和以图搜图 | Python 3.10+，支持 User Key 的 MaxKB 管理端 |
 
-MaxKB Skills 严格遵循官方规范设计，专注于为大模型提供高质量、强语义的知识调用接口。其主要的功能包括：
+其中 `maxkb-agents` 为原 `maxkb_agents` 更名为 `maxkb-agents`。
 
-- 多智能体协同与答案整合：打破单一智能体的局限。AI助理可以根据复杂指令，依次调用多个不同的智能体（例如先查询产品手册，再查询售后案例库），并且自主完成关联与深度整合分析；
-- 智能体全量感知与专家路由：支持实时获取平台内所有已发布的知识库智能体。AI 助理能够精准判断哪个或者哪几个智能体最适合解答当前问题，并且实现自动化的任务分发；
-- 企业级权限与安全隔离（X-Pack）：支持工作空间 ID 隔离和多认证方式（基于 Token 或用户名密码），权限管控依赖于 MaxKB 后端的 RBAC（基于角色的访问控制）进行配置，确保 AI 助理在整合多库信息时，严格遵循企业的权限管控边界。
+## 二、安装技能
 
-## 二、MaxKB Skills 的安装方法
+### 2.1 在 SkillHub 中安装（推荐）
 
+WorkBuddy 的 SkillHub 已上架这两个技能，可以不再手动下载 ZIP：
 
-MaxKB Skills 的部署非常简便，支持开发者手动配置或者通过 AI 自动化引导完成。以下是以 OpenClaw 为例的安装、配置与测试流程示例：
+1. 打开 WorkBuddy 的「专家·技能·连接器」→「技能」，切换到「SkillHub」页签；
+2. 在搜索框输入 `maxkb`，找到 **MaxKB Agents**（`maxkb-agents`）和 **MaxKB Knowledge Maintenance**（`maxkb-knowledge-maintenance`）；
+3. 点击卡片右侧的安装按钮，安装完成后在「已安装」中确认开关已打开。
 
-1.MaxKB Skills 访问地址：
+搜索结果中还有旧版 `maxkb_agents` 卡片，对外发布的正式技能为 **MaxKB Agents**（`maxkb-agents`）与 **MaxKB Knowledge Maintenance**（`maxkb-knowledge-maintenance`），两者都带 MaxKB 图标并在描述中写明自动识别 MaxKB v2 和 v3，请按卡片上的名称辨认。
 
-```text
+SkillHub 上由社区维护者 `indiv-liuruibin` 发布，页面地址为 [`@indiv-liuruibin/maxkb-agents`](https://api.skillhub.cn/indiv-liuruibin/maxkb-agents) 与 [`@indiv-liuruibin/maxkb-knowledge-maintenance`](https://api.skillhub.cn/indiv-liuruibin/maxkb-knowledge-maintenance)。装好后，配置文件位于 `~/.workbuddy/skills/maxkb-agents__skillhub/` 与 `~/.workbuddy/skills/maxkb-knowledge-maintenance__skillhub/`，按 2.4 节配置 `.env` 即可。
 
-https://github.com/1Panel-dev/MaxKB-skills
-https://clawhub.ai/liuruibin/maxkb
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/portal/skills_skillhub_search.png"} alt="图 1  在 WorkBuddy 的 SkillHub 中搜索 maxkb，红框内为 MaxKB Agents 与 MaxKB Knowledge Maintenance 两个技能" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  在 WorkBuddy 的 SkillHub 中搜索 maxkb，红框内为 MaxKB Agents 与 MaxKB Knowledge Maintenance 两个技能</div>
 
+### 2.2 从 GitHub Release 获取安装包
+
+也可以直接到 [v2.0.0 Release](https://github.com/1Panel-dev/MaxKB-skills/releases/tag/v2.0.0) 的 Assets 下载所需安装包，按需下载其中一个或全部：
+
+- [`maxkb-agents.zip`](https://github.com/1Panel-dev/MaxKB-skills/releases/download/v2.0.0/maxkb-agents.zip)：智能体查询与对话。
+- [`maxkb-knowledge-maintenance.zip`](https://github.com/1Panel-dev/MaxKB-skills/releases/download/v2.0.0/maxkb-knowledge-maintenance.zip)：知识库维护。
+
+也可以从源码自行打包。在仓库根目录使用 Python 3.10 或更高版本运行打包脚本：
+
+```bash
+git clone https://github.com/1Panel-dev/MaxKB-skills
+cd MaxKB-skills
+python3 scripts/package_skills.py
 ```
 
+生成的 `dist/maxkb-agents.zip` 和 `dist/maxkb-knowledge-maintenance.zip` 均可直接上传到 WorkBuddy。只需要一个安装包时，可执行 `python3 scripts/package_skills.py maxkb-knowledge-maintenance`；可用 `--output-dir` 指定输出位置。
 
-2.快速开始
+### 2.3 在 WorkBuddy 中上传技能
 
-通过与 OpenClaw 对话，快速安装 MaxKB Skills：
+在 WorkBuddy 中打开「专家·技能·连接器」→「技能」→「添加技能」→「上传技能」，直接选中 ZIP，并在「已安装」中确认开关已打开。
 
-```text
-安装技能：git clone https://github.com/1Panel-dev/MaxKB-skills ~/.openclaw/workspace/skills/maxkb-agents
-```
+到「已安装」确认技能已出现后，在 macOS 访达按 Command + Shift + G 打开 `~/.workbuddy/skills/`，Windows 可在资源管理器地址栏输入 `%USERPROFILE%\.workbuddy\skills`，找到包含该技能 `SKILL.md` 的文件夹。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/Skills/openclaw_chat.png"} alt="图 1  在 OpenClaw 中安装 MaxKB Skills" />
+### 2.4 配置环境变量
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  在 OpenClaw 中安装 MaxKB Skills</div>
+打开对应的技能文件夹，复制 `.env.example` 为 `.env`，以 UTF-8 纯文本保存，避免多出 `.txt` 后缀。每行写一组 `KEY=value`，支持成对的单引号或双引号，不展开变量，不在行尾添加注释。如果两项都安装，分别配置。不要把凭据粘贴到聊天中。
 
+两个技能均新增了 `MAXKB_VERSION`，默认值为 `auto`，旧版 `.env` 缺少这一行也会自动识别，无需改动。
 
-3.安全配置与对接
-
-为了确保 OpenClaw 能够安全、稳定地连接到 MaxKB 服务，需要进行关键环境变量的配置。相关参数的具体说明如下：
-
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  MaxKB 环境变量说明</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 2  maxkb-agents 环境变量说明</div>
 
 | 变量 | 说明 | 默认值 | 必填 |
 |------|------|--------|------|
-| **MAXKB_DOMAIN** | MaxKB服务地址 | `&lt;maxkb_domain&gt;` | 是 |
-| **MAXKB_API_PREFIX** | API路径前缀，适用于子路径部署 | `/admin` | 否 |
-| **MAXKB_TOKEN** | Bearer Token（管理员API Key） | — | 二选一 |
-| **MAXKB_USERNAME** | 登录用户名 | — | 二选一 |
-| **MAXKB_PASSWORD** | 登录密码 | — | 二选一 |
-| **MAXKB_WORKSPACE_ID** | 工作空间ID | `default` | 否 |
+| `MAXKB_DOMAIN` | MaxKB 服务地址（域名及协议） | — | 是 |
+| `MAXKB_API_PREFIX` | 管理端 API 路径前缀，适用于子路径部署 | `/admin` | 否 |
+| `MAXKB_WORKSPACE_ID` | 工作空间 ID | `default` | 否 |
+| `MAXKB_VERSION` | MaxKB 主版本：`auto` 自动识别，或填 `v2`、`v3` 手动指定 | `auto` | 否 |
+| `MAXKB_TOKEN` | 管理端 Bearer Token | — | 与下一组二选一 |
+| `MAXKB_USERNAME` | 登录用户名 | — | 与上一组二选一 |
+| `MAXKB_PASSWORD` | 登录密码 | — | 与上一组二选一 |
 
-
-注意：如果同时配置了用户名密码和 Token，系统会优先使用用户名密码登录获取新 Token，以确保会话有效性。
-
-① MaxKB 社区版配置
-
-对于 MaxKB 社区版，通常只需配置账号密码即可完成对接。
+智能体对话技能配置示例：
 
 ```dotenv
-MAXKB_DOMAIN=<你的 MaxKB 服务地址>
-MAXKB_USERNAME=<用户名>
-MAXKB_PASSWORD=<密码>
+MAXKB_DOMAIN=https://maxkb.example.com
+MAXKB_API_PREFIX=/admin
 MAXKB_WORKSPACE_ID=default
+MAXKB_VERSION=auto
+MAXKB_TOKEN=
+MAXKB_USERNAME=
+MAXKB_PASSWORD=
 ```
 
-② MaxKB 专业版、企业版
+`MAXKB_API_PREFIX` 只影响管理路径：默认值 `/admin` 对应 `/admin/api`，留空对应 `/api`，填写 `/team/mk` 对应 `/team/mk/api`。对话接口按识别出的版本自动选择，v2 使用 `/chat/api`，v3 使用 `/chat/api/v3`。若 `MAXKB_USERNAME` 和 `MAXKB_PASSWORD` 均有值，优先登录获取令牌。管理端的凭据可用于查询已发布智能体，实际对话还需要该智能体允许匿名访问。
 
-对于拥有 X-Pack 增强功能的 MaxKB 专业版或企业版用户，可以选择使用更为安全的 Token 认证方式。
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 3  maxkb-knowledge-maintenance 环境变量说明</div>
+
+| 变量 | 说明 | 必填 |
+|------|------|------|
+| `MAXKB_API_BASE` | 完整管理 API 地址，如 `https://maxkb.example/admin/api` | 是 |
+| `MAXKB_USER_API_KEY` | `user-` 开头的 User Key | 是 |
+| `MAXKB_WORKSPACE_ID` | 工作空间 ID，通常为 `default` | 是 |
+| `MAXKB_KNOWLEDGE_ID` | 默认知识库 ID，可先留空 | 否 |
+| `MAXKB_VERSION` | MaxKB 主版本：`auto` 自动识别，或填 `v2`、`v3` 手动指定，默认 `auto` | 否 |
+
+知识库维护技能配置示例：
 
 ```dotenv
-MAXKB_DOMAIN=<你的 MaxKB 服务地址>
+MAXKB_API_BASE=https://maxkb.example/admin/api
+MAXKB_USER_API_KEY=
 MAXKB_WORKSPACE_ID=default
-MAXKB_TOKEN=<Bearer Token>
-# 或使用账号密码
-MAXKB_USERNAME=<用户名>
-MAXKB_PASSWORD=<密码>
+MAXKB_KNOWLEDGE_ID=
+MAXKB_VERSION=auto
 ```
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/Skills/v3_get_apikey.png"} alt="图 2  MaxKB 平台 API Key 管理页面" />
+获取 `MAXKB_API_BASE` 与 `MAXKB_USER_API_KEY` 的方法：在 MaxKB 管理端点击头像，打开「API Key」。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  MaxKB 平台 API Key 管理页面</div>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/portal/skills_apikey_menu.png"} alt="图 2  在 MaxKB 管理端点击右上角头像，选择 API Key" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  在 MaxKB 管理端点击右上角头像，选择 API Key</div>
 
-## 三、MaxKB Skills的使用场景
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px"}} src={"/maxkb/img/maxkb/portal/skills_apikey_dialog.png"} alt="图 3  API Key 弹窗：将 /api-doc/ 替换为 /api 作为 MAXKB_API_BASE" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  API Key 弹窗：将 /api-doc/ 替换为 /api 作为 MAXKB_API_BASE</div>
 
+将 API 文档地址末尾的 `/api-doc/` 换成 `/api`，保留实际域名和部署前缀，填入第一行；在同一窗口点击「创建」，将完整的 `user-` 密钥填入第二行。应用密钥、对话用户密钥均不适用。请检查账号对目标库的权限，专业版与企业版还需要有效许可。
 
-在配置完成后，您可以使用自然语言与 OpenClaw 进行对话，让其进行罗列 MaxKB 中现有智能体、自主选择智能体对话等操作。
+工作空间 ID 与知识库 ID 可在知识库详情页地址的 `/workspace/工作空间ID/knowledge/知识库ID/...` 中分别取出，工作空间通常为 `default`。默认库 ID 可以先留空，只读查询后再填；默认值决定省略库名时使用的目标，权限仍由服务端控制。
 
-1.列出现有智能体
+### 2.5 自动识别 MaxKB 版本
 
-提问：请罗列出现有的智能体。
+两个技能默认使用 `MAXKB_VERSION=auto`，调用时无需关心目标环境是 V2 还是 V3：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/Skills/openclaw_ask.png"} alt="图 3  向 OpenClaw 询问 列出 MaxKB 中现有智能体" />
+- 每次调用先向管理端发送一次不带凭据的 `GET /profile`，据此判断是 v2 还是 v3；识别失败时直接停止，不会改用另一版本重试。
+- 版本优先级依次为命令行 `--maxkb-version`、进程环境变量、本地 `.env` 配置文件、默认值 `auto`。
+- 已确认服务端版本、或代理限制了 `/profile` 访问时，可在 `.env` 中将 `MAXKB_VERSION` 设为 `v2` 或 `v3` 跳过探测；切换环境时改回 `auto`。
+- 两个入口均可运行 `version` 子命令单独检查版本，结果中的 `data.version` 为所选主版本，`data.source` 为 `profile`（自动识别）或 `override`（手动指定）；使用 `--maxkb-version auto version` 可忽略固定配置重新探测。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  向 OpenClaw 询问 列出 MaxKB 中现有智能体</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 4  maxkb-knowledge-maintenance 在 v2 与 v3 下的能力差异</div>
 
+| 操作 | MaxKB v2 | MaxKB v3 |
+|------|----------|----------|
+| 本地文档导入 | 上传分段后批量创建（`document import --file`） | 上传后按文件 ID 导入（`document import --file`） |
+| 已预览文档 | 可复用同库分段预览 | 可复用同库分段预览及策略 |
+| 只有临时文件 ID | 需要提供本地源文件或已有分段预览 | 直接用有效 ID，无须重复上传 |
+| 独立图片、以图搜图 | 技能会提示不支持并停止 | 支持，需有相应权限和模型能力 |
 
-2.自主选择智能体并对话
+`maxkb-agents` 在两个版本下使用同一条命令：v2 通过 `/chat/api` 发送文本消息；v3 通过 `/chat/api/v3` 下带智能体 ID 的会话接口，问题文本放在 `message.content` 中。
 
-提问：如何重制 MaxKB 管理员密码?
+### 2.6 使用其他宿主
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/Skills/openclaw_ask1.png"} alt="图 4  向 OpenClaw 询问 如何重置 MaxKB 管理员密码" />
+其他支持本地 Skill 的宿主可直接复制 `skills/` 下的完整技能目录到宿主的技能目录。只复制要用的技能，保留文件夹名称。分享时使用打包脚本，避免带出本机配置。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  向 OpenClaw 询问 如何重置 MaxKB 管理员密码</div>
+## 三、技能使用场景
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/Skills/openclaw_ask2.png"} alt="图 5  OpenClaw 通过 MaxKB Skills 完成密码重置方案" />
+### 3.1 智能体查询与对话（maxkb-agents）
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  OpenClaw 通过 MaxKB Skills 完成密码重置方案</div>
+在配置完成后，可使用自然语言让宿主列出已发布的智能体并按名称对话或自主选择智能体：
 
-## 四、总结
+- 检查版本：「用 MaxKB 智能体技能检查当前服务是 v2 还是 v3，告诉我是自动识别还是手动指定，不发起对话。」
+- 列出已发布的智能体：「列出 MaxKB 已发布的智能体和用途，暂时不要发起对话。」
+- 指定智能体提问：「帮我问 MaxKB 的“客服助手”，如何修改发票抬头？」
+- 也可以直接在当前技能目录运行脚本：
 
+下图是在 WorkBuddy 中直接发送「帮我问 maxkb 智能客服如何离线安装 maxkb」后的效果：WorkBuddy 识别并调用了 `MaxKB Agents` 技能（输入框上方显示已加载的技能标签），把提问转发给 MaxKB 中已发布的智能体，再把智能体的回答原样整理后回复给用户。
 
-MaxKB Skills 的价值，远不止于为 AI 助理添加了“知识库查询”按钮。它的深层意义在于，通过标准化、智能化的接口封装，将静态的企业私有知识库体系升级为动态、可被AI协同调用的“数字仓库”，从而实现知识获取方式的变革。MaxKB Skills 的长期优势体现在：
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/portal/skills_workbuddy_call_1.png"} alt="图 4  WorkBuddy 中发送「帮我问 maxkb 智能客服如何离线安装 maxkb」，自动调用 MaxKB Agents 技能并展示智能体回答" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  WorkBuddy 中发送「帮我问 maxkb 智能客服如何离线安装 maxkb」，自动调用 MaxKB Agents 技能并展示智能体回答</div>
 
-- 打破跨库搜索壁垒：通过多智能体协同调用，AI 助理能够瞬间汇总散落在不同手册、规范中的数据信息，无需人工反复切换页面搜索，让私有数据形成更为强大的生产力；
-- 精准的自动化分发：利用智能体的查询技能，AI 助理可以自主识别最匹配的知识源，将“人找知识”转变为“知识主动支撑业务”，确保专业响应的准确度；
-- 简化 AI 化改造成本：用户不需要对现有的 MaxKB 平台进行调整，通过 Skills 接口即可让 AI 助理进行快速调用，是企业快速落地 AI 应用的更优路径。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/portal/skills_workbuddy_call_2.png"} alt="图 5  WorkBuddy 中智能体回答的后半部分：常见问题、离线使用模型与参考文档" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  WorkBuddy 中智能体回答的后半部分：常见问题、离线使用模型与参考文档</div>
 
+```bash
+cd skills/maxkb-agents
+python3 scripts/main.py version
+python3 scripts/main.py
+python3 scripts/main.py --limit 3
+python3 scripts/main.py -- "如何修改发票抬头？" "客服助手"
+python3 scripts/main.py --maxkb-version v3 --limit 3
+```
 
+无参数时返回包含 `name`、`desc` 的已发布智能体列表；用 `--limit N` 返回已发布智能体总数 `total` 和前 N 个名称 `names`，仅统计时用 `--limit 0`。指定问题和名称时，脚本精确匹配唯一的已发布智能体，取得访问凭据并新建一次匿名会话，返回 `agent_name` 和 `answer`；无匹配或重名时不会发送问题。如需临时固定版本，可在 `--` 之前加 `--maxkb-version v2` 或 `--maxkb-version v3`。
 
+对话完成后可在智能体详情的「对话日志」里核对结果：技能发起的会话会以游客身份出现在列表中，点开可以看到提问原文与智能体的回答。下图是用技能向「MaxKB产品客服」提问「如何离线安装 maxkb」后，在 MaxKB 管理端对话日志中看到的结果。
 
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/portal/skills_agent_chat_log.png"} alt="图 6  技能发起对话后，MaxKB 智能体「对话日志」中的提问与回答" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  技能发起对话后，MaxKB 智能体「对话日志」中的提问与回答</div>
+
+### 3.2 知识库维护（maxkb-knowledge-maintenance）
+
+知识库维护技能支持导入文档与图片（图片仅 v3）、以图搜图（仅 v3）、文档与段落维护、刷新向量以及检索验证。安装并配置好默认知识库后，可直接用自然语言下达指令：
+
+| 目标 | 可以直接发送的指令 |
+|------|--------------------|
+| 核对版本与库 | 请告诉我当前 MaxKB 是 v2 还是 v3，并列出这个工作空间中我能访问的知识库名称和 ID，只读查询，不修改。 |
+| 导入独立图片（v3） | 帮我导入知识库（附件为图片时自动触发） |
+| 临时指定库 | 把这份文档导入「产品手册」知识库，先查重，不修改默认配置。 |
+| 以图搜图（v3） | 用这张图在默认库里找相似图片，列出文件名和文档 ID，不要入库。 |
+| 文档预览 | 预览附件 PDF 的前 3 个分段，先不要导入。 |
+| 确认导入 | 把刚才预览的 PDF 导入默认库，先查重，完成后返回文档 ID 和向量化状态。 |
+| 修改段落 | 将《手册》登录段落中的“手机号”改为“邮箱”，先列出原文和改稿，等我确认后再保存。 |
+| 检索验证 | 在默认库中检索“如何登录”，列出最相关的 3 个段落及来源。 |
+
+在「新建任务」中点击输入框旁的「+」→「添加文件」→「本地文件」，选择一份不含敏感信息的测试文档（v3 也可以选择测试图片），等附件显示后直接发送「帮我导入知识库」，不指定技能名和库名即可触发。这一步会真实写入默认库，执行详情中可核对调用的技能、识别出的版本和目标库。下图为用自然语言直接查询知识库时的效果：WorkBuddy 输入框上方显示已加载的 `MaxKB Knowledge Maintenance` 技能标签，WorkBuddy 调用技能后返回知识库概况、文档列表与分段状态（只读查询，不修改数据）。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/portal/skills_workbuddy_kb_call.png"} alt="图 7  WorkBuddy 中发送知识库查询指令，自动调用 MaxKB Knowledge Maintenance 技能并展示查询结果" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  WorkBuddy 中发送「帮我用 MaxKB 知识库维护技能查一下『产品SKU知识库』里有哪些文档、各多少分段」，自动调用 MaxKB Knowledge Maintenance 技能并展示查询结果</div>
+
+独立图片支持 JPG、JPEG、PNG、WEBP 和 BMP，适用于通用知识库和工作流知识库。上传返回的文件 ID 用于导入，入库返回的文档 ID 用于查询处理状态。普通文档列表不包含独立图片，可在知识库的「资料库」→「图片」中按文件名核对。
+
+导入完成后回到 MaxKB 管理端核对结果。文档列表的「文件状态」为「成功」即表示解析与向量化已完成；点进文档可以看到技能切分出的分段内容和字符数。下图为用附件文档发送「帮我导入知识库」后，在知识库「产品SKU知识库」的「资料库」→「文档」中看到的 `skill测试文档.md`：状态「成功」，共 4 个分段，分段按文档标题切分。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/portal/skills_kb_after_import.png"} alt="图 8  技能导入文档后的 MaxKB 知识库：文档 skill测试文档.md 状态为「成功」，共 4 个分段" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  技能导入文档后的 MaxKB 知识库：文档 skill测试文档.md 状态为「成功」，共 4 个分段</div>
+
+导入独立图片后，在「产品SKU知识库」→「资料库」→「图片」里按文件名核对，状态为「成功」即入库完成。下图为通过技能导入的独立图片 `workbuddy_mcp_agent_mcp.png`。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/portal/skills_kb_after_image.png"} alt="图 9  技能导入独立图片后的 MaxKB 知识库「图片」列表：状态为「成功」" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  技能导入独立图片后的 MaxKB 知识库「图片」列表：状态为「成功」</div>
+
+最后可以在知识库的「检索优化」→「召回测试」里验证检索效果：输入刚导入内容中的关键词，点击「测试」，右侧会列出命中的分段、相似度分值及来源文档。下图用「蓝鲸-2026」检索，命中了 `skill测试文档.md` 中对应的两个分段，说明技能导入后的向量化与检索链路正常。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/portal/skills_kb_hit_test.png"} alt="图 10  在知识库「召回测试」中检索关键词，命中技能导入的两个分段并显示相似度分值" />
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  在知识库「召回测试」中检索关键词，命中技能导入的两个分段并显示相似度分值</div>
+
+如果需要核对技能实际调用的接口与结果，也可以在命令行直接验证：`knowledge get` 返回库的文档数、图片数与版本；对刚导入内容的关键词做一次检索，能命中并返回对应分段，即说明向量化与检索链路正常。命令行子命令如下（`--knowledge-id ID`、`--maxkb-version v3` 等全局选项放在资源名之前，可加 `--dry-run` 检查计划、不联网、不需要密钥）：
+
+```bash
+cd skills/maxkb-knowledge-maintenance
+python3 scripts/maxkb_knowledge.py version
+python3 scripts/maxkb_knowledge.py knowledge list
+python3 scripts/maxkb_knowledge.py knowledge get
+python3 scripts/maxkb_knowledge.py document import --file "手册.pdf"
+python3 scripts/maxkb_knowledge.py image list --name "示例.png"
+python3 scripts/maxkb_knowledge.py image import --file-id FILE_ID
+python3 scripts/maxkb_knowledge.py document import --input import.json
+```
+
+其中 `document import --file` 在 v2 和 v3 下均可用，脚本自动选择接口；`image import --file-id` 和只有临时文件 ID 时直接 `document import --file-id` 仅在 v3 下支持。
+
+### 3.3 从旧版迁移
+
+原来的 `maxkb_agents` 已整理为 `skills/maxkb-agents/`。手动指定技能时使用新名称 `maxkb-agents`。已安装旧版的用户可先备份配置，装好新版后停用旧版，以免重复触发；旧版 `.env` 可直接沿用，缺少 `MAXKB_VERSION` 时默认按 `auto` 自动识别。
+
+旧的 `python3 scripts/main.py`、`python3 scripts/main.py "问题" "智能体名称"` 仍然使用仓库根目录的 `.env`；原有 Python 调用 `from scripts.main import list_agents, chat_to_agent` 保留，返回 JSON 字符串，也支持可选关键字参数 `maxkb_version`。独立安装的智能体技能在自己的 `.env` 中沿用原配置项；知识库维护使用独立的 User Key，两个技能均不回退读取仓库根目录的凭据。每个技能目录的进程环境变量优先于配置文件。
+
+## 四、排错
+
+- **未自动触发**：确认对应技能已启用，并新建任务。仍未触发时可在输入框键入 `/maxkb`，选择对应技能后发送。
+- **无法识别版本**：智能体技能核对 `MAXKB_DOMAIN` 和 `MAXKB_API_PREFIX`，知识库技能核对 `MAXKB_API_BASE`；检查代理是否允许读取管理端 `GET /profile`。只有确认实际版本后才在对应技能的 `.env` 中将 `MAXKB_VERSION` 设置为 `v2` 或 `v3`，手动指定会跳过检测；切换环境时改回 `auto`。
+- **能查列表但无法对话**：核对智能体的发布状态和匿名访问权限，确认代理放行 v2 的 `/chat/api/` 或 v3 的 `/chat/api/v3/`。超时或流式回答中断时先查看 MaxKB 运行记录，避免重复提问。
+- **权限不足或目标库不对**：核对密钥类型、有效期、部署前缀、工作空间和知识库 ID；检查宿主是否通过环境变量覆盖了本地配置。导入独立图片需要图片读取和创建权限。
+- **v3 已上传但查不到图片**：普通文档列表不含独立图片。导入超时或报错时，先按文件名查图片列表并比对来源文件 ID，已有记录就只查状态；确认未入库且原文件 ID 有效时，复用它执行 `image import`。
+- **入库后向量化失败**：保留记录，检查模型服务与图片输入能力。模型恢复后请技能只重试目标文档中失败的段落，再验证命中结果。以图搜图要求模型支持图片向量；读取图中文字还要检查视觉识别配置。
+- **更新或重装**：在本机安全备份各自的 `.env`。安装后检查配置是否保留，必要时恢复并先做只读验证。分享时只发生成的 ZIP，使用者自行配置凭据。
+
+更多安装、配置与使用细节，见仓库 [WorkBuddy 安装、配置和使用](https://github.com/1Panel-dev/MaxKB-skills/blob/v2.0.0/docs/workbuddy.md)。

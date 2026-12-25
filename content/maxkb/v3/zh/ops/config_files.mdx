@@ -17,7 +17,8 @@ MaxKB 以单个容器运行。运行参数有两种维护方式：环境变量�
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  主要目录与配置文件</div>
 
-<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'fixed', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
+<div style={{overflowX:"auto"}}>
+<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'auto', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
 <thead>
 <tr><th style={{width:'24%', padding:'8px', textAlign:'left'}}>目录 / 文件</th><th style={{width:'40%', padding:'8px', textAlign:'left'}}>宿主机路径（默认）</th><th style={{width:'36%', padding:'8px', textAlign:'left'}}>说明</th></tr>
 </thead>
@@ -35,6 +36,7 @@ MaxKB 以单个容器运行。运行参数有两种维护方式：环境变量�
 <tr><td style={{padding:'8px'}}>本地扩展</td><td style={{padding:'8px'}}><code>/opt/maxkb/local</code></td><td style={{padding:'8px'}}>外置语言包、初始化脚本</td></tr>
 </tbody>
 </table>
+</div>
 
 `install.conf` 位于安装包解压目录，其余文件位于宿主机数据目录。修改过 `MAXKB_BASE` 时，按 `${MAXKB_BASE}/maxkb/...` 替换。
 
@@ -117,9 +119,10 @@ docker restart maxkb
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 2  应用与日志参数</div>
 
-<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'fixed', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
+<div style={{overflowX:"auto"}}>
+<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'auto', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
 <thead>
-<tr><th style={{width:'34%', padding:'8px', textAlign:'left'}}>参数名称</th><th style={{width:'22%', padding:'8px', textAlign:'left'}}>默认值</th><th style={{width:'44%', padding:'8px', textAlign:'left'}}>说明</th></tr>
+<tr><th style={{width:'38%', padding:'8px', textAlign:'left'}}>参数名称</th><th style={{width:'24%', padding:'8px', textAlign:'left'}}>默认值</th><th style={{width:'38%', padding:'8px', textAlign:'left'}}>说明</th></tr>
 </thead>
 <tbody>
 <tr><td style={{padding:'8px'}}>MAXKB_CONFIG_TYPE</td><td style={{padding:'8px'}}>ENV</td><td style={{padding:'8px'}}>配置来源：<code>ENV</code> 读取环境变量，<code>FILE</code> 读取 <code>conf/config.yml</code></td></tr>
@@ -127,10 +130,11 @@ docker restart maxkb
 <tr><td style={{padding:'8px'}}>MAXKB_LOG_RETENTION_DAYS</td><td style={{padding:'8px'}}>7</td><td style={{padding:'8px'}}>归档日志保留天数</td></tr>
 <tr><td style={{padding:'8px'}}>MAXKB_SECRET_KEY</td><td style={{padding:'8px'}}>启动时随机生成</td><td style={{padding:'8px'}}>会话签名密钥；不固定时，容器重启后登录状态失效</td></tr>
 <tr><td style={{padding:'8px'}}>MAXKB_SESSION_TIMEOUT</td><td style={{padding:'8px'}}>28800</td><td style={{padding:'8px'}}>登录会话超时时间，单位为秒</td></tr>
-<tr><td style={{padding:'8px'}}>MAXKB_DATA_UPLOAD_MAX_MEMORY_SIZE</td><td style={{padding:'8px'}}>104857600</td><td style={{padding:'8px'}}>上传与分段导入的内存上限，单位为字节，默认 100 MiB</td></tr>
+<tr><td style={{padding:'8px', wordBreak:'break-all', overflowWrap:'anywhere'}}><code>MAXKB_DATA_UPLOAD_MAX_MEMORY_SIZE</code></td><td style={{padding:'8px'}}>104857600</td><td style={{padding:'8px'}}>上传与分段导入的内存上限，单位为字节，默认 100 MiB</td></tr>
 <tr><td style={{padding:'8px'}}>MAXKB_CORE_WORKER</td><td style={{padding:'8px'}}>按 CPU 自动计算</td><td style={{padding:'8px'}}>Web 工作进程数</td></tr>
 </tbody>
 </table>
+</div>
 
 ### 4.2 数据库、缓存与存储参数
 
@@ -138,9 +142,10 @@ docker restart maxkb
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 3  数据库、缓存与存储参数</div>
 
-<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'fixed', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
+<div style={{overflowX:"auto"}}>
+<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'auto', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
 <thead>
-<tr><th style={{width:'34%', padding:'8px', textAlign:'left'}}>参数名称</th><th style={{width:'22%', padding:'8px', textAlign:'left'}}>默认值</th><th style={{width:'44%', padding:'8px', textAlign:'left'}}>说明</th></tr>
+<tr><th style={{width:'38%', padding:'8px', textAlign:'left'}}>参数名称</th><th style={{width:'24%', padding:'8px', textAlign:'left'}}>默认值</th><th style={{width:'38%', padding:'8px', textAlign:'left'}}>说明</th></tr>
 </thead>
 <tbody>
 <tr><td style={{padding:'8px'}}>MAXKB_DB_HOST</td><td style={{padding:'8px'}}>127.0.0.1</td><td style={{padding:'8px'}}>PostgreSQL 地址，使用外置库时填写实际地址</td></tr>
@@ -164,6 +169,7 @@ docker restart maxkb
 <tr><td style={{padding:'8px'}}>POSTGRES_MAX_CONNECTIONS</td><td style={{padding:'8px'}}>1000</td><td style={{padding:'8px'}}>内置 PostgreSQL 最大连接数，变量名不带 <code>MAXKB_</code> 前缀</td></tr>
 </tbody>
 </table>
+</div>
 
 :::note 外置 Milvus 向量库
 自 3.0.0 起可通过上述参数使用外置 Milvus，当前外置向量库仅支持 Milvus。参数填写与验证方法见 [外置 Milvus 向量库](./milvus.mdx)。
