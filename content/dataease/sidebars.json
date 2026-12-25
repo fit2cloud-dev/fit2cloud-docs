@@ -305,6 +305,12 @@
             },
             {
               "type": "doc",
+              "id": "user_manual/system_management/font_management",
+              "label": "字体管理",
+              "key": "doc:使用手册/管理员使用手册/字体管理"
+            },
+            {
+              "type": "doc",
               "id": "xpack/plugin_management",
               "label": "插件管理",
               "key": "doc:使用手册/管理员使用手册/插件管理"
@@ -322,10 +328,31 @@
               "key": "doc:使用手册/管理员使用手册/安全管理"
             },
             {
-              "type": "doc",
-              "id": "user_manual/system_management/font_management",
-              "label": "字体管理",
-              "key": "doc:使用手册/管理员使用手册/字体管理"
+              "type": "category",
+              "label": "AI服务",
+              "collapsed": true,
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "xpack/ai_service/overview",
+                  "label": "概述",
+                  "key": "doc:使用手册/管理员使用手册/AI服务/概述"
+                },
+                {
+                  "type": "doc",
+                  "id": "xpack/ai_service/model_management",
+                  "label": "模型管理",
+                  "key": "doc:使用手册/管理员使用手册/AI服务/模型管理"
+                },
+                {
+                  "type": "doc",
+                  "id": "xpack/ai_service/call_records",
+                  "label": "调用记录",
+                  "key": "doc:使用手册/管理员使用手册/AI服务/调用记录"
+                }
+              ],
+              "key": "cat:使用手册/管理员使用手册/AI服务",
+              "className": "sidebar-item-badge-new"
             }
           ],
           "key": "cat:使用手册/管理员使用手册"
@@ -516,6 +543,13 @@
                       "id": "user_manual/dataset_design",
                       "label": "数据集功能设计",
                       "key": "doc:使用手册/用户使用手册/数据准备/数据集/数据集功能设计"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "user_manual/dataset_ai_assistant",
+                      "label": "AI 助手",
+                      "key": "doc:使用手册/用户使用手册/数据准备/数据集/AI 助手",
+                      "className": "sidebar-item-badge-new"
                     },
                     {
                       "type": "doc",

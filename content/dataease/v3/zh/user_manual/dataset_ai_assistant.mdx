@@ -1,0 +1,54 @@
+---
+title: AI 助手
+description: DataEase v3 AI 服务支撑的 AI 助手功能，介绍数据集 SQL 助手、计算字段助手、AI 发现表关联以及表与字段说明 AI 补全的入口和使用方法。
+---
+
+AI 助手由【AI 服务】提供模型能力，入口分布在数据集 SQL 编辑器、计算字段编辑器与数据源维护页面。
+
+:::important[前置条件]
+使用 AI 助手前，需由管理员在 **系统设置 > AI 服务** 中开启 AI 服务并配置可用模型（模型需兼容流式输出与工具调用）。具体配置请参见 [AI 服务概述](../xpack/ai_service/overview) 与 [模型管理](../xpack/ai_service/model_management)。
+:::
+
+## 1 数据集 SQL 助手
+
+在数据集的自定义 SQL 编辑器中选择【SQL 助手】打开 AI 助手面板，输入问题后，AI 助手会根据当前数据集的执行方言与执行模式生成 SQL 建议，对候选结果进行校验与纠错后以建议卡片的形式展示，由用户确认后写回编辑器。建议存在校验问题时，面板会显示校验结果与修正建议，不会自动覆盖当前草稿。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/dataease/img/dataease/ai_service/sql_assistant.png"} alt="图 1  AI 辅助生成查询 SQL 语句" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  AI 辅助生成查询 SQL 语句</div>
+
+AI 助手内置 MySQL、PostgreSQL、Oracle、SQL Server、DB2、ClickHouse、Doris、StarRocks、GaussDB、KingbaseES、MariaDB、MongoDB、Elasticsearch、Impala、Redshift、H2、TiDB 等数据源的只读方言专题，并按数据库版本选用对应专题。对话支持多轮追问、引用某一轮建议、按原问题重试，连接中断后可在宽限时间内接回原回答。
+
+## 2 计算字段助手
+
+在数据集编辑页单击【新建计算字段】打开计算字段编辑器，再单击【计算字段助手】打开 AI 助手面板。输入字段名称与需求后，AI 助手会按数据集执行模式生成字段表达式，并对结果进行校验与纠错；确认无误后可单击【应用到当前草稿】写回字段表达式，也可基于该建议继续追问。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/dataease/img/dataease/ai_service/calc_field_assistant.png"} alt="图 2  AI 辅助生成计算字段" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  AI 辅助生成计算字段</div>
+
+计算字段助手适用于聚合指标、比例计算等字段表达式场景。生成结果中会展示输入 Token 与输出 Token 用量，字段表达式是否可用仍以编辑器中的校验结果为准。
+
+## 3 表关联 AI 建议
+
+在数据源的【表关联】标签页中单击【AI 发现关联】，AI 会根据表结构与字段信息自动发现表之间的关联关系，并生成关联建议。任务完成后页面提示新增、重复、结构变化与无效关联的数量；列表中展示关联名称与说明、左表 / 右表、关联条件、基数 / 推荐连接、关联来源与更新时间，可对 AI 生成的关联进行编辑、删除或人工确认。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/dataease/img/dataease/ai_service/ai_relations.png"} alt="图 3  AI 自动发现表关联" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  AI 自动发现表关联</div>
+
+关联来源标记为【AI生成】的记录由 AI 生成，需人工确认后使用；也可以单击【添加关联】手动维护。当关联引用的表或字段发生变化时，界面会完整列出缺失的表与字段。
+
+## 4 表与字段说明 AI 补全
+
+在数据源的【表与字段说明】标签页中单击【AI 补全说明】，选择需要补全的表（单次最多选择 30 张表，仅使用表结构和备注），AI 会根据表结构与字段信息自动生成表的业务说明与字段说明。任务完成后页面提示写入说明的条数；列表展示物理表、业务说明、说明来源、补全度、表关联数与更新时间，说明来源为【AI生成】的内容可继续编辑或人工确认。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/dataease/img/dataease/ai_service/ai_descriptions.png"} alt="图 4  AI 自动补充表与字段说明" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  AI 自动补充表与字段说明</div>
+
+表与字段说明维护完成后，可在数据源浏览字段时直接查看说明，也可在数据集编辑和 AI 助手对话中作为业务口径依据。
+
+:::note[说明]
+AI 助手生成的 SQL、字段表达式、表关联及表与字段说明均需由用户确认后生效，并遵循当前用户的资源权限、行列权限及脱敏规则；详细配置见 [模型管理](../xpack/ai_service/model_management) 与 [调用记录](../xpack/ai_service/call_records)。
+:::
