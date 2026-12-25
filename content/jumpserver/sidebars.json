@@ -543,18 +543,25 @@
                   "key": "doc:使用手册/管理员手册/系统设置/平台列表"
                 },
                 {
-                  "type": "doc",
-                  "id": "manual/admin/system_settings/ai_assistant",
+                  "type": "category",
                   "label": "AI 助手",
+                  "collapsed": true,
                   "className": "sidebar-item-badge-new",
-                  "key": "doc:使用手册/管理员手册/系统设置/AI 助手"
-                },
-                {
-                  "type": "doc",
-                  "id": "manual/admin/system_settings/mcp",
-                  "label": "Agent / MCP",
-                  "className": "sidebar-item-badge-new",
-                  "key": "doc:使用手册/管理员手册/系统设置/Agent / MCP"
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "manual/admin/system_settings/ai_assistant/config",
+                      "label": "助手配置",
+                      "key": "doc:使用手册/管理员手册/系统设置/AI 助手/助手配置"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "manual/admin/system_settings/ai_assistant/mcp",
+                      "label": "Agent / MCP",
+                      "key": "doc:使用手册/管理员手册/系统设置/AI 助手/Agent / MCP"
+                    }
+                  ],
+                  "key": "cat:使用手册/管理员手册/系统设置/AI 助手"
                 },
                 {
                   "type": "doc",
