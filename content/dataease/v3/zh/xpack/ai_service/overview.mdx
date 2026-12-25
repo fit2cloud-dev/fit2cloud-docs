@@ -1,0 +1,65 @@
+---
+title: AI 服务概述
+description: DataEase v3 AI 服务概述，介绍模型接入、AI 助手场景、配置流程以及模型管理与调用记录的入口关系。
+---
+
+## 1 功能概述
+
+AI 服务用于统一接入大语言模型，为 DataEase 中的 AI 助手提供模型能力。管理员可在【AI 服务】中接入兼容 OpenAI 接口的模型服务，设置模型与服务开关、系统默认模型、组织使用策略、数据使用范围与调用限制，并通过【调用记录】追踪每一次模型调用。
+
+在 DataEase v3.4.0 中，AI 服务主要支撑以下场景：
+
+- **数据集 SQL 助手**：在数据集自定义 SQL 编辑器中生成、校验和修正 SQL 建议。
+- **计算字段助手**：在计算字段编辑器中生成、校验和纠错字段表达式。
+- **数据源表关联与语义补全**：根据表结构与字段信息自动生成表关联、表与字段说明，由人工确认或修改。
+
+AI 助手内置 MySQL、PostgreSQL、Oracle、SQL Server、DB2、ClickHouse、Doris、StarRocks、GaussDB、KingbaseES、MariaDB、MongoDB、Elasticsearch、Impala、Redshift、H2、TiDB 等数据源的只读方言专题，并支持多轮追问、引用某一轮建议、按原问题重试以及连接中断后接回原回答。各场景的操作入口与示例见 [AI 助手](../../user_manual/dataset_ai_assistant)。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/dataease/img/dataease/ai_service/ai_assistant.png"} alt="图 1  数据集 SQL 助手使用 AI 服务" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  数据集 SQL 助手使用 AI 服务</div>
+
+## 2 模块入口
+
+在 **系统设置 > AI 服务** 下包含以下页面：
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  AI 服务页面与用途</div>
+
+| 页面 | 用途 |
+| --- | --- |
+| 模型管理 | 新增、测试、启用、停用和删除模型，设置系统默认模型；在【使用设置】标签页配置组织使用策略、数据使用范围和调用限制 |
+| 调用记录 | 按人员、资源、模型、执行结果等筛选调用记录，并回查单次执行的调用详情、步骤、耗时与 Token 用量 |
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/dataease/img/dataease/ai_service/model_list.png"} alt="图 2  AI 服务模型管理页面" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  AI 服务模型管理页面</div>
+
+## 3 配置流程
+
+- 在【模型管理】中新增模型，填写模型名称、服务类型、接口地址与 API Key，并选择或手动输入模型标识。
+- 单击【测试模型】，基础生成与结构化响应测试均通过后保存并启用模型。
+- 按需设置系统默认模型，在【使用设置】中配置组织使用策略、数据使用范围和调用限制。
+- 打开右上角【AI 服务】总开关。未添加模型时无法开启；关闭后所有组织及后台任务停止新的 AI 调用，现有配置保留。
+- 用户在数据集编辑器、数据源等入口使用 AI 助手，管理员在【调用记录】中查看执行情况。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/dataease/img/dataease/ai_service/default_model.png"} alt="图 3  系统默认模型选择" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  系统默认模型选择</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/dataease/img/dataease/ai_service/org_usage_policy.png"} alt="图 4  组织使用配置" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  组织使用配置</div>
+
+:::note[说明]
+模型服务需兼容 OpenAI 接口、流式输出与工具调用。使用 AI 助手前，需先在【AI 服务】中启用功能并配置可用模型。
+:::
+
+## 4 权限与留存
+
+管理员可在【权限配置】中为【用户】授予 AI 服务菜单权限：在 **权限配置 > 按资源配置 > 菜单权限** 中选择【AI 服务】下的【模型管理】或【调用记录】，再为右侧用户勾选相应权限；也可在 **按用户配置 > 用户 > 菜单权限** 中配置。系统设置中的菜单权限不支持直接授予角色，角色用于控制资源配置权限。未授权用户无法查看或操作相关页面。
+
+【调用记录】按当前用户可查看的组织范围展示，并受【执行审计记录】留存期限控制（默认 30 天）；超过留存期限的记录会被自动清理，无法再查看详情与步骤正文。调整留存期限不会改变已有记录的到期时间。详细操作见 [模型管理](./model_management) 与 [调用记录](./call_records)。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/dataease/img/dataease/ai_service/menu_permission.png"} alt="图 5  权限配置中的 AI 服务菜单权限" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  权限配置中的 AI 服务菜单权限</div>
