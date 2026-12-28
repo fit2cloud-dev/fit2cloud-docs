@@ -146,11 +146,37 @@
           "key": "doc:安装部署/源码部署"
         },
         {
-          "type": "doc",
-          "id": "installation/data_migration",
+          "type": "category",
           "label": "V2 - V3 数据迁移",
-          "key": "doc:安装部署/数据迁移",
-          "className": "sidebar-item-badge-hot"
+          "collapsed": true,
+          "className": "sidebar-item-badge-hot",
+          "key": "cat:安装部署/数据迁移",
+          "items": [
+            {
+              "type": "doc",
+              "id": "installation/ops_center",
+              "label": "部署运维中心",
+              "key": "doc:安装部署/数据迁移/部署运维中心"
+            },
+            {
+              "type": "doc",
+              "id": "installation/ops_instances",
+              "label": "接入实例",
+              "key": "doc:安装部署/数据迁移/接入实例"
+            },
+            {
+              "type": "doc",
+              "id": "installation/data_migration",
+              "label": "V2 迁移到 V3",
+              "key": "doc:安装部署/数据迁移/V2 迁移到 V3"
+            },
+            {
+              "type": "doc",
+              "id": "installation/migration_verify",
+              "label": "迁移核对与失败处理",
+              "key": "doc:安装部署/数据迁移/迁移核对与失败处理"
+            }
+          ]
         }
       ],
       "key": "cat:安装部署"

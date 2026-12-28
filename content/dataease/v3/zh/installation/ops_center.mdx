@@ -1,0 +1,117 @@
+---
+title: 部署运维中心
+description: 在 Linux 服务器上用 Docker Compose 部署 DataEase 运维中心 1.2，完成管理员初始化和常用配置，为接入实例和 V2 迁移做准备。
+---
+
+## 1 功能简介
+
+DataEase 运维中心用于管理 DataEase 实例的安装、升级、备份、还原和巡检，并支持将 V2 业务迁入 V3。V2 迁移到 V3 前，需要先部署运维中心并完成管理员初始化。
+
+本文介绍运维中心 1.2 的 Docker Compose 部署方式。部署完成后，浏览器访问运维中心控制台，再继续[接入实例](./ops_instances)。
+
+## 2 使用限制
+
+- **操作系统**：Linux 服务器，并已安装 Docker 和 Compose V2。已验证 Compose v2.40.3，旧版 Python `docker-compose` v1 不适用。
+- **镜像版本**：使用 `registry.cn-qingdao.aliyuncs.com/dataease/dataease-migration:v1.2`。
+- **管理范围**：默认配置可管理本机和远程服务器；仅管理远程服务器时，使用纯远程配置。
+- **访问安全**：默认监听 `0.0.0.0:8080`。公网部署前，先限制管理端口的访问来源，并通过 HTTPS 反向代理访问。
+
+## 3 前提条件
+
+- 已准备一台可运行 Docker 的 Linux 服务器。
+- 已从 [dataease-migration](https://github.com/dataease/dataease-migration) 的 `dev` 分支取得运维中心 1.2 对应的 Compose 文件。
+- 管理本机实例时，本机安装目录默认是 `/opt/dataease2.0` 和 `/opt/dataease3.0`。已有安装路径不同时，部署前先改好挂载目录。
+- 服务器磁盘需同时容纳运维中心数据卷、离线包和后续保护备份。
+
+:::important[部署前限制访问]
+运维中心会保存服务器连接、数据库凭据和备份。首次启动前，用安全组或防火墙限制 8080 端口的访问来源。
+:::
+
+## 4 操作步骤
+
+### 4.1 选择部署方式
+
+按需要管理的服务器范围，选择一份 Compose 配置，保存为部署目录下的 `docker-compose.yml`。
+
+- **本机和远程服务器**：使用仓库中的 `docker-compose.yml`。容器使用宿主机网络，挂载 Docker 套接字和安装目录，本机操作无需 SSH。
+- **仅远程服务器**：使用仓库中的 `docker-compose.remote.yml`。容器通过 SSH 管理目标机，只挂载运维数据卷并映射管理端口。
+
+仅需远程管理时，优先选择纯远程配置。两份配置的服务名均为 `migration`，默认容器名为 `dataease-migration`。
+
+部署时请直接使用仓库中的完整 Compose 文件，不要自行删减挂载项或安全配置。默认镜像标签为 `v1.2`，默认管理端口为 `8080`。
+
+### 4.2 启动服务
+
+1. 进入部署目录，确认实际使用的镜像。
+
+```bash
+docker compose config --images
+```
+
+2. 启动运维中心。
+
+```bash
+docker compose up -d
+docker compose ps
+```
+
+3. 确认 `migration` 服务处于运行状态。
+4. 浏览器打开 `http://<服务器IP>:8080`，将地址和端口换成实际值。
+
+若提示 `manifest unknown`，先核对镜像地址和标签。镜像暂不可用时，可在源码根目录执行 `docker build -t dataease-migration:local .`，再在部署目录的 `.env` 中设置 `OPERATIONS_IMAGE=dataease-migration:local`，然后执行 `docker compose up -d --pull never migration`。
+
+若保留了纯远程配置的原文件名，后续 Compose 命令都需要加上 `-f docker-compose.remote.yml`。
+
+### 4.3 初始化管理员
+
+1. 如果页面要求一次性初始化码，登录运维中心所在服务器，在任意目录执行：
+
+```bash
+docker exec dataease-migration setup-code
+```
+
+2. 将输出填入 **一次性初始化码**，设置 8 至 256 个字符的密码，单击 **设置并登录**。
+3. 进入运维概览后，按服务器上是否已安装 DataEase，继续[添加服务器或接入已有实例](./ops_instances)。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/dataease/img/dataease/ops/ops-setup.png"} alt="图 1  初始化管理员" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  初始化管理员</div>
+
+- 容器名有变动时，展开 **如何获取初始化码？**，或在部署目录执行 `docker compose exec migration setup-code`。
+- 本机直连若未要求初始化码，直接设置密码。初始化前重启过容器时，刷新页面并重新取码。
+- 首次启动前已指定 `OPERATIONS_ADMIN_PASSWORD` 时，直接使用该密码登录。已有数据卷沿用原密码，初始化码不能用于重置密码。
+
+登录成功后进入运维概览。上方显示全部实例统计，下方显示运维中心所在环境的运行状态、数据盘和内存。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/dataease/img/dataease/ops/ops-overview.png"} alt="图 2  运维中心概览" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  运维中心概览</div>
+
+## 5 常用配置
+
+在部署目录的 `.env` 文件中按需设置。修改后，等运行中的任务结束，再执行 `docker compose up -d migration`。
+
+- **OPERATIONS_HOST_ADDRESS**：默认 `0.0.0.0`。仅本机访问时设为 `127.0.0.1`，也可指定内网 IP。
+- **OPERATIONS_IMAGE**：覆盖 Compose 文件中的镜像地址。升级时核对该值是否仍指向旧版本。
+- **OPERATIONS_HOST_PORT**：修改运维中心端口，默认 `8080`。
+- **OPERATIONS_CONTAINER_NAME**：修改容器名，默认 `dataease-migration`。
+- **OPERATIONS_ALLOWED_ORIGINS**：反向代理的实际访问来源，例如 `https://ops.example.com`。代理需保留原始 Host，并传递 `X-Forwarded-For`。
+- **OPERATIONS_LOCAL_V2_DIR**、**OPERATIONS_LOCAL_V3_DIR**：本机安装目录，默认 `/opt/dataease2.0`、`/opt/dataease3.0`。两个目录不能重叠。
+- **OPERATIONS_DOWNLOAD_PRIVATE_ORIGINS**：允许访问的内网下载源。
+
+默认配置中，本机执行组件与 Java 服务在同一容器中。请为 Java 保留 UID/GID `61537`，宿主机文件系统需支持 POSIX ACL。仅使用可信镜像。
+
+## 6 注意事项
+
+:::warning[保留数据卷]
+更新运维中心时，沿用原项目名和数据卷。不要执行 `docker compose down -v`，该命令会删除运维数据卷中的实例登记、凭据、备份和软件包。
+:::
+
+:::note[区分两个账号]
+运维中心账号是 `admin`，用于登录运维中心，并确认查看密码、重置密码和卸载等操作。DataEase 的 `admin` 用于登录具体实例，验证迁移结果和授权安装插件。
+:::
+
+## 7 后续操作
+
+- 接入或安装 DataEase 实例，请参见[接入实例](./ops_instances)。
+- 将 V2 业务迁入 V3，请参见[V2 迁移到 V3](./data_migration)。
