@@ -147,34 +147,106 @@
         },
         {
           "type": "category",
-          "label": "V2 - V3 数据迁移",
+          "label": "运维中心",
           "collapsed": true,
           "className": "sidebar-item-badge-hot",
-          "key": "cat:安装部署/数据迁移",
+          "key": "cat:安装部署/运维中心",
           "items": [
+            {
+              "type": "doc",
+              "id": "installation/ops_overview",
+              "label": "运维概览与帮助",
+              "key": "doc:安装部署/运维中心/运维概览与帮助"
+            },
             {
               "type": "doc",
               "id": "installation/ops_center",
               "label": "部署运维中心",
-              "key": "doc:安装部署/数据迁移/部署运维中心"
+              "key": "doc:安装部署/运维中心/部署运维中心"
             },
             {
               "type": "doc",
               "id": "installation/ops_instances",
               "label": "接入实例",
-              "key": "doc:安装部署/数据迁移/接入实例"
+              "key": "doc:安装部署/运维中心/接入实例"
+            },
+            {
+              "type": "doc",
+              "id": "installation/ops_packages",
+              "label": "软件包管理",
+              "key": "doc:安装部署/运维中心/软件包管理"
+            },
+            {
+              "type": "doc",
+              "id": "installation/ops_install",
+              "label": "安装 DataEase",
+              "key": "doc:安装部署/运维中心/安装 DataEase"
             },
             {
               "type": "doc",
               "id": "installation/data_migration",
               "label": "V2 迁移到 V3",
-              "key": "doc:安装部署/数据迁移/V2 迁移到 V3"
+              "key": "doc:安装部署/运维中心/V2 迁移到 V3"
             },
             {
               "type": "doc",
               "id": "installation/migration_verify",
               "label": "迁移核对与失败处理",
-              "key": "doc:安装部署/数据迁移/迁移核对与失败处理"
+              "key": "doc:安装部署/运维中心/迁移核对与失败处理"
+            },
+            {
+              "type": "doc",
+              "id": "installation/ops_upgrade",
+              "label": "离线升级与回退",
+              "key": "doc:安装部署/运维中心/离线升级与回退"
+            },
+            {
+              "type": "doc",
+              "id": "installation/ops_backup",
+              "label": "创建、校验与导出备份",
+              "key": "doc:安装部署/运维中心/创建、校验与导出备份"
+            },
+            {
+              "type": "doc",
+              "id": "installation/ops_restore",
+              "label": "还原与异机重建",
+              "key": "doc:安装部署/运维中心/还原与异机重建"
+            },
+            {
+              "type": "doc",
+              "id": "installation/ops_plugins",
+              "label": "安装插件",
+              "key": "doc:安装部署/运维中心/安装插件"
+            },
+            {
+              "type": "doc",
+              "id": "installation/ops_health",
+              "label": "健康检查与巡检",
+              "key": "doc:安装部署/运维中心/健康检查与巡检"
+            },
+            {
+              "type": "doc",
+              "id": "installation/ops_automation",
+              "label": "管理自动任务",
+              "key": "doc:安装部署/运维中心/管理自动任务"
+            },
+            {
+              "type": "doc",
+              "id": "installation/ops_tasks",
+              "label": "任务中心与平台日志",
+              "key": "doc:安装部署/运维中心/任务中心与平台日志"
+            },
+            {
+              "type": "doc",
+              "id": "installation/ops_troubleshooting",
+              "label": "故障排查",
+              "key": "doc:安装部署/运维中心/故障排查"
+            },
+            {
+              "type": "doc",
+              "id": "installation/ops_faq",
+              "label": "登录与常见问题",
+              "key": "doc:安装部署/运维中心/登录与常见问题"
             }
           ]
         }

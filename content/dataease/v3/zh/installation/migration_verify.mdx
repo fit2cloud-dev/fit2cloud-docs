@@ -24,6 +24,10 @@ V2 迁移到 V3 完成后，需要先核对数量、授权、权限和关键业�
 
 V3 会给缺少「数据分析师」的组织补建该角色。数量对比中如果角色数增加，先核对多出的角色和原有授权，再判断差异是否符合预期。
 
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/dataease/img/dataease/ops/ops-migration-role-diff.png"} alt="图 2  角色数从 V2 的 3 变为 V3 的 4" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  角色数从 V2 的 3 变为 V3 的 4</div>
+
 同机迁移成功后，原 V2 的备份和巡检计划自动暂停。需要继续时，在 **备份与还原 > 备份计划** 或 **健康检查 > 巡检计划** 找到标有「已迁移」的 V2，单击 **复制到 V3** 并确认。V3 使用新计划，V2 的历史记录和备份保留份数独立计算。
 
 ## 3 恢复自动任务

@@ -64,11 +64,13 @@ docker compose ps
 
 ### 4.3 初始化管理员
 
-1. 如果页面要求一次性初始化码，登录运维中心所在服务器，在任意目录执行：
+1. 如果页面要求一次性初始化码，登录运维中心所在服务器，在任意目录执行取码命令。默认容器名下为：
 
 ```bash
 docker exec dataease-migration setup-code
 ```
+
+容器化部署时，页面 **如何获取初始化码？** 会直接给出带当前容器标识的命令（如 `docker exec e10cdc393876 setup-code`），以页面显示的为准。
 
 2. 将输出填入 **一次性初始化码**，设置 8 至 256 个字符的密码，单击 **设置并登录**。
 3. 进入运维概览后，按服务器上是否已安装 DataEase，继续[添加服务器或接入已有实例](./ops_instances)。
@@ -81,7 +83,7 @@ docker exec dataease-migration setup-code
 - 本机直连若未要求初始化码，直接设置密码。初始化前重启过容器时，刷新页面并重新取码。
 - 首次启动前已指定 `OPERATIONS_ADMIN_PASSWORD` 时，直接使用该密码登录。已有数据卷沿用原密码，初始化码不能用于重置密码。
 
-登录成功后进入运维概览。上方显示全部实例统计，下方显示运维中心所在环境的运行状态、数据盘和内存。
+登录成功后进入运维概览。上方是纳管服务器、需要关注、整体备份覆盖和进行中的任务四项统计；下方状态条显示运维中心自身的运行状态、数据盘占用、内存占用和近 1 小时错误数。内存一项在读到容器内存限制时显示「容器内存」，否则显示「JVM 堆内存」。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/dataease/img/dataease/ops/ops-overview.png"} alt="图 2  运维中心概览" />
 
@@ -101,7 +103,36 @@ docker exec dataease-migration setup-code
 
 默认配置中，本机执行组件与 Java 服务在同一容器中。请为 Java 保留 UID/GID `61537`，宿主机文件系统需支持 POSIX ACL。仅使用可信镜像。
 
-## 6 注意事项
+## 6 更新运维中心或切换模式
+
+**先核对监听地址。** 部分旧版仅监听本机。当前两份模板默认监听所有 IPv4 地址；若原来只通过本机或反向代理访问，替换配置前在部署目录的 `.env` 中明确保留原绑定，例如：
+
+```dotenv
+OPERATIONS_HOST_ADDRESS=127.0.0.1
+OPERATIONS_HOST_PORT=8080
+```
+
+1. 在 **任务中心** 等运行中的任务结束。如果 DataEase 升级涉及 MySQL 或 APISIX，且仍待核查、验收或回退，请保留两版离线包和升级前整体备份，先在原运维中心[完成核验或回退](./ops_upgrade)。
+2. 记录原部署目录、项目名、模式、端口和实际数据卷名。操作原部署时，沿用原来的 `-p`、`-f` 和 `--env-file` 参数，并保留原镜像供回退；本地构建时为新镜像使用不同的标签。
+3. **停服前先准备好新镜像**。在新配置目录设置需要的 `OPERATIONS_IMAGE` 覆盖值，执行 `docker compose config --images` 核对目标版本。使用仓库镜像时执行 `docker compose pull migration`；本地构建时执行 `docker image inspect --format '{{.Id}}' "$(docker compose config --images)"` 确认镜像存在。若镜像不可用，保持原服务运行。
+4. 用原配置执行 `docker compose stop`，备份整个运维数据卷、Compose 文件和 `.env`。从旧双容器升级或切换模式时，再用原配置执行 `docker compose down`；**不要加 `-v`，它会删除数据卷。**
+5. 在原目录替换配置，保留项目名、卷名和本机安装目录；若设置了 `OPERATIONS_IMAGE`，同步更新它。执行 `docker compose config --quiet` 检查语法，再用 `docker compose config --images` 核对镜像与第 3 步一致。
+6. 执行 `docker compose up -d --pull never`。用 `docker compose ps` 核对状态，在服务器用 `ss -lnt` 核对实际监听地址和端口。用原账号登录，核对实例、备份、软件包和计划。
+7. 如需回退，停止新服务，保留当前卷副本，再使用原配置、原镜像和升级前的卷备份恢复。不要用旧程序直接写入升级后的数据卷。
+
+纯远程模式会暂停本机计划，切回默认模式后恢复。若实例曾在原位置重装，请检查旧备份和巡检计划，按需[核对目标后启用](./ops_backup#7-重装或用途变化后启用计划)。
+
+## 7 直接运行 JAR
+
+使用 JDK 17 或以上，在包含 `plugins/` 的发行目录执行：
+
+```bash
+java -jar dataease-migration-1.2.jar
+```
+
+如单独存放插件，用 `MIGRATION_PLUGINS_DIRECTORY` 指定目录。Docker 和 JAR 均通过内置 JDBC 驱动迁移 MySQL。首次远程访问时，在启动 JAR 的工作目录执行 `cat data/operations/setup-code`；若配置了 `OPERATIONS_DATA_DIRECTORY`，读取该目录中的 `setup-code`。
+
+## 8 注意事项
 
 :::warning[保留数据卷]
 更新运维中心时，沿用原项目名和数据卷。不要执行 `docker compose down -v`，该命令会删除运维数据卷中的实例登记、凭据、备份和软件包。
@@ -111,7 +142,9 @@ docker exec dataease-migration setup-code
 运维中心账号是 `admin`，用于登录运维中心，并确认查看密码、重置密码和卸载等操作。DataEase 的 `admin` 用于登录具体实例，验证迁移结果和授权安装插件。
 :::
 
-## 7 后续操作
+## 9 后续操作
 
-- 接入或安装 DataEase 实例，请参见[接入实例](./ops_instances)。
+- 登录后先了解[运维概览与离线帮助](./ops_overview)。
+- 接入或安装 DataEase 实例，请参见[添加服务器与接入实例](./ops_instances)和[安装 DataEase](./ops_install)。
+- 上传或下载离线包，请参见[软件包管理](./ops_packages)。
 - 将 V2 业务迁入 V3，请参见[V2 迁移到 V3](./data_migration)。
