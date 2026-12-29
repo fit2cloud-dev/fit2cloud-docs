@@ -43,11 +43,13 @@ sudo systemctl status postgresql
 sudo -u postgres psql
 ```
 ```console
-CREATE DATABASE jumpserver;
 CREATE USER jumpserver WITH PASSWORD 'KXOeyNgDeTdpeu9q';
-GRANT ALL PRIVILEGES ON DATABASE jumpserver TO jumpserver;
+CREATE DATABASE jumpserver OWNER jumpserver;
 \q
 ```
+
+:::warning 注意：数据库 owner 必须为 `jumpserver`。如果数据库已经由 `postgres` 用户创建，请先执行 `ALTER DATABASE jumpserver OWNER TO jumpserver;`，否则安装时会因缺少 schema 权限和数据库 owner 权限而失败。
+:::
 
 ### 2.4 配置远程访问
 
