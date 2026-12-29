@@ -1,29 +1,29 @@
 ---
 title: JS-2026.11.18
-description: JumpServer 2026 年 11 月批次（JS-2026.11.18）修复的 10 项安全漏洞，含各版本分支最新安全版本、影响范围与升级建议。
+description: JumpServer 2026 年 11 月批次（JS-2026.11.18）修复的 10 项安全漏洞，含公告发布时各版本分支的安全版本、影响范围与升级建议。
 ---
 
-2026 年 11 月，JumpServer 开源项目组陆续收到多位安全研究人员提交的漏洞报告，并且已完成包括资源缓存机制缺陷导致身份认证绕过在内的 10 项漏洞修复。本页汇总本次修复涉及的漏洞、受影响版本以及对应的安全版本，使用受影响版本的用户请参照本页内容尽快完成升级。
+2026 年 11 月，JumpServer 开源项目组陆续收到多位安全研究人员提交的漏洞报告，并且已完成包括资源缓存机制缺陷导致身份认证绕过在内的 10 项漏洞修复。本页汇总本次修复涉及的漏洞、受影响版本以及对应的安全修复版本，使用受影响版本的用户请参照本页内容尽快完成升级。
 
 ## 1 修复方案
 
-建议用户尽快升级至对应的安全修复版本，以降低潜在的安全风险。各版本分支当前的最新安全版本如表 1 所示。
+建议用户尽快升级至对应的安全修复版本，以降低潜在的安全风险。公告发布时各版本分支的安全版本如表 1 所示。
 
-<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'16px 0 8px'}}>表 1  JumpServer 最新安全版本</div>
+<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'16px 0 8px'}}>表 1  JumpServer 公告发布时（2026-11-18）的安全版本</div>
 <table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'fixed', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
 <thead>
-<tr><th style={{width:'30%', padding:'8px', textAlign:'left'}}>版本分支</th><th style={{width:'30%', padding:'8px', textAlign:'left'}}>最新安全版本</th><th style={{width:'40%', padding:'8px', textAlign:'left'}}>版本说明</th></tr>
+<tr><th style={{width:'30%', padding:'8px', textAlign:'left'}}>版本分支</th><th style={{width:'30%', padding:'8px', textAlign:'left'}}>安全版本</th><th style={{width:'40%', padding:'8px', textAlign:'left'}}>版本说明</th></tr>
 </thead>
 <tbody>
 <tr><td style={{padding:'8px'}}>JumpServer V3</td><td style={{padding:'8px'}}><code>v3.10.24</code></td><td style={{padding:'8px'}}>LTS 版本</td></tr>
 <tr><td style={{padding:'8px'}}>JumpServer V4</td><td style={{padding:'8px'}}><code>v4.10.21</code></td><td style={{padding:'8px'}}>LTS 版本</td></tr>
-<tr><td style={{padding:'8px'}}>JumpServer V5</td><td style={{padding:'8px'}}><code>v5.1.1</code></td><td style={{padding:'8px'}}>当前版本</td></tr>
+<tr><td style={{padding:'8px'}}>JumpServer V5</td><td style={{padding:'8px'}}><code>v5.1.1</code></td><td style={{padding:'8px'}}>公告发布时的最新版本</td></tr>
 </tbody>
 </table>
 
 :::tip 提示
 
-已升级到上述版本的实例不受本次漏洞影响。若当前版本低于表 1 中的安全版本，且尚未完成升级，建议先评估所在网络的暴露面，再尽快安排升级窗口。
+已升级到上述版本或更高版本的实例不受本次漏洞影响。若当前版本低于表 1 中对应分支的安全版本，且尚未完成升级，建议先评估所在网络的暴露面，再尽快安排升级窗口。
 
 
 :::
@@ -104,7 +104,7 @@ description: JumpServer 2026 年 11 月批次（JS-2026.11.18）修复的 10 项
 
 ## 3 升级说明
 
-升级前请先确认当前版本所处的分支，再选择对应的目标版本：V3 分支升级到 `v3.10.24` LTS，V4 分支升级到 `v4.10.21` LTS，V5 分支升级到 `v5.1.1`。同一大版本内的升级可以直接覆盖安装，升级步骤与离线包获取方式请参阅[升级指南](../../installation/setup_linux_standalone/offline_upgrade.mdx)。
+升级前请先确认当前版本所处的分支。若当前版本仍受本次漏洞影响，至少应升级到公告发布时的安全版本：V3 分支升级到 `v3.10.24` LTS，V4 分支升级到 `v4.10.21` LTS，V5 分支升级到 `v5.1.1`。这些版本不代表各分支当前的最新版本；如无特定版本约束，建议直接升级到对应分支的最新版本。同一大版本内的升级可以直接覆盖安装，升级步骤与离线包获取方式请参阅[升级指南](../../installation/setup_linux_standalone/offline_upgrade.mdx)。
 
 跨大版本升级需要按顺序逐级进行，即 V3 先升级到 V3 的最新版本，再升级到 V4，最后升级到 V5，不能直接从 V3 跳到 V5，否则会因表结构变更导致升级失败。升级完成后，建议核对组件版本与登录、资产连接、账号改密等核心功能是否正常，并且确认当前版本已高于表 2 中对应漏洞的影响上限。
 
