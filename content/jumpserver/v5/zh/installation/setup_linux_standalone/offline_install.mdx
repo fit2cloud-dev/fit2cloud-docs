@@ -272,21 +272,25 @@ INSTALLATION_TELEMETRY_ENABLED=true
 # Vault storage is disabled by default.
 VAULT_ENABLED=false
 VAULT_BACKEND=openbao
-VAULT_OPENBAO_ADDR=http://openbao:8200
+VAULT_OPENBAO_ADDR=https://openbao:8200
 VAULT_OPENBAO_MOUNT_POINT=pam
 VAULT_OPENBAO_TOKEN=
 VAULT_OPENBAO_TIMEOUT=10
+VAULT_OPENBAO_VERIFY_TLS=true
+# Internal OpenBao fills this with the installer-managed CA path automatically.
+VAULT_OPENBAO_CACERT_FILE=
 
 # OpenBao SSH CA has an independent endpoint and least-privilege token. It may
 # use the same OpenBao cluster as Vault KV or a separate external cluster.
 SSH_CA_ENABLED=false
-SSH_CA_OPENBAO_ADDR=http://openbao:8200
+SSH_CA_OPENBAO_ADDR=https://openbao:8200
 SSH_CA_OPENBAO_TOKEN=
 SSH_CA_OPENBAO_MOUNT_POINT=ssh-client-signer
 SSH_CA_OPENBAO_ROLE=jumpserver
 SSH_CA_OPENBAO_TTL=300
 SSH_CA_OPENBAO_TIMEOUT=10
 SSH_CA_OPENBAO_VERIFY_TLS=true
+SSH_CA_OPENBAO_CACERT_FILE=
 # Optional comma-separated CIDRs seen by the target sshd.
 SSH_CA_OPENBAO_SOURCE_ADDRESS=
 
@@ -298,12 +302,13 @@ SSH_CA_OPENBAO_SOURCE_ADDRESS=
 OPENBAO_EXTERNAL=false
 
 OPENBAO_RAFT_NODE_ID=openbao
-OPENBAO_RAFT_API_ADDR=http://openbao:8200
-OPENBAO_RAFT_CLUSTER_ADDR=http://openbao:8201
+OPENBAO_RAFT_API_ADDR=https://openbao:8200
+OPENBAO_RAFT_CLUSTER_ADDR=https://openbao:8201
 OPENBAO_RAFT_BOOTSTRAP=true
 # Additional Raft nodes must set OPENBAO_RAFT_BOOTSTRAP=false and receive a
-# protected copy of openbao/init.json from the bootstrap node before startup.
-# OPENBAO_RAFT_RETRY_JOIN=http://openbao-1:8200,http://openbao-2:8200
+# protected copies of openbao/init.json and openbao/tls from the bootstrap node
+# before startup.
+# OPENBAO_RAFT_RETRY_JOIN=https://openbao-1:8200,https://openbao-2:8200
 
 OPENBAO_UNSEAL_KEY_SHARES=5
 OPENBAO_UNSEAL_KEY_THRESHOLD=3
@@ -327,7 +332,7 @@ JUMPSERVER_ENABLE_WALLPAPER=true
 
 - **检查配置文件**：首次安装时会依据 `config-example.txt` 在 `/opt/jumpserver/config` 下生成 `config.txt`，并检查 `loki/promtail.yml`、`openbao/server.hcl` 等配置文件。
 - **安装并配置 Docker**：自动完成 Docker 的安装、配置与启动。
-- **安装并配置 JumpServer**：生成 `SECRET_KEY`、`BOOTSTRAP_TOKEN`、`CHAT_AI_DELEGATION_SECRET`；确认持久化目录（默认 `/data/jumpserver`，安装后不可更改）；配置数据库（默认使用内置 PostgreSQL 16，使用外部 PostgreSQL 时要求 16 及以上）；配置 Redis（内置、外部或 Sentinel）；确认对外访问端口（默认 HTTP 80）；选择语言与时区。
+- **安装并配置 JumpServer**：生成 `SECRET_KEY`、`BOOTSTRAP_TOKEN`、`CHAT_AI_DELEGATION_SECRET`；确认持久化目录（默认 `/data/jumpserver`，安装后不可更改）；配置数据库（默认使用内置 PostgreSQL 18.7，使用外部 PostgreSQL 时要求 16 及以上）；配置 Redis（内置、外部或 Sentinel）；确认对外访问端口（默认 HTTP 80）；选择语言与时区。
 - **加载 Docker 镜像**：从离线包的 `images/` 目录加载各组件镜像，并导入虚拟应用离线资源。
 - **初始化数据库**：启动 core、postgresql、redis 容器，并自动执行数据库迁移。
 - **安装 JDMC**：企业版会额外在宿主机安装 JDMC 组件，详见下一节。
@@ -355,7 +360,7 @@ JUMPSERVER_ENABLE_WALLPAPER=true
 
 ## 2 JDMC 组件
 
-从 v5 版本起，安装器会随 JumpServer 一并安装 **JDMC**（设备管理控制台），用于管理堡垒机所在服务器。JDMC 不需要单独安装，也不作为容器运行，而是以宿主机 systemd 服务的方式部署，服务名为 `jdmc.service`：可执行文件位于 `/opt/jdmc/jdmc`，配置文件位于 `/data/jdmc/jdmc.yaml`。
+从 v5 版本起，安装器会在企业版（`USE_XPACK=1`）中随 JumpServer 一并安装 **JDMC**（设备管理控制台），用于管理堡垒机所在服务器。JDMC 不需要单独安装，也不作为容器运行，而是以宿主机 systemd 服务的方式部署，服务名为 `jdmc.service`：可执行文件位于 `/opt/jdmc/jdmc`，配置文件位于 `/data/jdmc/jdmc.yaml`。
 
 JDMC 的启停随 JumpServer 一并管理，执行 `./jmsctl.sh start`、`stop`、`restart`、`status`、`down` 时会同时管理 JDMC 服务；查看 JDMC 日志使用以下命令：
 
