@@ -15,42 +15,55 @@ description: 介绍 JumpServer 高可用集群中 02 节点的部署流程，包
 ### 2.1 安装 NFS 依赖包
 
 ```sh
-apt -y install nfs-utils
+apt -y install nfs-common
 showmount -e 192.168.100.11
 ```
 
 ### 2.2 挂载 NFS 目录
 
 ```sh
-# 将 Core 持久化目录挂载到 NFS, 默认 /opt/jumpserver/core/data, 请根据实际情况修改
+# 将 Core 持久化目录挂载到 NFS, 默认 /data/jumpserver/core/data, 请根据实际情况修改
 # JumpServer 持久化目录定义相关参数为 VOLUME_DIR, 在安装 JumpServer 过程中会提示
-mkdir /opt/jumpserver/core/data
-mount -t nfs 192.168.100.11:/data /opt/jumpserver/core/data
+mkdir -p /data/jumpserver/core/data
+mount -t nfs 192.168.100.11:/data /data/jumpserver/core/data
 ```
 
 ### 2.3 配置 NFS 共享目录开机自动挂载
 
 ```sh
 # 可以写入到 /etc/fstab, 重启自动挂载. 注意: 设置后如果 nfs 损坏或者无法连接该服务器将无法启动
-echo "192.168.100.11:/data /opt/jumpserver/core/data nfs defaults 0 0" >> /etc/fstab
+echo "192.168.100.11:/data /data/jumpserver/core/data nfs defaults 0 0" >> /etc/fstab
 ```
 
 ## 3 安装 JumpServer 
 ### 3.1 下载安装包
 
-- 从飞致云社区 [下载最新的 linux/amd64 离线包](https://community.fit2cloud.com/#/products/jumpserver/downloads), 并上传到部署服务器的 /opt 目录。
+- 从飞致云社区 [下载最新的 linux/amd64 离线包](https://community.fit2cloud.com/#/products/jumpserver/downloads)，并上传到部署服务器的 `/opt` 目录。
+
+```sh
+cd /opt
+tar -xf jumpserver-ce-5.3.0-x86_64.tar.gz
+cd jumpserver-ce-5.3.0-x86_64
+```
+
 ### 3.2 修改临时配置文件
 
 ```sh
 vi config-example.txt
 ```
-```dotenv {10,11}
+```dotenv {16,17}
 
-# 修改下面选项, 其他保持默认, 请勿直接复制此处内容。配置文件中的 bootstrap_token , SECRET_KEY 必须要和集群内其他 JumpServer 节点一致, 否则数据库数据和组件注册将受到影响。
+# 修改下面选项, 其他保持默认, 请勿直接复制此处内容。配置文件中的 BOOTSTRAP_TOKEN、SECRET_KEY 必须要和集群内其他 JumpServer 节点一致, 否则数据库数据和组件注册将受到影响。
 
 # 安装配置
 ### 注意持久化目录 VOLUME_DIR, 如果上面 NFS 挂载其他目录, 此处也要修改. 如: NFS 挂载到 /data/jumpserver/core/data, 则 VOLUME_DIR=/data/jumpserver
 VOLUME_DIR=/data/jumpserver
+
+# 访问配置
+### HTTP 集群由 HAProxy 提供访问，关闭节点自带 HTTPS 跳转
+HTTPS_PORT=0
+### 允许通过 HAProxy VIP 访问；如有域名或直接通过节点 IP 访问，一并加入，HTTP 场景需保留协议头
+DOMAINS=http://192.168.100.100
 
 # Core 配置
 ### 启动后不能再修改，否则密码等等信息无法解密, 请勿直接复制下面的字符串
@@ -64,7 +77,7 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE=True                             # 关闭浏览�
 DB_ENGINE=postgresql
 DB_HOST=192.168.100.11
 DB_PORT=5432
-DB_USER=postgres
+DB_USER=jumpserver
 DB_PASSWORD=CHANGE_ME_DB
 DB_NAME=jumpserver
 
@@ -74,8 +87,8 @@ REDIS_HOST=192.168.100.11
 REDIS_PORT=6379
 REDIS_PASSWORD=CHANGE_ME_REDIS
 
-# KoKo Lion 配置
-SHARE_ROOM_TYPE=redis                                            # KoKo Lion 使用 redis 共享
+# KoKo 配置
+SHARE_ROOM_TYPE=redis                                            # KoKo 使用 redis 共享
 REUSE_CONNECTION=False                                           # Koko 禁用连接复用
 ```
 
@@ -92,13 +105,11 @@ REUSE_CONNECTION=False                                           # Koko 禁用�
 ./jmsctl.sh start
 ```
 ```console
-Creating network "jms_net" with driver "bridge"
-Creating jms_core      ... done
-Creating jms_celery    ... done
-Creating jms_lion      ... done
-Creating jms_koko      ... done
-Creating jms_magnus    ... done
-Creating jms_web       ... done
+[+] Running 4/4
+ ✔ Container jms_ansible_executor  Started
+ ✔ Container jms_core              Started
+ ✔ Container jms_koko              Started
+ ✔ Container jms_web               Started
 ```
 
 ## 扩展更多节点

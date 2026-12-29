@@ -15,12 +15,22 @@ description: 介绍在 JumpServer 部署方案中安装配置 MinIO 对象存储
 192.168.100.41
 ```
 ## 2 通过 Docker Compose 安装配置 MinIO
+
+:::note MinIO 镜像
+MinIO 社区版已改为仅源码分发，不再提供预编译 Docker 镜像，`minio/minio:latest` 可能无法直接拉取。请使用实际可访问的镜像地址，或参考 [MinIO 官方仓库](https://github.com/minio/minio) 自行构建镜像，并修改下方 `docker-compose.yml` 中的 `image`。
+:::
+
 ### 2.1 MinIO 持久化数据目录创建
 
 ```sh
 sudo mkdir -p /opt/jumpserver/minio/data /opt/jumpserver/minio/config
 ```
-### 2.2 docker-compose.yml 配置
+### 2.2 创建并配置 docker-compose.yml
+
+```sh
+cd /opt/jumpserver
+vim docker-compose.yml
+```
 
 ```dotenv
     ## 请自行修改账号密码并牢记，丢失后可以删掉容器后重新用新密码创建，数据不会丢失
@@ -47,24 +57,24 @@ services:
       - /opt/jumpserver/minio/config:/root/.minio
     command: server /data --console-address ":9001"
 ```
-### 2.4 启动 MinIO 服务
+### 2.3 启动 MinIO 服务
 
 ```sh
-    cd /opt/jumpserver
-    docker compose up -d
+cd /opt/jumpserver
+docker compose up -d
 ```
 
 ## 3 MinIO 配置
 ### 3.1 在 MinIO 中创建 Buckets
 
-- 访问 `http://192.168.100.41:9000`，输入刚才设置的 MinIO 账号密码登录。
+- 访问 `http://192.168.100.41:9001`，输入刚才设置的 MinIO 账号密码登录。
 - 点击左侧菜单的 Buckets，选择 Create Bucket 创建桶，Bucket Name 输入 jumpserver，然后点击 Save 保存。
 
 ### 3.2 在 JumpServer 中配置 MinIO
 
 - 访问 JumpServer Web 页面并使用管理员账号进行登录。
-- 点击左侧菜单栏的 [终端管理]，在页面的上方选择 [存储配置]，在 [录像存储] 下方选择 [创建] 选择 [Ceph]
-- 根据下方的说明进行填写，保存后在 [终端管理] 页面对所有组件进行 [更新]，录像存储选择 [jms-mino]，提交。
+- 单击右上角齿轮进入 **系统设置 > 存储设置**，在 **对象存储** 页签点击 **创建**，选择 **Ceph**。
+- 根据下方的说明进行填写，保存后在 **系统设置 > 组件设置 > 组件列表** 中更新相关组件，将 **录像存储** 选择为 `jms-minio`，提交。
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  MinIO 存储配置参数说明</div>
 
