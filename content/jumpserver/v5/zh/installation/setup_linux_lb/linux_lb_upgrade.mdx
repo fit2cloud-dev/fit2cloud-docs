@@ -20,12 +20,11 @@ description: 说明 JumpServer Linux 负载均衡集群模式的升级注意事�
 
 ```sh
 cd /opt
-tar -xf jumpserver-offline-installer-v4.10.17-amd64.tar.gz
-cd jumpserver-offline-installer-v4.10.17-amd64
+tar -xf jumpserver-ce-5.3.0-x86_64.tar.gz
+cd jumpserver-ce-5.3.0-x86_64
 ```
 ```sh
-# 额外节点可以设置 SKIP_BACKUP_DB=1 跳过数据库备份, 第一个升级节点不要跳过备份
-export SKIP_BACKUP_DB=1
+# 第一个升级节点不要跳过数据库备份；后续节点升级前可执行 export SKIP_BACKUP_DB=1 跳过数据库备份
 ./jmsctl.sh upgrade
 ./jmsctl.sh start
 ```
