@@ -36,9 +36,9 @@ description: 说明 JumpServer Linux 负载均衡高可用部署的前置准备�
 | NFS           |  192.168.100.11  |  -                      | Core             | 2Core/8GB RAM/100G HDD | 4Core/16GB RAM/1T   SSD |
 | PostgreSQL         |  192.168.100.11  | 5432                    | Core             | 2Core/8GB RAM/90G  HDD | 4Core/16GB RAM/1T   SSD |
 | Redis         |  192.168.100.11  | 6379                    | Core, Koko | 2Core/8GB RAM/90G  HDD | 4Core/16GB RAM/1T   SSD |
-| HAProxy       |  192.168.100.100 | 80,443,2222,5525 | All              | 2Core/4GB RAM/60G  HDD | 4Core/8GB  RAM/60G  SSD |
-| JumpServer 01 |  192.168.100.21  | 80,2222,5525     | HAProxy          | 2Core/8GB RAM/60G  HDD | 4Core/8GB  RAM/90G  SSD |
-| JumpServer 02 |  192.168.100.22  | 80,2222,5525     | HAProxy          | 2Core/8GB RAM/60G  HDD | 4Core/8GB  RAM/90G  SSD |
+| HAProxy       |  192.168.100.100 | 80,443,2222,5001,5525 | All              | 2Core/4GB RAM/60G  HDD | 4Core/8GB  RAM/60G  SSD |
+| JumpServer 01 |  192.168.100.21  | 80,2222,5001,5525     | HAProxy          | 2Core/8GB RAM/60G  HDD | 4Core/8GB  RAM/90G  SSD |
+| JumpServer 02 |  192.168.100.22  | 80,2222,5001,5525     | HAProxy          | 2Core/8GB RAM/60G  HDD | 4Core/8GB  RAM/90G  SSD |
 | MinIO         |  192.168.100.41  | 9000,9001               | Core, KoKo | 2Core/4GB RAM/100G HDD | 4Core/8GB  RAM/1T   SSD |
 | Elasticsearch |  192.168.100.51  | 9200,9300               | Core, KoKo       | 2Core/4GB RAM/100G HDD | 4Core/8GB  RAM/1T   SSD |
     
