@@ -8,7 +8,7 @@ description: 介绍 JumpServer 的 LDAP 认证配置，说明目录服务连接�
 
 - 通过点击页面右上角小齿轮进入 **系统设置** 页面，点击 **认证设置 &gt; LDAP** ，进入 LDAP 配置页面。
 - **轻量级目录访问协议(LDAP)** 是一种开放式协议，用于访问和管理分布式目录信息。主要应用于集中式身份验证和目录服务，如存储用户账户、权限及组织结构信息等。LDAP 被广泛应用于企业身份管理、单点登录(SSO)和访问控制系统中。
-- **可分辨名称(DN)** 是 LDAP 目录中每个条目的唯一标识符，类似于文件系统中的完整路径，例如 `cn=admin，ou=Users，dc=example，dc=com`。
+- **可分辨名称(DN)** 是 LDAP 目录中每个条目的唯一标识符，类似于文件系统中的完整路径，例如 `cn=admin,ou=Users,dc=example,dc=com`。
 - **组织单位(OU)** 用于组织和管理 LDAP 目录中的对象，类似于文件系统中的目录结构。例如，一个组织可能包含多个 OU，如 `ou=HR` 和 `ou=IT`，用于区分不同部门的用户和资源。
 
 ## 基础配置
@@ -29,9 +29,9 @@ description: 介绍 JumpServer 的 LDAP 认证配置，说明目录服务连接�
 <tbody>
 <tr><td style={{padding:'8px'}}>LDAP</td><td style={{padding:'8px'}}>勾选启用 LDAP 身份验证</td><td style={{padding:'8px'}}>启用/禁用</td></tr>
 <tr><td style={{padding:'8px'}}>服务器</td><td style={{padding:'8px'}}>LDAP 服务器 URI</td><td style={{padding:'8px'}}><code>ldap://example.com:389</code> 或 <code>ldaps://example.com:636</code></td></tr>
-<tr><td style={{padding:'8px'}}>绑定 DN</td><td style={{padding:'8px'}}>具有查询权限的用户 DN，用于查询和筛选用户</td><td style={{padding:'8px'}}><code>cn=admin，dc=example，dc=com</code> 或者 <code>user@domain.com</code> 格式</td></tr>
+<tr><td style={{padding:'8px'}}>绑定 DN</td><td style={{padding:'8px'}}>具有查询权限的用户 DN，用于查询和筛选用户</td><td style={{padding:'8px'}}><code>cn=admin,dc=example,dc=com</code> 或者 <code>user@domain.com</code> 格式</td></tr>
 <tr><td style={{padding:'8px'}}>密码</td><td style={{padding:'8px'}}>绑定 DN 用户的密码</td><td style={{padding:'8px'}}></td></tr>
-<tr><td style={{padding:'8px'}}>用户 OU</td><td style={{padding:'8px'}}>搜索起始 OU，指定从何处开始搜索用户，多个值用 <code>|</code> 分隔</td><td style={{padding:'8px'}}><code>ou=users，dc=example，dc=com |ou=tech，dc=example，dc=com</code></td></tr>
+<tr><td style={{padding:'8px'}}>用户 OU</td><td style={{padding:'8px'}}>搜索起始 OU，指定从何处开始搜索用户，多个值用 <code>|</code> 分隔</td><td style={{padding:'8px'}}><code>ou=users,dc=example,dc=com|ou=tech,dc=example,dc=com</code></td></tr>
 <tr><td style={{padding:'8px'}}>用户过滤器</td><td style={{padding:'8px'}}>搜索 LDAP 用户的过滤器表达式</td><td style={{padding:'8px'}}>默认表达式为 <code>(cn=%(user)s)</code></td></tr>
 <tr><td style={{padding:'8px'}}>映射属性</td><td style={{padding:'8px'}}>用户属性映射。键表示 JumpServer 用户属性名称，值对应 LDAP 用户属性名称</td><td style={{padding:'8px'}}>示例见下文</td></tr>
 <tr><td style={{padding:'8px'}}>严格模式</td><td style={{padding:'8px'}}>启用严格模式后，全量或自动同步将禁用系统中未在 LDAP 中发现的用户</td><td style={{padding:'8px'}}></td></tr>
