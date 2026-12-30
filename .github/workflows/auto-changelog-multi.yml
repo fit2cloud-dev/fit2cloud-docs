@@ -47,6 +47,7 @@ env:
 
 jobs:
   list:
+    if: github.repository == 'fit2cloud-dev/fit2cloud-docs'
     runs-on: ubuntu-latest
     outputs:
       products: ${{ steps.resolve.outputs.products }}
@@ -72,7 +73,7 @@ jobs:
 
   changelog:
     needs: list
-    if: ${{ needs.list.outputs.products != '[]' }}
+    if: ${{ github.repository == 'fit2cloud-dev/fit2cloud-docs' && needs.list.outputs.products != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:

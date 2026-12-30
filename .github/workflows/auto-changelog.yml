@@ -42,6 +42,7 @@ env:
 
 jobs:
   changelog:
+    if: github.repository == 'fit2cloud-dev/fit2cloud-docs'
     runs-on: ubuntu-latest
     timeout-minutes: 15
 

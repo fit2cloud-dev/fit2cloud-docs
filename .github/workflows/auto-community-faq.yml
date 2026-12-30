@@ -151,8 +151,8 @@
 #   - schedule 只在仓库默认分支(main)上生效；放在功能分支时只能用 workflow_dispatch。
 #   - 上期 PR 若是 **squash 合并**：本 workflow 不依赖提交历史（以 main 为基线重建分支 +
 #     从基线快照里取上期新增条目），因此 squash 合并不再引起任何冲突或历史问题。
-#   - 在 fork 上测试时：fork 的定时任务默认关闭，用 workflow_dispatch 手动跑即可；
-#     ⚠️ 不要在 fork 上启用定时，否则 fork 与 upstream 会各开一个重复的 PR。
+#   - 本 workflow 仅在主仓库（fit2cloud-dev/fit2cloud-docs）执行；
+#     fork 上触发（含 workflow_dispatch 手动运行）会直接跳过，不会开重复 PR。
 #
 # 收录口径（见脚本内 PASS1/PASS2 提示词，可按需调整）:
 #   - 选题以「长期复用价值」为准，不按频率：版本升级/兼容性/功能变化/环境要求/报错根因/
@@ -253,6 +253,7 @@ jobs:
   # 先解析出要跑哪些产品，再按矩阵展开 —— 与 auto-changelog-multi.yml 同一套写法，
   # 好处是「该跑哪些产品」只在工件（脚本 PRODUCTS 表）里维护一份，workflow 不抄第二遍。
   list:
+    if: github.repository == 'fit2cloud-dev/fit2cloud-docs'
     runs-on: ${{ fromJSON(vars.RUNNER_LABELS || '["ubuntu-latest"]') }}
     timeout-minutes: 10
     outputs:
@@ -286,9 +287,9 @@ jobs:
   community-faq:
     needs: list
     # 白名单里写了未知产品时 --matrix 会返回空数组，这里直接整体跳过，不再展开空矩阵
-    if: ${{ needs.list.outputs.products != '[]' }}
-    # runner 由**仓库 Variables** 控制，文件里不写死 —— fork 与 upstream 内容保持一致，
-    # 各自仓库按需配置（不配即为默认值，行为与从前完全相同）：
+    if: ${{ github.repository == 'fit2cloud-dev/fit2cloud-docs' && needs.list.outputs.products != '[]' }}
+    # runner 由**仓库 Variables** 控制，文件里不写死 —— 主仓库按需配置
+    # （不配即为默认值，行为与从前完全相同）：
     #   未配置 RUNNER_LABELS            -> ["ubuntu-latest"]（GitHub 托管，境外）
     #   RUNNER_LABELS=["self-hosted","f2c"] -> 落到国内自托管 runner（见文件头「运行环境」）
     # 默认模型网关是飞致云自有网关 https://ai.fit2cloud.cn/gateway/v1（已写死在 env 里，

@@ -46,6 +46,7 @@ concurrency:
 jobs:
   build-and-deploy:
     name: Build & Deploy to OSS
+    if: github.repository == 'fit2cloud-dev/fit2cloud-docs'
     runs-on: ubuntu-latest
     timeout-minutes: 90
 

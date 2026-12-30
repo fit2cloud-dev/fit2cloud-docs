@@ -67,6 +67,7 @@ concurrency:
 jobs:
   build-pdf:
     name: Build PDF Artifact
+    if: github.repository == 'fit2cloud-dev/fit2cloud-docs'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
