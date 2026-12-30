@@ -19,18 +19,9 @@ export function Link(props: LinkProps) {
   const version = useVersion();
   const lang = useLang();
 
-  // 1Panel 读取 h3 的全部文本，版本号必须以 v 开头。锚点的 # 由 CSS 显示。
-  if (
-    __DOCS_PROJECT__ === "1panel" &&
-    props.className === "rp-header-anchor" &&
-    props.href?.startsWith("#v") &&
-    /^\/changelog(?:\.html|\/)?$/.test(removeBase(pathname))
-  ) {
-    return (
-      <OriginalLink {...props} data-version-anchor>
-        {null}
-      </OriginalLink>
-    );
+  // 用 CSS 显示 #，避免 MaxKB 分段和 1Panel 版本解析读到额外的标题文本。
+  if (props.className === "rp-header-anchor" && props.children === "#") {
+    return <OriginalLink {...props}>{null}</OriginalLink>;
   }
 
   const label = props["aria-label"] || props.children;
