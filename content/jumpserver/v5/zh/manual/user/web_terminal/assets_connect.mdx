@@ -69,7 +69,7 @@ Web 终端的核心功能是连接资产。在左侧资产树中单击目标资�
 
 **应用** 指借助本地客户端程序建立连接，例如 **SSH Client**、**SFTP 客户端**、**远程桌面客户端**，以及用于生成客户端连接信息的 **SSH 向导**。该类方式由 JumpServer 客户端在本地调用对应的客户端程序并代填账号等信息，使用前需先下载并安装 JumpServer 客户端，并完成连接设置（例如本地应用启动路径），详见 [客户端概览](../../client/overview.mdx)；其中 **远程桌面客户端**、**数据库客户端** 等还需已获得 X-Pack 授权。选择该类方式时，连接按钮显示为 **客户端打开**。
 
-**远程应用** 指由管理员预先发布的远程应用，例如数据库连接中发布的 DBeaver、Web 资产中内置的 JumpServer WebLite。该类方式需要管理员先部署应用发布机并在其上发布应用，连接配置中才会出现对应选项，详见 [远程应用](../../admin/app_management/remote_apps.mdx)。远程应用的连接方式可在 **高级选项** 的 **远程应用连接方式** 中设置。
+**远程应用** 指由管理员预先发布的远程应用，例如数据库连接中内置的 **DBX**、Web 资产中内置的 **JumpServer WebLite**。该类方式需要管理员先部署应用发布机并在其上发布应用，连接配置中才会出现对应选项，详见 [远程应用](../../admin/app_management/remote_apps.mdx)。远程应用的连接方式可在 **高级选项** 的 **远程应用连接方式** 中设置。
 
 **虚拟应用** 指由管理员通过虚拟应用功能发布的 Linux 图形化应用，可用于发布 Web、数据库等资产，列表中可选的项即管理员已发布的虚拟应用名称。该方式需要管理员先在 **系统设置 > 功能设置 > 虚拟应用** 中开启该功能并完成发布，连接配置中才会出现对应选项，详见 [虚拟应用](../../admin/app_management/virtual_apps.mdx)。
 
@@ -127,7 +127,9 @@ RDP 协议的高级选项中提供 **分辨率**，用于设置远程桌面的�
 
 **内置** 类别下通常提供两种方式：**内置终端** 以命令行方式连接数据库，适合执行 SQL 语句与查看执行结果；**数据库工作台** 以图形化方式连接数据库，在浏览器中提供表结构浏览与数据查询界面。
 
-**应用** 与 **远程应用** 类别下提供管理员已发布的远程应用，例如 **DBeaver 社区版**。选择该类方式时，可在 **高级选项** 的 **远程应用连接方式** 中选择远程应用的打开方式，连接按钮显示为 **连接** 或 **客户端打开**。
+**应用** 类别下提供 **数据库客户端** 与 **DB 连接向导**。使用 **数据库客户端** 需要已获得 X-Pack 授权，并在 JumpServer 客户端的 **应用设置** 中配置本地应用路径。新安装的客户端默认使用 **DBX**（ClickHouse 默认仍为 **DBeaver Community**），**DBeaver Community** 也可作为其他数据库类型的可选本地客户端；具体默认应用以客户端 **应用设置** 中的选择为准。选择 **数据库客户端** 时，连接按钮显示为 **客户端打开**。
+
+**远程应用** 类别下提供管理员已发布的数据库远程应用，例如内置的 **DBX**。选择该类方式时，可在 **高级选项** 的 **远程应用连接方式** 中选择打开方式，连接按钮显示为 **连接** 或 **客户端打开**。
 
 数据库协议的 **高级选项** 中提供 **字符终端 Backspace As Ctrl + H** 与 **Disable auto completion**，后者用于关闭命令行方式下的自动补全。
 
@@ -143,7 +145,7 @@ RDP 协议的高级选项中提供 **分辨率**，用于设置远程桌面的�
 
 <table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'fixed', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
 <thead>
-<tr><th style={{width:'24%', padding:'8px'}}>数据库类型</th><th style={{width:'12%', padding:'8px'}}>Web GUI</th><th style={{width:'12%', padding:'8px'}}>Web CLI</th><th style={{width:'18%', padding:'8px'}}>数据库客户端（X-Pack）</th><th style={{width:'18%', padding:'8px'}}>DB 连接向导（X-Pack）</th><th style={{width:'16%', padding:'8px'}}>远程应用方式</th></tr>
+<tr><th style={{width:'24%', padding:'8px'}}>数据库类型</th><th style={{width:'12%', padding:'8px'}}>Web GUI</th><th style={{width:'12%', padding:'8px'}}>Web CLI</th><th style={{width:'18%', padding:'8px'}}>数据库客户端（X-Pack）</th><th style={{width:'18%', padding:'8px'}}>DB 连接向导（X-Pack）</th><th style={{width:'16%', padding:'8px'}}>远程应用（DBX）</th></tr>
 </thead>
 <tbody>
 <tr><td style={{padding:'8px'}}>MySQL</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td></tr>
@@ -153,13 +155,13 @@ RDP 协议的高级选项中提供 **分辨率**，用于设置远程桌面的�
 <tr><td style={{padding:'8px'}}>SQLServer（X-Pack）</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td></tr>
 <tr><td style={{padding:'8px'}}>Redis</td><td style={{padding:'8px'}}>✗</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td></tr>
 <tr><td style={{padding:'8px'}}>MongoDB</td><td style={{padding:'8px'}}>✗</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td></tr>
-<tr><td style={{padding:'8px'}}>ClickHouse（X-Pack）</td><td style={{padding:'8px'}}>✗</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✗</td><td style={{padding:'8px'}}>✗</td><td style={{padding:'8px'}}>✓</td></tr>
-<tr><td style={{padding:'8px'}}>Dameng（X-Pack）</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✗</td><td style={{padding:'8px'}}>✗</td><td style={{padding:'8px'}}>✗</td><td style={{padding:'8px'}}>✓</td></tr>
-<tr><td style={{padding:'8px'}}>DB2（X-Pack）</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✗</td><td style={{padding:'8px'}}>✗</td><td style={{padding:'8px'}}>✗</td><td style={{padding:'8px'}}>✓</td></tr>
+<tr><td style={{padding:'8px'}}>ClickHouse（X-Pack）</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td></tr>
+<tr><td style={{padding:'8px'}}>Dameng（X-Pack）</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td></tr>
+<tr><td style={{padding:'8px'}}>DB2（X-Pack）</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✓</td><td style={{padding:'8px'}}>✗</td></tr>
 </tbody>
 </table>
 
-说明：✓ 表示支持该连接方式，✗ 表示不支持；表中未列出的数据库类型以实际显示为准。
+说明：✓ 表示支持该连接方式，✗ 表示不支持；远程应用列以内置 **DBX** 的支持范围为准，其他远程应用及表中未列出的数据库类型以实际显示为准。
 
 ## 7 Web 应用连接
 
