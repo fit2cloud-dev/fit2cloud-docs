@@ -933,7 +933,7 @@
             {
               "type": "doc",
               "id": "manual/admin/audit/session_audit/reports",
-              "label": "报告",
+              "label": "审计报告",
               "key": "doc:使用手册/审计员手册/报告"
             }
           ],
