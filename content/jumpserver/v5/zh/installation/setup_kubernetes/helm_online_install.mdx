@@ -1,12 +1,18 @@
 ---
 title: 安装指南
-description: 介绍使用 Helm 在线安装 JumpServer 到 Kubernetes 集群的步骤，包括环境要求、添加 Helm 源、编辑 values.yaml、部署 JumpServer 以及卸载。
+description: 介绍使用 Helm 在线安装 JumpServer 到 Kubernetes 集群的步骤，包括环境要求、添加 Helm 源、获取并编辑 values.yaml、部署 JumpServer 以及卸载。
 ---
 
 ## 1 环境要求
 
 - Kubernetes 1.20+
 - Helm 3.0
+- PostgreSQL（默认）或 MySQL，需集群内可访问
+- Redis 或 Redis Sentinel
+- 支持 `ReadWriteMany` 的 StorageClass（默认名称 `jumpserver-data`）
+- Ingress Controller（默认启用 Ingress），或使用 LoadBalancer/NodePort 暴露服务
+
+> 上述数据库、Redis、存储和 Ingress Controller 需提前准备，Chart 不会自动部署。
 
 ## 2 安装部署
 ### 2.1 添加 JumpServer 的 Helm 源地址
@@ -38,11 +44,12 @@ helm repo list
 | ingress.hosts             | Ingress hosts                                   | ["test.jumpserver.org"] |
 | core.config.secretKey     | Core secret key                                 | ""                      |
 | core.config.bootstrapToken| Core bootstrap token                            | ""                      |
-| core.env.DOMAINS          | CSRF_TRUSTED_ORIGINS                            | "test.jumpserver.org    |
+| core.env.DOMAINS          | CSRF_TRUSTED_ORIGINS                            | "test.jumpserver.org"    |
 
-### 2.2 编辑 JumpServer values.yaml 文件
+### 2.2 获取并编辑 JumpServer values.yaml 文件
 
 ```sh
+helm show values jumpserver/jumpserver --version v5.3.0 > values.yaml
 vi values.yaml
 ```
 
@@ -50,7 +57,7 @@ vi values.yaml
 
 
 ```sh
-helm install jms-k8s jumpserver/jumpserver -n default -f values.yaml
+helm install jms-k8s jumpserver/jumpserver --version v5.3.0 -n default -f values.yaml
 ```
 
 ### 2.4 卸载 JumpServer
@@ -58,4 +65,11 @@ helm install jms-k8s jumpserver/jumpserver -n default -f values.yaml
 
 ```sh
 helm uninstall jms-k8s -n default
+```
+
+Chart 默认保留数据 PVC（`helm.sh/resource-policy: keep`）。确认不再需要数据后，可手动删除：
+
+```sh
+kubectl -n default get pvc
+kubectl -n default delete pvc <pvc-name>
 ```
