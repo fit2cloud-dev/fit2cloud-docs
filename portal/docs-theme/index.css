@@ -25,7 +25,7 @@
   line-height: 14px;
 }
 
-.rp-header-anchor[data-version-anchor]::before {
+.rp-header-anchor:empty::before {
   content: "#";
 }
 
