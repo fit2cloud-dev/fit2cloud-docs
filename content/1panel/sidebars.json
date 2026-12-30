@@ -512,6 +512,11 @@
               "type": "doc",
               "id": "user_manual/toolbox/fail2ban",
               "label": "Fail2ban"
+            },
+            {
+              "type": "doc",
+              "id": "user_manual/toolbox/network",
+              "label": "网络检测"
             }
           ]
         },

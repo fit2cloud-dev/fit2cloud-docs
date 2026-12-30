@@ -135,23 +135,29 @@ MCP 服务配置中的 URL 与 API Key 属于敏感信息，分享配置时请�
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  上架到门户菜单</div>
 
-智能体上架后，菜单项会变为【**从门户下架**】，点击即可将智能体从门户移除。
+上架到门户时可在弹框中选择智能体归属的**分类**，分类选项来自【系统管理 > 对话端管理 > 门户访问设置 > 智能体分类】中维护的分类，可多选；未选择分类时智能体上架后不归属任何分类，仍会显示在门户的【全部】列表中。单击【上架】提交，上架成功后门户智能体列表的分类筛选栏即可按该分类筛选到此智能体。未发布或未配置模型的智能体批量上架时会失败，弹框提示「已上架 N 个智能体，失败 M 个智能体」。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_app_shelf_category.png"} alt="图 15  上架到门户时选择分类" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  上架到门户时选择分类</div>
+
+智能体上架后，菜单项会变为【**从门户下架**】，点击即可将智能体从门户移除；从门户下架时，该智能体与分类的绑定关系自动取消，重新上架时需重新选择分类。
 
 ## 11 导出/导入
 
 在卡片操作菜单中点击【**导出**】，可将智能体导出，导出后文件名称为：智能体名称`.mk`。此外还支持导出为 **Skill**，导出文件为 `.zip` 格式。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_19_export.png"} alt="图 15  智能体导出" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_19_export.png"} alt="图 16  智能体导出" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  智能体导出</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  智能体导出</div>
 
 对于**高级编排**类型的智能体，导出内容为包括工作流中所有节点的参数设置以及函数内容，流程节点中所选择的**知识库**和**模型**信息不导出。
 
 在智能体页面，点击【**导入智能体**】，即可导入智能体文件（文件后缀为 .mk）。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_69_create_menu.png"} alt="图 16  导入" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_69_create_menu.png"} alt="图 17  导入" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  导入</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  导入</div>
 
 :::warning 注意
 导入时需要目标环境中存在智能体所依赖的**知识库**、**模型**与**工具**，否则导入后相关节点会显示为异常状态，需要重新绑定。
@@ -165,14 +171,24 @@ MCP 服务配置中的 URL 与 API Key 属于敏感信息，分享配置时请�
 
 **注意：智能体删除后不可恢复。**
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_55_delete_confirm.png"} alt="图 17  删除" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_55_delete_confirm.png"} alt="图 18  删除" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  删除</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18  删除</div>
 
 ## 13 批量选择
 
-在智能体列表顶部点击【批量选择】，可以批量勾选智能体进行移动或删除操作。
+在智能体列表顶部点击【批量选择】，可以批量勾选智能体进行移动、删除、上架/下架门户与编辑上架分类等操作。勾选智能体后，页面底部出现批量操作工具栏，依次提供【**移动到**】【**清除策略**】【**上架到门户**】【**从门户下架**】【**编辑上架分类**】【**删除**】与【**取消**】，右侧显示【已选 N/M】。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_70_batch_select.png"} alt="图 18  批量选择" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_app_batch_portal.png"} alt="图 19  批量选择工具栏" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18  批量选择</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19  批量选择工具栏</div>
+
+【**上架到门户**】用于将选中的多个智能体一次性上架到门户，弹框的【分类】下拉框可多选分类，单击【上架】提交后提示上架成功与失败的数量；【**从门户下架**】用于将选中的智能体从门户移除，确认框显示「是否从门户下架选中的 N 个智能体？」，单击【下架】确认，下架后这些智能体与分类的绑定关系自动取消；【**编辑上架分类**】用于批量调整选中智能体的上架分类，在弹框的【分类】下拉框中勾选分类后单击【保存】。批量上架要求智能体已发布并配置好模型，否则会统计为失败。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_app_edit_category.png"} alt="图 20  编辑上架分类" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 20  编辑上架分类</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_app_batch_offline.png"} alt="图 21  批量从门户下架确认" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 21  批量从门户下架确认</div>

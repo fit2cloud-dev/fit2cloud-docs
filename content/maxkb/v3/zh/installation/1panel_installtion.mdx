@@ -8,40 +8,43 @@ description: 通过 1Panel 应用商店安装 MaxKB 的完整步骤，包括 1Pa
 
 关于 1Panel 的安装部署与基础功能介绍，请参考 <a data-portal-link href="/1panel/">1Panel 官方文档</a> 。在完成了 1Panel 的安装部署后，根据提示网址打开浏览器进入 1Panel，界面如下。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/index/1panel.jpg"} alt="图 1  1Panel 管理界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/index/v3_1panel_overview.png"} alt="图 1  1Panel 管理界面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  1Panel 管理界面</div>
 
 ## 2 安装 MaxKB 
 
 
-进入应用商店应用列表，在【AI/大模型】分类下找到 MaxKB 应用进行安装。
+进入 1Panel 的「应用商店」，在「AI」分类下找到 MaxKB 应用（也可以通过右上角的搜索框直接搜索 MaxKB），点击卡片上的「安装」按钮。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/index/1panel_maxkb.jpg"} alt="图 2  1Panel 应用商店中的 MaxKB 应用" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/index/v3_1panel_appstore_maxkb.png"} alt="图 2  1Panel 应用商店中的 MaxKB 应用" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  1Panel 应用商店中的 MaxKB 应用</div>
 
 
 在安装页面配置 MaxKB 应用参数：
 
-- 名称：要创建的 MaxKB 应用的名称。   
-- 版本：选择 MaxKB 的版本。   
-- 端口：MaxKB 应用的服务端口。   
-- 容器名称：MaxKB 应用容器名称。    
-- CPU 限制：MaxKB 应用可以使用的 CPU 核心数。   
-- 内存限制：MaxKB 应用可以使用的内存大小。    
-- 端口外部访问：MaxKB 应用可以使用 IP:PORT 进行访问（MaxKB 应用必须勾选外部端口访问）。
+- 名称：要创建的 MaxKB 应用的名称，默认为 maxkb。
+- 版本：选择 MaxKB 的版本。
+- 端口：MaxKB 应用的服务端口，默认为 8080。
+- 高级设置：勾选后可展开更多配置项，请确认其中的「端口外部访问」处于勾选状态。
+  - 容器名称：MaxKB 应用容器名称，可以为空，为空时自动生成。
+  - 端口外部访问：允许端口外部访问会放开防火墙端口，MaxKB 应用可以使用 IP:PORT 进行访问（MaxKB 应用必须勾选该项，否则无法从外部访问）。
+  - 绑定主机 IP：设置端口绑定的主机地址或网卡，如不清楚其作用请保持为空。
+  - 重启规则：容器的重启策略，默认为「一直重启」。
+  - CPU 限制：限制为 0 表示关闭限制，最大可用为宿主机核心数。
+  - 内存限制：MaxKB 应用可以使用的内存大小。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/index/maxkb_setting.jpg"} alt="图 3  MaxKB 应用安装参数设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/index/v3_1panel_install_maxkb.png"} alt="图 3  MaxKB 应用安装参数设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  MaxKB 应用安装参数设置</div>
 
 
-点击确认开始安装，页面自将动跳转到已安装应用列表，等待 MaxKB 应用状态变为已启动。
+点击「确认」开始安装，页面将自动跳转到「已安装」应用列表，等待 MaxKB 应用状态变为「已启动」。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/index/maxkb-start.jpg"} alt="图 4  maxkb启动" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/index/maxkb-start.jpg"} alt="图 4  MaxKB 应用已启动" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  maxkb启动</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  MaxKB 应用已启动</div>
 
 ## 3 访问 MaxKB 
 

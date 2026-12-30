@@ -15,7 +15,7 @@ description: MaxKB v3 数据源工具，说明在工作流知识库中对接企�
 
 输入参数为数据源对外暴露的入参，需填写参数名、数据类型、来源与是否必填，使用工具时显示；数据类型支持 string、int、float、dict、array，来源分为【引用参数】与【自定义】，引用参数表示在知识库工作流节点中引用其他变量传入。
 
-工具内容（Python）为数据源的实现代码，默认提供 `get_form_list`、`get_file_list` 与 `download` 三个函数模板，使用工具时不显示。
+工具内容（Python）为数据源的实现代码，默认提供 `get_form_list`、`get_file_list` 与 `download` 三个函数模板，使用工具时不显示。工具内容标题右侧提供 AI 生成入口。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/tool/datasource_create.png"} alt="图 1  创建数据源" />
 
@@ -23,7 +23,11 @@ description: MaxKB v3 数据源工具，说明在工作流知识库中对接企�
 
 ## 3 编写数据源代码
 
-数据源的导入界面与文件下载由代码中的函数驱动：
+数据源代码既可以在工具内容（Python）编辑器中手动编写，也可以借助 AI 根据需求描述自动生成，两种方式最终都会写入工具内容编辑器。
+
+### 3.1 手动编写
+
+手动编写时，数据源的导入界面与文件下载由代码中的函数驱动，可按下方函数说明实现 `get_form_list`、`get_file_list` 与 `download` 等函数：
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  数据源函数说明</div>
 
@@ -95,15 +99,28 @@ def download(**kwargs):
 
 :::
 
+### 3.2 AI 生成
+
+在创建数据源抽屉中，单击 **工具内容（Python）** 标题右侧的 AI 生成图标，打开 **生成 Python 代码** 对话框。在输入框中用自然语言描述数据源的功能，选择用于生成的模型（可展开模型下拉框切换），单击发送按钮开始生成。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/tool/v3_datasource_ai_generate.png"} alt="图 2  AI 生成数据源代码" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  AI 生成数据源代码</div>
+
+生成完成后对话框中展示生成的 Python 代码。单击 **替换** 将代码写入工具内容并关闭对话框，单击 **重新生成** 可再次生成；也可在下方输入框中继续补充需求后重新发送。单击 **替换** 后代码即写入工具内容，可在工具内容中继续修改，并补充启动参数、输入参数，确认无误后单击 **创建**。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/tool/v3_datasource_ai_generated.png"} alt="图 3  AI 生成的代码" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  AI 生成的代码</div>
 
 ## 4 使用数据源
 
 1. 在工具卡片上打开启用开关。只有已启用的数据源才会出现在知识库工作流的数据源列表中。
 2. 进入工作流知识库的编排画布，单击左上角【+】打开添加组件菜单，切换到【数据源】标签页，选择该数据源并添加节点。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/tool/datasource_call.png"} alt="图 2  在工作流知识库中添加数据源节点" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px"}} src={"/maxkb/img/maxkb/tool/datasource_call.png"} alt="图 4  在工作流知识库中添加数据源节点" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  在工作流知识库中添加数据源节点</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  在工作流知识库中添加数据源节点</div>
 
 3. 在节点设置中为输入参数赋值，可引用变量或直接填写；发布知识库工作流。
 4. 在知识库的【文档】页面单击【导入文档】，在【选择数据源】步骤中选择该数据源，按表单选择目录并勾选文件。若知识库工作流配置了知识库输入参数，单击【下一步】填写后再单击【开始导入】。

@@ -35,7 +35,7 @@ description: MaxKB v3 高级智能体基于可视化工作流组合模型、知�
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  默认画布</div>
 
-完成工作流程设计之后，使用画布底部的控制栏，可以对画布进行整体调整，包括画布缩放、移动与展开、节点收缩以及流程一键美化。
+完成工作流程设计之后，使用画布底部的控制栏，可以对画布进行整体调整，包括画布缩放、移动与展开、节点收缩以及流程一键美化；控制栏左侧提供【**撤销**】（快捷键 `Ctrl+Z`）与【**重做**】（快捷键 `Ctrl+Y`）按钮，可回退或恢复对画布的编辑操作，也可通过键盘快捷键执行。撤销后恢复上一次操作前的位置，重做则再次应用该修改。
 
 ## 2 基础节点
 
@@ -323,3 +323,17 @@ MaxKB 工作流中支持多出多进，在这个情况下，汇集节点可以�
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 29  发布</div>
 
 可以点击【**去对话**】进行 AI 问答，也可以查看发布历史并进行版本恢复。
+
+#### 5.7 撤销与重做
+
+工作流编排画布支持撤销与重做，用于回退或恢复对画布的操作，例如节点的拖动、添加与配置修改。底部控制栏左侧提供【**撤销**】与【**重做**】两个按钮；【**撤销**】对应快捷键 `Ctrl+Z`，【**重做**】对应快捷键 `Ctrl+Y`。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_workflow_undo.png"} alt="图 30  撤销" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 30  撤销</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_workflow_redo.png"} alt="图 31  重做" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 31  重做</div>
+
+没有可撤销或可重做的操作时，「撤销」「重做」按钮置灰不可用；执行撤销后画布恢复至操作前状态，执行重做则恢复被撤销的修改。

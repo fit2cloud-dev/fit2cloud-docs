@@ -1,0 +1,57 @@
+---
+title: 网络检测
+description: 介绍 1Panel 工具箱网络检测，包括 Ping、Traceroute、TCP、DNS 和 HTTP 五种检测方式及参数说明。
+keywords: [1Panel 网络检测, Ping, Traceroute, TCP 检测, DNS 查询, HTTP 检测]
+---
+
+# 网络检测
+
+**功能说明**：网络检测用于从当前节点发起连通性与解析测试，帮助排查网络不通、端口不可达、DNS 解析异常等问题。入口为 **工具箱 → 网络检测**。
+
+页面列出五种检测方式：**Ping**、**Traceroute**、**TCP**、**DNS** 和 **HTTP**，每项右侧均有 **开始检测** 按钮；页面下方 **最近检测** 记录近期的检测结果，可点击 **清空** 清除记录。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/toolbox/v262_network_overview.png"} alt="图 1 网络检测" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 网络检测</div>
+
+点击任意一项的 **开始检测**，会在右侧打开对应检测的抽屉（右上角提供 **返回**）。抽屉中填写检测参数后单击 **开始检测**，结果会显示在下方 **检测结果** 区域；页面说明为「检测从当前节点发起，HTTP 使用 GET。」
+
+## 1 检测方式与参数
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1 网络检测方式与参数</div>
+<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'fixed', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
+<thead>
+<tr><th style={{width:'16%', padding:'8px', textAlign:'left'}}>检测方式</th><th style={{width:'84%', padding:'8px', textAlign:'left'}}>参数与说明</th></tr>
+</thead>
+<tbody>
+<tr><td style={{padding:'8px'}}>Ping</td><td style={{padding:'8px'}}>检测目标（如 <code>example.com</code>）；IP 版本可选 默认 / IPv4 / IPv6；探测次数默认 4；总超时（秒）默认 45</td></tr>
+<tr><td style={{padding:'8px'}}>Traceroute</td><td style={{padding:'8px'}}>检测目标；IP 版本可选 默认 / IPv4 / IPv6；总超时（秒）默认 45，用于查看数据包经过的路由跳数</td></tr>
+<tr><td style={{padding:'8px'}}>TCP</td><td style={{padding:'8px'}}>检测目标；IP 版本可选 默认 / IPv4 / IPv6；端口默认 443；总超时（秒）默认 5，用于判断目标端口是否可连通</td></tr>
+<tr><td style={{padding:'8px'}}>DNS</td><td style={{padding:'8px'}}>检测目标；记录类型默认 A，可选 A、AAAA、CNAME、MX、NS、TXT、PTR、SRV、CAA；DNS 服务器 IP 默认使用系统配置，也可指定其他 DNS 服务器；总超时（秒）默认 45</td></tr>
+<tr><td style={{padding:'8px'}}>HTTP</td><td style={{padding:'8px'}}>检测目标（如 <code>https://example.com</code>）；跟随重定向默认勾选，最多 5 次；总超时（秒）默认 15</td></tr>
+</tbody>
+</table>
+
+**Ping 检测结果示例**：在 Ping 抽屉中填写目标（例如 `8.8.8.8`）并开始检测后，结果区会显示汇总行（如 `local · 8.8.8.8 · 3176 ms · 无丢包`）以及发送 / 接收数量和 RTT 的最小 / 平均 / 最大值，可一键复制结果。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/toolbox/v262_network_ping.png"} alt="图 2 Ping 检测结果" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 Ping 检测结果</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/toolbox/v262_network_tcp.png"} alt="图 3 TCP 检测" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3 TCP 检测</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/toolbox/v262_network_dns.png"} alt="图 4 DNS 检测" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4 DNS 检测</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/toolbox/v262_network_http.png"} alt="图 5 HTTP 检测" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5 HTTP 检测</div>
+
+## 2 注意事项
+
+- 检测从 1Panel 所在节点发起，结果反映的是该节点的网络状况，不能代表其他节点或客户端到目标的连通性。
+- HTTP 检测仅使用 GET 请求并默认跟随重定向（最多 5 次），不会修改目标数据。
+- 若检测超时或失败，请先确认目标地址、端口、DNS 配置以及本机出口网络与防火墙设置。

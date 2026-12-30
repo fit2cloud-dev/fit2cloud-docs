@@ -103,6 +103,16 @@ banaction = iptables-multiport       # 禁用方式
 logpath = /var/log/secure            # SSH 登陆日志位置
 ```
 
+### 2.1 禁用方式（banaction）
+
+Fail2ban 基础配置中的 **禁用方式** 决定封禁 IP 时调用的动作。除默认值外，页面还提供 `iptables-allports`、`iptables-multiport`、`ufw`、`firewallcmd-ipset` 等选项；当系统使用 nftables 且存在 `nft` 命令与 `action.d/nftables.conf` 时，还会提供 `nftables-allports` 和 `nftables-multiport`。
+
+1Panel 会自动识别防火墙后端：系统使用 nftables 时默认使用 `nftables[type=allports]`，未安装 iptables 时也会回退到 nftables。RedHat / CentOS 等使用 firewalld 的系统默认使用 `firewallcmd-ipset`，Debian / Ubuntu 等使用 UFW 的系统一般对应 `ufw`。以社区版实测为例，基础配置中的 **禁用方式** 当前值为 `ufw`。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/toolbox/v262_fail2ban_banaction.png"} alt="图 1 禁用方式" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 禁用方式</div>
+
 ## 3 故障排除
 
 - 如之前已经手动安装过 Fail2ban，需要将 [sshd] 部分的配置信息写入到 jail.local 中，重启 fail2ban 服务，否则可能出现获取黑名单报错的问题
