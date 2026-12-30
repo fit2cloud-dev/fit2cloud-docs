@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   check:
+    if: github.repository == 'fit2cloud-dev/fit2cloud-docs'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
