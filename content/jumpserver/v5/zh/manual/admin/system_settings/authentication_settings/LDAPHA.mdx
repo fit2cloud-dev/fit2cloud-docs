@@ -16,12 +16,12 @@ description: 介绍 JumpServer 企业版 LDAP HA 高可用认证配置，说明�
 - 点击页面右上角的设置按钮
 - 导航至 **系统设置 &gt; 认证设置 &gt; LDAP HA**
 - 在 **LDAP HA** 字段中，选中以启用 LDAP HA 身份验证。
-- 在 **服务端地址** 字段中，键入 LDAP HA 服务器 URI，例如"ldap://example.com:389”和“ldaps://example.com:636"。
+- 在 **服务端地址** 字段中，键入 LDAP HA 服务器 URI，例如 `ldap://example.com:389` 和 `ldaps://example.com:636`。
 - 若需配置 LDAP TLS 证书，请将 `ldap_ca.pem、ldap_cert.pem、ldap_cert.key` 文件上传至 JumpServer 服务器 `/opt/jumpserver/config/certs` 目录，然后通过命令 `jmsctl restart` 重启 JumpServer 服务。
-- 在 **绑定 DN** 字段中，输入至少具有查询权限的用户 DN，该权限将用于查询和筛选用户，例如“cn=admin，dc=example，dc=com”。
+- 在 **绑定 DN** 字段中，输入至少具有查询权限的用户 DN，该权限将用于查询和筛选用户，例如 `cn=admin,dc=example,dc=com`。
 - 在 **密码** 字段中，输入 "绑定 DN" 用户的密码。
-- 在 **搜索 OU** 字段中，输入搜索 OU 以指定从何处开始搜索用户，用于分隔多个值，例如“ou=users，dc=example，dc=com |ou=tech，dc=example，dc=com“。`|`
-- 在 **搜索过滤器** 字段中，输入过滤器表达式以搜索 LDAP HA 用户。默认情况下，表达式为“（cn=%（user）s）”，其中“%（user）s”是 Python 中的占位符语法。在过滤过程中，它被替换为 ，生成“（cn=*）”，它搜索所有用户。您还可以将“cn”替换为实际的用户名字段，例如“uid”或“sAMAccountName”。`*`
+- 在 **搜索 OU** 字段中，输入搜索 OU 以指定从何处开始搜索用户，多个值使用 `|` 分隔，例如 `ou=users,dc=example,dc=com|ou=tech,dc=example,dc=com`。
+- 在 **搜索过滤器** 字段中，输入过滤器表达式以搜索 LDAP HA 用户。默认情况下，表达式为 `(cn=%(user)s)`，其中 `%(user)s` 是 Python 中的占位符语法。在过滤过程中，它被替换为 `*`，生成 `(cn=*)`，它搜索所有用户。您还可以将 `cn` 替换为实际的用户名字段，例如 `uid` 或 `sAMAccountName`。
 - 在 **映射属性** 字段中，输入用户属性映射。该键表示 JumpServer 用户属性名称（可用选项：名称、用户名、电子邮件、is_active、组、电话、评论），而该值对应于 LDAP HA 用户属性名称。
 
 ```json
