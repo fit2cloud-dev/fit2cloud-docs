@@ -1,6 +1,6 @@
 ---
 title: 简易智能体
-description: MaxKB v3 简易智能体的创建与表单配置，说明设置模型、角色、提示词、关联知识库、开场白、语音输入输出等基础项，并在右侧预览调试后发布。
+description: MaxKB v3 简易智能体的创建与表单配置，说明设置模型、角色、提示词、关联知识库、AI知识检索、开场白、语音输入输出等基础项，并在右侧预览调试后发布。
 ---
 
 
@@ -12,7 +12,7 @@ description: MaxKB v3 简易智能体的创建与表单配置，说明设置模�
 
 点击右上角【**创建**】下拉菜单中的【**简易智能体**】，在弹出的对话框中输入智能体名称与描述，点击【**创建**】，即可进入简易智能体设置页面。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_100_simple_create.png"} alt="图 1  创建简易智能体" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/maxkb/img/maxkb/app/v3_100_simple_create.png"} alt="图 1  创建简易智能体" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  创建简易智能体</div>
 
@@ -29,7 +29,7 @@ description: MaxKB v3 简易智能体的创建与表单配置，说明设置模�
 * **历史聊天记录**：大模型提交当前会话中最后 N 条对话内容，如果为 0，则仅向大模型提交当前问题。
 * **知识库**：关联知识库后，用户提问将在关联的知识库中检索分段。
 * **开场白**：用户打开对话时，系统弹出的问候语。支持 Markdown 格式；[-]后的内容为快捷问题，一行一个。
-* **技能**：支持调用 MCP、工具、Skills 和智能体，并可选择是否输出执行过程。
+* **技能**：支持调用 MCP、工具、Skills、智能体与 AI知识检索，并可选择是否输出执行过程。
 * **高级设置**：
     - **长期记忆**：开启后系统将自动从历史对话中提炼用户的偏好、背景、目标及规则约定等关键信息，按照用户维度持久化存储至数据库。支持按对话轮次或按时间周期触发记忆生成，后续可通过引用变量 \{memory\} 将当前用户的记忆内容注入系统提示词或对话上下文。
     - **输出思考**：对大语言模型的思考过程是否输出进行配置，可自定义思考过程的开始与结束标签。
@@ -38,15 +38,15 @@ description: MaxKB v3 简易智能体的创建与表单配置，说明设置模�
 
 **智能体信息设置完成后，点击【**发布**】后，智能体设置才生效。**
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_101_simple_basic.png"} alt="图 2  基础信息与模型设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/maxkb/img/maxkb/app/v3_101_simple_basic.png"} alt="图 2  基础信息与模型设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  基础信息与模型设置</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_102_simple_prompt.png"} alt="图 3  用户提示词与知识库" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/maxkb/img/maxkb/app/v3_102_simple_prompt.png"} alt="图 3  用户提示词与知识库" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  用户提示词与知识库</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_103_simple_skill.png"} alt="图 4  技能与高级设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/maxkb/img/maxkb/app/v3_103_simple_skill.png"} alt="图 4  技能与高级设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  技能与高级设置</div>
 
@@ -68,7 +68,7 @@ description: MaxKB v3 简易智能体的创建与表单配置，说明设置模�
 
 简易智能体的系统提示词支持基于用户输入的主题内容，自动生成高质量、结构完整的系统提示词，辅助用户快速构建适用于当前场景的提示文本。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_104_simple_gen_prompt.png"} alt="图 5  生成系统提示词" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/maxkb/img/maxkb/app/v3_104_simple_gen_prompt.png"} alt="图 5  生成系统提示词" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  生成系统提示词</div>
 
@@ -77,13 +77,13 @@ description: MaxKB v3 简易智能体的创建与表单配置，说明设置模�
 
 开场白兼具“自我介绍”与“操作提示”的双重作用，能够在零打扰的前提下，告诉用户“我是谁、能做什么、该怎么问”。合理设计的开场白可显著降低首次使用门槛，提升后续问答效率。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_105_opening_edit.png"} alt="图 6  开场白内容编辑" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/maxkb/img/maxkb/app/v3_105_opening_edit.png"} alt="图 6  开场白内容编辑" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  开场白内容编辑</div>
 
 开场白支持 Markdown，可插入粗体、链接、换行；`[-]` 开头的行会渲染为可点击的快捷问题。填写后右侧预览区实时呈现最终效果。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src={"/maxkb/img/maxkb/app/v3_106_opening_effect.png"} alt="图 7  开场白效果" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/maxkb/img/maxkb/app/v3_106_opening_effect.png"} alt="图 7  开场白效果" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  开场白效果</div>
 
@@ -91,7 +91,7 @@ description: MaxKB v3 简易智能体的创建与表单配置，说明设置模�
 
 使用 HTML 编写开场白后的效果可参考下图：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto"}} src={"/maxkb/img/maxkb/app/v3_109_opening_html.png"} alt="图 8  HTML 开场白效果参考" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"500px",maxHeight:"400px",width:"auto",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/maxkb/img/maxkb/app/v3_109_opening_html.png"} alt="图 8  HTML 开场白效果参考" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  HTML 开场白效果参考</div>
 
@@ -113,17 +113,28 @@ description: MaxKB v3 简易智能体的创建与表单配置，说明设置模�
 - **无引用知识库分段时**：可设置继续向 AI 提问，或指定统一回复，拒绝编造。
 - **问题优化开关**：启用后，系统会先将用户问题改写为更利于检索的表述，再执行检索，提高命中率。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_107_retrieval_params.png"} alt="图 9  检索参数设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/maxkb/img/maxkb/app/v3_107_retrieval_params.png"} alt="图 9  检索参数设置" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  检索参数设置</div>
 
 
-## 7 输出思考
+## 7 AI知识检索
+
+除【**知识库**】区域的固定检索外，简易智能体还可在【**技能**】中启用【**AI知识检索**】，将知识库作为可调用的检索能力交给大模型，由模型根据用户问题自主决定是否检索以及检索哪些知识库，并且自动生成检索参数。
+
+【**AI知识检索**】所选知识库必须使用相同的 Embedding 模型。与【**知识库**】区域的检索不同，AI知识检索无需配置检索模式、相似度阈值等检索参数；回答基于检索到的内容生成，并会说明来源文档。勾选【**输出执行过程**】后，检索工具的调用过程会在对话中展示；未勾选时只显示最终回答。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/maxkb/img/maxkb/app/v3_110_ai_knowledge_retrieval.png"} alt="图 10  AI知识检索" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  AI知识检索</div>
+
+
+## 8 输出思考
 
 **输出思考**：开启后，模型在生成最终答案前，会先输出一段置于标签内的推理过程，随后再给出正式回复。点击【**输出思考**】右侧的设置按钮，可自定义思考过程的开始与结束标签。
 
 **注意**：部分模型只输出单标签，无法进行关闭控制，需对模型进行配置优化。如 DeepSeek-R1-Distill-Qwen-32B。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/maxkb/img/maxkb/app/v3_108_think_tags.png"} alt="图 10  思考过程标签设置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%",borderRadius:"8px",boxShadow:"0 4px 16px rgba(16, 24, 40, 0.12)"}} src={"/maxkb/img/maxkb/app/v3_108_think_tags.png"} alt="图 11  思考过程标签设置" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  思考过程标签设置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  思考过程标签设置</div>
