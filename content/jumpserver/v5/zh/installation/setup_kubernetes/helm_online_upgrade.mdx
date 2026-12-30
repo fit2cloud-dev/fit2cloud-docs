@@ -9,12 +9,13 @@ description: 介绍使用 Helm 在线升级 Kubernetes 集群中 JumpServer 的�
 :::
 
 
+- 请先确认 PostgreSQL、Redis 和 StorageClass 可正常使用。
 - 请先手动备份好数据库, 然后继续操作。
-- values.yaml 从 [https://github.com/jumpserver/helm-charts/blob/main/charts/jumpserver/values.yaml](https://github.com/jumpserver/helm-charts/blob/main/charts/jumpserver/values.yaml) 获取指定版本的配置文件。
+- values.yaml 从 [https://github.com/jumpserver/helm-charts/blob/jumpserver-v5.3.0/charts/jumpserver/values.yaml](https://github.com/jumpserver/helm-charts/blob/jumpserver-v5.3.0/charts/jumpserver/values.yaml) 获取 v5.3.0 版本的配置文件。
 - 不想使用 values.yaml 可以使用 --set key=value 的方式传参
 
 
 ```sh
 helm repo update
-helm upgrade jms-k8s jumpserver/jumpserver -n default -f values.yaml
+helm upgrade jms-k8s jumpserver/jumpserver --version v5.3.0 -n default -f values.yaml
 ```
