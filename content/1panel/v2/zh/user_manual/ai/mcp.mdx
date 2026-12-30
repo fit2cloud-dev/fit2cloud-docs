@@ -161,25 +161,41 @@ MCP（Model Context Protocol，模型上下文协议）用于让 AI 客户端以
 
 ### 3.4 服务设置
 
-**服务配置** 用于调整内置 MCP 服务的监听与对外暴露方式。在 **1Panel MCP 接入** 标签页单击 **设置**，可查看本地监听端口并指定接入地址；需要升级组件版本时，可在 **镜像升级** 中完成。修改后单击 **保存** 使配置生效。
+在 **1Panel MCP 接入** 标签页单击 **设置** 打开「设置 - 1Panel MCP」抽屉，其中包含 **服务配置** 与 **版本升级** 两个页签。修改后单击 **保存** 使配置生效。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/service-settings.png"} alt="图 11  1Panel MCP 服务设置" />
+**服务配置** 用于调整内置 MCP 服务的监听与对外暴露方式：
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  1Panel MCP 服务设置</div>
+- **本地监听端口**：内置 MCP 服务在主机上监听的端口，默认为 `18081`。
+- **接入地址**：客户端实际连接的地址，留空时复用面板访问地址，适用于直连场景；若服务位于反向代理之后，应填写代理的完整访问地址，以确保客户端请求能够正确路由至 MCP 端点。
+- **高级设置**展开后包含 **MCP 来源策略** 与 **网站绑定**：
+    - **MCP 来源策略**：控制来源 IP，不改变凭据和用户权限。可选 继承面板访问策略、仅允许指定 IP / CIDR、允许所有来源。
+    - **网站绑定**：填写域名并选择是否开启 HTTPS、选择证书后单击 **绑定网站**，可将 MCP 接入地址改为由绑定网站生成，接入地址请通过网站设置管理；未绑定时显示「未绑定」。
 
-接入地址的取值决定客户端实际连接的入口：留空时复用面板访问地址，适用于直连场景；若服务位于反向代理之后，应填写代理的完整地址，以确保客户端请求能够正确路由至 MCP 端点。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/v262_mcp_settings.png"} alt="图 11  1Panel MCP 服务配置" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11  1Panel MCP 服务配置</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/v262_mcp_settings_advanced.png"} alt="图 12  MCP 来源策略与网站绑定" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  MCP 来源策略与网站绑定</div>
+
+**版本升级** 用于升级内置 MCP 服务组件：页签中显示当前 `已有镜像`（如 `1panel/mcp-server:v2.0.0`），在 **应用版本** 下拉框中选择目标版本（如 `2.0.2`），可勾选 **删除旧镜像**（「升级成功后清理未被占用的旧镜像；清理失败不影响升级，可查看任务日志。」），单击 **升级服务** 即可。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/v262_mcp_version_upgrade.png"} alt="图 13  MCP 服务版本升级" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  MCP 服务版本升级</div>
 
 ### 3.5 查看日志与调用记录
 
-内置 MCP 服务提供多维度的可观测信息：**运行日志** 记录服务进程的实时输出，用于诊断异常；**安装日志** 保留组件部署全过程，便于追溯部署问题；**调用记录** 按状态筛选并呈现每一次工具调用的时间、访问凭据、目标节点、结果代码与耗时，是审计与权限核验的主要依据。在 **1Panel MCP 接入** 标签页单击相应入口即可查看。
+内置 MCP 服务提供多维度的可观测信息：**运行日志** 记录服务进程的实时输出，用于诊断异常；**安装日志** 保留组件部署全过程，便于追溯部署问题；**调用记录** 按状态筛选并呈现每一次工具调用的时间、访问凭据、目标节点、结果代码与耗时，是审计与权限核验的主要依据。在 **1Panel MCP 接入** 标签页单击相应入口即可查看。凭据的创建、查看 Token、删除等操作还会记录在 **日志审计 → 操作日志** 中，资源类型为 **MCP 管理**。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/runtime-log.png"} alt="图 12  1Panel MCP 运行日志" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/runtime-log.png"} alt="图 14  1Panel MCP 运行日志" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12  1Panel MCP 运行日志</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  1Panel MCP 运行日志</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/call-records.png"} alt="图 13  1Panel MCP 调用记录" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/call-records.png"} alt="图 15  1Panel MCP 调用记录" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13  1Panel MCP 调用记录</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  1Panel MCP 调用记录</div>
 
 
 ## 4 WorkBuddy 接入与运维示例
@@ -202,30 +218,30 @@ WorkBuddy 通过自定义连接器接入符合 MCP 协议的服务。将 1Panel 
 }
 ```
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/workbuddy-add-mcp-config.png"} alt="图 14  在 WorkBuddy 中添加 1Panel MCP 配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/workbuddy-add-mcp-config.png"} alt="图 16  在 WorkBuddy 中添加 1Panel MCP 配置" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14  在 WorkBuddy 中添加 1Panel MCP 配置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  在 WorkBuddy 中添加 1Panel MCP 配置</div>
 
 
 配置保存后，连接器列表中出现对应的 1Panel 服务条目。首次连接该服务需要确认信任，定位到目标条目并单击 **信任** 完成启用：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/workbuddy-trust-mcp.png"} alt="图 15  信任并启用 1Panel MCP 连接器" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/workbuddy-trust-mcp.png"} alt="图 17  信任并启用 1Panel MCP 连接器" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15  信任并启用 1Panel MCP 连接器</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  信任并启用 1Panel MCP 连接器</div>
 
 
 启用后展开该条目，可查看当前凭据授权范围内的工具清单，包括 `list_nodes`、`get_system_info`、`get_dashboard_info`、`list_websites` 等：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/workbuddy-mcp-tools.png"} alt="图 16  1Panel MCP 连接器工具列表" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/workbuddy-mcp-tools.png"} alt="图 18  1Panel MCP 连接器工具列表" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16  1Panel MCP 连接器工具列表</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18  1Panel MCP 连接器工具列表</div>
 
 
 工具调用受访问凭据的节点范围和工具集合约束，只能访问该凭据已授权的资源。例如，输入「查看当前服务器的系统信息与资源使用情况」，WorkBuddy 调用 `get_system_info` 工具返回操作系统、内核版本、主机名、CPU 等实时数据：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/workbuddy-ai-ops-result.png"} alt="图 17  WorkBuddy 调用工具返回系统信息" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/ai/workbuddy-ai-ops-result.png"} alt="图 19  WorkBuddy 调用工具返回系统信息" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17  WorkBuddy 调用工具返回系统信息</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19  WorkBuddy 调用工具返回系统信息</div>
 
 
 有了这层连接，运维人员可以用对话方式完成日常巡检：查询系统信息、网站与 HTTPS 配置、数据库、SSL 证书和应用版本等。对于创建网站、签发证书、安装应用等写入类操作，建议先让 WorkBuddy 汇总待执行的变更内容，确认无误后再执行，避免因自然语言理解偏差造成误操作。

@@ -9,25 +9,49 @@ keywords: [1Panel DNS 账户, DNS API, 域名验证, SSL 证书, Cloudflare, 阿
 目前支持的账户类型有：
 
 - 阿里云
+- 阿里云 ESA
+- Amazon Route 53
 - 腾讯云
 - 华为云
+- Hurricane Electric (dns.he.net)
 - GoDaddy
 - Cloudflare
 - Vercel
 - CloudDNS
 - NameSilo
+- Netcup
 - NameCheap
 - Name.com
+- Dynu
+- reg.ru
 - FreeMyIP
+- 百度云
 - 雨云
 - 西部数码
 - ClouDNS
 - Spaceship
+- OVH
+- Acme DNS
 - 火山引擎
-- DNSPod（即将废弃）
+- PorkBun
+- DNSPod（已移除）
+- Dynadot
+- Technitium
+- Ionos
+- Ionos Cloud
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/websites/v2_certificate_dns.png"} alt="图 1 创建 DNS 账户" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/websites/v262_certificate_dns_types.png"} alt="图 1 选择 DNS 服务商类型" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 创建 DNS 账户</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 选择 DNS 服务商类型</div>
+
+### Hurricane Electric (dns.he.net)
+
+选择 Hurricane Electric (dns.he.net) 时，只需填写 **Tokens** 一项。创建 DNS 账户前，需要先在 `dns.he.net` 中为 `_acme-challenge.example.org` 创建 TXT 记录并启用动态更新、生成令牌，页面提示为「请先在 dns.he.net 创建 _acme-challenge.example.org 的 TXT 记录，启用动态更新并生成令牌。按 example.org:token 填写，多项用英文逗号分隔。」
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/websites/v262_certificate_dns_he.png"} alt="图 2 Hurricane Electric DNS 账户" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 Hurricane Electric DNS 账户</div>
+
+每个需要验证的 challenge TXT 记录都要单独启用动态更新并生成令牌，多个 `域名:令牌` 对之间用英文逗号分隔，例如 `example.org:tokenA,example.com:tokenB`。
 
 关于不同类型 DNS 账户需要的认证信息如何获取，请查阅对应服务商的 API 文档获取支持。

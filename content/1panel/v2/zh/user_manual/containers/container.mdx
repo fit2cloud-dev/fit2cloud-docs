@@ -8,19 +8,24 @@ description: 介绍 1Panel 容器管理中的创建、检查、日志查看、�
 - 从菜单中选择【容器】，然后单击【创建容器】
 - 根据需要配置容器设置
 - 镜像需要从镜像菜单手动拉取
+- 需要为容器分配显卡时，在创建或编辑容器的 **资源** 标签页中开启 **GPU 加速**，并选择要分配的显卡。开关旁会显示当前检测到的可用加速卡；未检测到时显示「未检测到可用加速卡」，此时需要先在 容器 - 配置 中开启 **NVIDIA GPU 支持** 并安装 NVIDIA Container Toolkit，参见 [容器配置](./setting)
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_container_create.png"} alt="图 1 添加容器界面" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 添加容器界面</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v262_container_gpu.png"} alt="图 2 创建容器时配置 GPU 加速" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 创建容器时配置 GPU 加速</div>
 
 
 ## 2 检查容器
 
 点击目标容器名称，有关容器的所有信息都将显示在右侧抽屉中。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_container_inspect.png"} alt="图 2 检查容器界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_container_inspect.png"} alt="图 3 检查容器界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 检查容器界面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3 检查容器界面</div>
 
 ## 3 查看容器日志
 
@@ -28,9 +33,9 @@ description: 介绍 1Panel 容器管理中的创建、检查、日志查看、�
 - **追踪：** 实时刷新容器日志
 - **下载：** 下载容器日志
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_container_log.png"} alt="图 3 查看容器日志" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_container_log.png"} alt="图 4 查看容器日志" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3 查看容器日志</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4 查看容器日志</div>
 
 ## 4 访问容器的控制台
 
@@ -38,9 +43,9 @@ description: 介绍 1Panel 容器管理中的创建、检查、日志查看、�
 
 **注意：** 对于 Alpine Linux 容器，选择 /bin/ash 命令。如果需要定义除提供的命令之外的命令，请将 **自定义** 选项切换为打开。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/container_terminal.png"} alt="图 4 访问容器的控制台界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/container_terminal.png"} alt="图 5 访问容器的控制台界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4 访问容器的控制台界面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5 访问容器的控制台界面</div>
 
 ## 5 查看容器统计信息
 
@@ -53,19 +58,31 @@ description: 介绍 1Panel 容器管理中的创建、检查、日志查看、�
 
 **可以更改刷新间隔**。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/container_monitor.png"} alt="图 5 查看容器统计信息界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/container_monitor.png"} alt="图 6 查看容器统计信息界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5 查看容器统计信息界面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6 查看容器统计信息界面</div>
 
 ## 6 容器列表与批量操作
 
 容器列表顶部按 `所有`、`已启动`、`已停止` 分类统计容器数量，并提供名称、状态、资源使用率、IP 地址、关联资源、端口等列，便于快速定位目标容器。
 
+列表上方搜索框支持按名称、镜像、描述搜索；名称、镜像等列头带有排序按钮，点击可按该列升序 / 降序排列。
+
+**关联资源** 列中的 `应用: xxx`、`编排: xxx` 为可点击链接，点击后直接跳转到对应的应用或编排详情页，无需再回到对应菜单查找。
+
 勾选多个容器后，列表左下角会出现批量操作入口，可统一执行启动、停止、重启、删除等操作；需要批量升级容器镜像时，也可以通过这里选择目标容器后执行。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_container_list.png"} alt="图 6 容器列表与批量操作" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_container_list.png"} alt="图 7 容器列表与批量操作" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6 容器列表与批量操作</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7 容器列表与批量操作</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v262_container_sort.png"} alt="图 8 容器列表排序" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8 容器列表排序</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v262_compose_from_container.png"} alt="图 9 从容器列表打开编排详情" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9 从容器列表打开编排详情</div>
 
 ## 7 检查镜像更新
 
@@ -74,6 +91,6 @@ description: 介绍 1Panel 容器管理中的创建、检查、日志查看、�
 - **立即检查**：马上对当前容器的镜像执行一次更新检测，检测结果会标记在容器行上，便于判断是否需要升级。
 - **定时检查**：按设定的周期自动检查镜像更新，适合长期运行、需要持续关注版本变化的容器。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_container_check_update.png"} alt="图 7 检查更新镜像" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_container_check_update.png"} alt="图 10 检查更新镜像" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7 检查更新镜像</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10 检查更新镜像</div>

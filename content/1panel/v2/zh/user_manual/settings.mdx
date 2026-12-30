@@ -8,7 +8,7 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 
 面板设置用于配置当前节点的显示、访问安全、告警、备份账号、快照、许可证和版本更新。社区版、专业版和企业版可见的标签页和选项不同；企业版普通用户只能看到角色已授权的告警、备份等页面。
 
-**个人账号设置**：登录用户名、密码、MFA、通行密钥和 API 接口已经迁移到左下角头像菜单中的 **用户信息**。企业版的多用户、角色和节点权限由超级管理员在 [用户管理](././enterprise/user-management) 中维护。
+**个人账号设置**：登录用户名、密码、MFA、通行密钥和 API 接口已经迁移到左下角头像菜单中的 **用户信息**，其中 **API 接口** 区域的 **管理 API Key** 按钮可进入 API Key 管理页面（详见 [API Key 管理](#8-api-key-管理)）。企业版的多用户、角色和节点权限由超级管理员在 [用户管理](././enterprise/user-management) 中维护。
 
 ## 1 面板
 
@@ -99,7 +99,21 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 - 邮箱 / Bark 告警：社区版、专业版和企业版均可使用。
 - 企业微信 / 钉钉 / 飞书 / 短信告警：需要专业版或企业版许可证。
 
-常见的告警场景包括：主机资源（CPU、内存、磁盘）异常、网站 / 应用运行异常、备份失败、登录异常等。
+常见的告警场景包括：主机资源（CPU、内存、磁盘）异常、网站 / 应用运行异常、备份失败、登录异常等。**创建告警** 时告警类型下拉中还包括 **应用新版本提醒**：当「应用商店 → 可升级」列表中出现可升级的应用时发送提醒，已忽略的应用和版本不计入。
+
+### 3.0 创建告警
+
+告警页面顶部提供 **告警列表**、**告警日志** 与 **设置** 三个子页签。在 **告警列表** 页单击 **创建告警**，选择告警类型并配置 **告警次数**（每日发送告警的总数，默认 1）与 **告警方式**（选择已配置的通知渠道）后保存即可。
+
+告警类型包括：面板密码到期、SSH 登录异常告警、面板登录异常告警、网站证书到期、网站到期、面板服务器 CPU 过高告警、面板服务器内存过高告警、面板服务器磁盘过高告警、面板服务器负载过高告警、计划任务执行异常、病毒扫描告警、面板新版本提醒、应用新版本提醒。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v262_alert_create_types.png"} alt="图 3 创建告警 - 告警类型" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3 创建告警 - 告警类型</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v262_alert_app_update.png"} alt="图 4 应用新版本提醒" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4 应用新版本提醒</div>
 
 ### 3.1 通用配置
 
@@ -112,9 +126,9 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
     - 配置告警级别（如：仅严重告警、包含警告级别等）  
     - 配置不同模块的告警项（如：主机、网站、数据库、容器、计划任务等）  
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v2_alert_setting_1.png"} alt="图 3 通用配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v2_alert_setting_1.png"} alt="图 5 通用配置" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3 通用配置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5 通用配置</div>
 
 ### 3.2 邮箱告警
 
@@ -128,9 +142,9 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 4. 设置默认收件人邮箱地址（可填写多个，以逗号分隔）  
 5. 保存配置后，点击【发送测试邮件】确认配置是否生效  
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v2_alert_setting_2.png"} alt="图 4 邮箱告警" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v2_alert_setting_2.png"} alt="图 6 邮箱告警" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4 邮箱告警</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6 邮箱告警</div>
 
 **第三方邮箱服务商常见说明**
 
@@ -149,9 +163,9 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 4. 填写自定义机器人 Webhook 地址
 5. 保存配置后，将在实际告警触发时向企业微信推送消息  
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_setting_3.png"} alt="图 5 企业微信告警" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_setting_3.png"} alt="图 7 企业微信告警" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5 企业微信告警</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7 企业微信告警</div>
 
 **企业微信端配置（采用 IP 白名单）**：1. 登录企业微信管理后台
 2. 进入 【应用管理】 -> 选择为 1Panel 告警创建或指定的自建应用  
@@ -162,25 +176,25 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 
 配置 IP 白名单后，仅允许来自白名单 IP 的服务器调用相关接口；如果更换服务器或出口 IP，需要同步更新白名单配置。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_wecom_1.png"} alt="图 6 企业微信告警（续）" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6 企业微信告警（续）</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_wecom_2.png"} alt="图 7 企业微信告警" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7 企业微信告警</div>
-
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_wecom_3.png"} alt="图 8 企业微信告警（续）" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_wecom_1.png"} alt="图 8 企业微信告警（续）" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8 企业微信告警（续）</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_wecom_4.png"} alt="图 9 企业微信告警" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_wecom_2.png"} alt="图 9 企业微信告警" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9 企业微信告警</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_wecom_5.png"} alt="图 10 企业微信告警（续）" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_wecom_3.png"} alt="图 10 企业微信告警（续）" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10 企业微信告警（续）</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_wecom_4.png"} alt="图 11 企业微信告警" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11 企业微信告警</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_wecom_5.png"} alt="图 12 企业微信告警（续）" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12 企业微信告警（续）</div>
 
 ### 3.4 钉钉告警
 
@@ -189,9 +203,9 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 3. 填写自定义机器人 Webhook 地址 
 4. 保存配置后，在对应告警触发时将向钉钉推送消息  
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_setting_4.png"} alt="图 11 钉钉告警" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_setting_4.png"} alt="图 13 钉钉告警" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 11 钉钉告警</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13 钉钉告警</div>
 
 **钉钉自定义机器人配置参考**：钉钉侧需要先创建自定义机器人，并获取 Webhook 地址和安全设置，再回填到 1Panel 中，参考钉钉开放平台文档：
 
@@ -213,9 +227,9 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 3. 填写自定义机器人 Webhook 地址
 4. 保存配置后，当相关告警触发时将向飞书推送消息  
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_setting_5.png"} alt="图 12 飞书告警" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_setting_5.png"} alt="图 14 飞书告警" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 12 飞书告警</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14 飞书告警</div>
 
 **飞书端配置（采用 IP 白名单）**：1. 登录飞书开放平台 / 管理后台
 2. 找到对应的应用或机器人配置  
@@ -241,9 +255,9 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 3. 登录 1Panel，进入 【面板设置 - 面板告警】 并选择 **Bark** 渠道，将上一步复制的推送地址粘贴到配置中并开启  
 4. 保存配置后，可发送测试告警验证是否能在手机上成功收到通知  
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_setting_bark.png"} alt="图 13 Bark 告警" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_setting_bark.png"} alt="图 15 Bark 告警" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 13 Bark 告警</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15 Bark 告警</div>
 
 ### 3.7 短信告警
 
@@ -252,9 +266,9 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 3. 填写接收手机号码  
 4. 保存配置后，当相关告警触发时将向对应的手机发送告警短信  
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_setting_6.png"} alt="图 14 短信告警" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/alert_setting_6.png"} alt="图 16 短信告警" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 14 短信告警</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16 短信告警</div>
 
 ### 3.8 告警调试与常见问题
 
@@ -279,10 +293,36 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 - 谷歌云盘
 - 阿里云盘
 - MINIO
+- RustFS
 - WebDAV
 - SFTP
 - 七牛云 Kodo
 - 又拍云 对象存储
+
+### 4.1.1 RustFS 备份账号
+
+RustFS 备份账号可用于定时备份与系统快照，采用 S3 兼容接口（path-style），支持桶发现（获取桶列表）、手动输入桶名以及自定义 CA 证书。单击 **创建备份账号**，在类型下拉中选择 **RustFS**，填写以下信息：
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 2 RustFS 备份账号字段说明</div>
+<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'fixed', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
+<thead>
+<tr><th style={{width:'22%', padding:'8px', textAlign:'left'}}>字段</th><th style={{width:'78%', padding:'8px', textAlign:'left'}}>说明</th></tr>
+</thead>
+<tbody>
+<tr><td style={{padding:'8px'}}>名称</td><td style={{padding:'8px'}}>备份账号的显示名称</td></tr>
+<tr><td style={{padding:'8px'}}>Access Key ID / Secret Key</td><td style={{padding:'8px'}}>RustFS 的访问凭证，可勾选 <strong>记住认证信息</strong></td></tr>
+<tr><td style={{padding:'8px'}}>Region</td><td style={{padding:'8px'}}>留空时根据 Endpoint 自动识别；使用自定义域名或加速域名时，请填写 Bucket 所在地域</td></tr>
+<tr><td style={{padding:'8px'}}>Endpoint</td><td style={{padding:'8px'}}>选择 http / https 并填写地址。提示「请使用 S3 API 端口（默认 9000）。若 RustFS 部署在本机，请在快照中排除备份数据目录。」</td></tr>
+<tr><td style={{padding:'8px'}}>Bucket</td><td style={{padding:'8px'}}>可手动输入桶名、从 **获取桶** 列表中选择，或单击 **获取桶** 刷新列表</td></tr>
+<tr><td style={{padding:'8px'}}>备份目录</td><td style={{padding:'8px'}}>备份存放目录，默认 <code>/1panel</code></td></tr>
+</tbody>
+</table>
+
+填写后单击 **连接测试** 验证连通性，测试通过后单击 **确认** 保存。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v262_backup_rustfs.png"} alt="图 17 创建 RustFS 备份账号" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17 创建 RustFS 备份账号</div>
 
 ### 4.2 OneDrive 自定义配置 {/* #42-onedrive */}
 
@@ -297,53 +337,53 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 
 （2）点击新注册，并填写注册信息，其中的重定向 URI 作为 重定向 URL 参数。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_custom1.png"} alt="图 15 OneDrive 自定义配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_custom1.png"} alt="图 18 OneDrive 自定义配置" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 15 OneDrive 自定义配置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18 OneDrive 自定义配置</div>
 
 （3）主页上的 应用程序(客户端) ID 作为客户端 ID。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_custom2.png"} alt="图 16 OneDrive 自定义配置（续）" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_custom2.png"} alt="图 19 OneDrive 自定义配置（续）" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 16 OneDrive 自定义配置（续）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19 OneDrive 自定义配置（续）</div>
 
 （4）在【证书和密码】页面新建客户端密码，填写相关信息，生成的值作为客户端密钥。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_custom3.png"} alt="图 17 OneDrive 自定义配置" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_custom3.png"} alt="图 20 OneDrive 自定义配置" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 17 OneDrive 自定义配置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 20 OneDrive 自定义配置</div>
 
 （5）在【API 权限】页面选择需要的权限，添加权限，Microsoft Graph，委托的权限，勾选 Files.ReadWrite.All、offline_access、User.Read，这将作为 scope 传递。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_custom4.png"} alt="图 18 OneDrive 自定义配置（续）" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_custom4.png"} alt="图 21 OneDrive 自定义配置（续）" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 18 OneDrive 自定义配置（续）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 21 OneDrive 自定义配置（续）</div>
 
 ### 4.3 OneDrive 账号绑定
 
 （1）点击 OneDrive 授权码获取按钮。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_step1.png"} alt="图 19 OneDrive 账号绑定界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_step1.png"} alt="图 22 OneDrive 账号绑定界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 19 OneDrive 账号绑定界面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 22 OneDrive 账号绑定界面</div>
 
 （2）输入 Onedrive 账号信息。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_step2.png"} alt="图 20 OneDrive 账号绑定界面（续）" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_step2.png"} alt="图 23 OneDrive 账号绑定界面（续）" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 20 OneDrive 账号绑定界面（续）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 23 OneDrive 账号绑定界面（续）</div>
 
 （3）信任 1panel 服务。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_step3.png"} alt="图 21 OneDrive 账号绑定界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_step3.png"} alt="图 24 OneDrive 账号绑定界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 21 OneDrive 账号绑定界面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 24 OneDrive 账号绑定界面</div>
 
 （4）复制授权码到 1Panel 授权码输入框 (注意不要包含 &session_state=xxx 部分)。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_step4.png"} alt="图 22 OneDrive 账号绑定界面（续）" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/onedrive_step4.png"} alt="图 25 OneDrive 账号绑定界面（续）" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 22 OneDrive 账号绑定界面（续）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 25 OneDrive 账号绑定界面（续）</div>
 
 ### 4.4 阿里云盘账号绑定 {/* #44 */}
 
@@ -351,15 +391,15 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 
 （2）右键检查或者 F12 打开浏览器调试模式，找到 token 信息，复制值。 
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/ali_pan_1.png"} alt="图 23 阿里云盘账号绑定界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/ali_pan_1.png"} alt="图 26 阿里云盘账号绑定界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 23 阿里云盘账号绑定界面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 26 阿里云盘账号绑定界面</div>
 
 （3）将复制的值粘贴到 1 处，点击解析，自动解析出 3 和 4 输入框的值，修改备份目录后点击确认即可。 
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/ali_pan_2.png"} alt="图 24 阿里云盘账号绑定界面（续）" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/ali_pan_2.png"} alt="图 27 阿里云盘账号绑定界面（续）" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 24 阿里云盘账号绑定界面（续）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 27 阿里云盘账号绑定界面（续）</div>
 
 ### 4.5 谷歌云盘账号绑定 {/* #45 */}
 
@@ -373,51 +413,51 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 
 （2）点击创建项目，并填写项目名称。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_step_1.png"} alt="图 25 谷歌云盘账号绑定界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_step_1.png"} alt="图 28 谷歌云盘账号绑定界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 25 谷歌云盘账号绑定界面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 28 谷歌云盘账号绑定界面</div>
 
 （3）配置 Google Auth Platform，受众群体选择外部。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_step_2.png"} alt="图 26 谷歌云盘账号绑定界面（续）" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_step_2.png"} alt="图 29 谷歌云盘账号绑定界面（续）" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 26 谷歌云盘账号绑定界面（续）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 29 谷歌云盘账号绑定界面（续）</div>
 
 （4）创建 OAuth 客户端，应用类型选择 Web应用，添加重定向地址 [https://localhost:8080](https://localhost:8080)，创建。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_step_3.png"} alt="图 27 谷歌云盘账号绑定界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_step_3.png"} alt="图 30 谷歌云盘账号绑定界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 27 谷歌云盘账号绑定界面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 30 谷歌云盘账号绑定界面</div>
 
 （5）复制对应的客户端 ID 以及客户端密钥。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_step_4.png"} alt="图 28 谷歌云盘账号绑定界面（续）" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_step_4.png"} alt="图 31 谷歌云盘账号绑定界面（续）" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 28 谷歌云盘账号绑定界面（续）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 31 谷歌云盘账号绑定界面（续）</div>
 
 （6）发布应用
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_step_5.png"} alt="图 29 谷歌云盘账号绑定界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_step_5.png"} alt="图 32 谷歌云盘账号绑定界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 29 谷歌云盘账号绑定界面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 32 谷歌云盘账号绑定界面</div>
 
 （7）启用 google drive API 
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_step_6.png"} alt="图 30 谷歌云盘账号绑定界面（续）" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_step_6.png"} alt="图 33 谷歌云盘账号绑定界面（续）" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 30 谷歌云盘账号绑定界面（续）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 33 谷歌云盘账号绑定界面（续）</div>
 
 （8）点击授权码的获取按钮，登录谷歌账号，跳转至 1Panel 应用，完成登陆。 
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_drive_1.png"} alt="图 31 谷歌云盘账号绑定界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_drive_1.png"} alt="图 34 谷歌云盘账号绑定界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 31 谷歌云盘账号绑定界面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 34 谷歌云盘账号绑定界面</div>
 
 （9）完成授权后继续跳转，在浏览器地址中复制授权码（注意！这里只需要复制 code 的值），粘贴复制的授权码到授权码输入框中，修改备份目录后点击确认即可
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_drive_2.png"} alt="图 32 谷歌云盘账号绑定界面（续）" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/google_drive_2.png"} alt="图 35 谷歌云盘账号绑定界面（续）" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 32 谷歌云盘账号绑定界面（续）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 35 谷歌云盘账号绑定界面（续）</div>
 
 
 ### 4.6 WebDAV 连接 AList {/* #46-webdav-alist */}
@@ -426,15 +466,15 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 
 （2）存储 菜单中添加对应的存储，记住该路径。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/webdav-01.png"} alt="图 33 WebDAV 连接 AList界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/webdav-01.png"} alt="图 36 WebDAV 连接 AList界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 33 WebDAV 连接 AList界面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 36 WebDAV 连接 AList界面</div>
 
 （3）1Panel 备份账号中，添加 WebDAV 类型的备份账号。地址参数填写 `$${2步骤中的地址}/dav`，备份目录参数填写 `/$${2步骤中的存储路径}/xxx`，如此处可以使用 `/tmp/sftp/1panel`，完成绑定。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/webdav-02.png"} alt="图 34 WebDAV 连接 AList界面（续）" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/webdav-02.png"} alt="图 37 WebDAV 连接 AList界面（续）" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 34 WebDAV 连接 AList界面（续）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 37 WebDAV 连接 AList界面（续）</div>
 
 ### 4.7 部分对象存储服务商与亚马逊 S3 云存储的兼容性
 
@@ -470,9 +510,9 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 - 1pctl 命令行工具，路径为 /usr/local/bin/1pctl
 - 1panel.service 路径为 /etc/systemd/system/1panel.service
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v2_snapshot.png"} alt="图 35 快照" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v2_snapshot.png"} alt="图 38 快照" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 35 快照</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 38 快照</div>
 
 - 创建和同步快照只支持选择第三方账号 
 - 快照恢复过程中，将对恢复前数据进行备份，默认的备份路径为 [安装目录]/original_[快照名] 
@@ -488,9 +528,9 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 
 版本能力以 [1Panel 官网](https://1panel.cn/)及当前许可证页面显示为准。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v2_licenses.png"} alt="图 36 许可证界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v2_licenses.png"} alt="图 39 许可证界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 36 许可证界面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 39 许可证界面</div>
 
 面板支持创建多个 API Key，便于为不同调用方分配独立凭据并分别管理权限与有效期。菜单标签页支持保持页面会话，切换标签页后返回时仍停留在原操作状态；该项在界面设置中配置。
 
@@ -499,6 +539,36 @@ keywords: [1Panel 面板设置, 安全设置, 告警通知, 备份账号, 系统
 - 支持检查 1Panel 服务是否存在新版本，更新将替换 1panel 二进制文件、1pctl 命令行工具以及 1panel.service 文件 
 - 更新失败时，将回滚所有更新内容到更新前的状态。如更新后版本信息没有变化，可在 **日志审计 -> 系统日志** 中查看失败原因，解决后重新执行更新
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v2_about.png"} alt="图 37 关于界面" />
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v2_about.png"} alt="图 40 关于界面" />
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 37 关于界面</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 40 关于界面</div>
+
+## 8 API Key 管理
+
+面板支持为不同调用方创建多个 API Key，分别管理 IP 白名单、有效期与扫码绑定等策略。入口有两个：**面板设置** 顶部的 **API Key** 标签页，或左下角头像 → **用户信息** → **API 接口** → **管理 API Key**。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v262_apikey_list.png"} alt="图 41 API Key 列表" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 41 API Key 列表</div>
+
+列表展示名称、状态、IP 白名单、密钥到期时间、允许 APP 扫码绑定以及操作（详情 / 编辑 / 更多）。单击 **创建 API Key** 打开创建抽屉：
+
+- 顶部警示：请不要在生产环境开启，这可能增加服务器安全风险；请不要使用第三方应用调用面板 API，以防止潜在的安全威胁。并附有 API 接口文档与使用文档链接。
+- **名称**、**描述**：用于标识该密钥的用途。
+- **IP 白名单**：可选 **指定 IP** 或 **所有 IP**。指定 IP 时，抽屉会显示 **当前识别 IP** 及 **刷新**、**添加到白名单** 按钮，可一键把当前请求的 IP 加入白名单；说明为「每行填写一个 IP 或 CIDR。允许所有来源时，请明确选择“所有 IP”。」
+- **API 可信代理**：使用反向代理时填写代理服务器的 IP 或网段；留空时不信任任何代理，并使用请求的直接来源 IP。不支持 `0.0.0.0/0` 和 `::/0`。
+- **请求签名有效窗口**（分钟）：默认 120，自请求时间戳起计算；设为 0 时不校验时间戳。
+- **密钥到期时间**：默认永不过期，可指定到期时间。
+- **允许 APP 扫码绑定**：关闭后将停止接受新的绑定，已绑定设备可继续使用，直至密钥被停用、撤销或到期。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v262_apikey_create.png"} alt="图 42 创建 API Key" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 42 创建 API Key</div>
+
+**详情** 抽屉展示名称、密钥标识（掩码）、状态、IP 白名单、API 可信代理、密钥到期时间、请求签名有效窗口、允许 APP 扫码绑定与描述，并提供复制按钮；页面提示「请妥善保管密钥。查看不会恢复已停用或已过期密钥的使用权限。」**更多** 菜单中提供停用、撤销、删除操作，删除确认文案说明密钥将被销毁并从列表移除、拒绝后续请求并关闭关联终端，审计记录仍保留，运行中的任务不会取消，此操作不可恢复。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/settings/v262_apikey_detail.png"} alt="图 43 API Key 详情" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 43 API Key 详情</div>
+
+API Key 的访问记录与凭据操作记录可在 **日志审计 → 操作日志** 中筛选资源 **API Key** 查看，详见 [日志审计](././logs)。

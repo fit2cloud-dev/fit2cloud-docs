@@ -4,13 +4,17 @@ description: 介绍在 1Panel 中查看和添加 Docker 网络，并说明 bridg
 ---
 
 
-1Panel 允许在环境中添加、删除网络，其中 none、host、bridge、1panel-network 四个网络为系统自带网络，无法删除。
+1Panel 允许在环境中添加、删除网络，其中 none、host、bridge、1panel-network 四个网络为系统自带网络，无法删除。列表表头支持排序，可按名称等列对网络列表排序。
 
 [了解更多容器网络相关的知识](https://docs.docker.com/network)
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v2_network_create.png"} alt="图 1 容器网络列表与创建网络" />
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 容器网络列表与创建网络</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/containers/v262_container_network.png"} alt="图 2 容器网络列表" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 容器网络列表</div>
 
 **模式：Docker中的网络驱动（network driver）是可插拔的，1Panel 提供几种网络驱动以提供核心的网络功能，包括：**
 

@@ -1,14 +1,33 @@
 ---
 title: 快速设置
-description: 介绍在 1Panel 工具箱快速设置中修改 DNS、Hosts、Swap、主机名、系统用户密码、NTP 服务器、时区和服务器时间的方法。
+description: 介绍在 1Panel 工具箱快速设置中修改 DNS、Hosts、Swap、主机名、系统用户密码、NTP 服务器、时区、服务器语言和服务器时间的方法。
 ---
 
-在 `工具箱`-`快速设置` 页面，可以对常用的系统设置进行修改，包括 DNS、Hosts、Swap、主机名、操作系统用户密码、NTP 服务器、系统时区和服务器时间。每一项右侧均有 `设置` 按钮，点击即可在弹出的对话框中完成修改；`服务器时间` 一行提供 `同步` 按钮，可立即与 NTP 服务器校准时间。
+在 `工具箱`-`快速设置` 页面，可以对常用的系统设置进行修改，包括 DNS、Hosts、Swap、主机名、操作系统用户密码、NTP 服务器、系统时区、服务器语言和服务器时间。每一项右侧均有 `设置` 按钮，点击即可在弹出的对话框中完成修改；`服务器时间` 一行提供 `同步` 按钮，可立即与 NTP 服务器校准时间。
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/toolbox/v2_quick_settings.png"} alt="图 1 快速设置" />
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/toolbox/v2_quick_settings.png"} alt="图 1 应用商店设置" />
-
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 应用商店设置</div>
-
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1 快速设置</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/toolbox/v262_quick_settings.png"} alt="图 2 v2.6.2 快速设置页面（含服务器语言）" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2 v2.6.2 快速设置页面（含服务器语言）</div>
+
+## 服务器语言
+
+点击 **服务器语言** 右侧的 **设置**，打开「服务器语言」抽屉。页面提示为「终端推荐使用 UTF-8 编码，简体中文请选择 zh_CN.UTF-8。切换后请新建终端会话，部分服务可能需要重启。」
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/toolbox/v262_quick_lang_drawer.png"} alt="图 3 服务器语言" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3 服务器语言</div>
+
+抽屉中分为两个区段：
+
+- **切换已安装语言**：列出系统中已安装的语言环境（如 `美国英语 (en_US.UTF-8)`），点击右侧的 **切换** 即可切换；若对应翻译包缺失，界面会提示补装（如 `language-pack-en`）。
+- **安装新语言**：展开后从 **请选择要安装的语言** 下拉框中选择需要的语言环境，点击 **安装**。底部提示「已安装的语言可在上方切换。如需安装列表外的语言，请使用终端。」
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/1panel/img/1panel/toolbox/v262_quick_lang_install.png"} alt="图 4 安装新语言" />
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4 安装新语言</div>
+
+切换语言后，建议新建终端会话确认生效；部分依赖系统语言环境的服务可能需要重启。
