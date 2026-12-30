@@ -42,7 +42,7 @@ description: 说明 Windows RDP 资产接入 JumpServer 的准备工作，包括
 
 :::warning 域账号注意事项
 
-- 如果`域账号`配置了特定的登录工作站, 则需要在 DC 域控制器的 `域用户`属性登录工作站，在里面添加 lion 的 Container ID。
+- 如果`域账号`配置了特定的登录工作站, 则需要在 DC 域控制器的 `域用户`属性登录工作站，在里面添加实际承载 RDP 连接的组件 Container ID：Web 方式连接添加 KoKo 的 Container ID，客户端方式连接添加 Razor 的 Container ID（启用 XRDP 时添加 XRDP 的 Container ID）。
 - 如不确定, 请配置为此用户可以登录到: 所有计算机(C)
 
 :::
