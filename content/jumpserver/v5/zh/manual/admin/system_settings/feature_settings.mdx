@@ -54,11 +54,13 @@ description: 介绍 JumpServer 系统设置中功能设置页的各项开关与�
 
 ## 4 账号存储
 
-点击页面上方的 **账号存储** 即进入账号存储设置页面。账号密钥支持对接 HashiCorp Vault 第三方密钥存储系统：需要在 `config.txt` 配置文件中修改参数 `VAULT_ENABLED = true`，并按照存储引擎配置 `VAULT_BACKEND = [local/hcp/azure/aws]`，然后回到页面完成配置即可。
+点击页面上方的 **账号存储** 即进入账号存储设置页面。JumpServer v5.3.0 使用 OpenBao 保存 PAM 账号密钥，需要在 `config.txt` 中将 `VAULT_ENABLED` 设为 `true`，并确认 `VAULT_BACKEND=openbao`。内置 OpenBao 默认启用 HTTPS 并提供 `https://openbao:8200`，其服务令牌和 CA 文件路径由 installer 自动配置；使用外部 OpenBao 或 HA 地址时，还需设置 `OPENBAO_EXTERNAL=true`，并填写可访问的 `VAULT_OPENBAO_ADDR` 与 `VAULT_OPENBAO_TOKEN`。
+
+账号存储使用 `VAULT_OPENBAO_*` 参数；SSH 证书签发使用独立的 `SSH_CA_OPENBAO_*` 参数，两者可以连接同一个 OpenBao 集群，也可以分别使用不同地址。完整参数见 [参数说明](../../ops/env.mdx)。
 
 :::warning 同步前请备份数据
 
-数据同步是单向的，只会从本地数据库同步到远端 Vault；同步完成后本地数据库不再存储密码，请提前备份好数据。二次修改 Vault 配置后需要重启服务。
+数据同步是单向的，只会从本地数据库同步到远端 OpenBao；同步完成后本地数据库不再存储密码，请提前备份好数据。修改 `config.txt` 后需要重启服务，再回到页面测试连接并执行同步。
 
 
 :::
@@ -69,7 +71,7 @@ description: 介绍 JumpServer 系统设置中功能设置页的各项开关与�
 
 ## 5 SSH 证书签发
 
-选择 **SSH 证书签发**，用于对接 OpenBao，由 JumpServer 签发 SSH 证书。页面分为 **签发服务**、**CA 公钥**、**接入步骤** 和 **Linux 目标服务器配置**。
+选择 **SSH 证书签发**，用于对接 OpenBao，由 JumpServer 签发 SSH 证书。SSH CA 使用独立的 `SSH_CA_OPENBAO_*` 参数和最小权限令牌，可与账号存储共用 OpenBao 集群，也可使用独立集群。页面分为 **签发服务**、**CA 公钥**、**接入步骤** 和 **Linux 目标服务器配置**。
 
 签发服务用于配置 OpenBao 连接信息与 SSH 证书签发策略，包含以下字段：
 
