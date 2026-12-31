@@ -17,6 +17,8 @@ fit2cloud 多产品更新日志自动生成脚本（Rspress / fit2cloud-docs）
     python .github/scripts/gen_changelog_multi.py dataease v3.1.0 --dry-run
     python .github/scripts/gen_changelog_multi.py 1panel  v2.3.2 --print-target
     python .github/scripts/gen_changelog_multi.py maxkb   v2.10.6-lts --force   # 忽略「已存在」
+    python .github/scripts/gen_changelog_multi.py dataease --sync             # 批量补齐所有缺失的新版本
+    python .github/scripts/gen_changelog_multi.py dataease --sync --dry-run
 
 产品 -> 目标文件（按主版本号路由；未列出的大版本走 default_target）:
     maxkb      -> content/maxkb/v3/zh/changelog.mdx      (v2.x -> content/maxkb/v2/zh/changelog.mdx, v1.x -> content/maxkb/v1/zh/changelog.mdx)
@@ -31,6 +33,16 @@ fit2cloud 多产品更新日志自动生成脚本（Rspress / fit2cloud-docs）
 
 退出码 0 同时覆盖「已生成」和「已存在而跳过」两种情况，为了让 workflow 与人工都能
 区分，脚本会额外输出一行状态标记：STATUS=generated / STATUS=skipped。
+
+--sync（批量同步，供每日定时任务使用）:
+    不再只看发布列表第一条，而是对该产品的每个目标文件分别处理：
+    以文件最顶部的版本号为「水位线」，把发布列表中路由到该文件、文档里还没有、
+    且版本号严格大于水位线的版本全部按从旧到新的顺序插到文件顶部。
+    这样同一天发布多个版本、或旧大版本（如 DataEase v2）与新大版本同日/先后发布时，
+    都不会再漏掉；前一天的自动 PR 未合并时，基于 main 重新同步也会把之前漏的版本一起带上。
+    输出 STATUS=generated / STATUS=skipped，并额外输出:
+        SYNCED_VERSIONS=v3.5.1, v3.5.0, v2.10.31   （每个文件内最新在前）
+        SYNCED_FILES=content/.../changelog.mdx, content/.../changelog.mdx
 """
 from __future__ import annotations
 
@@ -532,6 +544,189 @@ def find_release(target: str, data):
     return None
 
 
+# ---------------------------------------------------------------------------
+# --sync 批量同步
+# ---------------------------------------------------------------------------
+
+# 文档中的版本标题：### v2.10.30 / ### v1.10.35-lts
+DOC_VERSION = re.compile(r'^###[ \t]+(v\d+(?:\.\d+)*(?:-[0-9A-Za-z.]+)?)[ \t]*\r?$', re.M)
+VERSION_RE = re.compile(r'^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:-([0-9A-Za-z.-]+))?$')
+
+
+def parse_version(version: str):
+    """版本号 -> (数字元组, 后缀)。无法解析时返回 None。"""
+    m = VERSION_RE.match((version or '').strip())
+    if not m:
+        return None
+    nums = tuple(int(x) if x is not None else 0 for x in m.group(1, 2, 3))
+    return nums, (m.group(4) or '').lower()
+
+
+def version_key(version: str):
+    """可比较的版本键，按数字逐段比较（v2.10.10 > v2.10.9，不会按字符串排错）。
+
+    -lts 只是长期维护版本的标记，不参与大小比较（v2.10.10-lts 与 v2.10.10 视为同号）；
+    其它后缀（如 -beta、-rc1）按预发布处理，排在同号正式版之前。
+    """
+    parsed = parse_version(version)
+    if parsed is None:
+        return None
+    nums, suffix = parsed
+    if suffix in ('', 'lts'):
+        pre = (1, ())
+    else:
+        ids = tuple((0, int(p), '') if p.isdigit() else (1, 0, p) for p in suffix.split('.'))
+        pre = (0, ids)
+    return nums + (pre,)
+
+
+def version_id(version: str) -> str:
+    """判断「文档里是否已有该版本」时使用的标识：忽略大小写与 -lts 后缀。"""
+    return re.sub(r'-lts$', '', (version or '').strip(), flags=re.I).lower()
+
+
+def product_targets(cfg: dict) -> list:
+    """该产品的全部目标文件（targets 去重 + default_target），保持配置顺序。"""
+    out = []
+    for p in list(cfg.get('targets', {}).values()) + [cfg['default_target']]:
+        path = Path(p)
+        if path not in out:
+            out.append(path)
+    return out
+
+
+def parse_note(note: str, cfg: dict, ver: str):
+    """按产品配置的解析器解析发布说明。
+
+    MaxKB 从 v2.10.11-lts / v3.0.0 起把发布说明从 h1/p/■/br 结构改成了 h2/ul/li 结构，
+    原 'br' 解析器会得到空结果。这里仅在配置的解析器解析不出任何分组时，
+    再尝试 ul 解析器，避免新格式的版本让整次同步失败。单版本模式不受影响。
+    """
+    parser = PARSE_BY_SOURCE.get(cfg['source'], parse_ul)
+    sections = parser(note, cfg)
+    if not sections and parser is not parse_ul:
+        sections = parse_ul(note, cfg)
+        if sections:
+            print(f'NOTE: {ver} 的发布说明不是 {cfg["source"]} 结构，已改用 ul 结构解析', file=sys.stderr)
+    return sections
+
+
+def sync_product(prod: str, dry_run: bool) -> int:
+    cfg = PRODUCTS[prod]
+    try:
+        releases = fetch_releases(cfg)
+    except Exception as e:  # 网络 / 接口异常
+        print(f'Failed to fetch releases from {source_label(cfg)}: {e}', file=sys.stderr)
+        return 1
+    if not releases:
+        print(f'{source_label(cfg)} 的发布列表为空', file=sys.stderr)
+        return 1
+
+    plans = []  # [(path, nl, content, [旧->新 的版本], [对应区块])]
+    found_any = False
+    for path in product_targets(cfg):
+        if not path.exists():
+            print(f'WARNING: changelog file not found, skip: {path}', file=sys.stderr)
+            continue
+        found_any = True
+        raw_bytes = path.read_bytes()
+        nl = '\r\n' if b'\r\n' in raw_bytes else '\n'
+        content = raw_bytes.decode('utf-8')
+
+        heads = [m.group(1) for m in DOC_VERSION.finditer(content)]
+        present = {version_id(h) for h in heads}
+        watermark = heads[0] if heads else None
+        wm_key = version_key(watermark) if watermark else None
+        if watermark and wm_key is None:
+            print(f'Cannot parse top version {watermark!r} in {path}', file=sys.stderr)
+            return 2
+
+        missing = []
+        seen = set()
+        for rel in releases:
+            ver = (rel.get('version') or '').strip()
+            if not ver:
+                continue
+            if not ver.lower().startswith('v'):
+                ver = 'v' + ver
+            vid = version_id(ver)
+            if vid in seen:
+                continue
+            if resolve_target(cfg, ver) != path:
+                continue
+            seen.add(vid)
+            if vid in present:
+                continue
+            key = version_key(ver)
+            if key is None:
+                print(f'WARNING: skip unparsable release version {ver!r}', file=sys.stderr)
+                continue
+            # 只补比文档顶部水位线更新的版本；更旧的缺失版本视为历史遗漏，不自动回填
+            if wm_key is not None and not key > wm_key:
+                continue
+            missing.append((key, ver, rel))
+
+        label = f'top {watermark}' if watermark else 'no existing version'
+        if not missing:
+            print(f'{path}: up to date ({label})')
+            plans.append((path, nl, content, [], []))
+            continue
+
+        missing.sort(key=lambda x: x[0])  # 从旧到新依次插入，最终最新版本在最上面
+        versions, blocks = [], []
+        for _, ver, rel in missing:
+            try:
+                sanity_check(ver, path, content)
+            except ValueError as e:
+                print(f'Sanity check failed: {e}', file=sys.stderr)
+                return 3
+            ts = rel.get('publishTime')
+            dt = datetime.fromtimestamp(ts / 1000, tz=TZ) if ts else datetime.now(tz=TZ)
+            sections = parse_note(rel.get('releaseNoteH') or '', cfg, ver)
+            if not sections:
+                print(f'Empty release notes for {ver}', file=sys.stderr)
+                return 1
+            try:
+                block = render(prod, ver, dt, sections, nl)
+            except ValueError as e:
+                print(f'{e}', file=sys.stderr)
+                return 1
+            versions.append(ver)
+            blocks.append(block)
+
+        newest_first = ', '.join(reversed(versions))
+        verb = 'would insert' if dry_run else 'will insert'
+        print(f'{path}: {verb} {newest_first} ({label})')
+        plans.append((path, nl, content, versions, blocks))
+
+    if not found_any:
+        print('No changelog files found for this product', file=sys.stderr)
+        return 2
+
+    # 全部区块都已生成成功后再写文件，避免中途失败留下只改了一半的结果
+    synced_versions, synced_files = [], []
+    for path, nl, content, versions, blocks in plans:
+        if not versions:
+            continue
+        synced_files.append(path.as_posix())
+        synced_versions.extend(reversed(versions))
+        if dry_run:
+            print(f'--- dry-run: would insert into {path} (oldest first) ---')
+            for ver, block in zip(versions, blocks):
+                sys.stdout.write(block + nl + nl)
+            continue
+        new_content = content
+        for block in blocks:
+            new_content = insert(new_content, block, nl)
+        path.write_bytes(new_content.encode('utf-8'))
+        print(f'Inserted {", ".join(reversed(versions))} into {path}')
+
+    print(STATUS_GENERATED if synced_versions else STATUS_SKIPPED)
+    print('SYNCED_VERSIONS=' + ', '.join(synced_versions))
+    print('SYNCED_FILES=' + ', '.join(synced_files))
+    return 0
+
+
 def main() -> int:
     argv = sys.argv[1:]
     dry_run = '--dry-run' in argv
@@ -539,6 +734,7 @@ def main() -> int:
     print_version = '--print-version' in argv
     print_source = '--print-source' in argv
     force = '--force' in argv
+    sync = '--sync' in argv
 
     enabled = [k for k, v in PRODUCTS.items() if v.get('enabled', True)]
 
@@ -586,6 +782,13 @@ def main() -> int:
         else:
             print(latest_version(cfg))
         return 0
+
+    if sync:
+        if len(pos) >= 2 and pos[1].strip():
+            print('--sync fills every missing version and does not take a version argument',
+                  file=sys.stderr)
+            return 2
+        return sync_product(prod, dry_run)
 
     if len(pos) < 2:
         print('Version arg required (or use --print-version)', file=sys.stderr)
