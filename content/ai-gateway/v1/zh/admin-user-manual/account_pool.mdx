@@ -7,55 +7,42 @@ description: 介绍 1Panel AI 网关账号池，包括添加上游账号、供�
 
 账号池是系统集中管理模型账号的入口。系统在调用大模型能力时，需要依赖各模型服务商提供的账号与凭证（如 DeepSeek、智谱、通义等大语言模型，以及阿里云、腾讯云等向量模型服务）。账号池将这些账号统一收纳到同一页面进行管理，避免账号分散、遗漏或重复配置。通过账号池，管理员可以集中查看所有已接入的模型账号，并完成账号的新增、编辑与删除等维护操作，为后续的并发控制、健康监测等能力提供统一的账号基础。
 
-<img src={"/ai-gateway/img/account_pool/v3_account_health.png"} alt="账号池列表" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+<img src={"/ai-gateway/img/account_pool/v3_pool_list.png"} alt="账号池列表" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
 <p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 1  账号池列表与健康概览</p>
 
-在账号池页面，你可以完成新增账号、编辑账号、启用 / 禁用账号、删除账号以及按供应商 / 状态 / 类型等维度筛选查看等操作。
+账号池页面顶部提供 **账号列表** 与 **健康日志** 两个标签页。账号列表上方为健康概览卡片（账号总数、账号健康、Key 健康、模型健康）与筛选区：**供应商**、**状态**、**协议类型** 三个筛选项，右侧为「搜索账号名称」搜索框、刷新与列设置图标。你可以完成新增账号、编辑账号、启用 / 禁用账号、测试、删除账号以及按供应商 / 状态 / 协议类型筛选查看等操作。
 
 ## 2 账号池管理
 
 ### 2.1 添加账号
 
-点击页面左上角「**添加账号**」按钮，在弹出的表单中依次完成以下配置：
+点击页面左上角的「**新建**」按钮，右侧滑出「新建账号」抽屉，依次完成以下配置（带 `*` 的为必填项）：
 
-**步骤1 选择供应商与协议类型**
+**步骤1 选择供应商**
 
-在 **供应商** 下拉框中选择目标供应商。若供应商提供多种账号类型，还需继续选择按量付费、Coding Plan、Token Plan 等类型。
+在 **供应商** 下拉框中选择目标供应商，可选：自定义、vLLM、Ollama、DeepSeek、腾讯云 TokenHub、阿里云百炼、百度智能云千帆、硅基流动、火山引擎方舟、智谱 Z.ai、MiniMax（中国）、小米、Kimi、OpenCode、OpenAI、OpenRouter、Anthropic、Gemini、TypeSafe 等。若供应商提供多种账号类型，在编辑抽屉中还会出现「账号类型」字段，按需选择按量付费、Coding Plan、Token Plan 等类型。
 
-<img src={"/ai-gateway/img/account_pool/image2_provider_dropdown.png"} alt="供应商下拉" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
-
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 2  供应商下拉</p>
-
-在 **协议类型** 处选择账号承载的协议类型，支持三种：
-
-- **文本**：用于文本对话类模型；
-- **文生图**：用于图片生成类模型；
-- **向量**：用于向量 Embeddings 类模型。
-
-<img src={"/ai-gateway/img/account_pool/image3_add_account_form.png"} alt="添加账号表单" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
-
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 3  添加账号表单</p>
-
-**步骤2 填写账号名称、服务地址与 API Key**
-
-完成供应商与协议类型选择后，继续填写以下基础信息：
+**步骤2 填写名称、服务地址与 API Key**
 
 - **名称**：账号在 1Panel AI 网关中的显示名称；
-- **服务地址**：固定端点由系统根据供应商自动提供；自定义端点则需填写有效的 HTTPS / HTTP 地址；
-- **API Key**：供应商提供的访问密钥。凭据编辑时留空表示沿用已保存的 API Key。
-
-<img src={"/ai-gateway/img/account_pool/image4_deepseek_form.png"} alt="DeepSeek 账号表单" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
-
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 4  DeepSeek 账号表单</p>
+- **服务地址**：固定端点由系统根据供应商自动提供；自定义端点则需填写有效的 HTTPS / HTTP 地址（占位示例 `https://api.example.com`）；
+- **API Key**：供应商提供的访问密钥。凭据编辑时留空表示沿用已保存的 API Key；
+- **使用网关代理**：开启前请先在网关设置中启用上游代理（见 2.3）。
 
 **步骤3 选择协议配置**
 
-系统会根据所选**供应商与协议类型**，列出可选的**协议配置**项（如 openai-completions、openai-responses、anthropic-messages 等）。自 v1.5.0 起，一个上游账号支持同时配置多种协议类型：在 **协议配置** 下拉框中可勾选多个协议，并逐个为每种协议填写路由前缀。路由是追加在服务 URL 之后、协议固定端点之前的路径前缀，例如 `/v1`。请根据上游账号的实际接入方式选择匹配的协议，并核对认证方式是否正确，确保后续可正常建立连接。
+在 **协议配置** 下拉框中可勾选多个协议（v1.5.0 起一个上游账号支持同时配置多种协议类型），可选：openai-completions、openai-responses、anthropic-messages、openai-images、gemini-images、openai-embeddings、rerank、openai-transcriptions、openai-speech、openai-realtime、system-one、openai-decisions。系统会根据所选供应商列出可选的协议配置项；选择后可为每种协议填写路由前缀。路由是追加在服务 URL 之后、协议固定端点之前的路径前缀，例如 `/v1`。请根据上游账号的实际接入方式选择匹配的协议，并核对认证方式是否正确，确保后续可正常建立连接。
 
-<img src={"/ai-gateway/img/account_pool/image5_custom_provider_form.png"} alt="自定义供应商表单" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+<img src={"/ai-gateway/img/account_pool/v3_pool_new.png"} alt="新建账号表单" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 5  自定义供应商表单</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 2  新建账号抽屉</p>
+
+<img src={"/ai-gateway/img/account_pool/v3_pool_protocol.png"} alt="协议配置选项" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 3  「协议配置」可多选的协议列表</p>
+
+**步骤4 配置模型**
 
 **步骤4 配置模型映射**
 
@@ -64,42 +51,48 @@ description: 介绍 1Panel AI 网关账号池，包括添加上游账号、供�
 - **请求模型名称**：客户端实际请求的模型名称；
 - **上游模型名称**：调用供应商接口时使用的模型名称。
 
-<img src={"/ai-gateway/img/account_pool/image6_model_mapping.png"} alt="模型映射" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+<img src={"/ai-gateway/img/account_pool/v3_pool_edit.png"} alt="模型映射" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 6  模型映射</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 4  编辑账号抽屉：模型映射与调度参数</p>
 
-一个上游账号至少保留一个模型映射，最多支持 100 个。同一账号内的请求模型名称不能重复。若需要获取供应商侧最新模型列表，可在表单中单击 **发现模型**，系统将供应商返回的模型与当前映射进行比较，方便快速补全。
+表单的「模型」区块显示当前模型数量（如「0 个」「4 个」），右侧提供 **发现模型** 与 **+ 添加** 按钮，下方表格以「请求模型 / 上游模型 / 操作」三列展示映射关系。一个上游账号至少保留一个模型映射，最多支持 100 个。同一账号内的请求模型名称不能重复。若需要获取供应商侧最新模型列表，可在表单中单击 **发现模型**，系统将供应商返回的模型与当前映射进行比较，方便快速补全。
 
 **步骤5 设置调度参数**
 
-在「调度」区域设置账号的**优先级**与**最大并发**：
+在「调度」区域设置账号的**优先级**、**最大并发**与限速参数：
 
-- **优先级**：数值越小优先级越高，多个可用账号并存时优先选择。
+- **优先级**：数值越大，调度优先级越高，多个可用账号并存时优先选择。
 
-- **最大并发**：账号可同时处理的最大请求数，用于控制对上游的负载。
+- **最大并发**：账号可同时处理的最大请求数，用于控制对上游的负载；0 表示不额外限制。
 
-<img src={"/ai-gateway/img/account_pool/image7_configure_scheduling_parameters.png"} alt="调度参数" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+- **单 Key 并发上限**：每个 Key 分别计数，0 表示不额外限制，账号总并发上限仍然生效。
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 7  调度参数</p>
+- **请求速率限制（RPM）**（v1.9.0 起）：账号内所有模型和 Key 共享每分钟的请求额度，允许短期突发；0 表示不限制。
+
+- **单 Key 请求速率限制（RPM）**（v1.9.0 起）：每个 Key 独立计数，允许短期突发；0 表示不限制单个 Key。同一上游账号下的各个 API Key 可分别设置速率限制，互不影响。
+
+- **主动健康检查**：位于「高级配置」中，用于开启上游账号的主动健康检查与故障恢复（v1.9.0 起优化了健康检查和故障恢复逻辑）。
 
 填写完成后单击 **保存**。保存时，文本和向量账号在创建或关键连接信息变更后会执行最小调用验证；文生图账号保存时不会实际生成图片。
 
 ### 2.2 管理账号
 
-在账号池列表的操作列，可对每个账号执行以下操作：
+账号列表的列包括 **名称**、**供应商**、**支持协议**、**Key / 模型**（如「Key 1 · 模型 4」）、**优先级**、**最大并发**、**速率限制**、**状态**、**创建时间** 与 **操作**。在操作列可对每个账号执行以下操作：
 
 - **启用 / 禁用**：通过列表中的开关控制账号是否参与调度。
-- **测试**：v1.0.2 起，单击 **测试** 打开测试弹窗。弹窗提供「模型测试」与「健康检查」两个标签；在「模型测试」中可选择上游协议、模型和 API Key，并可单击 **测试所有模型** 批量验证。测试为真实调用，可能产生用量和费用。v1.8.2 起，上游模型支持按协议测试。
-
-自 v1.8.3 起，账号池列表顶部展示**账号健康**、**Key 健康**与**模型健康**统计，并提供「健康日志」标签；测试弹窗中的「健康检查」用于查看或触发健康状态校验。
-- **编辑**：修改名称、凭据、地址、协议路由、模型映射、验证模型、优先级、最大并发和备注。v1.5.0 起，添加上游账号时支持跳过验证，便于在无法立即连通上游的场景下先完成账号创建。
-- **错误记录**：v1.5.0 起，单击 **错误记录** 可查看该上游账号近期的调用错误历史，包括调用时间、请求模型、错误信息与 Request ID，支持按时间维度筛选，便于定位账号级别的故障。
+- **编辑**：修改名称、凭据、地址、协议、模型、优先级、最大并发与速率限制、备注与高级配置。v1.5.0 起，添加上游账号时支持跳过验证，便于在无法立即连通上游的场景下先完成账号创建。
+- **测试**：单击 **测试** 打开「测试模型」弹窗，弹窗说明「使用账号已保存的配置发起真实调用，测试结果会更新健康状态，会生成图片并可能产生费用。」，提供「模型测试」与「健康检查」两个标签；在「模型测试」中可选择**选择上游协议**、**选择模型**（或留空）与 **选择 API Key**，并单击 **测试所有模型** 批量验证，或单击 **开始** 执行。测试为真实调用，可能产生用量和费用。
 - **删除**：单击删除并确认后，账号及其模型映射将被移除。若账号正被向量服务等功能引用，则不能直接删除。
-- **筛选**：可按供应商、协议类型、具体协议、状态和关键字筛选，并选择显示模型、优先级、最大并发等列。
 
-<img src={"/ai-gateway/img/account_pool/v3_account_test.png"} alt="账号测试弹窗" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+自 v1.8.3 起，账号池列表顶部展示**账号总数**、**账号健康**、**Key 健康**与**模型健康**统计卡片（含「不可用」「冷却中」数量），并提供 **健康日志** 标签页，按发生时间、供应商、上游账号、目标对象、事件来源、状态变化、原因、响应状态码、详情与 Request ID 记录健康事件，可按上游账号、目标对象、事件来源、原因与时间筛选。
 
-<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 8  账号测试弹窗</div>
+<img src={"/ai-gateway/img/account_pool/v3_pool_test.png"} alt="账号测试弹窗" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+
+<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 5  账号测试弹窗</div>
+
+<img src={"/ai-gateway/img/account_pool/v3_pool_health_log.png"} alt="健康日志" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+
+<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 6  健康日志</div>
 
 ### 2.3 为上游账号配置代理
 
@@ -107,13 +100,13 @@ description: 介绍 1Panel AI 网关账号池，包括添加上游账号、供�
 
 <img src={"/ai-gateway/img/account_pool/v2_account_proxy.png"} alt=" 使用网关代理" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 9 使用网关代理</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 7 使用网关代理</p>
 
 此外，也可以通过网关基础设置中的「上游代理」为上游请求统一配置 HTTP/HTTPS 代理，适合所有上游走同一代理出口的部署场景。填写代理地址及用户名、密码后保存即可生效。
 
 <img src={"/ai-gateway/img/account_pool/v2_upstream_proxy_env.png"} alt=" 上游代理配置" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 10 网关上游代理配置</p>
+<p style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 8 网关上游代理配置</p>
 
 
 ## 3 对接账号
@@ -123,17 +116,17 @@ description: 介绍 1Panel AI 网关账号池，包括添加上游账号、供�
 **步骤1 添加账号**
 
 - **供应商**：选择 `vLLM`。
-- **协议类型**：文本 / 文生图 / 向量 。
+- **协议配置**：在协议下拉中按需勾选 openai-completions 等协议。
 - **名称**：设置账号显示名称，如 `本地-vllm`。
 - **服务地址**：填写本地 vLLM 服务的访问地址，如 `http://192.168.20.242:8000/v1`。
 - **API Key**：若本地服务未启用鉴权，无 API Key 则输入任意字符即可。
 - **支持协议**：显示系统支持的协议格式，如 `openai-completions`、`openai-responses`、`anthropic-messages`。
-- **模型映射**：可点击 **发现模型** 拉取本地已加载的模型列表快速补全。
-- **测试模型**：选择一个模型用于保存时验证。
+- **模型**：可点击 **发现模型** 拉取本地已加载的模型列表快速补全。
+- **调度**：按需设置优先级、最大并发与速率限制。
 
 **步骤2 配置样例**
 
-本地 vLLM 文本模型配置方式如下图所示。向量模型、文生图模型可参照同样的方法完成配置。
+本地 vLLM 文本模型配置方式如下图所示。向量模型、图片模型可参照同样的方法完成配置。
 
 <img src={"/ai-gateway/img/account_pool/image8_local_vllm_configuration_example.png"} alt="本地 vLLM 配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
@@ -144,17 +137,17 @@ description: 介绍 1Panel AI 网关账号池，包括添加上游账号、供�
 **步骤1 添加账号**
 
 - **供应商**：选择 `Ollama`。
-- **协议类型**：文本 / 文生图 / 向量 。
+- **协议配置**：在协议下拉中按需勾选 openai-completions 等协议。
 - **名称**：设置账号显示名称，如 `本地-ollama`。
 - **服务地址**：填写本地 vLLM 服务的访问地址，如 `http://192.168.20.242:8000/v1`。
 - **API Key**：若本地服务未启用鉴权，无 API Key 则输入任意字符即可。
 - **支持协议**：显示系统支持的协议格式，如 `openai-completions`、`openai-responses`、`anthropic-messages`。
-- **模型映射**：可点击 **发现模型** 拉取本地已加载的模型列表快速补全。
-- **测试模型**：选择一个模型用于保存时验证。
+- **模型**：可点击 **发现模型** 拉取本地已加载的模型列表快速补全。
+- **调度**：按需设置优先级、最大并发与速率限制。
 
 **步骤2 配置样例**
 
-本地 Ollama 文本模型配置方式如下图所示。向量模型、文生图模型可参照同样的方法完成配置。
+本地 Ollama 文本模型配置方式如下图所示。向量模型、图片模型可参照同样的方法完成配置。
 
 <img src={"/ai-gateway/img/account_pool/image9_local_ollama_configuration_example.png"} alt="本地 Ollama 配置样例" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
@@ -166,7 +159,7 @@ description: 介绍 1Panel AI 网关账号池，包括添加上游账号、供�
 
 添加 DeepSeek 账号前，需要先在 [DeepSeek 开放平台](https://platform.deepseek.com/) 创建 API Key。
 
-随后在账号池页面点击「**添加账号**」，完成以下配置：
+随后在账号池页面点击「**新建**」，完成以下配置：
 
 - **供应商**：选择 `DeepSeek`。选定后，系统会自动确定并展示 DeepSeek 支持的协议，账号自动归属「文本」类型，无需手动选择协议类型。
 - **名称**：设置便于识别的名称（如 `DeepSeek`），用于在账号池中区分不同账号。
@@ -193,7 +186,7 @@ DeepSeek 账号的配置方式如下图所示。
 
 添加腾讯云账号前，需先在腾讯云开通相应服务并创建访问密钥。
 
-随后在账号池点击「**添加账号**」，按以下方式配置：
+随后在账号池点击「**新建**」，按以下方式配置：
 
 - **供应商**：选择 `腾讯云 TokenHub`。
 - **账号类型**：中国区 Token Plan / 全球区 Token Plan / 中国区按量付费 / 全球区按量付费

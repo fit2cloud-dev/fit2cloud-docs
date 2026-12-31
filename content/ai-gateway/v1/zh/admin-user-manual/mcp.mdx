@@ -1,0 +1,139 @@
+---
+title: MCP
+description: 介绍 1Panel AI 网关 MCP 网关功能，包括 MCP 服务的接入与工具管理、MCP 组的聚合端点与授权用户组，以及 MCP 调用日志。
+---
+
+## 1 概述
+
+自 v1.9.0 起，1Panel AI 网关新增 **MCP 网关** 功能，用于集中管理 MCP（Model Context Protocol）服务，并按组授权给用户组。
+
+管理员可以把多个 MCP 服务加入同一个 **MCP 组**，再将该 MCP 组授权给相应的用户组。团队成员只需在客户端配置该 MCP 组的**聚合端点**和自己的**网关 API Key**，即可调用组内已启用的工具，无需分别保管各个上游服务的访问凭据。
+
+左侧导航栏的 **MCP** 页面以「**MCP 服务**」与「**MCP 组**」两个标签页划分。MCP 工具调用本身不扣除套餐积分。
+
+## 2 MCP 服务
+
+MCP 服务是网关接入的上游 MCP 服务实例。单击 **MCP 服务** 标签，进入服务列表；列表展示服务名称、Endpoint URL、认证方式、工具数、健康状态与启用状态。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_servers.png"} alt="MCP 服务列表"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  MCP 服务列表</div>
+
+### 2.1 新增 MCP 服务
+
+单击左上角 **新建**，系统从右侧滑出「添加 MCP 服务」抽屉，依次填写：
+
+- **服务名称**：MCP 服务的显示名称。
+- **Slug**：服务标识，用于生成聚合端点等路径，仅支持小写字母、数字与短横线，且不能包含连续的 `__`。
+- **Endpoint URL**：MCP 服务的访问地址，例如 `https://mcp.example.com/mcp`。
+- **认证方式**：上游 MCP 服务的认证方式，可选「无认证」「Bearer Token」「API Key Header」「自定义 Header」。选择 Bearer Token 时需填写 **认证密钥**；选择 API Key Header 时需填写 **Header 名称**与 **认证密钥**；选择自定义 Header 时需填写多组请求头名称与值。
+- **单服务并发上限**：0 表示沿用网关的 MCP 全局并发上限，可在「网关设置 → 性能设置 → MCP」中调整。
+- **使用网关上游代理**：开启后该服务的请求经网关上游代理转发。
+- **备注**：可选，0 ~ 255 字符。
+
+### 2.2 获取并启用工具
+
+填写完服务信息后，单击 **获取工具**，网关会连接上游 MCP 服务并拉取工具列表。在弹窗中勾选需要的工具，单击 **添加所选工具**；随后在「**工具目录**」栏目中启用需要的工具，单击 **保存** 完成创建。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_server_form.png"} alt="添加 MCP 服务"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  添加 MCP 服务</div>
+
+:::tip 工具目录
+工具目录按工具逐条展示名称、描述与参数结构（inputSchema），可单独启用或停用某个工具。只有已添加且已启用的工具才会通过 MCP 组对外提供。
+:::
+
+### 2.3 测试与健康状态
+
+列表中的 **测试** 用于验证该 MCP 服务是否可用，测试成功后提示可用的工具数量。服务的健康状态以「健康」「不可用」「未知」标示；当服务不可用时，所属 MCP 组内该服务的工具无法调用。
+
+## 3 MCP 组
+
+MCP 组是面向用户组的授权单元。单击 **MCP 组** 标签，进入组列表；列表展示 MCP 组名称、聚合端点、成员服务、工具数、授权用户组与状态。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_groups.png"} alt="MCP 组列表"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  MCP 组列表</div>
+
+### 3.1 新建 MCP 组
+
+单击 **新建**，在「添加 MCP 组」抽屉中填写：
+
+- **MCP 组名称**：组的显示名称。
+- **Slug**：组标识，同样仅支持小写字母、数字与短横线，且不能包含连续的 `__`。
+- **成员服务**：勾选加入该组的 MCP 服务，可多选。
+- **备注**：可选，0 ~ 255 字符。
+
+填写成员服务后，表单下方的「对外暴露工具预览」会按「服务 Slug__工具名」列出该组对外暴露的工具（例如 `context7__query-docs`）；填写成员服务后，表单下方的「对外暴露工具预览」会按「服务 Slug__工具名」列出该组对外暴露的工具（例如 `context7__query-docs`）；保存后，MCP 组会生成**聚合端点**（Endpoint URL），网关据此对外提供组内已启用工具的统一入口。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_group_form.png"} alt="添加 MCP 组"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  添加 MCP 组</div>
+
+### 3.2 授权用户组
+
+MCP 组本身不直接面向用户，需要授权给用户组后才能被调用。授权入口在 **用户组** 的添加 / 编辑抽屉：在「**MCP 权限**」区域选择要授权的 MCP 组，并设置 **MCP 并发上限**（0 表示沿用网关 MCP 全局上限）。留空表示该用户组无 MCP 权限。
+
+<img src={"/ai-gateway/img/user_group/v3_user_group_mcp.png"} alt="用户组 MCP 权限" style={{display:'block',margin:'6px auto',maxWidth:'100%'}}/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  用户组 MCP 权限</div>
+
+### 3.3 成员调用方式
+
+成员登录控制台后，在「**MCP 广场**」可看到当前用户组已授权的 MCP 组，卡片上展示组的名称、Slug、工具数与聚合端点。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_plaza.png"} alt="MCP 广场"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  MCP 广场</div>
+
+单击 **查看接入与工具** 后，页面会给出「客户端接入」配置（可按 Cursor、Claude Code、Codex、WorkBuddy 与 Claude Desktop 等类型切换并复制）和该组「可用工具」列表。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_plaza_detail.png"} alt="MCP 广场 - 查看接入与工具"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  MCP 广场 - 查看接入与工具</div>
+
+以 Cursor 为例，接入配置示例如下：
+
+```json
+{
+  "mcpServers": {
+    "mcp-group-slug": {
+      "url": "https://网关地址/mcp/mcp-group-slug",
+      "headers": {
+        "Authorization": "Bearer sk-YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+具体端点地址以 MCP 广场中显示的聚合端点为准，API Key 使用成员自己的网关 API Key。Claude Code、Codex 等客户端还可直接复制页面提供的命令行接入方式，例如 `claude mcp add --transport http <slug> <聚合端点> --header 'Authorization: Bearer ${AI_GATEWAY_API_KEY}'`。
+
+## 4 MCP 调用日志
+
+管理员在「**调用日志**」页面的「**MCP 调用**」标签页可以查看每次 MCP 调用的时间、MCP 组、RPC 方法、工具名、状态、耗时与用户。列表中 `tools/list` 这类不针对具体工具的请求，工具名显示为 `-`。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_call_logs.png"} alt="MCP 调用日志"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  MCP 调用日志</div>
+
+单击某条记录右侧的 **查看**，可打开「MCP 调用详情」抽屉，核对 Request ID、MCP 组、MCP 服务、RPC 方法、工具名、HTTP 状态码、耗时、错误阶段与脱敏诊断摘要。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_call_log_detail.png"} alt="MCP 调用详情"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  MCP 调用详情</div>
+
+调用日志仅记录紧凑的调用元数据与脱敏后的错误摘要，不持久化工具入参、返回正文或上游凭据。
+
+普通用户在个人控制台的「**调用日志**」页面同样提供「**MCP 调用**」标签页，可查看自己发起的 MCP 调用记录（不展示用户列）。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_console_call_logs.png"} alt="控制台 MCP 调用日志"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  控制台 MCP 调用日志</div>
+
+## 5 注意事项
+
+- **MCP 工具调用不扣除套餐积分**：MCP 网关的授权与限流独立于积分套餐，只受 MCP 权限与并发限制约束。
+- **工具变更需重新获取**：上游 MCP 服务更新了工具列表后，需重新执行 **获取工具** 并启用新工具，组内成员才能看到。
+- **聚合端点与 Slug 相关**：修改 Slug 会改变聚合端点，已配置的客户端需要同步更新。
+- **并发与超时**：MCP 的全局并发、单次调用超时、SSE 空闲超时与报文上限在「网关设置 → 性能设置 → MCP」中统一配置；用户组与单服务的并发上限填 0 时沿用全局值。

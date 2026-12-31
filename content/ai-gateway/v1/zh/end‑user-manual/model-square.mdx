@@ -1,117 +1,166 @@
 ---
 title: 模型广场
-description: 介绍 1Panel AI 网关模型广场的模型筛选与搜索、接入地址复制、模型卡片字段、接口说明、支持接口、认证方式及调用示例。
+description: 介绍 1Panel AI 网关模型广场的模型分类、客户端协议与能力筛选、模型搜索、模型卡片字段、模型详情、接入地址与接口说明、支持接口、认证方式及调用示例。
 ---
 
 ## 1 模型广场是什么
 
-**模型广场**是登录成功后默认进入的页面，它是一个「**所有可调用模型的目录**」。在这里你可以：
+**模型广场**是登录成功后默认进入的页面，它集中展示当前账号可调用的全部模型。在这里你可以：
 
-- 一眼看到网关接入了**哪些模型**
-- 按类型（文本 / 文生图 / 向量）**筛选**
-- 按关键字**搜索**特定模型
-- 获取**接入地址**与**接口说明**，拿到代码里就能用
+- 浏览网关已接入的**全部模型**，并按类型（对话 / 图像 / 向量 / 重排序 / 决策 / 语音识别 / 语音合成 / 实时语音）分类查看
+- 按**客户端协议**或**能力**筛选模型，按模型名称关键字**搜索**模型
+- 查看每个模型的**支持接口、计费单价与输入输出类型**，并一键复制模型名称
+- 查看**接入地址**与**接口说明**（自 v1.9.0 起位于 [API Keys](pathname:///ai-gateway/end‑user-manual/api-keys) 页面顶部）
 
-> 💡 **类比**：模型广场就像网购 App 的「商品列表」——左侧是分类筛选，中间是商品（模型）卡片，点击商品可以看详情。
+> 💡 **类比**：模型广场就像网购 App 的「商品列表」——左侧是分类导航，中间是商品（模型）卡片，单击 **详情** 可以查看这个模型的规格与价格。
 
 ## 2 功能入口
 
-登录成功后，浏览器会自动进入模型广场。左侧导航栏从左到右依次是 **模型广场 / API Keys / 用量统计** 三个菜单。
+登录成功后，浏览器会自动进入模型广场。左侧导航栏自上而下依次是 **模型广场 / 模型体验 / MCP 广场 / API Keys / 用量统计 / 调用日志**。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/image1-model-square.png"} alt="模型广场"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/v3_model_square.png"} alt="模型广场"/>
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  模型广场</div>
 
-页面从上到下分为 **4 个区域**：
+页面从左到右分为 **3 个区域**：
 
-1. **顶部接入地址区**：显示网关统一入口地址（Base URL），右侧有「复制」「接口说明」按钮。
-2. **分类筛选标签**：「所有 / 文本 / 文生图 / 向量」四个标签。
-3. **搜索框**：在右上角，可按模型名搜索。
-4. **模型卡片列表**：每张卡片展示一个模型，标注名称和类型。
+1. **分类导航**：全部模型、对话、图像、向量、重排序、决策、语音识别、语音合成、实时语音。
+2. **筛选栏**：顶部的「客户端协议」与「能力」两个筛选按钮。
+3. **模型卡片列表**：右上角是搜索框与刷新按钮，下方每张卡片展示一个模型，卡片右下角 **详情** 可查看接口与计费。
 
 ## 3 页面元素说明
 
-### 3.1 接入地址
+### 3.1 分类导航
 
-- **接入地址（Base URL）**：网关的统一入口，**业务应用配置 API 时填这个地址**。例如：`https://1router.1panel.cn/v1`。
-- **复制按钮**：单击后把地址复制到剪贴板，页面会提示「已复制」，可直接粘贴到代码或配置文件中。
-- **接口说明按钮**：单击后弹出弹窗，展示接入地址、认证方式和所有可调用的接口列表（详见第 7 节）。
+分类导航用于按模型类型快速过滤模型列表：
 
-:::tip 为什么要用接入地址而不是厂商原地址？
-如果你的应用想同时使用 OpenAI、Anthropic、DeepSeek 三家模型，传统方式要在代码里写三套地址和认证。**用网关后，所有模型都通过 `https://1router.1panel.cn/v1` 这一个地址调用**，只换 `model` 字段即可，非常省事。  
+- **全部模型**：显示当前账号可调用的所有模型（含智能路由模型）。
+- **对话**：文本对话模型，适用于问答、写作、代码、翻译等场景。
+- **图像**：文生图与图片编辑模型。
+- **向量**：Embedding 模型，用于 RAG 检索与相似度计算。
+- **重排序**：Rerank 模型，用于对检索结果重新排序。
+- **决策**：System One 等决策模型。
+- **语音识别**：语音转文字（Audio Transcriptions）。
+- **语音合成**：文字转语音（Audio Speech）。
+- **实时语音**：实时语音交互（Realtime WebSocket）。
 
-:::
+单击某个分类后，右侧列表会实时刷新，只显示该分类下的模型：
 
+1. 在左侧分类导航中单击要查看的分类（如「**图像**」）。
+2. 列表自动刷新为当前分类的模型。
+3. 需要看回全部模型时，单击「**全部模型**」。
 
-### 3.2 分类标签
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/v3_model_square_category.png"} alt="按图像分类筛选模型"/>
 
-分类标签用于按类型快速过滤模型列表：**所有**显示全部模型；**文本**筛选能聊天的 LLM，适用于问答、写文章、写代码、翻译；**文生图**筛选根据文字描述生成图片的模型；**向量**筛选 Embedding 模型，用于把文字转成向量，做 RAG 检索、相似度计算。
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  按「图像」分类筛选后的效果</div>
 
-如果你只想看某类模型，可以按下面的步骤筛选：
+**分类下没有模型时怎么办？**
 
-1. 在模型列表上方，单击要看的分类标签（如「**文本**」）。
-2. 列表会**实时刷新**，只显示该分类的模型，底部「共 N 项数据」同步更新。
+如果所选分类下没有可调用的模型（例如尚未接入语音识别模型），列表区域会显示「**当前分类暂无可调用模型**」。这是正常提示，不是出错，请联系管理员确认是否已为你开通该类模型的权限。
 
-> ✅ **预期结果**：例如点击「文本」后，只看到标了「文本」标签的卡片，文生图和向量模型消失。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/v3_model_square_empty.png"} alt="分类下暂无可调用模型"/>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/image2-text-filter.png"} alt="按文本分类筛选模型"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  分类下暂无可调用模型</div>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  按「文本」分类筛选后的效果</div>
+### 3.2 客户端协议与能力筛选
 
-**分类下没模型时怎么办？**
+卡片列表上方提供两个筛选按钮，单击后在下拉列表中选择筛选项，列表会实时过滤：
 
-如果所选分类下没有任何可用模型，页面会显示「**当前分类暂无可调用模型**」。这是正常提示，不是出错。请联系管理员确认是否已为你开通该类模型的权限。  
+- **客户端协议**：按模型支持的客户端协议筛选，可选 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini Generate Content、OpenAI Images、OpenAI Images Edits、OpenAI Embeddings、Rerank、System One、OpenAI Decisions、OpenAI Audio Transcriptions、OpenAI Audio Speech、OpenAI Realtime 等。选中后筛选栏中会出现对应的协议标签，单击标签右侧的 **×** 可取消该筛选。
+- **能力**：按模型能力筛选，可选「图片输入」「工具调用」「推理」「结构化输出」。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/v3_model_square_filter.png"} alt="客户端协议筛选"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  客户端协议筛选</div>
 
 ### 3.3 搜索框
 
 按**模型名称关键字**搜索，例如 `f2c`、`deepseek`、`qwen`，列表会实时筛选并显示匹配项。
 
 1. 在页面右上角的**搜索框**中输入关键字，例如 `f2c`。
-2. 按 **Enter** 键（或回车）。
-3. 列表**只显示名称含关键字**的模型。
+2. 列表**只显示名称含关键字**的模型。
+3. 单击搜索框右侧的 **×** 清空关键字，恢复显示全部模型。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/image3-search.png"} alt="搜索模型"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/v3_model_square_search.png"} alt="搜索模型"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  搜索 \\\\\\\`f2c\\\\\\\` 只剩 5 个匹配模型</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  搜索「f2c」得到 6 个匹配模型</div>
 
-> 💡 **小技巧**：搜索是「包含」匹配，不要求完全一致。输入 `qwen` 会同时匹配 `qwen3.8-27b`、`f2c-qwen3.8-flash-next` 等。
+> 💡 **小技巧**：搜索是「包含」匹配，不要求完全一致。输入 `qwen` 会同时匹配 `qwen3.8-27b`、`f2c-qwen3.8-flash-next`、`qwen3:0.6b` 等。
 
 ### 3.4 模型卡片
 
-每张卡片包含：
+每张卡片展示一个模型，包含以下信息：
 
-- **模型图标**（左上角）
-- **模型名称**（如 `deepseek-v4-flash`）
-- **类型标签**（如「文本」「向量」）
-- **复制按钮**（右上角）：一键复制模型名，可直接粘贴到代码的 `model` 字段
+- **模型图标与名称**：左上角为模型图标，右侧为模型名称（如 `f2c-deepseek-v4-flash`）。
+- **复制按钮**：名称右侧的复制图标，单击即可复制模型名称，直接粘贴到代码的 `model` 字段。
+- **类型标签**：如「对话」「图像」「向量」。部分模型（如 `1Panel-Auto`）还会带蓝色的「**智能路由**」标签。
+- **计费徽标**：按 Token 计费的模型以「输入单价 / 输出单价」的形式展示（如 `1 / 1`，单位为积分 / 1M Token），鼠标悬停可查看输入、输出、缓存读取与缓存写入的完整单价；按次计费的模型显示每次调用的积分，免费模型显示「免费」。
+- **能力标签**：模型具备的能力，如「工具调用」「推理」。
+- **输入 / 输出类型**：以图标展示支持的模态，如 `T → T` 表示文本输入、文本输出。
+- **规格**：对话模型展示「上下文」与「最大输出」；图像模型展示「尺寸」「最大张数」；向量模型展示「维度」「最大输入」等。
+- **支持协议**：卡片底部的协议标签，如 `Messages`、`Chat Completions`；`+1` 表示还有更多协议，完整列表见模型详情。
+- **详情 →**：单击打开模型详情弹窗。
 
-> 🔖 **什么是「智能路由」？** 部分模型（如 `1Panel-Auto`）会额外带一个蓝色的「**智能路由**」标签。这类模型由网关**自动根据请求内容挑选最合适的下游模型**，你不需要关心它实际调用了哪个模型——省心但通常价格稍高。
+> 🔖 **什么是「智能路由」？** 带蓝色「智能路由」标签的模型（如 `1Panel-Auto`）由网关**自动根据请求内容挑选最合适的下游模型**，你不需要关心它实际调用了哪个模型——省心但通常价格稍高。智能路由模型不展示计费徽标。
 
-### 3.5 接入应用所需的配置信息
+### 3.5 模型详情
 
-### 3.5.1 复制模型名称
+单击卡片右下角的 **详情 →** 打开模型详情弹窗，包含以下内容：
+
+- **支持接口**：该模型可用的请求接口，例如 `Anthropic Messages`、`OpenAI Chat Completions`、`OpenAI Responses`。
+- **计费模式**：按 Token 计费时展示计费模式（按 Token）以及输入单价、输出单价、缓存读取单价、缓存写入单价，单位为积分 / 1M Token。
+- **调用示例**：部分模型会给出可直接复制的 curl 示例，例如图片模型的「图片编辑调用示例」。
+- **输入类型 / 输出类型**：模型支持的输入与输出模态。
+- 弹窗底部提示：**模型属性仅供展示和筛选，不限制请求；实际能力以上游响应为准。**
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/v3_model_square_detail.png"} alt="模型详情"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  模型详情弹窗（对话模型）</div>
+
+图片类模型的详情弹窗还会给出「图片编辑调用示例」，可直接复制使用：
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/v3_model_square_image_detail.png"} alt="图像模型详情"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  模型详情弹窗（图像模型，含调用示例）</div>
+
+看完后单击弹窗右上角的 **×**、底部 **关闭** 按钮或按 **Esc** 键即可关闭。
+
+### 3.6 复制模型名称
 
 调用模型时，代码里要写明用哪个模型（即 `model` 字段）。**复制按钮**就是为此而设：
 
-1. 在目标模型卡片右上角，单击**复制图标**（小方块 + 方框图案）。
-2. 模型名称（如 `deepseek-v4-flash`）即被复制到剪贴板，界面会有「已复制」短暂提示。
-3. 直接在代码或配置文件中 `Ctrl + V` 粘贴即可。
+1. 在目标模型卡片名称右侧，单击**复制图标**。
+2. 模型名称（如 `f2c-deepseek-v4-flash`）即被复制到剪贴板，界面会提示「已复制」。
+3. 直接在代码或配置文件中 `Ctrl + V` 粘贴即可。也可以直接在详情弹窗中核对模型的完整名称。
 
-接入应用前，你需要知道两件事：**接入地址**和**认证方式**。这两样都在「接口说明」弹窗里。
+### 3.7 接入地址与接口说明
 
-### 3.5.2 打开接口说明
+> ⚠️ 自 v1.9.0 起，**接入地址** 与 **接口说明** 的入口从模型广场移至「**API Keys**」页面顶部，模型广场不再展示接入地址。
 
-（1）在页面顶部接入地址区域，单击右侧的「**接口说明**」按钮。
+在左侧导航单击 **API Keys**，页面顶部工具栏依次为 **新建** 按钮、**接口说明** 按钮与 **接入地址**（如 `https://1router.1panel.cn/v1`，右侧有复制图标）。
 
-（2）弹出接口说明弹窗，包含 **接入地址 / 认证方式 / 请求方法列表** 三部分。
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/v3_api_keys_head.png"} alt="API Keys 页面顶部的接入地址与接口说明"/>
 
-（3）看完后单击弹窗右上角的 **×** 或按 **Esc** 键关闭。
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  API Keys 页面顶部的接入地址与接口说明</div>
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/image4-api-doc.png"} alt="接口说明"/>
+- **接入地址（Base URL）**：网关的统一入口，**业务应用配置 API 时填这个地址**，例如 `https://1router.1panel.cn/v1`。单击右侧的复制图标即可把地址复制到剪贴板。
+- **接口说明**：单击 **接口说明** 按钮，弹出「接口说明」对话框，展示接入地址、**认证方式**与所有可调用的**接口列表**（请求方法、接口地址、说明），每个接口地址右侧也有复制图标。
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  接口说明弹窗</div>
+:::tip 为什么要用接入地址而不是厂商原地址？
+如果你的应用想同时使用 OpenAI、Anthropic、Gemini 等多家模型，传统方式要在代码里写多套地址和认证。**用网关后，所有模型都通过 `https://1router.1panel.cn/v1` 这一个地址调用**，只换 `model` 字段即可，非常省事。
+:::
 
-### 3.5.3 支持的接口
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/v3_api_doc.png"} alt="接口说明弹窗"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  接口说明弹窗（接入地址、认证方式与接口列表）</div>
+
+接口列表较长，可向下滚动查看剩余接口：
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-square/v3_api_doc_bottom.png"} alt="接口说明弹窗中的接口列表"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  接口说明弹窗中的全部接口</div>
+
+### 3.8 支持的接口
 
 下表列出了所有可调用的接口。把它们理解成「**API 提供的功能菜单**」即可——你的应用要做什么，就调对应的接口。
 
@@ -122,48 +171,47 @@ description: 介绍 1Panel AI 网关模型广场的模型筛选与搜索、接�
 </thead>
 <tbody>
 <tr><td style={{padding:'8px'}}>GET</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1/models</code></td><td style={{padding:'8px'}}>获取可用模型列表</td><td style={{padding:'8px'}}>想用程序自动发现支持哪些模型时</td></tr>
-<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1/chat/completions</code></td><td style={{padding:'8px'}}>OpenAI 聊天补全</td><td style={{padding:'8px'}}><strong>最常用</strong>，所有聊天类模型都走这里</td></tr>
+<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1/chat/completions</code></td><td style={{padding:'8px'}}>OpenAI Chat Completions</td><td style={{padding:'8px'}}><strong>最常用</strong>，OpenAI 风格对话接口</td></tr>
 <tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1/responses</code></td><td style={{padding:'8px'}}>OpenAI Responses</td><td style={{padding:'8px'}}>OpenAI 新版 Responses 接口</td></tr>
 <tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1/messages</code></td><td style={{padding:'8px'}}>Anthropic Messages</td><td style={{padding:'8px'}}>调 Anthropic 系模型（Claude）专用</td></tr>
-<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1/images/generations</code></td><td style={{padding:'8px'}}>文生图</td><td style={{padding:'8px'}}>根据文字描述生成图片</td></tr>
-<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1/embeddings</code></td><td style={{padding:'8px'}}>向量嵌入</td><td style={{padding:'8px'}}>把文字转成向量（用于 RAG、相似度）</td></tr>
+<tr><td style={{padding:'8px'}}>GET</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1beta/models</code></td><td style={{padding:'8px'}}>获取 Gemini 可用模型列表</td><td style={{padding:'8px'}}>按 Gemini 原生协议发现可用模型时</td></tr>
+<tr><td style={{padding:'8px'}}>GET</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1beta/models/&lt;model&gt;</code></td><td style={{padding:'8px'}}>获取 Gemini 模型详情</td><td style={{padding:'8px'}}>查询单个 Gemini 模型信息时</td></tr>
+<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1beta/models/&lt;model&gt;:generateContent</code></td><td style={{padding:'8px'}}>Google Gemini Generate Content</td><td style={{padding:'8px'}}>按 Gemini 原生协议发起生成请求</td></tr>
+<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>https://1router.1panel.cn/v1beta/models/&lt;model&gt;:streamGenerateContent?alt=sse</code></td><td style={{padding:'8px'}}>Google Gemini 流式生成（SSE）</td><td style={{padding:'8px'}}>按 Gemini 原生协议流式生成</td></tr>
+<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/images/generations</code></td><td style={{padding:'8px'}}>文生图</td><td style={{padding:'8px'}}>根据文字描述生成图片</td></tr>
 <tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/images/edits</code></td><td style={{padding:'8px'}}>图片编辑</td><td style={{padding:'8px'}}>基于已有图片进行编辑（v1.8.3 起支持）</td></tr>
 <tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/audio/transcriptions</code></td><td style={{padding:'8px'}}>语音识别</td><td style={{padding:'8px'}}>把音频转成文字</td></tr>
 <tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/audio/speech</code></td><td style={{padding:'8px'}}>语音合成</td><td style={{padding:'8px'}}>把文字合成为语音</td></tr>
 <tr><td style={{padding:'8px'}}>GET</td><td style={{padding:'8px'}}><code>wss://&lt;网关地址&gt;/v1/realtime?model=&lt;model&gt;</code></td><td style={{padding:'8px'}}>实时语音（WebSocket）</td><td style={{padding:'8px'}}>低延迟实时语音交互（v1.8.3 起支持）</td></tr>
+<tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/embeddings</code></td><td style={{padding:'8px'}}>向量嵌入</td><td style={{padding:'8px'}}>把文字转成向量（用于 RAG、相似度）</td></tr>
 <tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/rerank</code></td><td style={{padding:'8px'}}>重排序</td><td style={{padding:'8px'}}>对检索结果重新排序</td></tr>
 <tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/systemone</code></td><td style={{padding:'8px'}}>决策</td><td style={{padding:'8px'}}>System One 决策接口</td></tr>
 <tr><td style={{padding:'8px'}}>POST</td><td style={{padding:'8px'}}><code>&lt;网关地址&gt;/v1/decisions</code></td><td style={{padding:'8px'}}>决策</td><td style={{padding:'8px'}}>网关决策接口</td></tr>
 </tbody>
 </table>
 
-自 v1.8.3 起，网关支持 OpenAI Realtime WebSocket API，面向实时语音等低延迟交互场景；同时支持 Gemini 图片生成与编辑、Gemini 向量模型。OpenCode Go 与 Zen 账号也支持向量模型及决策模型。接口说明弹窗中的实时语音接口使用 `wss://<网关地址>/v1/realtime?model=<model>`，具体可用接口仍以模型详情页展示为准。
+自 v1.8.3 起，网关支持 OpenAI Realtime WebSocket API，面向实时语音等低延迟交互场景；同时支持 Gemini 图片生成与编辑、Gemini 向量模型，并通过 `/v1beta/models` 系列接口提供 Gemini 原生协议接入。接口说明弹窗中的实时语音接口使用 `wss://<网关地址>/v1/realtime?model=<model>`，具体可用接口仍以模型详情弹窗展示的支持接口为准。
 
-<img src={"/ai-gateway/img/model-square/v3_api_doc_realtime.png"} alt="接口说明中的实时语音接口" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+### 3.9 认证方式
 
-<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 5  接口说明中的实时语音接口</div>
-
-### 3.5.4 认证方式
-
-所有接口都需要在请求头里携带 **API Key** 用来「验明身份」。有两种写法：
-
-**认证方式**
+所有接口都需要在请求头里携带 **API Key** 用来「验明身份」。按接口不同有三种写法：
 
 - `Authorization: Bearer <API Key>` — **通用方式**，所有接口都支持
-- `x-api-key: <API Key>` — **仅** Anthropic Messages 接口（`/v1/messages`）需要这样写  
+- `x-api-key: <API Key>` — **仅** Anthropic Messages 接口（`/v1/messages`）需要这样写
+- `x-goog-api-key: <API Key>` — **仅** Gemini 原生接口（`/v1beta/models/...`）需要这样写
 
-`<API Key>` 需要替换为你在 [API Keys](./api-keys.mdx) 页面创建的实际密钥。
+`<API Key>` 需要替换为你在 [API Keys](pathname:///ai-gateway/end‑user-manual/api-keys) 页面创建的实际密钥。
 
 ## 4 第一个调用示例（复制即用）
 
-下面是一段最简的 curl 命令示例，复制后把 `sk-xxx` 换成你自己的 API Key 就能直接调用 `deepseek-v4-flash` 模型：
+下面是一段最简的 curl 命令示例，复制后把 `sk-xxx` 换成你自己的 API Key、把 `model` 换成模型广场中复制到的模型名称，就能直接调用：
 
 ```bash
 curl https://1router.1panel.cn/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer sk-你的APIKey" \
   -d '{
-    "model": "deepseek-v4-flash",
+    "model": "f2c-deepseek-v4-flash",
     "messages": [
       {"role": "user", "content": "你好，请用一句话介绍你自己"}
     ]
@@ -174,7 +222,8 @@ curl https://1router.1panel.cn/v1/chat/completions \
 
 ## 5 注意事项
 
-- 调用接口提示 `401 Unauthorized` 时，通常是 API Key 未填写正确或已被删除，可回到 [API Keys](./api-keys.mdx) 页面核对。
+- 调用接口提示 `401 Unauthorized` 时，通常是 API Key 未填写正确或已被删除，可回到 [API Keys](pathname:///ai-gateway/end‑user-manual/api-keys) 页面核对。
 - 调用接口提示 `404 model_not_found` 时，通常是模型名称拼写有误，建议通过模型广场卡片的复制按钮获取准确名称，避免手动输入。
 - 不确定选用哪个模型时，可选择带「智能路由」标签的模型（如 `1Panel-Auto`），由网关自动调度；有明确模型需求时直接使用对应的普通模型。
-- 模型列表、接入地址等信息随网关配置动态变化，以模型广场页面实际展示为准。
+- 模型卡片上的能力标签、输入输出类型等模型属性**仅供展示和筛选，不限制请求**，实际能力以上游响应为准。
+- 模型列表、支持接口与单价等信息随网关配置动态变化，请以模型广场与「接口说明」弹窗中实际展示的为准。

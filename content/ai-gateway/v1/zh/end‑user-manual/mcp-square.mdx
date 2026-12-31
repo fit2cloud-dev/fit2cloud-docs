@@ -1,0 +1,100 @@
+---
+title: MCP 广场
+description: 介绍 1Panel AI 网关用户中心「MCP 广场」页面的已授权 MCP 组卡片、聚合端点、查看接入与工具抽屉、搜索与空态，以及如何在自己的客户端中调用 MCP 工具。
+---
+
+## 1 MCP 广场是什么
+
+**MCP 广场**列出当前用户组被管理员**授权可用**的 MCP 组。每个 MCP 组背后聚合了多个上游 MCP 服务提供的工具（如文档检索），你可以在 AI 编程助手（Cursor、Claude Code、Codex、WorkBuddy、Claude Desktop 等）里通过一个**聚合端点**直接调用这些工具。
+
+> 💡 **类比**：MCP 广场就像公司发放的「**工具包领取处**」——管理员按你的用户组把工具箱（MCP 组）发给你，卡片的聚合端点就是工具箱的「领取电话」，把电话写进你的客户端（AI 编程助手），它就能随时来取用里面的工具。
+
+:::tip MCP 是什么
+MCP（Model Context Protocol）是一种让 AI 客户端调用外部工具的开放协议。网关把多个 MCP 服务的工具聚合到一个 MCP 组下，客户端只需配置一个端点即可使用组内全部工具。管理员侧 MCP 组的创建与工具管理请参考 [MCP（管理员手册）](pathname:///ai-gateway/admin-user-manual/mcp)。
+:::
+
+## 2 页面概览
+
+单击左侧导航栏的「**MCP 广场**」，进入页面：
+
+- **右上角**：搜索框「**搜索 MCP 组名称或 Slug**」与刷新图标。
+- **中间卡片区**：每个已授权的 MCP 组一张卡片，展示组名称、Slug、工具数徽标（如「4 工具」）、聚合端点 URL（带复制按钮），卡片底部为「**查看接入与工具**」入口。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_plaza.png"} alt="MCP 广场"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  MCP 广场（已授权 MCP 组卡片）</div>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  MCP 组卡片内容</div>
+<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'fixed', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
+<thead>
+<tr><th style={{width:'22%', padding:'8px'}}>卡片元素</th><th style={{width:'78%', padding:'8px'}}>说明</th></tr>
+</thead>
+<tbody>
+<tr><td style={{padding:'8px'}}><strong>组名称</strong></td><td style={{padding:'8px'}}>管理员给 MCP 组起的名称，如「文档检索」。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>Slug</strong></td><td style={{padding:'8px'}}>组名称下方的小写标识（如 `docs-search`），即聚合端点路径的最后一段。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>工具数徽标</strong></td><td style={{padding:'8px'}}>该组当前可用的工具数量，如「4 工具」。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>聚合端点</strong></td><td style={{padding:'8px'}}>形如 `https://网关地址/mcp/<slug>`（如 `https://1router.1panel.cn/mcp/docs-search`），右侧图标可一键复制。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>查看接入与工具</strong></td><td style={{padding:'8px'}}>单击后在右侧弹出抽屉，提供各客户端的接入配置与该组可用工具列表。</td></tr>
+</tbody>
+</table>
+
+## 3 查看接入与工具
+
+单击卡片底部的「**查看接入与工具**」，右侧弹出抽屉（如图 2）：
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_plaza_detail.png"} alt="查看接入与工具"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  查看接入与工具抽屉（客户端接入 + 可用工具）</div>
+
+抽屉从上到下分为两部分：
+
+1. **客户端接入**：右上角下拉可切换客户端类型（Cursor、Claude Code、Codex、WorkBuddy、Claude Desktop 等）。下方展示该客户端对应的配置文件名（如 `.cursor/mcp.json`）、完整配置内容或命令行，单击右上角「**复制**」即可复制使用。
+2. **可用工具（N）**：列出该组内所有工具，格式为 `<服务前缀>__<工具名>`（如 `context7__resolve-library-id`、`context7__query-docs`、`cloudflare-docs__search_cloudflare_documentation`），每条可展开查看工具说明。底部「关闭」按钮收起抽屉。
+
+以 Cursor 为例，复制出的配置示例：
+
+```json
+{
+  "mcpServers": {
+    "docs-search": {
+      "url": "https://1router.1panel.cn/mcp/docs-search",
+      "headers": {
+        "Authorization": "Bearer sk-YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+Claude Code、Codex 等客户端会展示对应的命令行接入方式，例如：
+
+```bash
+claude mcp add --transport http docs-search https://1router.1panel.cn/mcp/docs-search --header 'Authorization: Bearer sk-YOUR_API_KEY'
+```
+
+:::warning 把 `sk-YOUR_API_KEY` 换成你自己的 Key
+接入配置中的 API Key 需替换为**你自己的网关 API Key**（在 [API Keys](pathname:///ai-gateway/end‑user-manual/api-keys) 页面创建）；聚合端点以你页面上显示的为准。
+:::
+
+## 4 搜索与未授权空态
+
+- **搜索**：在右上角「搜索 MCP 组名称或 Slug」输入关键字，卡片区即时过滤，只保留名称或 Slug 匹配的 MCP 组；清空后恢复全部。
+- **未授权空态**：如果当前用户组没有被授权任何 MCP 组，卡片区显示「**当前用户组暂未授权可用的 MCP 组**」。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_plaza_empty.png"} alt="未授权 MCP 组的空态"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  当前用户组暂未授权可用 MCP 组时的空态</div>
+
+看到空态说明需要联系管理员：在「用户 → 用户组」编辑你的用户组，在「**MCP 权限**」中勾选要授权的 MCP 组后，刷新页面即可看到卡片。
+
+## 5 查看 MCP 调用记录
+
+调用成功后，可在左侧导航栏的 [调用日志](pathname:///ai-gateway/end‑user-manual/call-logs) 页面切换到「**MCP 调用**」标签页查看自己发起的 MCP 调用记录（不展示用户列）。列表包含时间、MCP 组、RPC 方法、工具名、状态、耗时，单击「**查看**」可打开 MCP 调用详情抽屉。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_console_call_logs.png"} alt="控制台 MCP 调用日志"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  控制台「调用日志 → MCP 调用」列表</div>
+
+## 6 注意事项
+
+- **MCP 工具调用不扣除套餐积分**：MCP 网关的授权与限流独立于积分套餐，只受 MCP 权限与并发限制约束；因此 MCP 调用不会出现在 [用量统计](pathname:///ai-gateway/end‑user-manual/usage-statistics) 的 Token / 积分统计中。
+- **只能看到已授权的 MCP 组**：可用的 MCP 组由管理员在用户组的「MCP 权限」中决定；管理员未授权或取消授权后，对应卡片会消失，已配置的客户端将无法调用。
+- **Slug 变了要同步更新客户端**：若管理员修改了 MCP 组的 Slug，聚合端点会随之变化，需要把客户端里的 URL 同步改成新地址。
+- **工具变更需管理员重新获取**：上游 MCP 服务更新工具后，需管理员重新执行「获取工具」并启用新工具，成员在广场里才能看到。
+- **`tools/list` 等不针对具体工具的请求**：在 [调用日志](pathname:///ai-gateway/end‑user-manual/call-logs) 的「MCP 调用」中，工具名显示为 `-`，属正常现象。

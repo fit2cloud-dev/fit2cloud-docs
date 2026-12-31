@@ -1,0 +1,133 @@
+---
+title: 调用日志
+description: 介绍 1Panel AI 网关用户中心「调用日志」页面的模型调用与 MCP 调用两个标签页、筛选条件、列表字段、导出筛选结果以及常见问题排查。
+---
+
+## 1 调用日志是什么
+
+**调用日志**记录**你自己**发起的每一次模型调用与 MCP 调用的明细——每一次请求用的哪个 Key、调的哪个模型、消耗了多少 Token 和积分、成功了没有、耗时多久。
+
+> 💡 **类比**：调用日志就像手机账单里的「**通话详单**」——不只看总额（用量统计看的是汇总数字），还能逐条核对每一通电话打给谁、打了多久、有没有接通。
+
+它主要回答这些问题：
+
+- 某一次调用**为什么失败**了？（看「结果」「状态码」）
+- 这次调用**扣了多少积分**、用了多少 Token？（看 Token 列与「消耗积分」）
+- 是**哪个 Key、哪台机器（来源 IP）、哪个客户端**发起的？（看 API Key、来源 IP、客户端）
+- 想把明细**导出成表格**留档？（导出筛选结果）
+
+## 2 两个标签页
+
+页面顶部以「**模型调用**」与「**MCP 调用**」两个标签页划分：
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  标签页说明</div>
+<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'fixed', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
+<thead>
+<tr><th style={{width:'16%', padding:'8px'}}>标签页</th><th style={{width:'42%', padding:'8px'}}>记录内容</th><th style={{width:'42%', padding:'8px'}}>列表字段</th></tr>
+</thead>
+<tbody>
+<tr><td style={{padding:'8px'}}><strong>模型调用</strong></td><td style={{padding:'8px'}}>通过网关模型接口发起的请求（对话、图像、语音、向量、重排等各协议）</td><td style={{padding:'8px'}}>Request ID、请求模型、API Key、来源 IP、客户端、Token 各列、计费模式、消耗积分、结果、状态码、总耗时、生成速度、调用时间</td></tr>
+<tr><td style={{padding:'8px'}}><strong>MCP 调用</strong></td><td style={{padding:'8px'}}>通过 MCP 网关（[MCP 广场](pathname:///ai-gateway/end‑user-manual/mcp-square) 聚合端点）发起的工具调用</td><td style={{padding:'8px'}}>时间、MCP 组、RPC 方法、工具名、状态、耗时、操作（查看）</td></tr>
+</tbody>
+</table>
+
+> ✅ **预期结果**：两个标签页都只展示**你自己**（以及你名下 API Key）产生的记录，看不到其他用户的调用。
+
+## 3 模型调用
+
+### 3.1 列表与筛选
+
+单击左侧导航栏的「**调用日志**」，默认进入「**模型调用**」标签页。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/call_logs/v3_console_call_logs.png"} alt="调用日志 - 模型调用"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  调用日志 - 模型调用列表</div>
+
+页面顶部从左到右：
+
+- **时间**：下拉选择时间范围（默认「今天」）。找不到记录时可先扩大时间范围。
+- **请求模型**：按模型名称过滤。
+- **API Key**：按使用的 API Key 过滤。
+- **其他筛选**：展开面板中可按 **状态码**（未返回 / >200 / 200 / 400 / 401 / 403 / 404 / 408 / 429 / 499 / 500 / 502 / 503 / 504）、**API 类型**（openai-completions、openai-responses、anthropic-messages、gemini-generate-content、openai-images、openai-image-edits、openai-transcriptions、openai-speech、openai-embeddings、rerank、system-one、openai-decisions、openai-realtime 等）与 **客户端**（Claude Code、Codex、OpenCode、WorkBuddy、MaxKB、n8n、curl、浏览器等）过滤。
+- **搜索框**：位于右侧，占位「搜索 IP / Request ID / 模型」，输入后按关键字精确查找。
+- **右侧工具栏**：导出筛选结果、刷新、选择列（控制列表显示哪些字段）。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/call_logs/v3_console_call_logs_other_filter.png"} alt="其他筛选面板"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  「其他筛选」面板：状态码 / API 类型 / 客户端</div>
+
+### 3.2 列表字段
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 2  模型调用列表字段</div>
+<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'fixed', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
+<thead>
+<tr><th style={{width:'22%', padding:'8px'}}>字段</th><th style={{width:'78%', padding:'8px'}}>说明</th></tr>
+</thead>
+<tbody>
+<tr><td style={{padding:'8px'}}><strong>Request ID</strong></td><td style={{padding:'8px'}}>本次调用的唯一标识，右侧图标可复制；向管理员反馈问题时请附带它。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>请求模型</strong></td><td style={{padding:'8px'}}>客户端请求的模型名称（如 `step-3.7-flash`、`f2c-deepseek-v4-flash`），右侧图标可复制。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>API Key</strong></td><td style={{padding:'8px'}}>本次调用使用的 API Key 名称。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>来源 IP</strong></td><td style={{padding:'8px'}}>发起调用的客户端来源 IP。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>客户端</strong></td><td style={{padding:'8px'}}>网关识别出的客户端类型（如 Claude Code、Codex、curl、浏览器），无法识别时显示「未知」。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>输入 Token / 输出 Token / 总 Token</strong></td><td style={{padding:'8px'}}>本次调用各阶段的 Token 用量，未返回时显示 `-`。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>缓存 Token / 缓存写入 Token</strong></td><td style={{padding:'8px'}}>命中缓存与写入缓存的 Token 数。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>计费模式</strong></td><td style={{padding:'8px'}}>本次调用的计费方式，如「按 Token」或「按次」。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>消耗积分</strong></td><td style={{padding:'8px'}}>本次调用扣除的积分数量，已计入用户组倍率。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>结果</strong></td><td style={{padding:'8px'}}>调用结果，如「成功」「客户端错误」「上游错误」等。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>状态码</strong></td><td style={{padding:'8px'}}>本次调用的响应状态码，如 200、403、429、502。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>总耗时</strong></td><td style={{padding:'8px'}}>本次调用的整体耗时。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>生成速度</strong></td><td style={{padding:'8px'}}>模型输出速度（tok/s），用于判断响应效率。</td></tr>
+<tr><td style={{padding:'8px'}}><strong>调用时间</strong></td><td style={{padding:'8px'}}>调用发生的日期与时间。</td></tr>
+</tbody>
+</table>
+
+列表底部显示记录总数（如「共 14 条」）与分页控件。
+
+:::tip 模型调用没有「查看」详情
+模型调用标签页的列表只提供明细字段，**没有「操作/查看」列**，也没有详情弹窗；单次调用的全部信息都在列表行里（Request ID、Token、状态码、耗时等）。需要查看工具调用详情时，请到「MCP 调用」标签页。
+:::
+
+### 3.3 导出筛选结果
+
+1. 先设置好筛选条件（时间、请求模型、API Key、其他筛选、搜索框），确认列表内容符合预期。
+2. 单击右侧工具栏的 **导出筛选结果** 图标。
+3. 导出为异步任务，**控制台个人页不会弹出二次确认对话框**，单击后直接创建导出任务并开始后台处理。
+
+> ✅ **预期结果**：页面不会弹出确认框，后台生成一条「**调用日志导出**」任务；导出按当前筛选条件导出全部匹配记录（不限当前页），不包含请求与响应正文。导出文件的保留时长由管理员在「系统设置 → 基础设置 → 任务保留设置」中的 **导出文件保留天数** 决定（见管理端 [任务中心](pathname:///ai-gateway/admin-user-manual/tasks)）。
+
+## 4 MCP 调用
+
+单击「**MCP 调用**」标签页，查看通过 MCP 网关发起的工具调用记录：
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/mcp/v3_mcp_console_call_logs.png"} alt="调用日志 - MCP 调用"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  调用日志 - MCP 调用列表</div>
+
+- **筛选**：状态、搜索框（占位「搜索工具名或 Request ID」）、刷新。
+- **列表字段**：时间、MCP 组、RPC 方法（如 `tools/call`、`tools/list`）、工具名、状态、耗时、操作（查看）。
+- `tools/list` 这类不针对具体工具的请求，工具名显示为 `-`。
+- 单击「**查看**」打开 **MCP 调用详情** 抽屉，可核对 Request ID、MCP 组、MCP 服务、RPC 方法、工具名、HTTP 状态码、耗时、错误阶段等信息。
+
+> 💡 MCP 调用仅记录紧凑的调用元数据与脱敏后的错误摘要，**不保存工具入参、返回正文或上游凭据**。
+
+## 5 常见状态码排查
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 3  常见失败状态码与处理</div>
+<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'fixed', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
+<thead>
+<tr><th style={{width:'14%', padding:'8px'}}>状态码</th><th style={{width:'36%', padding:'8px'}}>常见原因</th><th style={{width:'50%', padding:'8px'}}>处理方式</th></tr>
+</thead>
+<tbody>
+<tr><td style={{padding:'8px'}}><strong>401 / 403</strong></td><td style={{padding:'8px'}}>API Key 错误、已禁用/过期，或无该模型权限</td><td style={{padding:'8px'}}>到 [API Keys](pathname:///ai-gateway/end‑user-manual/api-keys) 核对 Key 状态；确认该模型在 [模型广场](pathname:///ai-gateway/end‑user-manual/model-square) 中可见</td></tr>
+<tr><td style={{padding:'8px'}}><strong>404</strong></td><td style={{padding:'8px'}}>模型名称填写错误或该模型下架</td><td style={{padding:'8px'}}>从模型广场复制准确的模型名称</td></tr>
+<tr><td style={{padding:'8px'}}><strong>429</strong></td><td style={{padding:'8px'}}>触发速率限制或积分额度不足</td><td style={{padding:'8px'}}>降低请求频率；到 [用量统计](pathname:///ai-gateway/end‑user-manual/usage-statistics) 查看积分套餐余量</td></tr>
+<tr><td style={{padding:'8px'}}><strong>500 / 502 / 503</strong></td><td style={{padding:'8px'}}>上游供应商异常、超时或模型暂不可用</td><td style={{padding:'8px'}}>稍后重试或切换其他模型；持续出现时把 Request ID 发给管理员</td></tr>
+<tr><td style={{padding:'8px'}}><strong>未返回 / 499</strong></td><td style={{padding:'8px'}}>请求被客户端主动取消或连接中断</td><td style={{padding:'8px'}}>检查客户端超时设置与网络后重试</td></tr>
+</tbody>
+</table>
+
+## 6 注意事项
+
+- **只显示自己的记录**：调用日志仅能查看当前登录用户及其名下 API Key 的调用；查看他人或全站调用需由管理员在管理端「调用日志」中查看。
+- **日志按保留期保存**：超出管理员配置的保留天数后记录会被自动清理；需要长期留存请使用「导出筛选结果」。
+- **找不到最新记录**：确认顶部「时间」是否仍为默认的「今天」且已单击刷新；刚发起的请求可能有短暂延迟。
+- **消耗积分与用量统计口径一致**：本页「消耗积分」为单次调用扣除数（已计入用户组倍率），与 [用量统计](pathname:///ai-gateway/end‑user-manual/usage-statistics) 中按维度汇总的「消耗积分」口径一致。
+- **MCP 调用不扣积分**：MCP 调用标签页只记录调用元数据，不产生 Token 与积分消耗，也不计入用量统计。
+- **导出为异步任务**：导出任务在后台生成，完成后才能下载；导出文件同样有保留期限，过期需重新导出。
