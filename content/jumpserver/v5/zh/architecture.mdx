@@ -13,14 +13,14 @@ description: 介绍 JumpServer 的分层应用架构与逻辑架构，说明 Cor
 
 - Core 组件是 JumpServer 的核心组件，其他组件依赖此组件启动。
 - KoKo 是服务于类 Unix 和 Windows 资产平台的组件，通过 SSH、Telnet、WinRM、SFTP 等协议提供字符型连接，并在容器内承载 Chen、Kael 以及 Web 端 RDP/VNC 访问能力。
-- XRDP 是服务于 RDP 协议组件，该组件主要功能是通过 JumpServer Client 方式访问 windows 2000、XP 等系统的资产。
+- XRDP 是服务于 RDP 协议组件，该组件主要功能是通过 JumpServer Client 方式访问 Windows 2000、XP 等系统的资产。
 - Razor 是服务于 RDP 客户端连接的组件，JumpServer Client 默认使用 Razor 组件访问 Windows 资产；企业版中 Razor 容器还同时承载 Magnus 数据库代理和 NEC VNC 服务。
 - Magnus 是服务于数据库的组件，用于通过客户端代理访问数据库资产。
 - Kael 是服务于 GPT 资产平台的组件，用于纳管 ChatGPT 资产。
 - Chen 是服务于数据库的组件，用于通过 Web GUI 方式访问数据库资产。
 - Celery 是处理异步任务的组件，运行在 Core 容器内，用于执行 JumpServer 相关的自动化任务。
 - Video Worker 是专门处理 Razor、KoKo 等组件产生录像的格式转换工作，将产生的会话录像转化为 MP4 格式。
-- Panda 是基于国产操作系统的应用发布机，用于调度 Virtualapp 应用。
+- Panda 是基于国产操作系统的应用发布机，用于调度 VirtualApp 应用。
     
 
 ## 3 逻辑架构

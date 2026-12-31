@@ -15,11 +15,11 @@ description: 介绍 JumpServer 工作台作业中心中脚本作业与 Playbook 
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  作业管理</div>
 
-**作业中心需开启：** 作业中心需由系统管理员在 [功能设置](../../../admin/system_settings/feature_settings.mdx) 的 **作业中心** 分区中开启。创建 Playbook 作业前，需先在 [模版管理](./templates_management.mdx) 中准备好 Playbook 模板。
+**作业中心需开启：** 作业中心需由系统管理员在 [功能设置](../../../admin/system_settings/feature_settings.mdx) 的 **作业中心** 分区中开启。创建 Playbook 作业前，需先在 [模板管理](./templates_management.mdx) 中准备好 Playbook 模板。
 
 ## 2 前提条件
 
-使用作业管理前，需要先以工作台账号登录 JumpServer，并且作业中心功能已开启；创建 Playbook 作业之前，还需要在模版管理中已有可用的 Playbook 模板。
+使用作业管理前，需要先以工作台账号登录 JumpServer，并且作业中心功能已开启；创建 Playbook 作业之前，还需要在模板管理中已有可用的 Playbook 模板。
 
 ## 3 创建作业
 
@@ -36,9 +36,9 @@ description: 介绍 JumpServer 工作台作业中心中脚本作业与 Playbook 
 <tr><td style={{padding:'8px'}}>运行用户</td><td style={{padding:'8px'}}>脚本、Playbook</td><td style={{padding:'8px'}}>命令在目标资产上使用的登录账号，默认为 root。</td></tr>
 <tr><td style={{padding:'8px'}}>运行用户策略</td><td style={{padding:'8px'}}>脚本、Playbook</td><td style={{padding:'8px'}}>资产上没有该运行用户时采取的账号选择策略：跳过、特权账号优先或仅限特权账号。</td></tr>
 <tr><td style={{padding:'8px'}}>模块</td><td style={{padding:'8px'}}>脚本</td><td style={{padding:'8px'}}>命令的解释方式，如 Shell、Powershell、Python 或各类数据库模块。</td></tr>
-<tr><td style={{padding:'8px'}}>模板</td><td style={{padding:'8px'}}>脚本</td><td style={{padding:'8px'}}>可从 [模版管理](./templates_management.mdx) 中已有的脚本模板加载内容，避免重复编写。</td></tr>
+<tr><td style={{padding:'8px'}}>模板</td><td style={{padding:'8px'}}>脚本</td><td style={{padding:'8px'}}>可从 [模板管理](./templates_management.mdx) 中已有的脚本模板加载内容，避免重复编写。</td></tr>
 <tr><td style={{padding:'8px'}}>内容</td><td style={{padding:'8px'}}>脚本</td><td style={{padding:'8px'}}>作业实际执行的命令正文，在代码编辑器中编写。</td></tr>
-<tr><td style={{padding:'8px'}}>Playbook</td><td style={{padding:'8px'}}>Playbook</td><td style={{padding:'8px'}}>作业所使用的 Playbook，从模版管理中选择已有模板。</td></tr>
+<tr><td style={{padding:'8px'}}>Playbook</td><td style={{padding:'8px'}}>Playbook</td><td style={{padding:'8px'}}>作业所使用的 Playbook，从模板管理中选择已有模板。</td></tr>
 <tr><td style={{padding:'8px'}}>变量</td><td style={{padding:'8px'}}>脚本、Playbook</td><td style={{padding:'8px'}}>模板或 Playbook 中使用的变量，可单击 <strong>新增</strong> 逐条添加变量名与默认值。</td></tr>
 <tr><td style={{padding:'8px'}}>运行目录</td><td style={{padding:'8px'}}>脚本</td><td style={{padding:'8px'}}>命令执行时所在的工作目录，可按需填写。</td></tr>
 <tr><td style={{padding:'8px'}}>超时时间 (秒)</td><td style={{padding:'8px'}}>脚本、Playbook</td><td style={{padding:'8px'}}>单次执行的超时时间，填写 -1 时不指定超时时间。</td></tr>

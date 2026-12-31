@@ -330,7 +330,7 @@
                 {
                   "type": "doc",
                   "id": "manual/admin/console/assets/web_assets",
-                  "label": "Web资产",
+                  "label": "Web 资产",
                   "key": "doc:使用手册/管理员手册/控制台/资产管理/Web资产"
                 },
                 {
@@ -984,7 +984,7 @@
             },
             {
               "type": "category",
-              "label": "Web终端",
+              "label": "Web 终端",
               "collapsed": true,
               "className": "sidebar-item-badge-new",
               "items": [
