@@ -5,7 +5,7 @@ description: 介绍 JumpServer 命令行运维工具 jmsctl 的常用命令与�
 
 ## 1 功能简介
 
-JumpServer 安装目录内置命令行运维工具 `jmsctl`，用于安装、启停、备份恢复、查看日志和调整配置。默认在安装目录执行 `./jmsctl.sh`。
+JumpServer 安装目录内置命令行运维工具 `jmsctl`，用于安装、升级、启停、备份恢复、查看日志和调整配置。默认在安装目录执行 `./jmsctl.sh`。
 
 ## 2 前提条件
 
@@ -31,34 +31,53 @@ Usage:
 
 Installation Commands:
   install           安装 JumpServer 服务
+  upgrade           升级 JumpServer 服务
 
 Management Commands:
-  config            配置工具，执行 jmsctl config --help，查看帮助
-  start             启动 JumpServer 服务
-  stop              停止 JumpServer 服务
-  restart           重启 JumpServer 服务
-  status            查看 JumpServer 服务运行状态
+  config            配置工具
+  start [service|--skip-jdmc]   启动 JumpServer 服务
+  stop [service|--skip-jdmc]    停止 JumpServer 服务
+  restart [service|--skip-jdmc] 重启 JumpServer 服务
+  {start|stop|restart|status} celery    管理 Core 的 Celery Worker 与 Beat
+  {start|stop|restart|status} gunicorn  管理 Core 的 HTTP 服务
+  status [celery|gunicorn|--skip-jdmc]  查看 JumpServer 服务运行状态
   down              脱机 JumpServer 服务
   uninstall         卸载 JumpServer 服务
 
 More Commands:
+  prepare [service ...]                 仅准备目录、权限和密钥，不启动服务
+  prepare --containers <container ...>  使用已安装镜像准备已停止的容器
   load_image        加载 Docker 镜像
+  backup            备份配置文件 + 备份数据库
   backup_db         备份 JumpServer 数据库
+  backup_no_audit   备份数据库但不包含审计表
+  backup_audit      仅备份审计表
   restore_db [file] 通过数据库备份文件恢复数据
   raw               执行原始 docker compose 命令
-  tail [service]    查看 Service 日志
+  tail [service]    查看日志
 ```
 
 ## 4 常用运维命令
 
-- **启动服务**： `./jmsctl.sh start`
-- **停止服务**： `./jmsctl.sh stop`
-- **重启服务**： `./jmsctl.sh restart`
-- **查看状态**： `./jmsctl.sh status`
+- **升级服务**： `./jmsctl.sh upgrade`，可附加目标版本，如 `./jmsctl.sh upgrade v5.3.0`
+- **启动服务**： `./jmsctl.sh start [service|--skip-jdmc]`
+- **停止服务**： `./jmsctl.sh stop [service|--skip-jdmc]`
+- **重启服务**： `./jmsctl.sh restart [service|--skip-jdmc]`
+- **查看状态**： `./jmsctl.sh status [celery|gunicorn|--skip-jdmc]`
 - **脱机服务**： `./jmsctl.sh down`
+- **准备服务文件和权限**： `./jmsctl.sh prepare [service ...]`；使用已安装镜像准备已停止的容器时执行 `./jmsctl.sh prepare --containers <container ...>`
+- **管理 Core 进程**： `./jmsctl.sh {start|stop|restart|status} celery`（Celery Worker 与 Beat）或 `./jmsctl.sh {start|stop|restart|status} gunicorn`（Core HTTP 服务）
+- **备份配置文件和数据库**： `./jmsctl.sh backup`
 - **备份数据库**： `./jmsctl.sh backup_db`
-- **恢复数据库**： `./jmsctl.sh restore_db` 后接备份文件路径
+- **备份数据库（不含审计表）**： `./jmsctl.sh backup_no_audit`
+- **仅备份审计表**： `./jmsctl.sh backup_audit`
+- **恢复数据库**： `./jmsctl.sh restore_db [file]`
+- **加载镜像**： `./jmsctl.sh load_image`
 - **查看组件日志**： `./jmsctl.sh tail [service]`
+- **执行原始 Compose 命令**： `./jmsctl.sh raw <compose args...>`
+- **卸载服务**： `./jmsctl.sh uninstall`
+
+企业版的 `start`、`stop`、`restart`、`status` 默认同时管理 JDMC；传入 `--skip-jdmc` 可跳过 JDMC，仅操作业务服务。单独管理 JDMC 可执行 `./jmsctl.sh {start|stop|restart|status} jdmc` 或 `./jmsctl.sh tail jdmc`。
 
 :::warning 停机影响
 `stop`、`down`、`restart`、`uninstall` 会使正在进行的会话中断。生产环境请在维护窗口执行，并提前通知用户。

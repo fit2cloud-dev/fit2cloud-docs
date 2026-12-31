@@ -10,28 +10,36 @@ description: 介绍 JumpServer 内置命令行工具 jmsctl 与配置工具 jmsc
 ```text
 JumpServer 部署管理脚本
 
-Usage: 
+Usage:
   ./jmsctl.sh [COMMAND] [ARGS...]
   ./jmsctl.sh --help
 
-Installation Commands: 
+Installation Commands:
   install           安装 JumpServer 服务
+  upgrade           升级 JumpServer 服务
 
 Management Commands:
-  config            配置工具，执行 jmsctl config --help，查看帮助
-  start             启动 JumpServer 服务
-  stop              停止 JumpServer 服务
-  restart           重启 JumpServer 服务
-  status            查看 JumpServer 服务运行状态
+  config            配置工具
+  start [service|--skip-jdmc]   启动 JumpServer 服务
+  stop [service|--skip-jdmc]    停止 JumpServer 服务
+  restart [service|--skip-jdmc] 重启 JumpServer 服务
+  {start|stop|restart|status} celery    管理 Core 的 Celery Worker 与 Beat
+  {start|stop|restart|status} gunicorn  管理 Core 的 HTTP 服务
+  status [celery|gunicorn|--skip-jdmc]  查看 JumpServer 服务运行状态
   down              脱机 JumpServer 服务
   uninstall         卸载 JumpServer 服务
 
-More Commands: 
+More Commands:
+  prepare [service ...]                 仅准备目录、权限和密钥，不启动服务
+  prepare --containers <container ...>  使用已安装镜像准备已停止的容器
   load_image        加载 Docker 镜像
+  backup            备份配置文件 + 备份数据库
   backup_db         备份 JumpServer 数据库
+  backup_no_audit   备份数据库但不包含审计表
+  backup_audit      仅备份审计表
   restore_db [file] 通过数据库备份文件恢复数据
   raw               执行原始 docker compose 命令
-  tail [service]    查看 Service 日志
+  tail [service]    查看日志
 ```
 
 ## 2 配置工具 - jmsctl config
