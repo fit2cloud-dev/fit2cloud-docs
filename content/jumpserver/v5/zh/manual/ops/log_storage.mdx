@@ -9,7 +9,7 @@ JumpServer 的日志与审计数据分几类存放，运维时需分开配置：
 
 - **应用日志**： Core 等组件运行日志，由 `LOG_DIR`、`LOG_LEVEL` 控制，也可用 `jmsctl tail` 查看。
 - **Syslog**： 将应用日志送到外部 Syslog 服务器。
-- **会话命令**： 用户在资产上执行的命令记录，默认证数据库，可改为 Elasticsearch。
+- **会话命令**： 用户在资产上执行的命令记录，默认存数据库，可改为 Elasticsearch。
 - **会话录像**： 图形/字符会话回放文件，默认本地，可改为对象存储。
 - **操作日志变更字段**： 可通过 `OPERATE_LOG_ELASTICSEARCH_CONFIG` 写入 Elasticsearch。
 
