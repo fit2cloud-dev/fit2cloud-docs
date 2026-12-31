@@ -113,7 +113,7 @@ description: 汇总 SQLBot 技术交流群高频问题，涵盖 SQL Server 乱�
 
 DataEase 3.0 目前不支持与 SQLBot 对接，原生已不再支持；如有需要可到 GitHub 上提 issue。
 
-SQLBot 接入 DataEase 要求：SQLBot v1.1.3 及以上版本，DataEase v2.10.13 及以上版本。
+SQLBot 接入 DataEase 要求：SQLBot v1.1.3 及以上版本，DataEase v2.10.13 及以上（v2.x 系列）。
 
 配置步骤请参阅 [DataEase 接入](../dataease_integration.mdx)
 
@@ -249,6 +249,8 @@ API 地址一般填到 `v1` 即可，后面的接口路径由 SQLBot 自行拼�
 
 **处理方式**：
 
-支持升级。下载新版本安装包并上传解压后，重新执行安装命令即可完成升级；升级前请先做好备份。注意：v1.0.0 版本无法直接升级至 v1.1.0，建议全新安装 v1.1.0 版本。
+支持升级，升级前请先参考 [备份还原](../installation/backup.mdx) 做好数据备份。注意：v1.0.0 版本无法直接升级至 v1.1.0，建议全新安装。
 
-详细步骤请参阅[离线升级](../installation/offline_upgrade.mdx)
+- **在线 Docker（`docker run`）部署**：先拉取新版本镜像（`docker pull dataease/sqlbot` 或阿里云镜像源），停止并删除旧容器后，使用原有宿主机数据挂载目录和环境变量重新执行 `docker run` 启动新容器即可。
+- **Docker Compose 部署**：更新 `docker-compose.yml` 中的镜像版本后，执行 `docker compose pull && docker compose up -d` 完成升级。
+- **离线安装包部署**：下载新版本离线安装包解压后重新执行 `install.sh`，详见 [离线升级](../installation/offline_upgrade.mdx)。

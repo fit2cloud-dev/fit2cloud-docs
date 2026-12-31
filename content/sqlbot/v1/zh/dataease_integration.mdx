@@ -5,7 +5,7 @@ description: 指导在 SQLBot 创建高级应用并配置跨域与接口凭证�
 
 
 SQLBot v1.1.3 及以上版本支持配置接入到 DataEase 中，为 DataEase 提供智能问数功能。
-DataEase 版本为 v2.10.13 及以上版本。
+DataEase 版本为 v2.10.13 及以上（v2.x 系列，暂不支持 DataEase 3.0）。
 
 
 ## 1 SQLBot 侧配置
@@ -113,10 +113,10 @@ spring:
         username: root
         password: Password123@mysql
 dataease:
-    ds-host: 40.92.20.215
+    ds-host: <DATAEASE_SERVER_IP>
     apisix-api:
         domain: http://apisix:9180
-        key: 7x1lZljpOvH5u9ednAg4wYRS9XPyGykpnHk3FKHKPzI=
+        key: <YOUR_APISIX_API_KEY>
     export:
         views:
             limit: 100000
@@ -136,25 +136,24 @@ task:
 ```yml
 version: '3'
 services:
-
-mysql-de:
+  mysql-de:
     image: registry.cn-qingdao.aliyuncs.com/dataease/mysql:8.4.5
     container_name: ${DE_MYSQL_HOST}
     healthcheck:
-        test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost", "-u${DE_MYSQL_USER}", "-p${DE_MYSQL_PASSWORD}", "--protocol","tcp"]
-        interval: 5s
-        timeout: 3s
-        retries: 10
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u${DE_MYSQL_USER}", "-p${DE_MYSQL_PASSWORD}", "--protocol", "tcp"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
     env_file:
-        - ${DE_BASE}/dataease2.0/conf/mysql.env
+      - ${DE_BASE}/dataease2.0/conf/mysql.env
     ports:
-        - 3306:3306
+      - 3306:3306
     volumes:
-        - ${DE_BASE}/dataease2.0/conf/my.cnf:/etc/mysql/conf.d/my.cnf
-        - ${DE_BASE}/dataease2.0/bin/mysql:/docker-entrypoint-initdb.d/
-        - ${DE_BASE}/dataease2.0/data/mysql:/var/lib/mysql
+      - ${DE_BASE}/dataease2.0/conf/my.cnf:/etc/mysql/conf.d/my.cnf
+      - ${DE_BASE}/dataease2.0/bin/mysql:/docker-entrypoint-initdb.d/
+      - ${DE_BASE}/dataease2.0/data/mysql:/var/lib/mysql
     networks:
-        - dataease-network
+      - dataease-network
 ```
 
 修改完成后，执行 service dataease restart，重启 DataEase 服务即可。

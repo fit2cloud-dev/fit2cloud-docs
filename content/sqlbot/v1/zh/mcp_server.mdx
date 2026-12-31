@@ -43,7 +43,7 @@ SQLBot 运行方式不同，对应的 MCP 参数 SERVER_IMAGE_HOST 的配置方�
 
 图 3 SQLBot MCP 1Panel
 - docker 一键运行方式
-    - 若之前运行方式没有加上 SERVER_IMAGE_HOST 参数，或者参数值不对，则停止 SQLBot 服务并删除容器
+    - 若之前运行方式没有加上 SERVER_IMAGE_HOST 参数，或者参数值不对，先确认原容器数据已持久化挂载到宿主机，再停止 SQLBot 服务并删除容器
     - 修改 MCP 运行参数 SERVER_IMAGE_HOST，注意将 IP 和端口替换成自己的实际 IP 和端口：
         ```shell
         docker run -d \
@@ -51,12 +51,12 @@ SQLBot 运行方式不同，对应的 MCP 参数 SERVER_IMAGE_HOST 的配置方�
             --restart unless-stopped \
             -p 8000:8000 \
             -p 8001:8001 \
-            -e SERVER_IMAGE_HOST=http://47.92.75.231:8001/images/ \
-            -v data/sqlbot/excel:/opt/sqlbot/data/excel \
+            -e SERVER_IMAGE_HOST=http://<YOUR_SERVER_IP>:8001/images/ \
+            -v ./data/sqlbot/excel:/opt/sqlbot/data/excel \
             -v ./data/sqlbot/file:/opt/sqlbot/data/file \
-            -v data/sqlbot/images:/opt/sqlbot/images \
-            -v data/sqlbot/logs:/opt/sqlbot/logs \
-            -v data/postgresql:/var/lib/postgresql/data \
+            -v ./data/sqlbot/images:/opt/sqlbot/images \
+            -v ./data/sqlbot/logs:/opt/sqlbot/app/logs \
+            -v ./data/postgresql:/var/lib/postgresql/data \
             --privileged=true \
             dataease/sqlbot
         ```
@@ -66,7 +66,7 @@ SQLBot 运行方式不同，对应的 MCP 参数 SERVER_IMAGE_HOST 的配置方�
         ```yml
         services:
           sqlbot:
-            image: dataease/sqlbot:v1.1.0
+            image: dataease/sqlbot:latest
             container_name: sqlbot
             restart: always
             networks:
@@ -85,20 +85,20 @@ SQLBot 运行方式不同，对应的 MCP 参数 SERVER_IMAGE_HOST 的配置方�
               PROJECT_NAME: "SQLBot"
               DEFAULT_PWD: "SQLBot@123456"
               # MCP settings
-              SERVER_IMAGE_HOST: http://47.92.75.231:8001/images/
-              # Auth & Security
-              SECRET_KEY: y5txe1mRmS_JpOrUzFzHEu-kIQn3lf7ll0AOv9DQh0s
+              SERVER_IMAGE_HOST: http://<YOUR_SERVER_IP>:8001/images/
+              # Auth & Security（请替换为不少于 32 位的随机字符串，切勿直接使用示例值）
+              SECRET_KEY: <YOUR_SECRET_KEY>
               # CORS settings
               BACKEND_CORS_ORIGINS: "http://localhost,http://localhost:5173,https://localhost,https://localhost:5173"
               # Logging
               LOG_LEVEL: "INFO"
               SQL_DEBUG: False
             volumes:
-              - data/sqlbot/excel:/opt/sqlbot/data/excel
-              - data/sqlbot/file:/opt/sqlbot/data/file
-              - data/sqlbot/images:/opt/sqlbot/images
-              - data/sqlbot/logs:/opt/sqlbot/logs
-              - data/postgresql:/var/lib/postgresql/data
+              - ./data/sqlbot/excel:/opt/sqlbot/data/excel
+              - ./data/sqlbot/file:/opt/sqlbot/data/file
+              - ./data/sqlbot/images:/opt/sqlbot/images
+              - ./data/sqlbot/logs:/opt/sqlbot/app/logs
+              - ./data/postgresql:/var/lib/postgresql/data
 
         networks:
           sqlbot-network:
@@ -199,9 +199,9 @@ SQLBot 的 MCP Server 对外提供以下工具：
 
 返回结果示例（Markdown 格式）：
 
-```text
-```sql SELECT "s"."区域", COUNT(*) AS "count" FROM "public"."Sheet1_c27345b66e" "s" GROUP BY "s"."区域" ORDER BY "s"."区域" ``` | 区域 | 数量 | |:-----|-----:| | 东区 | 269 | | 北区 | 321 | | 南区 | 275 | | | 4 | ### generated chart picture ![column](<https://sqlbot.fit2cloud.cn/images/c_1330_r_2976.png>)
-```
+````text
+```sql SELECT "s"."区域", COUNT(*) AS "count" FROM "public"."Sheet1_c27345b66e" "s" GROUP BY "s"."区域" ORDER BY "s"."区域" ``` | 区域 | 数量 | |:-----|-----:| | 东区 | 269 | | 北区 | 321 | | 南区 | 275 | | | 4 | ### generated chart picture ![column](<http://<YOUR_SERVER_IP>:8001/images/c_1330_r_2976.png>)
+````
 
 
 ### 2.4 mcp_ws_list 工具
@@ -239,6 +239,7 @@ SQLBot 的 MCP Server 对外提供以下工具：
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
+| token | string | 是 | `access_token` 返回的 `access_token` |
 | oid | string / integer | 是 | 组织（工作空间）ID |
 
 返回示例：

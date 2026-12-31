@@ -61,7 +61,7 @@ MCP 支持在 mcp_question 的 question 参数中使用快捷命令，对同一�
 - 先调用 `access_token` 获取当前用户 `token`。
 - 再调用 `mcp_start` 创建会话时传入 `oid` 与 `token`，该会话将归属到指定工作空间。
 - 后续同一会话中的 `mcp_question` 无需再传 `oid`；会话创建时确定的工作空间会持续生效。
-- `mcp_datasource_list` 仍可通过 `oid` 查询指定工作空间下的数据源列表。
+- `mcp_datasource_list` 需传入 `token`，并可通过可选参数 `oid` 查询指定工作空间下的数据源列表。
 
 若指定工作空间后仍异常，请检查：用户是否属于该工作空间；`oid` 是否在 `mcp_start` 阶段传入；`chat_id` 是否来自该次 `mcp_start` 返回结果。
 
@@ -74,7 +74,7 @@ MCP 支持在 mcp_question 的 question 参数中使用快捷命令，对同一�
 
 1.10.1 版本及以后，MCP 支持为问数指定 AI 模型：
 
-- 调用 `mcp_model_list`，传入工作空间 `oid`，获取该空间下可用模型列表（含 `id`、`name`、是否默认模型）。
+- 调用 `mcp_model_list`，传入当前用户 `token` 与工作空间 `oid`，获取该空间下可用模型列表（含 `id`、`name`、是否默认模型）。
 - 在调用 `mcp_question` 时通过 `custom_model` 传入模型 ID；不传则使用默认模型。
 - `mcp_model_list` 的 `oid` 与创建会话时 `mcp_start` 使用的工作空间保持一致，避免选到其他空间的模型。
 

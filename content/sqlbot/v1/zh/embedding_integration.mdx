@@ -16,7 +16,7 @@ SQLBot 支持通过【小助手嵌入】和【网页嵌入】的方式将智能�
 
 | 类别 | 权限 | 数据源 | 场景 |
 |------|---|------|----------|
-| 基础应用 | 游客/员工 | SQLBot | 数据源 | 简单嵌入，无权限要求 |
+| 基础应用 | 游客/员工 | SQLBot 数据源 | 简单嵌入，无权限要求 |
 | 高级应用 | 宿主权限 | 宿主数据源(api 接口) | 有权限要求，有自己的权限体系 |
 | 页面嵌入 | SQLBot 权限 | SQLBot 数据源 | 有权限要求，无自己的权限体系 |
 
@@ -345,7 +345,7 @@ sqlbot_assistant_handler 用于浮动窗口模式（页面悬浮小助手），�
                     "name": "数据表2",            //（构建数据集的数据表名称 | 类型：string）
                     "comment": "数据表 2",       //（数据集的名字，详细的以及和问题相关的描述也能够帮助 SQLBot 生成答案 | 类型：string）
                     "rule": "" ,               //（DataEase 无具体赋值 在 SQLBot 中该字段会传值给 AiModelQuestion 类，帮助 AI 以字段内容规定回答格式 | 类型：string）
-                    "sql": "select name, gender, class, score from student where class = 1 and score > 80 //（展示了数据表到数据集的 SQL 语句，当有行列权限限制时，将会进行一次查询的嵌套，实现行列权限的规定 | 类型：string）",
+                    "sql": "select name, gender, class, score from student where class = 1 and score > 80", //（展示了数据表到数据集的 SQL 语句，当有行列权限限制时，将会进行一次查询的嵌套，实现行列权限的规定 | 类型：string）
                     "fields": [
                         {
                             "name": "name",       //（字段名 | 类型：string）
@@ -380,13 +380,13 @@ API 接口可 预留 dsId、tableId 等参数，用于限定问数范围到指�
 图 19 高级接口
 
 
-前端代码执行 localStorage.setItem(‘dsId’, xxx)
+前端代码执行 `localStorage.setItem('dsId', xxx)`
 
 使用问数功能时，SQLBot 会获取存储在 localStorage 中的 dsId 拼接到 API 接口地址中 `http://localhost:3000/api/datasource?dsId=xxx`
 
 若需要将问数范围精确限定到某一张数据表，只需要在宿主页面前端执行：
 
 ```js
-localStorage.setItem(‘dsId’, xxx);localStorage.setItem(‘tableId’, xxx)
+localStorage.setItem('dsId', xxx);localStorage.setItem('tableId', xxx)
 ```
 

@@ -50,7 +50,7 @@ docker run -d \
     -v D:\data\sqlbot\excel:/opt/sqlbot/data/excel \
     -v D:\data\sqlbot\file:/opt/sqlbot/data/file \
     -v D:\data\sqlbot\images:/opt/sqlbot/images \
-    -v D:\data\sqlbot\logs:/opt/sqlbot/logs \
+    -v D:\data\sqlbot\logs:/opt/sqlbot/app/logs \
     -v D:\data\postgresql:/var/lib/postgresql/data \
     --privileged=true \
     dataease/sqlbot
@@ -66,7 +66,7 @@ docker run -d \
     -v D:\data\sqlbot\excel:/opt/sqlbot/data/excel \
     -v D:\data\sqlbot\file:/opt/sqlbot/data/file \
     -v D:\data\sqlbot\images:/opt/sqlbot/images \
-    -v D:\data\sqlbot\logs:/opt/sqlbot/logs \
+    -v D:\data\sqlbot\logs:/opt/sqlbot/app/logs \
     -v D:\data\postgresql:/var/lib/postgresql/data \
     --privileged=true \
     registry.cn-qingdao.aliyuncs.com/dataease/sqlbot
@@ -79,11 +79,11 @@ docker run -d \
     --restart unless-stopped \
     -p 8000:8000 \
     -p 8001:8001 \
-    -e SERVER_IMAGE_HOST=http://47.92.75.231:8001/images/ \
+    -e SERVER_IMAGE_HOST=http://<YOUR_SERVER_IP>:8001/images/ \
     -v D:\data\sqlbot\excel:/opt/sqlbot/data/excel \
     -v D:\data\sqlbot\file:/opt/sqlbot/data/file \
     -v D:\data\sqlbot\images:/opt/sqlbot/images \
-    -v D:\data\sqlbot\logs:/opt/sqlbot/logs \
+    -v D:\data\sqlbot\logs:/opt/sqlbot/app/logs \
     -v D:\data\postgresql:/var/lib/postgresql/data \
     --privileged=true \
     dataease/sqlbot

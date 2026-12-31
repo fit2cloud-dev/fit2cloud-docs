@@ -98,9 +98,11 @@ tar -zcvf ./sqlbot-files-$(date +%F).tar.gz \
 
 
 ```bash
+# 确保目标环境已安装相同版本的 SQLBot
 sctl stop
-mv /opt/sqlbot /opt/sqlbot-$(date +%F)-bak
-# 先安装相同版本后，再覆盖数据与配置
+# 保留现有安装目录（含 templates 等安装文件），先完整备份现有目录再替换数据与配置
+cp -a /opt/sqlbot /opt/sqlbot-$(date +%F)-bak
+rm -rf /opt/sqlbot/data /opt/sqlbot/conf /opt/sqlbot/.env /opt/sqlbot/docker-compose.yml
 tar -zxvf /opt/sqlbot-backup-YYYY-MM-DD.tar.gz -C /opt
 sctl start
 ```
