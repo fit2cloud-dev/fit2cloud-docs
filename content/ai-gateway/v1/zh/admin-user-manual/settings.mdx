@@ -17,7 +17,7 @@ slug: /user_manual/ai_gateway/settings
 - **可信代理 IP／网段**（v1.5.0 起）：当网关部署在反向代理或负载均衡之后时，填写网关实际看到的代理 IP 或网段。填写后，网关将从这些可信代理传递的 `X-Forwarded-For` 或 `X-Real-IP` 头中识别客户端真实来源 IP（用于调用日志的来源 IP 记录等场景）；留空时使用连接地址。代理需正确传递上述请求头，Docker 部署时代理地址不一定是 `127.0.0.1`。页面下方会显示本次管理页面访问链路的识别结果，便于核对配置是否生效。
 - **来源 IP 请求头**：选择从哪个请求头识别客户端来源 IP，页面提供「自动（X-Forwarded-For 优先）」等选项。
 - **模型调用 IP 白名单**（v1.8.3 起）：限制允许调用模型接口的来源 IP 或 CIDR，每行填写一个条目；留空表示不限制。
-- **协议转换**：控制是否开启协议转换能力。开启后，当无可用原生账号时，可将请求转换为已支持的 Chat Completions、Responses 或 Anthropic Messages 等协议直接调用上游；原生协议始终优先。
+- **协议转换**：控制是否开启协议转换能力。开启后，当无可用原生账号时，可将请求转换为已支持的 Chat Completions、Responses 或 Anthropic Messages 等协议直接调用上游；原生协议始终优先。自 v1.9.0 起，支持 Google Gemini 原生 API，并新增 Gemini 与其他模型协议之间的请求和响应转换、OpenAI Responses 与 Chat Completions 双向转换，以及将 Anthropic Messages 请求转换为 OpenAI Responses 请求。
 
 - **上游失败重试**（v1.8.2 起）：开启后，当没有其它可用候选时最多重试 1 次，适用于连接失败、上游超时及 408/429/5xx 等瞬时错误（含向量与模型审核）。流式响应已开始输出，或遇配额耗尽、参数错误等场景不会重试。自 v1.8.2 起，重试前增加退避等待，避免瞬时故障下连续重试加重上游压力。
 
@@ -55,9 +55,20 @@ slug: /user_manual/ai_gateway/settings
 
 请在了解自身负载情况的基础上合理设置性能参数。设置过松可能导致资源占用过高，设置过紧则可能影响正常请求的处理。
 
+**MCP 性能设置**（v1.9.0 起）：性能设置页新增 **MCP** 区块，专门控制 MCP 网关的运行参数：
+
+- **MCP 全局并发上限**：网关整体允许同时处理的 MCP 调用数上限，用户组的「MCP 并发上限」填 0 时沿用该值。MCP 服务与 MCP 组的相关配置参见 [MCP](./mcp)。
+- **单次调用超时（秒）**：单次 MCP 调用的超时时间。
+- **SSE 空闲超时（秒）**：MCP 流式连接（SSE）在无数据返回时的空闲超时。
+- **单次报文上限（MiB）**：单次 MCP 请求或响应的报文大小上限。
+
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v3_performance_settings.png"} alt="性能设置"/>
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  性能设置</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v3_mcp_settings.png"} alt="MCP 性能设置"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  MCP 性能设置</div>
 
 
 ## 4 可视化配置
@@ -68,9 +79,9 @@ slug: /user_manual/ai_gateway/settings
 
 可视化配置是对既有设置的集中展示与预览，具体参数仍需回到基础设置、性能设置以及智能路由、内容合规、内容脱敏等对应模块中修改。修改后可在该页预览确认整体链路，再决定是否应用。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v2_visual_config.png"} alt="可视化配置流程图"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v3_settings_visual.png"} alt="可视化配置流程图"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  可视化配置流程图</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  可视化配置流程图</div>
 
 ## 5 向量服务
 
@@ -85,9 +96,9 @@ slug: /user_manual/ai_gateway/settings
 
 配置完成后，可通过「测试连接」验证向量服务的连通性。在智能路由的样本管理或内容合规的审核样本中构建向量时，将使用此处配置的服务。若向量服务未正确配置，相关样本将无法正常向量化，从而影响依赖其的能力。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/image3-Vector-Service.png"} alt="向量服务"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v3_settings_vector.png"} alt="向量服务"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  向量服务</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  向量服务</div>
 
 ## 6 智能路由
 
@@ -101,9 +112,9 @@ slug: /user_manual/ai_gateway/settings
 
 - **虚拟模型名称**：对外暴露的虚拟模型名，客户端使用该模型名发起文本请求时即触发智能路由。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/image4-Smart-Routing-Settings.png"} alt="智能路由设置页"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v3_settings_smart.png"} alt="智能路由设置页"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  智能路由设置页（路由策略、本地/向量模式与模型决策整页配置）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  智能路由设置页（路由策略、本地/向量模式与模型决策整页配置）</div>
 
 ### 6.2 本地/向量模式参数
 
@@ -143,9 +154,9 @@ slug: /user_manual/ai_gateway/settings
 :::
 
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/image4b-Smart-Routing-Decision.png"} alt="模型决策模式配置"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v3_settings_smart_decision.png"} alt="模型决策模式配置"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  模型决策模式配置（服务地址、兜底模型组与路由目标）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  模型决策模式配置（服务地址、兜底模型组与路由目标）</div>
 
 ## 7 内容合规
 
@@ -164,9 +175,9 @@ slug: /user_manual/ai_gateway/settings
 
 阈值设置与「内容合规」模块的审核行为相关：阈值越高，语义上越相近才判定命中；阈值越低，越易命中。请结合实际需求与误报、漏报情况合理调整。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v2_content_compliance.png"} alt="内容合规设置"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v3_settings_compliance.png"} alt="内容合规设置"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  内容合规设置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  内容合规设置</div>
 
 ### 7.1 模型审核
 
@@ -202,7 +213,7 @@ slug: /user_manual/ai_gateway/settings
 
 <img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/image7-Elasticsearch-App-Store.png"} alt="在 1Panel 应用商店安装 Elasticsearch"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  在 1Panel 应用商店安装 Elasticsearch</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  在 1Panel 应用商店安装 Elasticsearch</div>
 
 主要配置项包括：
 
@@ -219,9 +230,9 @@ slug: /user_manual/ai_gateway/settings
 
 首次进入时该服务通常显示为"未配置"状态，需点击「配置」填写相关信息后方可使用。配置前请确认 Elasticsearch 服务可用且认证信息正确，并建议测试连通性后再投入使用。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/image6-Elasticsearch-Settings.png"} alt="Elasticsearch 设置"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/settings/v3_settings_es.png"} alt="Elasticsearch 设置"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 9  Elasticsearch 设置</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 10  Elasticsearch 设置</div>
 
 ## 9 注意事项
 

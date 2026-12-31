@@ -99,6 +99,11 @@
             },
             {
               "type": "doc",
+              "id": "admin-user-manual/mcp",
+              "label": "MCP"
+            },
+            {
+              "type": "doc",
               "id": "admin-user-manual/user",
               "label": "用户"
             },
@@ -167,6 +172,16 @@
             },
             {
               "type": "doc",
+              "id": "end‑user-manual/model-playground",
+              "label": "模型体验"
+            },
+            {
+              "type": "doc",
+              "id": "end‑user-manual/mcp-square",
+              "label": "MCP 广场"
+            },
+            {
+              "type": "doc",
               "id": "end‑user-manual/api-keys",
               "label": "API Keys"
             },
@@ -175,6 +190,12 @@
               "id": "end‑user-manual/usage-statistics",
               "label": "用量统计",
               "key": "user-manual-usage-statistics"
+            },
+            {
+              "type": "doc",
+              "id": "end‑user-manual/call-logs",
+              "label": "调用日志",
+              "key": "user-manual-call-logs"
             }
           ]
         }

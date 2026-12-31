@@ -21,7 +21,7 @@ description: 介绍 1Panel AI 网关用户中心用量统计页的时间与维�
 2. **总览指标卡（5 个）**：一眼看到所选范围内的核心数字。
 3. **Token 用量趋势图 + 分布表格**：按维度拆分用量细节。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/usage-statistics/image1-usage.png"} alt="用量统计页"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/usage-statistics/v3_usage.png"} alt="用量统计页"/>
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  用量统计页（筛选区 + 总览卡 + 趋势图）</div>
 
@@ -132,8 +132,10 @@ description: 介绍 1Panel AI 网关用户中心用量统计页的时间与维�
 
 - 各项指标均为 0 时，表示当前筛选条件下未产生过调用，可将「时间维度」切换为「近 30 天」，并将「用户」「供应商」「API 类型」均选为「全部」后再次查看。
 - 用量统计展示的是调用发生时的实时计数。自 v1.8.3 起，个人中心新增调用日志入口，用户可查看自身 API Key 的调用明细；调用日志列表与详情展示「生成速度」（tok/s），便于核对响应效率。
+- 自 v1.9.0 起，用量统计页顶部展示 **积分套餐** 信息（套餐名称、额度刷新周期与已用/上限）；当用户未被指定套餐时显示「不限额」。个人中心的调用日志支持一键导出筛选结果，便于自行留存与核对。
 
-<img src={"/ai-gateway/img/call_logs/v3_console_call_logs.png"} alt="个人中心调用日志" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
+<img src={"/ai-gateway/img/call_logs/v3_console_call_logs_list.png"} alt="个人中心调用日志" style={{display:'block',margin:'6px auto',maxWidth:'100%'}}/>
 
 <div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 2  个人中心调用日志</div>
-- 控制台当前以可视化展示为主，如需导出原始数据，请联系管理员从后端日志导出。
+
+**积分套餐与调用日志**（v1.9.0 起）：用量统计页顶部展示当前用户继承或单独指定的积分套餐。调用日志页面的列表工具栏提供导出按钮（导出筛选结果），可将当前筛选条件下的调用明细一键导出为文件。同一用户下的多个 API Key 共享该用户的积分套餐额度与请求速率限制。

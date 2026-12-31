@@ -12,6 +12,7 @@ description: 介绍 1Panel AI 网关用户中心 API Keys 的用途与入口，�
 **几个关键点**：
 
 - **每个 API Key 独立计量**。在 [用量统计](pathname:///ai-gateway/end‑user-manual/usage-statistics) 页面，可以按 Key 查看各自消耗了多少 Token，便于按团队、项目核算成本。
+- **每个 API Key 可单独设置积分限额**（v1.9.0 起）。除继承用户所在的积分套餐外，还可以为单个 Key 设置积分限额与重置周期，便于给不同应用分别控制额度。
 - **建议为不同业务/项目创建独立的 Key**。例如给「智能客服小程序」一个 Key，给「内部数据分析脚本」另一个 Key——这样一旦某个 Key 泄露，只需要删它一个，不影响其他业务。
 - **API Key 仅在创建时完整可见一次**。之后列表里只会显示脱敏后的前缀+后缀（如 `sk-vfnR...oBKs`），所以创建时一定要**立即复制保存**。
 
@@ -19,7 +20,7 @@ description: 介绍 1Panel AI 网关用户中心 API Keys 的用途与入口，�
 
 在左侧导航栏单击 **「API Keys」**，进入 API Keys 列表页。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/api-keys/image1-api-keys.png"} alt="API Keys 列表"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/api-keys/v3_api_keys_list.png"} alt="API Keys 列表"/>
 
 <div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  API Keys 列表</div>
 
@@ -35,9 +36,10 @@ description: 介绍 1Panel AI 网关用户中心 API Keys 的用途与入口，�
 <tbody>
 <tr><td style={{padding:'8px'}}><strong>名称</strong></td><td style={{padding:'8px'}}>API Key 的自定义名称</td><td style={{padding:'8px'}}>给这把「工牌」起个方便你辨认的名字，如「智能客服小程序」</td></tr>
 <tr><td style={{padding:'8px'}}><strong>API Key</strong></td><td style={{padding:'8px'}}>密钥内容</td><td style={{padding:'8px'}}>列表中<strong>默认脱敏</strong>，只显示前 4 位 + 后 4 位。完整内容仅创建时可见</td></tr>
+<tr><td style={{padding:'8px'}}><strong>积分额度</strong></td><td style={{padding:'8px'}}>该 Key 的积分限额</td><td style={{padding:'8px'}}>未单独设置限额时显示「不限」，使用用户在积分套餐中的额度</td></tr>
 <tr><td style={{padding:'8px'}}><strong>创建时间</strong></td><td style={{padding:'8px'}}>该密钥的创建时间</td><td style={{padding:'8px'}}>用来判断这把 Key 用了多久</td></tr>
 <tr><td style={{padding:'8px'}}><strong>最新使用日期</strong></td><td style={{padding:'8px'}}>最近一次被调用的时间</td><td style={{padding:'8px'}}>长期没动静的 Key 可以考虑删掉。从未使用过则显示「-」</td></tr>
-<tr><td style={{padding:'8px'}}><strong>操作</strong></td><td style={{padding:'8px'}}>该行的可执行动作</td><td style={{padding:'8px'}}>支持<strong>启用/禁用开关</strong>（暂停或恢复调用）、<strong>编辑</strong>（改名称）和<strong>删除</strong>（彻底移除）</td></tr>
+<tr><td style={{padding:'8px'}}><strong>操作</strong></td><td style={{padding:'8px'}}>该行的可执行动作</td><td style={{padding:'8px'}}>支持<strong>启用/禁用开关</strong>（暂停或恢复调用）、<strong>编辑</strong>（改名称、积分限额与重置周期）和<strong>删除</strong>（彻底移除）</td></tr>
 </tbody>
 </table>
 
@@ -47,15 +49,16 @@ description: 介绍 1Panel AI 网关用户中心 API Keys 的用途与入口，�
 
 按下面的步骤创建你的第一把 Key：
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/api-keys/image2-create-api-key.png"} alt="创建 API Key"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/api-keys/v3_api_keys_create.png"} alt="创建 API Key"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  创建 API Key 抽屉（仅需填写名称）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  创建 API Key 抽屉（填写名称，可按需设置积分限额）</div>
 
-1. 在 API Keys 列表页，单击左上角的蓝色「**创建 API Key**」按钮。
-2. 页面右侧会**滑出抽屉**（弹窗）。
+1. 在 API Keys 列表页，单击左上角蓝色的「**新建**」按钮。
+2. 页面右侧会**滑出抽屉**「创建 API Key」。
 3. 在「**名称**」输入框中填一个**易辨认的名字**（必填项，不能为空）。例如「测试用-小李」。
-4. 单击抽屉右下角的「**创建**」按钮——Key 就创建完成了。
-5. **立刻**复制弹出的完整 Key，保存到密码管理器或发给对应开发人员。**这一步至关重要**——一旦关掉弹窗就再也看不到完整 Key 了。
+4. 「**积分限额**」按需填写：仅支持正整数（1 至 9,000,000,000,000），留空表示不限额，使用用户在积分套餐中的额度；按 Token 计费采用软限额，耗尽后拦截后续请求，已准入的请求按实际结算。
+5. 单击抽屉右下角的「**创建**」按钮——Key 就创建完成了。
+6. **立刻**复制弹出的完整 Key，保存到密码管理器或发给对应开发人员。**这一步至关重要**——一旦关掉弹窗就再也看不到完整 Key 了。
 
 > ✅ **预期结果**：抽屉里会显示一长串以 `sk-` 开头的字符串（如 `sk-vfnRUCYo...oBKs`），同时列表里多出一行。
 
@@ -77,15 +80,30 @@ description: 介绍 1Panel AI 网关用户中心 API Keys 的用途与入口，�
 
 ### 3.3 编辑 API Key
 
-「编辑」操作只能改 Key 的**名称**（方便管理），不能修改 Key 本身（因为 Key 是密钥字符串）。
+「编辑」操作可修改 Key 的**名称**、**积分限额**与**重置周期**，不能修改 Key 本身（因为 Key 是密钥字符串）。
 
 1. 在目标 Key 所在行最右侧的「**操作**」列，单击蓝色的「**编辑**」链接。
-2. 弹出抽屉，**只显示名称输入框**（其他字段不可改）。
-3. 改完名称后，单击「**确定**」保存；或单击「**取消**」放弃修改。
+2. 弹出抽屉，可修改名称；填写 **积分限额** 后，抽屉会显示 **重置周期** 选项。
+3. 改完后单击「**保存**」；或单击「**取消**」放弃修改。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/api-keys/image3-edit-api-key.png"} alt="编辑 API Key"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/api-keys/v3_api_keys_edit.png"} alt="编辑 API Key"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  编辑 API Key 抽屉（仅可修改名称）</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  编辑 API Key 抽屉（可修改名称与积分限额，并可轮换 API Key）</div>
+
+**积分限额与重置周期**（v1.9.0 起）：
+
+- **积分限额**：该 API Key 可消耗的积分上限，仅支持正整数（1 至 9,000,000,000,000）；留空表示不限额，此时使用用户在积分套餐中的额度。按 Token 计费采用软限额：耗尽后拦截后续请求，已准入的请求按实际结算。
+- **重置周期**：积分限额的重置周期，可选「不重置（总限额）」「每日（24 小时）」「每周（7 天）」「每月（30 天）」。仅在填写了积分限额后显示。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/api-keys/v3_api_key_credit_limit.png"} alt="API Key 积分限额"/>
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  API Key 积分限额与重置周期</div>
+
+:::tip 同一用户多个 API Key 的额度关系
+
+同一用户下的多个 API Key 共享该用户的积分套餐额度与请求速率限制；如果不同应用使用不同的 API Key，可为每个 Key 单独设置积分限额与重置周期，便于分别控制各应用的消耗。
+
+:::
 
 ### 3.4 启用与禁用 API Key
 
@@ -95,9 +113,9 @@ description: 介绍 1Panel AI 网关用户中心 API Keys 的用途与入口，�
 2. 禁用后页面顶部提示「API Key 已禁用」，该 Key 的调用会立即被网关拒绝，但 Key 本身保留在列表里。
 3. 需要恢复使用时，再次单击同一开关打开即可，无需重新创建。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/api-keys/image4-disable-api-key.png"} alt="禁用 API Key"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/api-keys/v3_api_keys_disable.png"} alt="禁用 API Key"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  关闭开关后 API Key 被禁用</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  关闭开关后 API Key 被禁用</div>
 
 ### 3.5 API Key 轮换
 
@@ -105,7 +123,7 @@ description: 介绍 1Panel AI 网关用户中心 API Keys 的用途与入口，�
 
 <img src={"/ai-gateway/img/api-keys/v3_api_key_rotate.png"} alt="API Key 轮换" style={{display:'block',margin:'16px auto',maxWidth:'100%'}}/>
 
-<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 5  API Key 轮换</div>
+<div style={{textAlign:'center',color:'#8a8f99',fontSize:'13px',margin:'6px 0 20px'}}>图 6  API Key 轮换</div>
 
 ### 3.6 删除 API Key
 
@@ -115,9 +133,9 @@ description: 介绍 1Panel AI 网关用户中心 API Keys 的用途与入口，�
 2. 弹出**二次确认**对话框，问你是否确认删除。
 3. 确认后该 Key 立即从列表消失，**所有正在使用它的业务调用会立刻失败**。
 
-<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/api-keys/image5-delete-api-key.png"} alt="删除 API Key"/>
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/api-keys/v3_api_keys_delete.png"} alt="删除 API Key"/>
 
-<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  删除 API Key 二次确认对话框</div>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  删除 API Key 二次确认对话框</div>
 
 :::warning 删除不可恢复
 
@@ -131,7 +149,7 @@ description: 介绍 1Panel AI 网关用户中心 API Keys 的用途与入口，�
 
 ## 4 快速开始：拿到 Key 后怎么用
 
-在 [模型广场](pathname:///ai-gateway/end‑user-manual/model-square) 拿到接入地址、创建好 API Key 后，把下面命令里的 `sk-xxx` 替换成你刚创建的真实 Key，`model` 替换成想用的模型名，就能直接调用：
+在 API Keys 页面顶部（或「接口说明」弹窗）拿到接入地址、创建好 API Key 后，把下面命令里的 `sk-xxx` 替换成你刚创建的真实 Key，`model` 替换成从 [模型广场](pathname:///ai-gateway/end‑user-manual/model-square) 复制到的模型名称，就能直接调用：
 
 ```bash
 curl https://1router.1panel.cn/v1/chat/completions \

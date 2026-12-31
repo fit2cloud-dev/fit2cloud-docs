@@ -1,71 +1,100 @@
 ---
 title: 概览
-description: 介绍 1Panel AI 网关概览页的功能模块，包括网关状态、模型账号并发、用户组并发、用量统计与请求统计。
+description: 介绍 1Panel AI 网关概览页的功能模块，包括实时视图与统计视图下的网关并发、模型账号并发、用户组并发、实时用户、历史并发、请求统计与 Token 用量趋势。
 ---
 
 ## 1 概述
 
-概览页是登录 1Panel AI 网关管理后台后默认显示的首页，集中展示**网关实时运行状态、模型账号并发、用户组并发、Token 用量、请求统计**等监控数据，方便管理员快速掌握网关整体运行情况。概览页中的运行数据为实时刷新数据，不同时间查看时数值会有所变化。
+概览页是登录 1Panel AI 网关管理后台后默认显示的首页，页面上方以「**统计**」与「**实时**」两个标签页划分：
 
-<img style={{display:"block", margin:"16px auto", maxWidth:"100%"}} src={"/ai-gateway/img/overview/image1_Overview_Full_Page.png"} alt="概览页整体布局"/>
+- **统计**（默认）：按所选时间范围汇总请求总量、Token 总量、消耗积分、区间活跃用户、有调用的 API Key，并展示请求统计、Token 用量与 Token 用量趋势。
+- **实时**：查看当下网关并发、等待队列、模型账号并发、用户组并发、实时用户以及历史并发曲线。
 
-<div style={{textAlign:"center", color:"#8a8f99", fontSize:"14px", margin:"8px 0 24px"}}>图 1  概览页整体布局</div>
+概览页中的数据为实时刷新数据，不同时间查看时数值会有所变化，正文所列为示例数值，实际以页面展示为准。
+
+<img style={{display:"block", margin:"16px auto", maxWidth:"100%"}} src={"/ai-gateway/img/overview/v3_overview_realtime_full.png"} alt="概览页整体布局"/>
+
+<div style={{textAlign:"center", color:"#8a8f99", fontSize:"14px", margin:"8px 0 24px"}}>图 1  概览页（实时视图）整体布局</div>
 
 **说明**：登录后默认进入概览页。如需从其他页面返回概览页，单击左侧菜单顶部的**概览**即可。
 
+## 2 实时视图
 
-## 2 网关状态
+### 2.1 网关并发状态
 
-网关状态模块以卡片形式展示网关的实时运行指标，共 4 项：**当前活跃用户**、**当前流式请求**、**当前网关并发（当前值/上限值）**和**当前等待队列（当前值/上限值）**。 运行中，当网关并发接近上限或等待队列持续非空时，表明请求出现积压，建议及时关注并排查上游负载。
+实时视图顶部以卡片形式展示 4 项实时指标：
 
-<img style={{display:"block", margin:"16px auto", maxWidth:"100%"}} src={"/ai-gateway/img/overview/image2_Gateway_Status_Module.png"} alt="网关状态模块"/>
+- **当前网关并发**：当前正在处理的请求数 / 网关并发上限，并显示利用率百分比。
+- **当前等待队列**：当前排队等待的请求数 / 队列上限，并显示利用率百分比。
+- **当前流式请求**：当前进行中的流式请求数。
+- **当前活跃用户**：当前正在发起请求的用户数。
 
-<div style={{textAlign:"center", color:"#8a8f99", fontSize:"14px", margin:"8px 0 24px"}}>图 2  网关状态模块</div>
+运行中，当网关并发接近上限或等待队列持续非空时，表明请求出现积压，建议及时关注并排查上游负载。
 
+<img style={{display:"block", margin:"16px auto", maxWidth:"100%"}} src={"/ai-gateway/img/overview/v3_overview_realtime.png"} alt="网关并发状态卡片"/>
 
-## 3 模型账号并发
+<div style={{textAlign:"center", color:"#8a8f99", fontSize:"14px", margin:"8px 0 24px"}}>图 2  实时视图顶部的网关并发状态</div>
 
-模型账号并发模块展示各上游模型服务账号的并发使用情况，包括**优先级、当前并发数、并发上限、利用率（当前并发/上限）及健康状态**。 通过该模块，管理员可掌握各上游账号的实时负载与可用性：利用率较高的账号可考虑扩容或分流，健康状态异常的账号可及时切换或排查，保障模型服务稳定可用。
+### 2.2 模型账号并发
 
-<img style={{display:"block", margin:"16px auto", maxWidth:"100%"}} src={"/ai-gateway/img/overview/image3_Model_Account_Concurrency_Module.png"} alt="模型账号并发模块"/>
+模型账号并发模块展示各上游账号的并发使用情况，包括**上游账号、优先级、当前 / 上限、利用率及健康状态**：
 
-<div style={{textAlign:"center", color:"#8a8f99", fontSize:"14px", margin:"8px 0 24px"}}>图 3  模型账号并发模块</div>
+- **优先级**（v1.9.0 起）：账号的调度优先级，数值越小越优先被调度。
+- **当前 / 上限**：该账号当前并发数与并发上限。
+- **利用率**：当前并发 / 上限。
+- **健康状态**：如「健康」「不可用」「冷却中」。
 
-**说明**：当某个模型账号存在故障或并发达到上限时，其健康状态与利用率会发生变化，管理员可据此及时调整模型账号配置。
+通过该模块，管理员可掌握各上游账号的实时负载与可用性：利用率较高的账号可考虑扩容或分流，健康状态异常的账号可及时切换或排查。
 
+<img style={{display:"block", margin:"16px auto", maxWidth:"100%"}} src={"/ai-gateway/img/overview/v3_overview_realtime.png"} alt="模型账号并发模块"/>
 
-## 4 用户组并发
+<div style={{textAlign:"center", color:"#8a8f99", fontSize:"14px", margin:"8px 0 24px"}}>图 3  实时视图中的模型账号并发与用户组并发</div>
 
-用户组并发模块实时展示各用户组的并发请求使用情况，包括**当前并发数、并发上限及利用率（利用率 = 当前并发数 / 并发上限）**。 通过该模块，管理员可直观对比不同用户组的负载水平，快速定位并发压力较高的用户组，并据此调整各组的并发配额，保障整体网关运行稳定。
+### 2.3 用户组并发
 
-<img style={{display:"block", margin:"16px auto", maxWidth:"100%"}} src={"/ai-gateway/img/overview/image4_User_Group_Concurrency_Module.png"} alt="用户组并发模块"/>
+用户组并发模块实时展示各用户组的并发使用情况，包括**当前 / 上限**与**利用率**。通过该模块，管理员可直观对比不同用户组的负载水平，快速定位并发压力较高的用户组，并据此调整各组的并发配额。
 
-<div style={{textAlign:"center", color:"#8a8f99", fontSize:"14px", margin:"8px 0 24px"}}>图 4  用户组并发模块</div>
+### 2.4 实时用户
 
+实时用户模块列出当前正在使用网关的用户，顶部显示「N 位用户 · M 个进行中请求」，可切换「用户组」筛选或刷新；没有进行中的请求时显示「暂无正在使用的用户」。下方为**历史并发**曲线。
 
-## 5 用量统计
+<img style={{display:"block", margin:"16px auto", maxWidth:"100%"}} src={"/ai-gateway/img/overview/v3_overview_users.png"} alt="实时用户模块"/>
 
-用量统计模块支持按近 24 小时/近 7 天/近 30 天查看网关整体的使用情况，主要包含以下数据：
+<div style={{textAlign:"center", color:"#8a8f99", fontSize:"14px", margin:"8px 0 24px"}}>图 4  实时用户与历史并发</div>
 
-- **Token 用量**：总量、输入、输出、缓存及缓存命中率，反映调用规模。
+### 2.5 历史并发
 
-- **请求统计**：请求总数、成功数、失败数及失败率，反映调用质量。
+历史并发以折线图展示并发随时间的走势，支持切换「今天」「近 24 小时」「近 7 天」「近 30 天」以及「网关整体」或按用户组查看，图例包含**最高并发**与**平均并发**，并标注有效观测覆盖率；图表下方可拖动区间缩放并「重置缩放」。
 
-- **活跃用户**：统计所选时间范围内发起过请求的用户数。  
+<img style={{display:"block", margin:"16px auto", maxWidth:"100%"}} src={"/ai-gateway/img/overview/v3_overview_concurrency.png"} alt="历史并发曲线"/>
 
-- **API Key**：当前活跃用户所关联的 API Key 数量。
+<div style={{textAlign:"center", color:"#8a8f99", fontSize:"14px", margin:"8px 0 24px"}}>图 5  历史并发曲线</div>
 
-- **Token 用量趋势图**：展示Token 用量在所选时间范围内的走势，便于观察波动与峰值。
+## 3 统计视图
 
-<img style={{display:"block", margin:"16px auto", maxWidth:"100%"}} src={"/ai-gateway/img/overview/image5_Usage_Statistics_Module.png"} alt="用量统计模块"/>
+### 3.1 指标卡
 
-<div style={{textAlign:"center", color:"#8a8f99", fontSize:"14px", margin:"8px 0 24px"}}>图 5  用量统计模块</div>
+统计视图顶部为 5 个指标卡，右上角可切换「今天」「近 24 小时」「近 7 天」「近 30 天」：
 
-**说明**：概览页中的用量数据为实时刷新数据，正文所列为示例数值，实际数值以页面展示为准。
+- **请求总量**：所选时间范围内的请求总数。
+- **Token 总量**：输入、输出与缓存 Token 之和。
+- **消耗积分**（v1.9.0 起）：所选时间范围内的积分消耗总量，用于核对各团队与模型的额度使用。
+- **区间活跃用户**：所选时间范围内发起过请求的用户数。
+- **有调用的 API Key**：所选时间范围内被使用过的 API Key 数量。
 
+### 3.2 请求统计与 Token 用量
 
-## 6 注意事项
+- **请求统计**：请求总量、成功、失败与失败率，并以进度条展示成功/失败占比。
+- **Token 用量**：输入、输出、缓存 Token 与缓存命中率。
+- **Token 用量趋势**：折线图展示 Token 用量在所选时间范围内的走势，可按「Token」或「消耗积分」查看。
+
+<img style={{display:"block", margin:"16px auto", maxWidth:"100%"}} src={"/ai-gateway/img/overview/v3_overview_stats.png"} alt="统计视图"/>
+
+<div style={{textAlign:"center", color:"#8a8f99", fontSize:"14px", margin:"8px 0 24px"}}>图 6  统计视图（指标卡、请求统计、Token 用量与趋势）</div>
+
+## 4 注意事项
 
 - 当网关并发或等待队列接近上限时，建议关注是否存在请求积压的情况。
 - 当某模型账号健康状态异常或利用率持续接近上限时，建议检查对应上游账号的连通性与配额配置。
-- 各用户组的并发上限、模型账号并发上限可在设置页面或相应的管理页面中调整。
+- 各用户组与模型账号的并发上限可在「用户组」「账号池」或「网关设置 → 性能设置」中调整。
+- 概览页中的用量数据为实时刷新数据，正文所列为示例数值，实际数值以页面展示为准。

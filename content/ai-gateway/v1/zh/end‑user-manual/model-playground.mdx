@@ -1,0 +1,101 @@
+---
+title: 模型体验
+description: 介绍 1Panel AI 网关用户中心「模型体验」页面的聊天、图像、语音三种体验模式，以及 API Key 选择、请求协议与模型选择的用法。
+---
+
+## 1 模型体验是什么
+
+**模型体验**页是控制台里内置的「**试用台**」，让你**不写一行代码**就能直接和模型对话、生成图片、识别或合成语音，用来快速验证某个模型的接入效果、响应速度和回答质量。
+
+> 💡 **类比**：模型体验就像买家具前的「**体验区**」——不用先下单（写代码接入），先坐下来试试舒不舒服（模型好不好用），满意了再回到业务里正式调用。
+
+它主要解决三个问题：
+
+- **这个模型效果怎么样？** 选好模型发一条消息，直接看回答。
+- **我的 API Key 能不能正常用？** 在页面顶部选定一个 API Key 发起体验，能返回结果就说明 Key 可用。
+- **不同协议/不同模型对比？** 切换请求协议或模型，反复对比输出差异。
+
+## 2 页面概览
+
+单击左侧导航栏的「**模型体验**」，进入体验页面。页面从上到下分为三块：
+
+1. **顶部工具条**：模式切换标签「聊天 / 图像 / 语音」、API Key 选择下拉（显示当前选中的 Key 名称，如「调用日志演示」），以及右上角的「**+ 新聊天**」按钮。
+2. **中间结果区**：首次进入时显示「开始一段新聊天」，体验结果展示在这里。
+3. **底部输入区**：输入框 + 协议/操作类型下拉 + 「选择模型」下拉 + 发送按钮。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-playground/v3_playground_chat.png"} alt="模型体验 - 聊天模式"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 1  模型体验页面（聊天模式）</div>
+
+## 3 三种体验模式
+
+页面顶部提供三种模式，共用同一个页面，只是输入区和发送按钮不同：
+
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"16px 0 8px"}}>表 1  体验模式说明</div>
+<table style={{display:'table', width:'100%', maxWidth:'100%', tableLayout:'fixed', borderCollapse:'collapse', borderSpacing:'0', border:'1px solid #d9dee8'}}>
+<thead>
+<tr><th style={{width:'14%', padding:'8px'}}>模式</th><th style={{width:'30%', padding:'8px'}}>输入区</th><th style={{width:'26%', padding:'8px'}}>可选操作</th><th style={{width:'30%', padding:'8px'}}>适用模型</th></tr>
+</thead>
+<tbody>
+<tr><td style={{padding:'8px'}}><strong>聊天</strong></td><td style={{padding:'8px'}}>输入框占位「给模型发送消息」，左下角「+」可添加附件</td><td style={{padding:'8px'}}>请求协议：OpenAI Chat Completions / OpenAI Responses / Anthropic Messages</td><td style={{padding:'8px'}}>对话类模型（如 f2c-deepseek-v4-flash、step-3.7-flash）</td></tr>
+<tr><td style={{padding:'8px'}}><strong>图像</strong></td><td style={{padding:'8px'}}>输入框占位「描述想生成的图像」</td><td style={{padding:'8px'}}>操作类型：生成图像 / 编辑图像</td><td style={{padding:'8px'}}>图像类模型</td></tr>
+<tr><td style={{padding:'8px'}}><strong>语音</strong></td><td style={{padding:'8px'}}>左下角「+」上传音频文件</td><td style={{padding:'8px'}}>操作类型：语音识别 / 语音合成</td><td style={{padding:'8px'}}>语音识别（ASR）/ 语音合成（TTS）模型</td></tr>
+</tbody>
+</table>
+
+### 3.1 聊天
+
+单击「**聊天**」标签进入聊天模式（如图 1）：
+
+1. 在顶部工具条选择要使用的 **API Key**（下拉展示当前用户已启用的 Key，如「调用日志演示」）。
+2. 单击底部右侧的 **协议下拉**（默认 `OpenAI Chat Completions`），按需切换为 `OpenAI Responses` 或 `Anthropic Messages`。
+3. 单击「**选择模型**」打开模型下拉框，顶部有搜索框（占位「搜索模型」），输入关键字（如 `deepseek`）可过滤模型，单击列表中的模型完成选择。
+4. 在输入框输入消息，单击右侧圆形 **发送** 按钮。
+5. 如需重新开始，单击右上角「**+ 新聊天**」清空当前对话。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-playground/v3_playground_protocol.png"} alt="聊天模式的请求协议下拉"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 2  聊天模式的请求协议下拉</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-playground/v3_playground_model_search.png"} alt="选择模型并搜索"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 3  选择模型：下拉含搜索框，可按关键字过滤</div>
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-playground/v3_playground_key_select.png"} alt="选择 API Key"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 4  顶部工具条选择 API Key</div>
+
+> ✅ **预期结果**：发送后结果区出现模型回复。如果提示无权限或调用失败，可按 [调用日志](pathname:///ai-gateway/end‑user-manual/call-logs) 中的错误状态码排查，或换一个模型/协议重试。
+
+### 3.2 图像
+
+单击「**图像**」标签：
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-playground/v3_playground_image.png"} alt="图像模式"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 5  图像模式</div>
+
+1. 底部右侧 **操作类型** 下拉可选「**生成图像**」（默认）或「**编辑图像**」。
+2. 单击「**选择模型**」，选择可用的图像模型。
+3. 在占位「描述想生成的图像」的输入框中描述画面内容，单击发送按钮。
+4. 生成结果展示在中间结果区。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-playground/v3_playground_image_mode.png"} alt="图像模式的操作类型下拉"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 6  图像模式的操作类型下拉</div>
+
+### 3.3 语音
+
+单击「**语音**」标签：
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-playground/v3_playground_voice.png"} alt="语音模式"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 7  语音模式</div>
+
+1. 底部右侧 **操作类型** 下拉可选「**语音识别**」（默认）或「**语音合成**」。
+2. 单击「**选择模型**」，选择对应的语音模型。
+3. 语音识别：单击左下角「**+**」上传音频文件后发送；语音合成：在输入框中输入要合成的文本后发送。
+
+<img style={{display:"block",margin:"16px auto",maxWidth:"100%"}} src={"/ai-gateway/img/model-playground/v3_playground_voice_mode.png"} alt="语音模式的操作类型下拉"/>
+<div style={{textAlign:"center",color:"#8a8f99",fontSize:"13px",margin:"6px 0 20px"}}>图 8  语音模式的操作类型下拉</div>
+
+## 4 注意事项
+
+- **体验内容不会保存为聊天历史**：页面底部黄色提示条写明「对话不会保存为聊天历史，刷新或离开页面后将清空。」图像与语音体验同理——「图片/语音结果在刷新或离开页面后将清空，请及时保存。」需要留存的生成结果请提前右键另存。
+- **模型列表按模式过滤**：不同模式下「选择模型」下拉只列出该模式对应类型（对话 / 图像 / 语音识别）的模型，因此列表会随模式切换而变化；下拉顶部都有「搜索模型」框便于快速定位。
+- **体验调用会正常计费**：模型体验走的是真实模型调用，会消耗所选模型的积分与 Token，并可在 [调用日志](pathname:///ai-gateway/end‑user-manual/call-logs) 与 [用量统计](pathname:///ai-gateway/end‑user-manual/usage-statistics) 中查到对应记录。
+- **顶部 API Key 下拉只显示已启用的 Key**：如果列表中找不到你的 Key，请到 [API Keys](pathname:///ai-gateway/end‑user-manual/api-keys) 确认该 Key 处于启用状态；没有 Key 时先创建一个。
+- 控制台仅提供对话、图像、语音识别与语音合成这几类体验；向量、重排、实时语音、决策等协议类型不支持在此体验，可直接按 [模型广场](pathname:///ai-gateway/end‑user-manual/model-square) 中给出的接口说明接入。
