@@ -960,10 +960,24 @@
       "key": "cat:使用手册"
     },
     {
-      "type": "doc",
-      "id": "desktop/index",
-      "label": "桌面版说明",
-      "key": "doc:桌面版说明"
+      "type": "category",
+      "label": "桌面版",
+      "collapsed": true,
+      "items": [
+        {
+          "type": "doc",
+          "id": "desktop/index",
+          "label": "桌面版指南",
+          "key": "doc:桌面版/桌面版指南"
+        },
+        {
+          "type": "doc",
+          "id": "desktop/quick-start",
+          "label": "桌面版快速入门",
+          "key": "doc:桌面版/桌面版快速入门"
+        }
+      ],
+      "key": "cat:桌面版"
     },
     {
       "type": "category",
