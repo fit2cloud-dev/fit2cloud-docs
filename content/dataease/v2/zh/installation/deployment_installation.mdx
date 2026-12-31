@@ -29,13 +29,13 @@ description: 在 Linux 环境准备 JDK、Git、Maven、Node.js 等依赖，编�
 
 ### 2.1 安装 JDK 21
 
-DataEase v2 使用 JDK21， [Oracle 官网下载 JDK21 安装包](https://www.oracle.com/java/technologies/downloads/#java17)，根据 CPU 架构，选择对应安装包。本文档所用测试服务器 CPU 架构为 x64，下载的 x64 架构的 rpm 安装包。
+DataEase v2 使用 JDK21， [Oracle 官网下载 JDK21 安装包](https://www.oracle.com/java/technologies/downloads/#java21)，根据 CPU 架构，选择对应安装包。本文档所用测试服务器 CPU 架构为 x64，下载的 x64 架构的 rpm 安装包。
 ```sh
 # 下载 JDK21 RPM 安装包
-wget https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.rpm
+wget https://download.oracle.com/java/21/archive/jdk-21.0.10_linux-x64_bin.rpm
 
 # 安装 RPM 安装包
-yum -y install jdk-21_linux-x64_bin.rpm
+yum -y install jdk-21.0.10_linux-x64_bin.rpm
 ```
 
 验证 JDK 正确安装。
@@ -66,7 +66,7 @@ git version 1.8.3.1
 执行命令安装 Maven。
 ```sh
 # 下载并安装 Maven
-wget https://dlcdn.apache.org/maven/maven-3/3.9.6/binaries/apache-maven-3.9.6-bin.tar.gz
+wget https://archive.apache.org/dist/maven/maven-3/3.9.6/binaries/apache-maven-3.9.6-bin.tar.gz
 tar zxvf apache-maven-3.9.6-bin.tar.gz
 mv apache-maven-3.9.6 /opt
 
