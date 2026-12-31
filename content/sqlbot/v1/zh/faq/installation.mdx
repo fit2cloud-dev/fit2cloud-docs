@@ -42,24 +42,24 @@ description: 解答 SQLBot 安装部署问题，涵盖依赖包找不到、安�
 ## 4 如何访问 SQLBot 内置的 PG 数据库
 
 
-docker 命令启动的 SQLBot，可以先停止服务，加上 PG 的运行端口： -p 5432:5432
+docker 命令启动的 SQLBot，可以先停止服务，加上 PG 的本机映射端口 `-p 127.0.0.1:5432:5432`（建议仅绑定本机地址，避免直接暴露到公网；如需远程访问请通过防火墙或安全组限制来源 IP）：
 ```sh
 docker run -d \
     --name sqlbot \
     --restart unless-stopped \
     -p 8000:8000 \
     -p 8001:8001 \
-    -p 5432:5432 \
+    -p 127.0.0.1:5432:5432 \
     -v ./data/sqlbot/excel:/opt/sqlbot/data/excel \
     -v ./data/sqlbot/file:/opt/sqlbot/data/file \
     -v ./data/sqlbot/images:/opt/sqlbot/images \
-    -v ./data/sqlbot/logs:/opt/sqlbot/logs \
+    -v ./data/sqlbot/logs:/opt/sqlbot/app/logs \
     -v ./data/postgresql:/var/lib/postgresql/data \
     --privileged=true \
     dataease/sqlbot
 ```
 
-以 docker compose 方式运行（离线包或 docker-compose 命令）的 SQLBot，可以修改 docker-compose.yml 文件，将 PG 的运行端口暴露出来，如下面示例代码中的 「5432:5432」。
+以 docker compose 方式运行（离线包或 docker-compose 命令）的 SQLBot，可以修改 docker-compose.yml 文件，将 PG 的运行端口仅映射到本机，如下面示例代码中的 `127.0.0.1:5432:5432`（避免直接暴露到公网；如需远程访问请结合防火墙或安全组控制来源 IP）。
 
 若服务器 5432 端口已被占用，可以将冒号前的端口修改为其他可用端口，保持冒号后 PG 的内部端口 5432 不变即可。修改完 docker-compose.yml 文件后，请重新启动 SQLBot 服务。
 
@@ -75,7 +75,7 @@ services:
     ports:
       - ${SQLBOT_WEB_PORT}:8000
       - ${SQLBOT_MCP_PORT}:8001
-      - 5432:5432
+      - 127.0.0.1:5432:5432
     env_file:
       - conf/sqlbot.conf
     volumes:

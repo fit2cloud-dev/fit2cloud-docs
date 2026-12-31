@@ -43,7 +43,7 @@ vim /etc/systemd/system/ollama.service
 加入以下内容：
 ```ini
 Environment="OLLAMA_HOST=0.0.0.0:11434"
-Environment="OLLAMA_ORIGINS=*
+Environment="OLLAMA_ORIGINS=*"
 ```
 
 文件内容如下：
@@ -60,7 +60,7 @@ Restart=always
 RestartSec=3
 Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
 Environment="OLLAMA_HOST=0.0.0.0:11434"
-Environment="OLLAMA_ORIGINS=*
+Environment="OLLAMA_ORIGINS=*"
 
 [Install]
 WantedBy=default.target
@@ -129,8 +129,8 @@ success
 
 在 SQLBot 服务器上访问 Ollama 服务，确认网络是通的：
 ```shell
-root@iZt4n4e3wmu6ddsc0hb3wbZ:~#nc -zv 47.237.135.165 11434
-Connection to 47.237.135.165 port 11434 [tcp/*] succeeded!
+nc -zv <OLLAMA_SERVER_IP> 11434
+Connection to <OLLAMA_SERVER_IP> port 11434 [tcp/*] succeeded!
 ```
 
 
@@ -237,7 +237,7 @@ docker run --name one-api -d --restart always -p 3001:3000 -e TZ=Asia/Shanghai -
 
 
 基础模型此处输入之前安装运行的 qwen3:14b。 
-Ollama 默认运行在 11434 端口上，API 域名输入 `http://47.237.135.165:11434/v1`，注意47.237.135.165换成自己实际的 IP 地址。 
+Ollama 默认运行在 11434 端口上，API 域名输入 `http://<OLLAMA_SERVER_IP>:11434/v1`，注意将 `<OLLAMA_SERVER_IP>` 换成自己实际的 IP 地址。 
 API Key 可以随意填写，保存即可。 
 ![ollama](</img/sqlbot/model_integration/ollama_sqlbot.png>)
 
@@ -248,7 +248,7 @@ API Key 可以随意填写，保存即可。
 
 
 基础模型此处输入之前安装运行的 deepseek-r1:8b。
-由于通过 One API 进行了转换，在 API 域名输入 One API 的服务地址，如 `http://47.236.6.226:3001/v1`，注意47.236.6.226:3001 换成自己实际的 IP 地址和运行端口。
+由于通过 One API 进行了转换，在 API 域名输入 One API 的服务地址，如 `http://<ONE_API_SERVER_IP>:3001/v1`，注意将 `<ONE_API_SERVER_IP>:3001` 换成自己实际的 IP 地址和运行端口。
 API Key 填写 One API 的令牌。
 ![oneapi](</img/sqlbot/model_integration/oneapi_sqlbot.png>)
 
